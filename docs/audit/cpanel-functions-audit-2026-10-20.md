@@ -42,7 +42,7 @@ However, viewed as a **production-grade control plane**, it has four structural 
 | Controller | CRUD | Bulk ops | FormRequest | Policy/AuthZ | Notes |
 |---|---|---|---|---|---|
 | AuthController | login/logout/change-password | — | inline | throttle + admin.auth | legacy hash gate (see SEC) |
-| DashboardController | read | — | — | admin.auth | counts |
+| DashboardController | read | - | - | admin.auth | live counts (no caching) |
 | UserController | create/delete | — | UserStoreRequest | UserPolicy | **no update method** |
 | SettingController | read/update | — | SettingUpdateRequest (`*` nullable) | SettingPolicy | arbitrary keys accepted |
 | MenuController | full | — | inline | admin.auth | |
@@ -71,7 +71,7 @@ However, viewed as a **production-grade control plane**, it has four structural 
 | RedirectController | create/delete | bulk delete | inline | trait (bulk only) | |
 | SearchAdminController | read (JSON) | — | none | admin.auth | |
 | AuditLogController | read/export/prune | — | inline | prune: superadmin only | export: any admin |
-| ImageUploadController | upload | — | ImageUploadRequest | admin.auth | |
+| ImageUploadController | upload | - | inline (ImageUploadRequest exists but controller type-hints Request) | admin.auth | |
 | BatchOperationController | batch | — | none | admin.auth | |
 | DataExchangeController | export/import | — | inline | superadmin/admin | |
 
@@ -257,7 +257,7 @@ No unauthenticated RCE is demonstrated. The worst items require an authenticated
 8. **Path containment.** Unify guards across entry points while preserving the existing CV `realpath()` containment; strengthen weaker Media delete guards; avoid blind/double decoding. *(~1-2 days)*
 9. **Role-by-endpoint negative tests.** Editor cannot delete, export PII, or write tracking-code keys. *(~1 day)*
 10. **Validated settings schema.** Replace `'*' => 'nullable'` with an allowlisted schema; reject unknown keys. *(~1 day)*
-11. **Batch operation authorization.** Add role gate to `BatchOperationController` and verify regenerate/cleanup permissions. *(~0.5 day)*
+11. **Batch operation authorization.** Add role gate to `BatchOperationController` (audit logging already exists in `SeoSlugService`/`LegacyMediaCleanerService`); verify regenerate/cleanup permissions. *(~0.5 day)*
 12. **Production config verification.** Assert API docs/spec access, HSTS/header behavior, and proxy/scheme handling under production config. *(~0.5-1 day)*
 13. **Maintainability pilot.** Prefer small shared authorization/validation/service helpers and explicit controller responsibilities over a metadata-heavy generic base CRUD controller; pilot two genuinely similar modules with regression tests. Defer PK renaming to a separate migration/compatibility effort. Soft deletes require explicit retention/privacy, relation, slug, restore/export/query, and physical-file decisions; do not add as a blanket trait. *(~2-4 days)*
 
