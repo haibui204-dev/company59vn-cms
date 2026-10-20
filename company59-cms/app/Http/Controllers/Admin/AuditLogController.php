@@ -111,6 +111,10 @@ class AuditLogController extends Controller
      */
     public function export(Request $request): StreamedResponse
     {
+        if (!in_array(Auth::user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $action = $request->input('action');
         $module = $request->input('module');
         $keyword = $request->input('q');

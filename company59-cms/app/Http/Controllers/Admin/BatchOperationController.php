@@ -19,6 +19,10 @@ class BatchOperationController extends Controller
      */
     public function regenerateSlugs(Request $request)
     {
+        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $result = $this->seoSlugService->regenerateAllSlugs();
 
         if ($request->wantsJson()) {
@@ -33,6 +37,10 @@ class BatchOperationController extends Controller
      */
     public function cleanMediaUrls(Request $request)
     {
+        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $result = $this->mediaCleanerService->cleanLegacyMediaUrls();
 
         if ($request->wantsJson()) {

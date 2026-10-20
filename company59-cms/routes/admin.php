@@ -44,7 +44,7 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
     });
 
     // Protected Admin routes
-    Route::middleware('admin.auth')->group(function () {
+    Route::middleware(['admin.auth', 'admin.destructive'])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard', [DashboardController::class, 'index']);
 

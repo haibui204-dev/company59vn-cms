@@ -232,10 +232,12 @@ class MediaController extends Controller
             return redirect()->back()->withErrors(['error' => 'Tệp tin không tồn tại.']);
         }
 
-        if (!str_contains($media->file_path, '..') && !str_starts_with($media->file_path, '/')) {
-            $fullPath = public_path($media->file_path);
-            if (file_exists($fullPath)) {
-                @unlink($fullPath);
+        $filePath = $media->file_path;
+        if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/') && !preg_match('/^[a-zA-Z]:/', $filePath) && !str_contains($filePath, '\\\\')) {
+            $candidate = realpath(public_path($filePath));
+            $root = realpath(public_path());
+            if ($candidate && $root && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
+                @unlink($candidate);
             }
         }
 
@@ -265,10 +267,11 @@ class MediaController extends Controller
             'id',
             function ($record) {
                 $filePath = is_object($record) ? ($record->file_path ?? null) : null;
-                if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/')) {
-                    $fullPath = public_path($filePath);
-                    if (file_exists($fullPath)) {
-                        @unlink($fullPath);
+                if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/') && !preg_match('/^[a-zA-Z]:/', $filePath) && !str_contains($filePath, '\\\\')) {
+                    $candidate = realpath(public_path($filePath));
+                    $root = realpath(public_path());
+                    if ($candidate && $root && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
+                        @unlink($candidate);
                     }
                 }
             },

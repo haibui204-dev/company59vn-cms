@@ -37,6 +37,7 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'auth'       => \Illuminate\Auth\Middleware\Authenticate::class,
         'admin.auth' => \App\Http\Middleware\AdminAuth::class,
+        'admin.destructive' => \App\Http\Middleware\AdminDestructive::class,
         'guest'      => \Illuminate\Auth\Middleware\RedirectIfAuthenticated::class,
         'throttle'   => \Illuminate\Routing\Middleware\ThrottleRequests::class,
     ];

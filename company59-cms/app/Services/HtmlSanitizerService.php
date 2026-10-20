@@ -41,19 +41,47 @@ class HtmlSanitizerService
         }
 
         $trimmed = trim($iframe);
+        $src = null;
 
-        // Check if full <iframe> tag was provided
-        if (preg_match('/<iframe[^>]*src=["\'](https?:\/\/(?:[a-z0-9-]+\.)*(?:google\.com\/maps|maps\.google\.com)[^"\']*)["\'][^>]*>(?:<\/iframe>)?/is', $trimmed, $matches)) {
-            $src = htmlspecialchars_decode($matches[1], ENT_QUOTES);
-            return '<iframe src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+        // Extract src from a full <iframe> tag if provided.
+        if (preg_match('/<iframe\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\'][^>]*>/is', $trimmed, $matches)) {
+            $src = html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        } elseif (!str_contains($trimmed, '<')) {
+            $src = html_entity_decode($trimmed, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         }
 
-        // Check if raw URL was provided
-        if (preg_match('/^https?:\/\/(?:[a-z0-9-]+\.)*(?:google\.com\/maps|maps\.google\.com)\/[^\s"\'<>]+$/i', $trimmed)) {
-            $src = htmlspecialchars_decode($trimmed, ENT_QUOTES);
-            return '<iframe src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+        if ($src === null) {
+            return '';
         }
 
-        return '';
+        $parts = parse_url($src);
+        if (!is_array($parts)) {
+            return '';
+        }
+
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $host = strtolower($parts['host'] ?? '');
+        $path = $parts['path'] ?? '';
+
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            return '';
+        }
+
+        // Exact host allowlist (no suffix/lookalike hosts).
+        if (!in_array($host, ['maps.google.com', 'www.google.com', 'google.com'], true)) {
+            return '';
+        }
+
+        if ($host === 'maps.google.com') {
+            if (!str_starts_with($path, '/maps')) {
+                return '';
+            }
+        } else {
+            if (!str_starts_with($path, '/maps')) {
+                return '';
+            }
+        }
+
+        return '<iframe src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
     }
 }
