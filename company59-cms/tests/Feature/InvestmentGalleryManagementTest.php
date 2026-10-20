@@ -15,12 +15,13 @@ class InvestmentGalleryManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->admin = User::firstOrCreate(
+        $this->admin = User::updateOrCreate(
             ['username' => 'admin_inv_tester'],
             [
                 'email'    => 'admin_inv_tester@company59.vn',
                 'fullname' => 'Admin Investment Tester',
                 'password' => bcrypt('Admin@123456'),
+                'role'     => 'superadmin',
                 'status'   => 1,
             ]
         );

@@ -14,13 +14,14 @@ class CategoryManagementTest extends TestCase
 
     protected function getAdminUser()
     {
-        return User::firstOrCreate(
+        return User::updateOrCreate(
             ['username' => 'admin_test_cat'],
             [
                 'user_group_id' => 1,
                 'email' => 'admin_test_cat@company59.vn',
                 'password' => bcrypt('admin123'),
                 'fullname' => 'Admin Tester',
+                'role' => 'superadmin',
                 'status' => 1,
             ]
         );

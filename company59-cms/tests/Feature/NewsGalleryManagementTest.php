@@ -16,12 +16,13 @@ class NewsGalleryManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->admin = User::firstOrCreate(
+        $this->admin = User::updateOrCreate(
             ['username' => 'admin_gallery_tester'],
             [
                 'email'    => 'admin_gallery_tester@company59.vn',
                 'fullname' => 'Admin Gallery Tester',
                 'password' => bcrypt('Admin@123456'),
+                'role'     => 'superadmin',
                 'status'   => 1,
             ]
         );
