@@ -6,6 +6,7 @@ tmp/
 # Environment and secrets
 .env
 .env.*
+!.env.example
 credentials.json
 token.json
 config.local.php
@@ -22,7 +23,12 @@ company59-cms/vendor/
 company59-cms/node_modules/
 company59-cms/composer.phar
 company59-cms/storage/migration/**/backups/
-company59-cms/storage/app/backups/
+# Runtime storage: keep the directory skeleton, never the contents.
+company59-cms/storage/app/*
+!company59-cms/storage/app/.gitkeep
+!company59-cms/storage/app/public/
+company59-cms/storage/app/public/*
+!company59-cms/storage/app/public/.gitkeep
 company59-cms/storage/logs/
 company59-cms/storage/framework/cache/
 company59-cms/storage/framework/sessions/
@@ -30,6 +36,11 @@ company59-cms/storage/framework/views/
 company59-cms/storage/framework/testing/
 company59-cms/bootstrap/cache/
 company59-cms/public/storage
+# Generated image thumbnails are rebuilt on demand.
+company59-cms/public/pictures/cache/
+# CMS runtime uploads: keep existing tracked assets, ignore new ones.
+company59-cms/public/uploads/*
+!company59-cms/public/uploads/.htaccess
 company59-cms/.phpunit.result.cache
 *.sqlite
 *.sqlite-journal
