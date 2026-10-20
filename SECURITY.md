@@ -17,3 +17,12 @@ issue containing credentials, personal data, or exploitable details.
 
 Only the current `main` branch is supported. Deployments are manual and require
 explicit owner authorization.
+
+## Known dependency backlog
+
+`composer audit` currently reports advisories against `laravel/framework` 10.x
+that are fixed only in Laravel 12.60+/13.x. This requires a planned major
+framework upgrade; it cannot be resolved with a patch update. The other
+patchable advisories (Flysystem, CommonMark, Symfony HTTP Foundation/YAML) were
+updated on 2026-10-20.
+
