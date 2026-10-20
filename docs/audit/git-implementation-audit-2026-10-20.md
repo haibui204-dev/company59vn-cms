@@ -153,12 +153,13 @@ or add an explicit asset-build step. Verify a clean clone of the **pending** com
 The fifth-batch "CI workflow added" claim is also uncommitted.
 
 **P0-4. The default seeder installs a known privileged password and resets existing accounts.**
-`database/seeders/UserSeeder.php:16` hardcodes `<redacted>` for the `admin` superadmin and
-`:27` hardcodes `<redacted>`. Both use `updateOrCreate` (`:13`, `:24`), so running the seeder on an
-existing database **resets** those passwords. `DatabaseSeeder.php:13` calls it, so any routine
-`db:seed` or test bootstrap can silently restore known credentials.
+`database/seeders/UserSeeder.php` previously hardcoded a privileged development password for the
+`admin` superadmin (value redacted), and the editor seeder used another known password. Both used
+`updateOrCreate`, so running the seeder on an existing database **reset** those passwords.
+`DatabaseSeeder.php` called it, so any routine `db:seed` or test bootstrap could silently restore
+known credentials.
 *Fix:* require bootstrap credentials from environment variables, refuse to run in production without
-them, and split demo users out of `DatabaseSeeder`.
+them, generate random local-only passwords otherwise, and split demo users out of `DatabaseSeeder`.
 
 **P0-5. Production database dumps with password hashes and personal data are committed.**
 `company59-cms/database/company59_production_clean.sql` (1.27 MiB) contains 59 `oc_user` rows with

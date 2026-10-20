@@ -1,6 +1,11 @@
+import os
 import requests
 import re
 import sys
+
+ADMIN_PASSWORD = os.environ.get('C59_ADMIN_PASSWORD')
+if not ADMIN_PASSWORD:
+    raise SystemExit('Set C59_ADMIN_PASSWORD before running this QA script.')
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -15,7 +20,7 @@ token = re.search(r'name="_token"\s+value="([^"]+)"', r_login_page.text).group(1
 session.post(f"{BASE_URL}/cpanellogin/login", data={
     '_token': token,
     'username': 'admin',
-    'password': '<redacted>'
+    'password': ADMIN_PASSWORD
 })
 
 routes = [

@@ -1,5 +1,10 @@
+import os
 import requests
 import re
+
+ADMIN_PASSWORD = os.environ.get('C59_ADMIN_PASSWORD')
+if not ADMIN_PASSWORD:
+    raise SystemExit('Set C59_ADMIN_PASSWORD before running this QA script.')
 
 session = requests.Session()
 
@@ -10,7 +15,7 @@ token = re.search(r'name="_token"\s+value="([^"]+)"', r_login.text).group(1)
 session.post('http://127.0.0.1:8000/cpanellogin/login', data={
     '_token': token,
     'username': 'admin',
-    'password': '<redacted>'
+    'password': ADMIN_PASSWORD
 })
 
 # 2. Upload a candidate CV via public site

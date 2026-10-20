@@ -1,8 +1,12 @@
+import os
 import requests
 import json
 import re
 
 BASE_URL = "http://127.0.0.1:8000"
+ADMIN_PASSWORD = os.environ.get('C59_ADMIN_PASSWORD')
+if not ADMIN_PASSWORD:
+    raise SystemExit("Set C59_ADMIN_PASSWORD before running this QA script.")
 results = {
     "public_website": [],
     "cms_admin": [],
@@ -84,7 +88,7 @@ try:
     login_data = {
         "_token": csrf_token,
         "username": "admin",
-        "password": "<redacted>"
+        "password": ADMIN_PASSWORD
     }
     r_login = session.post(f"{BASE_URL}/cpanellogin/login", data=login_data, allow_redirects=False, timeout=5)
     log_test("cms_admin", "Admin Authentication", "PASSED" if r_login.status_code == 302 else "FAILED", r_login.status_code, f"Location: {r_login.headers.get('Location')}")

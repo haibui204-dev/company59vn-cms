@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /**
  * Demo/editor account for local and testing environments only.
@@ -14,9 +15,15 @@ class DemoUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = config('app.bootstrap_editor_password') ?: 'editor123';
+        $password = config('app.bootstrap_editor_password');
+        $generated = false;
 
-        User::firstOrCreate(
+        if (blank($password)) {
+            $password = Str::random(20);
+            $generated = true;
+        }
+
+        $user = User::firstOrCreate(
             ['username' => 'editor'],
             [
                 'password' => Hash::make($password),
@@ -26,5 +33,9 @@ class DemoUserSeeder extends Seeder
                 'status' => 1,
             ]
         );
+
+        if ($user->wasRecentlyCreated && $generated) {
+            $this->command?->warn('Generated local editor password: ' . $password);
+        }
     }
 }

@@ -96,7 +96,7 @@ The legacy database (OpenCart 2.x/3.x hybrid schema) is treated strictly as **re
 | `users` | `id` | `oc_user` | `user_id` | Direct mapping |
 | `users` | `username` | `oc_user` | `username` | `LOWER(TRIM(username))` |
 | `users` | `email` | `oc_user` | `email` | `LOWER(TRIM(email))`. Default `admin_{id}@company59.vn` if null. |
-| `users` | `password` | `oc_user` | `password` | If Bcrypt format (`$2y$...`) keep as-is; if MD5, keep for transparent rehash. |
+| `users` | `password` | `oc_user` | `password` | If Bcrypt (`2y` prefix), keep as-is; if MD5, keep for transparent rehash. |
 | `users` | `fullname` | `oc_user` | `fullname` | `TRIM(fullname)` |
 | `users` | `is_active` | `oc_user` | `status` | `CAST(status AS UNSIGNED) = 1` |
 | `user_roles` | `(user_id, role_id)` | `oc_user` | `role` | Map string `'superadmin'` -> `role_id = 1`, `'admin'` -> `role_id = 2`, `'editor'` -> `role_id = 3` |

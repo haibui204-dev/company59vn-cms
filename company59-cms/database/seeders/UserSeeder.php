@@ -5,25 +5,32 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $isProduction = app()->environment('production');
         $password = config('app.bootstrap_admin_password');
 
-        if (app()->environment('production') && blank($password)) {
+        if ($isProduction && blank($password)) {
             throw new RuntimeException(
                 'BOOTSTRAP_ADMIN_PASSWORD must be set before seeding the superadmin in production.'
             );
         }
 
-        // Local/testing convenience only. Never used when APP_ENV=production.
-        $password = $password ?: '<redacted>';
+        $generated = false;
+
+        if (blank($password)) {
+            // Local/testing only: never ship a fixed privileged password in source.
+            $password = Str::random(24);
+            $generated = true;
+        }
 
         // firstOrCreate: seeding must never reset an existing administrator password.
-        User::firstOrCreate(
+        $user = User::firstOrCreate(
             ['username' => 'admin'],
             [
                 'password' => Hash::make($password),
@@ -33,5 +40,9 @@ class UserSeeder extends Seeder
                 'status' => 1,
             ]
         );
+
+        if ($user->wasRecentlyCreated && $generated) {
+            $this->command?->warn('Generated local admin password: ' . $password);
+        }
     }
 }
