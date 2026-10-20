@@ -1,0 +1,9 @@
+# Code owners — Company 59 CMS
+
+* @haibui204-dev
+
+/company59-cms/app/ @haibui204-dev
+/company59-cms/routes/ @haibui204-dev
+/company59-cms/database/ @haibui204-dev
+/company59-cms/config/ @haibui204-dev
+/.github/ @haibui204-dev
