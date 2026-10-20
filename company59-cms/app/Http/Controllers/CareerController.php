@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\CareerApplyRequest;
+use App\Http\Responses\ApiResponse;
+use App\Services\CareerService;
+use App\Services\LanguageService;
+
+class CareerController extends Controller
+{
+    public function __construct(
+        protected CareerService $careerService
+    ) {}
+
+    public function index()
+    {
+        $langId = LanguageService::getLanguageId();
+        $jobs = $this->careerService->getActiveJobs();
+
+        return view('frontend.careers', compact('jobs', 'langId'));
+    }
+
+    public function apply(CareerApplyRequest $request)
+    {
+        $app = $this->careerService->applyJob(
+            $request->validated(),
+            $request->file('cv_file')
+        );
+
+        if ($request->wantsJson()) {
+            return ApiResponse::success(
+                ['application_id' => $app->form_id ?? $app->formtuyendung_id],
+                ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.'],
+                201
+            );
+        }
+
+        return redirect()->back()->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
+    }
+}

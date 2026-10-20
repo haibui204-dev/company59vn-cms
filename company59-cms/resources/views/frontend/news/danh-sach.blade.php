@@ -1,0 +1,68 @@
+@extends('frontend.layouts.main')
+
+@section('title', ($langId == 2 ? 'News & Events' : 'Tin Tức & Sự Kiện') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
+
+@section('content')
+<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}');">
+    <div class="banner-overlay"></div>
+    <div class="container banner-content">
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('tin_tuc', $langId, $langId == 2 ? 'COMPANY 59 NEWS & ACTIVITIES' : 'TIN TỨC & SỰ KIỆN CÔNG TY 59') }}</h1>
+        <p class="breadcrumbs">
+            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
+            <span>{{ $langId == 2 ? 'News & Events' : 'Tin tức & sự kiện' }}</span>
+        </p>
+    </div>
+</div>
+
+<section class="section news-section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 2.5rem;">
+            <div>
+                <div class="news-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                    @foreach($newsList as $n)
+                        @php $nDesc = $n->description($langId); @endphp
+                        @if($nDesc)
+                            <div class="news-card">
+                                <div class="news-thumb-box">
+                                    <img src="{{ asset($n->image) }}" alt="{{ $nDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';">
+                                    <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ $n->created_at->format('d/m/Y') }}</span>
+                                </div>
+                                <div class="news-body">
+                                    <h3 class="news-title"><a href="{{ url('tin-tuc/' . $n->news_id) }}">{{ $nDesc->name }}</a></h3>
+                                    <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
+                                    <a href="{{ url('tin-tuc/' . $n->news_id) }}" class="news-link">
+                                        {{ $langId == 2 ? 'Read More' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    {{ $newsList->links() }}
+                </div>
+            </div>
+
+            <div>
+                <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-blue); box-shadow: var(--shadow-sm);">
+                    <h3 style="color: var(--blue-primary); font-size: 1.1rem; font-weight: 800; font-family: var(--font-heading); border-bottom: 2px solid var(--orange-accent); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                        🔥 {{ $langId == 2 ? 'FEATURED NEWS' : 'TIN NỔI BẬT' }}
+                    </h3>
+                    @foreach($hotNews as $hn)
+                        @php $hnDesc = $hn->description($langId); @endphp
+                        @if($hnDesc)
+                            <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
+                                <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+                                    <a href="{{ url('tin-tuc/' . $hn->news_id) }}">{{ $hnDesc->name }}</a>
+                                </h4>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-regular fa-calendar"></i> {{ $hn->created_at->format('d/m/Y') }}</span>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endsection

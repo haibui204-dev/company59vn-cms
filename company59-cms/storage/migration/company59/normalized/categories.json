@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "module": "congtrinhxaydung",
+    "slug": "cong-trinh-dan-dung",
+    "name_vi": "Công trình Dân dụng & Quân sự",
+    "name_en": "Civil & Military Projects"
+  },
+  {
+    "id": 2,
+    "module": "congtrinhxaydung",
+    "slug": "cong-trinh-dang-thi-cong",
+    "name_vi": "Công trình Đang thi công",
+    "name_en": "Ongoing Projects"
+  },
+  {
+    "id": 3,
+    "module": "congtrinhxaydung",
+    "slug": "cong-trinh-ha-tang-co-so",
+    "name_vi": "Công trình Hạ tầng cơ sở",
+    "name_en": "Infrastructure Projects"
+  },
+  {
+    "id": 4,
+    "module": "duandautu",
+    "slug": "du-an-dau-tu-bds",
+    "name_vi": "Dự án Bất động sản & Văn phòng",
+    "name_en": "Real Estate & Commercial Offices"
+  },
+  {
+    "id": 5,
+    "module": "news",
+    "slug": "tin-cong-ty",
+    "name_vi": "Tin tức Tổng công ty 59",
+    "name_en": "Company News"
+  },
+  {
+    "id": 6,
+    "module": "news",
+    "slug": "tin-tuc-cong-trinh",
+    "name_vi": "Tin tức Công trường & Dự án",
+    "name_en": "Site & Construction News"
+  }
+]

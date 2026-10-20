@@ -1,0 +1,232 @@
+/* =============================================
+   PHASE 2 BEAUTIFICATION & UTILITY COMPONENTS
+   ============================================= */
+
+/* Section Headings */
+.inner-section-heading {
+  color: var(--blue-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: block;
+  text-align: center;
+}
+.inner-section-heading::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--orange-accent), var(--orange-bright));
+  margin: 0.6rem auto 0 auto;
+  border-radius: var(--radius-full);
+}
+.inner-section-heading.text-left {
+  text-align: left;
+}
+.inner-section-heading.text-left::after {
+  margin: 0.6rem 0 0 0;
+}
+.inner-section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Article / Detail Formatting */
+.article-meta {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+.article-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: var(--blue-primary);
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+.article-lead {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.7;
+  background: var(--bg-light);
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--blue-primary);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.75rem;
+}
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-main);
+}
+.article-body img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sidebar Spec Panel */
+.spec-panel {
+  background: #ffffff;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+.spec-panel-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+  border-bottom: 2px solid var(--orange-accent);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+}
+.spec-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border-light);
+}
+.spec-row:last-child {
+  border-bottom: none;
+}
+.spec-label {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.spec-value {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+/* Careers Job Card */
+.job-card {
+  background: #ffffff;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-normal);
+}
+.job-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-primary);
+}
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.job-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--blue-primary);
+}
+.job-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--bg-blue-light);
+  color: var(--blue-primary);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Form Controls */
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue-primary);
+  margin-bottom: 0.4rem;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px rgba(0, 75, 147, 0.12);
+}
+
+/* FOOTER CAPACITY & CONTACT STYLES */
+.footer-capacity ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-capacity li a {
+  font-size: 0.825rem;
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+  transition: color var(--transition-fast);
+}
+
+.footer-capacity li a i {
+  color: var(--orange-accent);
+  font-size: 0.875rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.footer-capacity li a:hover {
+  color: #ffffff;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-contact p {
+  font-size: 0.825rem;
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.footer-contact p i {
+  color: var(--orange-accent);
+  font-size: 0.875rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM (TABLET & MOBILE OPTIMIZATIONS)
+   ========================================================================== */
+

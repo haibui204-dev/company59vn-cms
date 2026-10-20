@@ -1,0 +1,594 @@
+[
+  {
+    "filename": "0001_scan0018jpg_Page1.jpg",
+    "sha256": "f85062faac3cf1f4745a1b5c6cb4d7ee56e47f899e4d0123da51e9696680b17d",
+    "mime": "image/jpeg",
+    "width": 816,
+    "height": 1124,
+    "size": 72070
+  },
+  {
+    "filename": "0002_1.jpg",
+    "sha256": "3accc1b235e50a882dad30000f31dbb6146eb8753dc01aa7dec515cc017a8971",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 250,
+    "size": 276839
+  },
+  {
+    "filename": "0003_bg4.jpg",
+    "sha256": "47760ce831324932b430e8f6fa85732a5e78fb1769527f00bcb27401dd54816b",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 949509
+  },
+  {
+    "filename": "0004_Cty.png",
+    "sha256": "ea5558714b2d48c9b8648fddd3b107a3e5ea4d973b3d9251b5ede24b2a6fdd3c",
+    "mime": "image/png",
+    "width": 516,
+    "height": 290,
+    "size": 310200
+  },
+  {
+    "filename": "0005_1.jpg",
+    "sha256": "c7c054c4894ae920c8a47788d79c6e0cd9719d3efa215069ce7cb4029d299a2d",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 152395
+  },
+  {
+    "filename": "0006_1.jpg",
+    "sha256": "b1ab551d6247daee26ddef9282c3a69cd1c7c9076f1a71385faec0242839ef24",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 320277
+  },
+  {
+    "filename": "0007_video2.jpg",
+    "sha256": "5c9c52abb94b3d21cad5c893846bca912da711cda3bab866e18a834c183d3f04",
+    "mime": "image/jpeg",
+    "width": 400,
+    "height": 600,
+    "size": 195650
+  },
+  {
+    "filename": "0008_business.jpg",
+    "sha256": "ea286492512c9be54b4d8357895f97ff9f11330e0c2b68eb9b5c327e1e4770b9",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 200,
+    "size": 246927
+  },
+  {
+    "filename": "0009_bg8.jpg",
+    "sha256": "b92a02cfeaaa76f21271ffc658ce45d2c12500ff052daf3534c023235c951af2",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 99020
+  },
+  {
+    "filename": "0010_sam_20anh_20dao.jpg",
+    "sha256": "61c4628f039c18a65295909725760ef792c66bf6dceabe1ce02f32861f7c3027",
+    "mime": "image/jpeg",
+    "width": 1137,
+    "height": 1137,
+    "size": 148422
+  },
+  {
+    "filename": "0011_So_20do_20to_20chuc_20Cong_20ty.jpg",
+    "sha256": "fe33d22bb484c643b4518e6a4f488d6ee7a2332afb2ea20506ea949f33dcdbb8",
+    "mime": "image/jpeg",
+    "width": 1200,
+    "height": 580,
+    "size": 262633
+  },
+  {
+    "filename": "0012_c_20Nga.png",
+    "sha256": "894858267e9fe0faf2b64dc3f5ad41fc03c371255d92038bbcdc4b00f6b3a62f",
+    "mime": "image/png",
+    "width": 546,
+    "height": 664,
+    "size": 440237
+  },
+  {
+    "filename": "0013_history.jpg",
+    "sha256": "ae5865854c5b39b7120a8af630a120bb8200373a5d12292ae237eb89a940f232",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 200,
+    "size": 210408
+  },
+  {
+    "filename": "0014_1.jpg",
+    "sha256": "48316932405373cb4939610168de507bbae16e7df7f223365ab994fdf33918ad",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 237343
+  },
+  {
+    "filename": "0015_a_20Ban.png",
+    "sha256": "e074bff2645970a4c9c8582034bdce9de90bff07ff8feaa99fa63e281304c10a",
+    "mime": "image/png",
+    "width": 556,
+    "height": 586,
+    "size": 248953
+  },
+  {
+    "filename": "0016_Anh_20the_20_1_.png",
+    "sha256": "764eab04c3c27e3c49e9b393eacfefb9c63c329f0bbbbf1facf762d6af1c2acf",
+    "mime": "image/png",
+    "width": 1066,
+    "height": 1066,
+    "size": 249016
+  },
+  {
+    "filename": "0017_2.jpg",
+    "sha256": "7f721bcefb450f6cca02d6bc320d6869dc48f8f566a2b5a6fc1fcd1196588606",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 250,
+    "size": 169231
+  },
+  {
+    "filename": "0018_bg5.jpg",
+    "sha256": "5fe98909e154f09061a6ece8362535ca570c4fc5772e06d787c29fad6cda05a3",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 858957
+  },
+  {
+    "filename": "0019_hc_chien_cong3.jpg",
+    "sha256": "c62943ff453d9037f03c36f8ac06399012bd201681500a5bee034b983945dfd4",
+    "mime": "image/jpeg",
+    "width": 250,
+    "height": 350,
+    "size": 75910
+  },
+  {
+    "filename": "0020_bg6.jpg",
+    "sha256": "56691ff4718c97d2b1cbc63bcb8e8b48b8ce76e133ec2556449729352b9e029b",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 113138
+  },
+  {
+    "filename": "0021_1.jpg",
+    "sha256": "aec88abc139581fc7052d00efb31cc944c40b87a9632d88f58773bc77f83643a",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 751,
+    "size": 211208
+  },
+  {
+    "filename": "0022_logo-vi-m.png",
+    "sha256": "a013a671b0b23570c27060f02d9242f30e71c2858af6a1617a88c8a6401c2064",
+    "mime": "image/png",
+    "width": 80,
+    "height": 80,
+    "size": 2370
+  },
+  {
+    "filename": "0023_value.jpg",
+    "sha256": "3bb28e5e0c67aedcd1b5153c5d3339b0fdaf94c4809fd8de596ee283da67b5d3",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 200,
+    "size": 218323
+  },
+  {
+    "filename": "0024_video.jpg",
+    "sha256": "1e61ecf606cd928bb7146279b3adf949a4bfe96f252bfd85dc1c3999898e1ca6",
+    "mime": "image/jpeg",
+    "width": 400,
+    "height": 600,
+    "size": 217785
+  },
+  {
+    "filename": "0025_scan0017jpg_Page1.jpg",
+    "sha256": "af35abb792fd3831dcf3fd042932b8b23ce61921d5f41a912dfb8d9f81ada495",
+    "mime": "image/jpeg",
+    "width": 816,
+    "height": 1124,
+    "size": 124789
+  },
+  {
+    "filename": "0026_59_20ONE_20MEMBER_20-_20Q_20-_202025_20-_20tv.png",
+    "sha256": "305f9969b32c8fbe01b75ef492917fb9cd66bea980250d74f363a6343e964fd9",
+    "mime": "image/png",
+    "width": 794,
+    "height": 1123,
+    "size": 143362
+  },
+  {
+    "filename": "0027_bg7.jpg",
+    "sha256": "b255d31eba50e1d7e9ea58909c7acc8452a0dc85abdc1b43d8771a3432266d75",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 590628
+  },
+  {
+    "filename": "0028_1.jpg",
+    "sha256": "249414f1c8ee3af1d6123a0db516924e004545bbccf15d4b5c9b8c4f2230ea2e",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 314262
+  },
+  {
+    "filename": "0029_a_20Dung-Photoroom.png",
+    "sha256": "71201afd6e3d9ee77cccd4a6c1af41c7a00a7c0dea92f1e862a609e3e1014316",
+    "mime": "image/png",
+    "width": 773,
+    "height": 773,
+    "size": 335728
+  },
+  {
+    "filename": "0030_Nguyen123.jpg",
+    "sha256": "d9fd62a97cf3072e373350dd281bbf3b4cce840f20283d1a3d66fd95dbc54727",
+    "mime": "image/jpeg",
+    "width": 250,
+    "height": 375,
+    "size": 80339
+  },
+  {
+    "filename": "0031_scan0017jpg_Page2.jpg",
+    "sha256": "6293129e9d09f2bcd79713b636f90e2b50bb15e41addb518160f06f17b99e985",
+    "mime": "image/jpeg",
+    "width": 816,
+    "height": 1124,
+    "size": 59295
+  },
+  {
+    "filename": "0032_chi_20Hoa.jpg",
+    "sha256": "3270e1c6e02f9086eb54787ac647b81be76bf5301ca6e08cf58bad20534bcff4",
+    "mime": "image/jpeg",
+    "width": 250,
+    "height": 250,
+    "size": 13631
+  },
+  {
+    "filename": "0033_1.jpg",
+    "sha256": "26b7ad8e810851b9b8337ce1592ef33614771a290770fe6645ec4d3ca203c60a",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 548524
+  },
+  {
+    "filename": "0034_Chi_20Van-Photoroom.png",
+    "sha256": "c746e5f7ba13b240a39d0e452be1f970eba1e3c30629d0968c32f7ca95fde5cb",
+    "mime": "image/png",
+    "width": 656,
+    "height": 658,
+    "size": 442138
+  },
+  {
+    "filename": "0035_2.jpg",
+    "sha256": "39058ce220b978ba3c47efa23e7ba22be1c1894de34d67290485ed115a7b89ab",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 220,
+    "size": 174596
+  },
+  {
+    "filename": "0036_scan0017jpg_Page3.jpg",
+    "sha256": "238e7cd7f2a2d56bb372dbbd3cee7297b958871b871471110ffed74450e76a3e",
+    "mime": "image/jpeg",
+    "width": 816,
+    "height": 1124,
+    "size": 282836
+  },
+  {
+    "filename": "0037_hc_bao_ve_to_quoc3.jpg",
+    "sha256": "9514cd9ce4a0fcc887f7357a38dc951ca7e6bdc308b8be4e52ace0b42e1144a9",
+    "mime": "image/jpeg",
+    "width": 180,
+    "height": 385,
+    "size": 76813
+  },
+  {
+    "filename": "0038_1.jpg",
+    "sha256": "d352941a19aedc4d4622fca0c21f9fb4a0c3ea12d9ed3574637d59760c4043ff",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 242821
+  },
+  {
+    "filename": "0039_1.jpg",
+    "sha256": "d2e9d6ecd2d8393b5aee5b3a57b21bd6027ee2ef156cea8cd46e27022cb688e8",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 352688
+  },
+  {
+    "filename": "0040_1.jpg",
+    "sha256": "f461f3062cdc80d8f19c5b5b6be68038b9e91e8357184f2020d703c60847924a",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 289705
+  },
+  {
+    "filename": "0041_tuan_20678-Photoroom.png",
+    "sha256": "bba6f53d8dc2d962bb8ee2434539d63dd92ea0ea6fddb99699b9bde1893b9231",
+    "mime": "image/png",
+    "width": 472,
+    "height": 472,
+    "size": 198160
+  },
+  {
+    "filename": "0042_a_20Ly.jpg",
+    "sha256": "7db34acd6282de390d30f8b39e7c6293b32db844cd9dac9d3b5ea7f379786991",
+    "mime": "image/jpeg",
+    "width": 250,
+    "height": 250,
+    "size": 15597
+  },
+  {
+    "filename": "0043_1.jpg",
+    "sha256": "a9ed3796b29767bdc0459fcbcfcce68c4c62f4c6674cd6818732f282e0406b7b",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 329329
+  },
+  {
+    "filename": "0044_2-100x100.jpg",
+    "sha256": "742f64a09301f0ceb9ac70e4abfdfd6435c1ba77d3668dfb554d497433a4f688",
+    "mime": "image/jpeg",
+    "width": 100,
+    "height": 100,
+    "size": 8828
+  },
+  {
+    "filename": "0045_a_20Phong.png",
+    "sha256": "bd10020522ebb3206bef23ca35c00d319288a685899f97fd2a58edb01d949832",
+    "mime": "image/png",
+    "width": 529,
+    "height": 565,
+    "size": 281941
+  },
+  {
+    "filename": "0046_Khiem.jpg",
+    "sha256": "cb0d81b376ae9954af1ee9e5c9e6f482b24a2cef6db4de8ad4f9c36635935867",
+    "mime": "image/jpeg",
+    "width": 1024,
+    "height": 1024,
+    "size": 190023
+  },
+  {
+    "filename": "0047_220f8ff11954d70a8e45.jpg",
+    "sha256": "da96203cbb9b6aac93dfe6f7b2384bada15ffb3aa7c783cea8fb68961b4e6f88",
+    "mime": "image/jpeg",
+    "width": 300,
+    "height": 300,
+    "size": 16873
+  },
+  {
+    "filename": "0048_bg2.jpg",
+    "sha256": "c2a031cd00d14c265c555a7a2b5016f46e888a406e6c7d03e61919d8e5146f94",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1124,
+    "size": 681395
+  },
+  {
+    "filename": "0049_bg3.jpg",
+    "sha256": "a6c17c3ba36a922df1fcf44585178db838aa37fb32f1d5022893f4bacdd6f40b",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1124,
+    "size": 440550
+  },
+  {
+    "filename": "0050_3.jpg",
+    "sha256": "dd8fc89da382be5ab0c681dce0daf4a8e8ee4cf09e1706a86006bbe5ac807b79",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 220,
+    "size": 284152
+  },
+  {
+    "filename": "0051_hc_chien_cong2.jpg",
+    "sha256": "e68d43dfbb28ffc501d9efc58b69daf31b97c02c46d043d73bc5b8c70554b1e1",
+    "mime": "image/jpeg",
+    "width": 250,
+    "height": 350,
+    "size": 67465
+  },
+  {
+    "filename": "0052_loadx.gif",
+    "sha256": "e38b107256d7a51daa6923487014c7a93fa7c46956aba4ebd7d6dde66429bfcf",
+    "mime": "image/gif",
+    "width": 50,
+    "height": 50,
+    "size": 4474
+  },
+  {
+    "filename": "0053_5.jpg",
+    "sha256": "4466a08e2bf2735cf9c7b38f0d070507a4e4434f4996e2a44ef46fe14141db36",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 220,
+    "size": 159336
+  },
+  {
+    "filename": "0054_1.jpg",
+    "sha256": "ddbaae8f6422bc0b4981cb668ca1a8b039e51de424dd642c6e045b9ad7c08666",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 289132
+  },
+  {
+    "filename": "0055_1.jpg",
+    "sha256": "f37b2cc7b1299e6ed5e23811ee9e09a55a50e009d1c1120908a1c12f65549b11",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 302355
+  },
+  {
+    "filename": "0056_4.jpg",
+    "sha256": "3675f06ee85e74c2b9fb6e6b9ea5c7fc1d27253d89fe24d4a47211e50e09766d",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 220,
+    "size": 264038
+  },
+  {
+    "filename": "0057_1.jpg",
+    "sha256": "bfb3d3e21fe633c3eab4efa915b0cf67fff4cb5efaddec4178bf1c455d619132",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 623377
+  },
+  {
+    "filename": "0058_hcmcons1.jpg",
+    "sha256": "8e190ff3dd178cb3eced4fe33623531dddbc478d1b9de087f68ada64ae50c1de",
+    "mime": "image/jpeg",
+    "width": 690,
+    "height": 460,
+    "size": 96970
+  },
+  {
+    "filename": "0059_DH_20TDQT_2024_20_4_.jpg",
+    "sha256": "07692a97928c45e725544dd41f4af332080e5b5bd931aff5ca9c8ab127f0ba67",
+    "mime": "image/jpeg",
+    "width": 1280,
+    "height": 853,
+    "size": 292277
+  },
+  {
+    "filename": "0060_1.jpg",
+    "sha256": "44b809d8aa46445706bbd867b9d695b9791732163bdc12a4a2b6bbc23dfe062e",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 248709
+  },
+  {
+    "filename": "0061_1.jpg",
+    "sha256": "a5c8db8ffbcbe76fabda4e91bdf9d0217c14549099555919d11eded471bbdcfd",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 220,
+    "size": 236895
+  },
+  {
+    "filename": "0062_2-100x100.jpg",
+    "sha256": "20ceb960bf7766bed5945f2ccaa07bda65b51e973912f15d75e6a093bb280ea4",
+    "mime": "image/jpeg",
+    "width": 100,
+    "height": 100,
+    "size": 10196
+  },
+  {
+    "filename": "0063_1.jpg",
+    "sha256": "b6d74a97c89492de6c83308c01e942241bf3d5b41cf86718534baed29dd02ef5",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 211708
+  },
+  {
+    "filename": "0064_5pn25.jpg",
+    "sha256": "a8532577a81f1cc810590282327092f589fe17651ba0cc5ee78911d95de65613",
+    "mime": "image/jpeg",
+    "width": 1255,
+    "height": 706,
+    "size": 323875
+  },
+  {
+    "filename": "0065_teambuild2.jpg",
+    "sha256": "488caa6006f2b6b9043215d7057818a7afb036f6afea69d50f41f818616904ee",
+    "mime": "image/jpeg",
+    "width": 1229,
+    "height": 692,
+    "size": 435220
+  },
+  {
+    "filename": "0066_1-100x100.jpg",
+    "sha256": "9487ee212801e366efe5cd9278072abc34a891b48bad16e9a1e0ba8d9547d9c2",
+    "mime": "image/jpeg",
+    "width": 100,
+    "height": 100,
+    "size": 8985
+  },
+  {
+    "filename": "0067_pick2026.jpg",
+    "sha256": "0cbda71d44beb55f57b613e1838c28dd3e27a8e570d96d37d8adf4589f5ce047",
+    "mime": "image/jpeg",
+    "width": 819,
+    "height": 463,
+    "size": 137458
+  },
+  {
+    "filename": "0068_1.jpg",
+    "sha256": "6348fa1f758e40ba40975b1fafce622bb57c774cddc0545c010e1057c2a07c54",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 364966
+  },
+  {
+    "filename": "0069_bg1.jpg",
+    "sha256": "6508f96e50a0a0adab0ec8ffe25ee42f46526b3bdb7f7a4f93f684a56c6d065f",
+    "mime": "image/jpeg",
+    "width": 1920,
+    "height": 1124,
+    "size": 703925
+  },
+  {
+    "filename": "0070_1.jpg",
+    "sha256": "7fa9724d5fafbe92d53b00a32754d8a8dee76b69a593dcc02f7de21df0ec16f4",
+    "mime": "image/jpeg",
+    "width": 1000,
+    "height": 750,
+    "size": 438646
+  },
+  {
+    "filename": "0071_KTDL1.jpg",
+    "sha256": "383df9cd4ec6d26582a4a96985d0cf261f2f0f17b92194b2679629313c07202c",
+    "mime": "image/jpeg",
+    "width": 1028,
+    "height": 578,
+    "size": 279972
+  },
+  {
+    "filename": "0072_bg6.jpg",
+    "sha256": "56691ff4718c97d2b1cbc63bcb8e8b48b8ce76e133ec2556449729352b9e029b",
+    "mime": "image/jpeg",
+    "width": 1366,
+    "height": 800,
+    "size": 113138
+  },
+  {
+    "filename": "0073_logo-vi.png",
+    "sha256": "fc0ca1c4fac1e86efaf054aacbb72a3a6cdf495ee14914684afaa88f74c214de",
+    "mime": "image/png",
+    "width": 195,
+    "height": 62,
+    "size": 3947
+  },
+  {
+    "filename": "0074_4_20TK2024.jpg",
+    "sha256": "61a50ccf293be0fcb601f8b3b677f9c57b4e023e7a444fd6d16d529b56bf40f3",
+    "mime": "image/jpeg",
+    "width": 1280,
+    "height": 722,
+    "size": 311071
+  }
+]

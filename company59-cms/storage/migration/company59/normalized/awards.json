@@ -1,0 +1,32 @@
+[
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/giai-thuong.html#award-1",
+    "title_vi": "Huân chương Chiến công Hạng Nhì",
+    "title_en": "Huân chương Chiến công Hạng Nhì",
+    "year": "2010",
+    "description": "Thành tích xuất sắc trong xây dựng công trình chiến lược Bộ Quốc Phòng",
+    "image": "uploads/awards/0051_hc_chien_cong2.jpg",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/giai-thuong.html#award-2",
+    "title_vi": "Huân chương Bảo vệ Tổ quốc Hạng Ba",
+    "title_en": "Huân chương Bảo vệ Tổ quốc Hạng Ba",
+    "year": "2015",
+    "description": "Đóng góp đặc biệt cho công tác quốc phòng an ninh thời kỳ đổi mới",
+    "image": "uploads/awards/0037_hc_bao_ve_to_quoc3.jpg",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/giai-thuong.html#award-3",
+    "title_vi": "Bằng khen của Thủ tướng Chính phủ",
+    "title_en": "Bằng khen của Thủ tướng Chính phủ",
+    "year": "2020",
+    "description": "Đơn vị dẫn đầu phong traho thi đua ngành xây dựng quân đội",
+    "image": "uploads/awards/0019_hc_chien_cong3.jpg",
+    "sort_order": 3,
+    "is_active": true
+  }
+]

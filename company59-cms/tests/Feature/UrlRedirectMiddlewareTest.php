@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class UrlRedirectMiddlewareTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        DB::table('redirects')->updateOrInsert(['source_path' => '/gioi-thieu.html'], ['target_path' => '/gioi-thieu', 'status_code' => 301, 'is_active' => 1, 'hit_count' => 0]);
+        DB::table('redirects')->updateOrInsert(['source_path' => '/tuyen-dung.html'], ['target_path' => '/tuyen-dung', 'status_code' => 301, 'is_active' => 1, 'hit_count' => 0]);
+        DB::table('redirects')->updateOrInsert(['source_path' => '/lien-he.html'], ['target_path' => '/lien-he', 'status_code' => 301, 'is_active' => 1, 'hit_count' => 0]);
+    }
+
+    public function test_legacy_html_url_redirects_with_301(): void
+    {
+        $response = $this->get('/gioi-thieu.html');
+        $response->assertStatus(301);
+        $response->assertRedirect('/gioi-thieu');
+    }
+
+    public function test_legacy_careers_html_url_redirects_with_301(): void
+    {
+        $response = $this->get('/tuyen-dung.html');
+        $response->assertStatus(301);
+        $response->assertRedirect('/tuyen-dung');
+    }
+
+    public function test_legacy_contact_html_url_redirects_with_301(): void
+    {
+        $response = $this->get('/lien-he.html');
+        $response->assertStatus(301);
+        $response->assertRedirect('/lien-he');
+    }
+
+    public function test_legacy_opencart_query_string_redirects_with_301(): void
+    {
+        $response = $this->get('/?route=information/congtrinhxaydung&congtrinhxaydung_id=5');
+        $response->assertStatus(301);
+        $response->assertRedirect('/cong-trinh/5');
+    }
+
+    public function test_redirect_hit_counter_increments(): void
+    {
+        $initialHit = DB::table('redirects')->where('source_path', '/gioi-thieu.html')->value('hit_count') ?? 0;
+
+        $this->get('/gioi-thieu.html');
+
+        $updatedHit = DB::table('redirects')->where('source_path', '/gioi-thieu.html')->value('hit_count');
+        $this->assertGreaterThan($initialHit, $updatedHit);
+    }
+}

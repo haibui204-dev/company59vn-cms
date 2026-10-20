@@ -1,0 +1,288 @@
+{
+    "migration_batch_id": "BATCH-COMPANY59-20260814-165146",
+    "migration_start": "2026-08-14 16:51:46",
+    "migration_version": "1.0.0",
+    "source_version": "company59.vn-opencart",
+    "batches": [
+        {
+            "batch_name": "Batch 1 (Locales & Settings)",
+            "status": "SUCCESS",
+            "records": 2,
+            "timestamp": "2026-08-14 16:51:46"
+        },
+        {
+            "batch_name": "Batch 2 (Categories)",
+            "status": "SUCCESS",
+            "records": 6,
+            "timestamp": "2026-08-14 16:51:46"
+        },
+        {
+            "batch_name": "Batch 3 (Media)",
+            "status": "SUCCESS",
+            "records": 74,
+            "timestamp": "2026-08-14 16:51:46"
+        },
+        {
+            "batch_name": "Batch 4 (Construction Projects)",
+            "status": "SUCCESS",
+            "records": 8,
+            "timestamp": "2026-08-14 16:51:46"
+        },
+        {
+            "batch_name": "Batch 5 (Investment Projects)",
+            "status": "SUCCESS",
+            "records": 3,
+            "timestamp": "2026-08-14 16:51:46"
+        },
+        {
+            "batch_name": "Batch 6 (Leadership)",
+            "status": "SUCCESS",
+            "records": 6,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 7 (Subsidiaries)",
+            "status": "SUCCESS",
+            "records": 5,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 8 (Awards)",
+            "status": "SUCCESS",
+            "records": 3,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 9 (History)",
+            "status": "SUCCESS",
+            "records": 3,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 10 (News)",
+            "status": "SUCCESS",
+            "records": 18,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 11 (Careers)",
+            "status": "SUCCESS",
+            "records": 5,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 12 (Videos)",
+            "status": "SUCCESS",
+            "records": 4,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 13 (Corporate About)",
+            "status": "SUCCESS",
+            "records": 34,
+            "timestamp": "2026-08-14 16:51:47"
+        },
+        {
+            "batch_name": "Batch 14 (Redirects)",
+            "status": "SUCCESS",
+            "records": 96,
+            "timestamp": "2026-08-14 16:51:48"
+        }
+    ],
+    "imported_record_ids": {
+        "congtrinhxaydung": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+        ],
+        "duandautu": [
+            1,
+            2,
+            3
+        ],
+        "leadership": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "congtythanhvien": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "awards": [
+            7,
+            8,
+            9
+        ],
+        "history_timeline": [
+            1,
+            2,
+            3
+        ],
+        "news": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+        ],
+        "recruitment": [
+            3,
+            4,
+            5,
+            6,
+            7
+        ],
+        "video": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "gioithieu": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+        ]
+    },
+    "imported_media_ids": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+    ],
+    "failures": [],
+    "migration_end": "2026-08-14 16:51:48",
+    "duration_seconds": 1.91,
+    "stats": {
+        "total_imported": 88,
+        "total_skipped": 1,
+        "total_failed": 0,
+        "media_imported": 74,
+        "redirects_created": 96
+    }
+}

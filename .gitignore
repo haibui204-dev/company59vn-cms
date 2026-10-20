@@ -1,0 +1,52 @@
+# Intermediate and temporary processing files
+.tmp/
+*.tmp
+tmp/
+
+# Environment and secrets
+.env
+.env.*
+credentials.json
+token.json
+config.local.php
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Laravel / PHP (company59-cms)
+company59-cms/vendor/
+company59-cms/node_modules/
+company59-cms/composer.phar
+company59-cms/storage/migration/**/backups/
+company59-cms/storage/app/backups/
+company59-cms/storage/logs/
+company59-cms/storage/framework/cache/
+company59-cms/storage/framework/sessions/
+company59-cms/storage/framework/views/
+company59-cms/storage/framework/testing/
+company59-cms/bootstrap/cache/
+company59-cms/public/storage
+company59-cms/.phpunit.result.cache
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Legacy site dump (reference only, not versioned)
+legacy/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Large generated backups / artifacts
+*.zip
+*.tar
+*.tar.gz

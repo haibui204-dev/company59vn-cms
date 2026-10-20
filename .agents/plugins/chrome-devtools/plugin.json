@@ -1,0 +1,4 @@
+{
+  "name": "chrome-devtools",
+  "description": "Chrome DevTools MCP server plugin for browser automation, DOM inspection, and QA testing."
+}

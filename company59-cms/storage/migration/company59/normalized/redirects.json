@@ -1,0 +1,578 @@
+[
+  {
+    "source_path": "/gioi-thieu.html",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html",
+    "target_path": "/lich-su-truyen-thong",
+    "status_code": 301,
+    "entity_type": "history"
+  },
+  {
+    "source_path": "/gioi-thieu/gia-tri-cot-loi.html",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/gioi-thieu/linh-vuc-hoat-dong.html",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/gioi-thieu/chinh-sach-chat-luong.html",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/gioi-thieu/so-do-to-chuc.html",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/gioi-thieu/ban-lanh-dao.html",
+    "target_path": "/ban-lanh-dao",
+    "status_code": 301,
+    "entity_type": "leadership"
+  },
+  {
+    "source_path": "/gioi-thieu/giai-thuong.html",
+    "target_path": "/gioi-thieu#awards",
+    "status_code": 301,
+    "entity_type": "award"
+  },
+  {
+    "source_path": "/gioi-thieu/phim-tu-lieu.html",
+    "target_path": "/#visual-showcase",
+    "status_code": 301,
+    "entity_type": "video"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien.html",
+    "target_path": "/cong-ty-thanh-vien",
+    "status_code": 301,
+    "entity_type": "subsidiary_index"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung.html",
+    "target_path": "/cong-trinh",
+    "status_code": 301,
+    "entity_type": "project_category"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung.html",
+    "target_path": "/cong-trinh",
+    "status_code": 301,
+    "entity_type": "project_category"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dang-thi-cong.html",
+    "target_path": "/cong-trinh",
+    "status_code": 301,
+    "entity_type": "project_category"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-ha-tang-co-so.html",
+    "target_path": "/cong-trinh",
+    "status_code": 301,
+    "entity_type": "project_category"
+  },
+  {
+    "source_path": "/du-an-dau-tu.html",
+    "target_path": "/du-an-dau-tu",
+    "status_code": 301,
+    "entity_type": "investment_category"
+  },
+  {
+    "source_path": "/tin-tuc.html",
+    "target_path": "/tin-tuc",
+    "status_code": 301,
+    "entity_type": "news_category"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty.html",
+    "target_path": "/tin-tuc",
+    "status_code": 301,
+    "entity_type": "news_category"
+  },
+  {
+    "source_path": "/tin-tuc/tin-tuc-cong-trinh.html",
+    "target_path": "/tin-tuc",
+    "status_code": 301,
+    "entity_type": "news_category"
+  },
+  {
+    "source_path": "/tuyen-dung.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment_index"
+  },
+  {
+    "source_path": "/tuyen-dung/moi-truong-lam-viec.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment_index"
+  },
+  {
+    "source_path": "/tuyen-dung/vi-tri-tuyen-dung.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment_index"
+  },
+  {
+    "source_path": "/tuyen-dung/qui-che-tuyen-dung.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment_index"
+  },
+  {
+    "source_path": "/lien-he.html",
+    "target_path": "/lien-he",
+    "status_code": 301,
+    "entity_type": "contact"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=1",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=2",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=3",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=4",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=5",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=6",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=7",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=8",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=9",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=10",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=11",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=12",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=13",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=14",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=15",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=16",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=17",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=18",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=19",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=20",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=21",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=22",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=23",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=24",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=25",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=26",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=27",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=28",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/index.php?route=information/information&information_id=29",
+    "target_path": "/gioi-thieu",
+    "status_code": 301,
+    "entity_type": "company"
+  },
+  {
+    "source_path": "/view-video.html?gioithieu_id=32",
+    "target_path": "/#visual-showcase",
+    "status_code": 301,
+    "entity_type": "video"
+  },
+  {
+    "source_path": "/view-video.html?gioithieu_id=33",
+    "target_path": "/#visual-showcase",
+    "status_code": 301,
+    "entity_type": "video"
+  },
+  {
+    "source_path": "/view-video.html?gioithieu_id=46",
+    "target_path": "/#visual-showcase",
+    "status_code": 301,
+    "entity_type": "video"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-3cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026.html",
+    "target_path": "/tin-tuc/cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-16.html",
+    "target_path": "/tin-tuc/hoi-khoa-hoc-ky-thuat-xay-dung-tp-ho-chi-minh-tham-va-lam-viec-tai-cong-ty-tnhh-mtv-59",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-%E2%80%93-0772026.html",
+    "target_path": "/lich-su-truyen-thong",
+    "status_code": 301,
+    "entity_type": "history"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung--ky-niem-49-nam-ngay-truyen-thong-cong-ty.html",
+    "target_path": "/lich-su-truyen-thong",
+    "status_code": 301,
+    "entity_type": "history"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-thanh-cong-dai-hoi-thi-dua-quyet-thang-giai-doan-2019---2024.html",
+    "target_path": "/tin-tuc/cong-ty-59-to-chuc-thanh-cong-dai-hoi-thi-dua-quyet-thang-giai-doan-2019-2024",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/to-chuc-hoi-nghi-tong-ket-nam-2024.html",
+    "target_path": "/tin-tuc/to-chuc-hoi-nghi-tong-ket-nam-2024",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083.html",
+    "target_path": "/tin-tuc/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung/nha-b2---tong-cuc-chinh-tri.html",
+    "target_path": "/cong-trinh/nha-b2-tong-cuc-chinh-tri",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung/so-chi-huy-co-quan-bqp---ba-dinh---ha-noi.html",
+    "target_path": "/cong-trinh/so-chi-huy-co-quan-bqp-ba-dinh-ha-noi",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-ha-tang-co-so/co-so-ha-tang-kcn-viet-nam---singapo.html",
+    "target_path": "/cong-trinh/co-so-ha-tang-kcn-viet-nam-singapo",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien/xi-nghiep-159.html",
+    "target_path": "/cong-ty-thanh-vien/xi-nghiep-159",
+    "status_code": 301,
+    "entity_type": "subsidiary"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien/xi-nghiep-259.html",
+    "target_path": "/cong-ty-thanh-vien/xi-nghiep-259",
+    "status_code": 301,
+    "entity_type": "subsidiary"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien/xi-nghiep-359.html",
+    "target_path": "/cong-ty-thanh-vien/xi-nghiep-359",
+    "status_code": 301,
+    "entity_type": "subsidiary"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien/kd-bds.html",
+    "target_path": "/cong-ty-thanh-vien/xi-nghiep-459",
+    "status_code": 301,
+    "entity_type": "subsidiary"
+  },
+  {
+    "source_path": "/cong-ty-thanh-vien/xi-nghiep-559.html",
+    "target_path": "/cong-ty-thanh-vien/xi-nghiep-559",
+    "status_code": 301,
+    "entity_type": "subsidiary"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung/nha-o-cbcnv-lien-hiep-van-tai-duong-sat.html",
+    "target_path": "/cong-trinh/nha-o-cbcnv-lien-hiep-van-tai-duong-sat",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung/trung-tam-tdtt-quoc-phong-iiqk7.html",
+    "target_path": "/cong-trinh/trung-tam-tdtt-quoc-phong-iiqk7",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dan-dung/khach-san-4-sao-bestwestern-sapaly-hotel.html",
+    "target_path": "/cong-trinh/khach-san-4-sao-bestwestern-sapaly-hotel",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dang-thi-cong/nha-xuong-cong-ty-tnhh-komega-x.html",
+    "target_path": "/cong-trinh/nha-xuong-cong-ty-tnhh-komega-x",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/cong-trinh-xay-dung/cong-trinh-dang-thi-cong/cong-ty-co-phan-nhua-youl-chon-vina.html",
+    "target_path": "/cong-trinh/cong-ty-co-phan-nhua-youl-chon-vina",
+    "status_code": 301,
+    "entity_type": "project_construction"
+  },
+  {
+    "source_path": "/du-an-dau-tu/cao-oc-van-phong-cong-ty-59.html",
+    "target_path": "/du-an-dau-tu/cao-oc-van-phong-cong-ty-59",
+    "status_code": 301,
+    "entity_type": "project_investment"
+  },
+  {
+    "source_path": "/du-an-dau-tu/tt-thuong-mai---van-hoa---the-thao-quoc-phong.html",
+    "target_path": "/du-an-dau-tu/tt-thuong-mai-van-hoa-the-thao-quoc-phong",
+    "status_code": 301,
+    "entity_type": "project_investment"
+  },
+  {
+    "source_path": "/du-an-dau-tu/khu-hau-can--ky-thuat-cua-cong-ty.html",
+    "target_path": "/du-an-dau-tu/khu-hau-can-ky-thuat-cua-cong-ty",
+    "status_code": 301,
+    "entity_type": "project_investment"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa.html",
+    "target_path": "/tin-tuc/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/giai-thi-dau-bong-ban-chao-mung-ky-niem-79-nam-ngay-thanh-lap-qdnd-viet-nam-22121944---22122023.html",
+    "target_path": "/tin-tuc/giai-thi-dau-bong-ban-chao-mung-ky-niem-79-nam-ngay-thanh-lap-qdnd-viet-nam-22121944-22122023",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-tnhh-mtv-59bttm-to-chuc-hoi-nghi-tong-ket-nam-2023-phuong-huong-nhiem-vu-nam-2024.html",
+    "target_path": "/tin-tuc/cong-ty-tnhh-mtv-59bttm-to-chuc-hoi-nghi-tong-ket-nam-2023-phuong-huong-nhiem-vu-nam-2024",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/trao-nha-tinh-nghia-tai-nghe-an.html",
+    "target_path": "/tin-tuc/trao-nha-tinh-nghia-tai-nghe-an",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-huan-luyen-quan-su-nam-2023.html",
+    "target_path": "/tin-tuc/cong-ty-59-to-chuc-huan-luyen-quan-su-nam-2023",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/to-chuc-thanh-cong-dai-hoi-cong-doan-co-so-cong-ty-tnhh-mtv-59-nhiem-ky-2023---2028.html",
+    "target_path": "/tin-tuc/to-chuc-thanh-cong-dai-hoi-cong-doan-co-so-cong-ty-tnhh-mtv-59-nhiem-ky-2023-2028",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-59-gap-mat-dau-xuan-quy-mao.html",
+    "target_path": "/tin-tuc/cong-ty-59-gap-mat-dau-xuan-quy-mao",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/cong-ty-59-goi-banh-chung-ngay-giap-tet.html",
+    "target_path": "/tin-tuc/chuong-trinh-goi-banh-chung-mung-dang-quang-vinh-mung-xuan-quy-mao-2023",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/hoi-nghi-nguoi-lao-dong-nam-2023.html",
+    "target_path": "/tin-tuc/hoi-nghi-nguoi-lao-dong-nam-2023",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/nhung-hoat-dong-huong-ve-dai-hoi-doan-cac-cap.html",
+    "target_path": "/tin-tuc/nhung-hoat-dong-huong-ve-dai-hoi-doan-cac-cap",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-cong-ty/hoi-nghi-doan-co-so-cong-ty-59-nhiem-ky-2022---2027.html",
+    "target_path": "/tin-tuc/hoi-nghi-doan-co-so-cong-ty-59-nhiem-ky-2022-2027",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-tuc-cong-trinh/le-phat-dong-thi-dua-bien-dao-que-huong.html",
+    "target_path": "/tin-tuc/le-phat-dong-thi-dua-bien-dao-que-huong",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tin-tuc/tin-tuc-cong-trinh/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa-1.html",
+    "target_path": "/tin-tuc/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa-2",
+    "status_code": 301,
+    "entity_type": "news"
+  },
+  {
+    "source_path": "/tuyen-dung/lorem-ipsum-is-simply-dummy-text-7.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment"
+  },
+  {
+    "source_path": "/tuyen-dung/lorem-ipsum-is-simply-dummy-text-18.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment"
+  },
+  {
+    "source_path": "/tuyen-dung/lorem-ipsum-is-simply-dummy-text-16.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment"
+  },
+  {
+    "source_path": "/tuyen-dung/lorem-ipsum-is-simply-dummy-text-14.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment"
+  },
+  {
+    "source_path": "/tuyen-dung/lorem-ipsum-is-simply-dummy-text-12.html",
+    "target_path": "/tuyen-dung",
+    "status_code": 301,
+    "entity_type": "recruitment"
+  }
+]

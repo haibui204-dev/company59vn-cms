@@ -1,0 +1,71 @@
+@php
+    use App\Models\Setting;
+    use App\Models\Menu;
+    use App\Services\LanguageService;
+
+    $langId = LanguageService::getLanguageId();
+    $currLang = LanguageService::getLanguageCode();
+
+    $logoKey = $currLang === 'en' ? 'config_logo_en' : 'config_logo';
+    $logoVal = Setting::getByKey($logoKey, $currLang === 'en' ? 'images/logo-en.png' : 'images/logo-vi.png');
+    $logo = str_starts_with($logoVal, 'http') ? $logoVal : asset($logoVal);
+    $hotline = Setting::getByKey('config_hotline', '(024) 3845 5959');
+    $email = Setting::getByKey('config_email', 'info@company59.vn');
+
+    $menus = Menu::with('children')->where('parent_id', 0)->orderBy('sort_order', 'asc')->get();
+@endphp
+
+<!-- INTERACTIVE SIDEMENU DRAWER PANEL -->
+<div class="sidemenu-overlay" id="sidemenu-overlay"></div>
+<aside class="sidemenu-drawer" id="sidemenu-drawer">
+    <div class="drawer-header">
+        <a href="{{ route('home') }}">
+            <img src="{{ $logo }}" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">
+        </a>
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="drawer-body">
+        <ul class="drawer-nav-list">
+            @foreach($menus as $m)
+                @php $mDesc = $m->description($langId); @endphp
+                @if($mDesc)
+                    <li class="drawer-nav-item">
+                        @if($m->children->count() > 0)
+                            <div class="drawer-nav-link drawer-toggle">
+                                {{ $mDesc->name }} <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="drawer-sub-menu">
+                                @foreach($m->children as $child)
+                                    @php $cDesc = $child->description($langId); @endphp
+                                    @if($cDesc)
+                                        <a href="{{ url($child->link) }}" class="drawer-sub-link">• {{ $cDesc->name }}</a>
+                                    @endif
+                                @endforeach
+                            </div>
+                        @else
+                            <a href="{{ url($m->link) }}" class="drawer-nav-link">{{ $mDesc->name }}</a>
+                        @endif
+                    </li>
+                @endif
+            @endforeach
+        </ul>
+    </div>
+
+    <div class="drawer-footer">
+        <div class="drawer-contact-item">
+            <i class="fa-solid fa-headset"></i>
+            <span>Hotline: {{ $hotline }}</span>
+        </div>
+        <div class="drawer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email: {{ $email }}</span>
+        </div>
+        <a href="{{ url('bao-cao-nang-luc.html') }}" class="download-profile-btn">
+            <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026
+        </a>
+    </div>
+</aside>
+

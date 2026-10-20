@@ -1,0 +1,342 @@
+/* MODAL DIALOG */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 37, 82, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 2.2rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  transform: scale(0.92);
+  border: 1px solid var(--border-blue);
+  transition: transform var(--transition-normal);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  background: #f8fafc;
+  color: var(--blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background: var(--blue-primary);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES & MOBILE USER EXPERIENCE (TOUCH SLIDER & CONTROLS)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .main-nav {
+    display: none;
+  }
+  .hero-section, .hero-slider {
+    min-height: auto;
+    height: auto;
+  }
+  .hero-slide {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    padding: 2.5rem 0 3.5rem 0;
+  }
+  .hero-slide:not(.active) {
+    display: none;
+  }
+  .hero-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1rem 0 3.5rem 0;
+  }
+  .hero-stats-panel {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+  .trust-flex {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .floating-widget-inner {
+    grid-template-columns: 1fr;
+  }
+  .visual-grid, .contact-grid, .careers-banner {
+    grid-template-columns: 1fr;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    height: 68px;
+  }
+  .brand-logo {
+    height: 40px;
+  }
+  .top-bar-left {
+    display: none;
+  }
+  .trust-flex {
+    grid-template-columns: 1fr;
+  }
+
+  /* 1. Hero Mobile Controls & Button Layout */
+  .hero-content-wrapper {
+    padding: 0.5rem 0 3.5rem 0;
+    gap: 1.5rem;
+  }
+  .hero-title {
+    font-size: 1.65rem;
+    line-height: 1.25;
+    margin-bottom: 0.8rem;
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  .hero-btn-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.65rem;
+  }
+  .hero-btn-group .btn,
+  .hero-btn-group .btn-primary,
+  .hero-btn-group .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+  }
+  /* Floating Arrow Controls on Mobile */
+  .hero-controls {
+    bottom: 0.6rem;
+    right: 0.8rem;
+    gap: 0.4rem;
+  }
+  .hero-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  .hero-stats-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0.85rem;
+  }
+  .hero-stat-num {
+    font-size: 1.6rem;
+  }
+  .hero-stat-lbl {
+    font-size: 0.75rem;
+  }
+
+  .floating-widget-inner {
+    display: none;
+  }
+
+  /* 2. Projects Header & Controls Layout on Mobile */
+  .projects-header-flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .project-carousel-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  /* 3. Submenu Category Filters on Mobile: High-Userfriendly Horizontal Touch Slider */
+  .project-filter-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding: 0.4rem 0.2rem 0.8rem 0.2rem;
+    margin-bottom: 1.2rem;
+    gap: 0.5rem;
+    scrollbar-width: none;
+  }
+  .project-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.775rem;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .projects-grid, .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-top {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+/* ================= PRELOADER ================= */
+#preloader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: var(--bg-white);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease;
+}
+
+.loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(0, 75, 147, 0.1);
+  border-top-color: var(--blue-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loader-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--blue-primary);
+  font-size: 1.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Enhancing Hover States to match An Huy Group */
+.project-card, .trust-card, .evidence-card, .compliance-card, .member-card, .news-card {
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+}
+
+.project-card:hover, .trust-card:hover, .evidence-card:hover, .compliance-card:hover, .member-card:hover, .news-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 75, 147, 0.15);
+}
+
+/* === INNER PAGE BANNER === */
+.page-banner {
+  position: relative;
+  min-height: 250px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 3px solid var(--accent-gold);
+}
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 25, 52, 0.88) 0%, rgba(0, 55, 120, 0.72) 100%);
+  z-index: 1;
+}
+.banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem 0;
+  color: #fff;
+}
+.banner-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+.banner-content .breadcrumbs {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.72);
+}
+.banner-content .breadcrumbs a {
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.banner-content .breadcrumbs a:hover { color: var(--orange-accent); }
+.banner-content .breadcrumbs span   { color: var(--orange-accent); font-weight: 600; }
+
+/* === INNER PAGE CONTENT SECTION === */
+.section-padding { padding: 4rem 0; }
+
+

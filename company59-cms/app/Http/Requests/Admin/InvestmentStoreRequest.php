@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Requests\Admin;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class InvestmentStoreRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'image'            => 'required|string',
+            'vi_name'          => 'required|string|max:255',
+            'en_name'          => 'required|string|max:255',
+            'total_capital'    => 'nullable|string|max:255',
+            'location'         => 'nullable|string|max:255',
+            'land_area'        => 'nullable|string|max:255',
+            'project_status'   => 'nullable|string|max:255',
+            'vi_intro'         => 'nullable|string',
+            'vi_description'   => 'nullable|string',
+            'en_intro'         => 'nullable|string',
+            'en_description'   => 'nullable|string',
+            'sort_order'       => 'nullable|integer',
+            'status'           => 'nullable',
+            'gallery_images'   => 'nullable|array',
+            'gallery_images.*' => 'nullable|string',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'image.required'   => 'Vui lòng tải lên ảnh đại diện dự án đầu tư.',
+            'vi_name.required' => 'Vui lòng nhập tên dự án đầu tư (Tiếng Việt).',
+            'en_name.required' => 'Vui lòng nhập tên dự án đầu tư tiếng Anh (English Name) để đảm bảo tính song ngữ.',
+        ];
+    }
+}

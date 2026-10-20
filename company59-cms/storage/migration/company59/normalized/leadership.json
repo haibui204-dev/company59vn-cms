@@ -1,0 +1,56 @@
+[
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-1",
+    "name": "Đại tá Sầm Anh Đạo",
+    "position_vi": "Chủ tịch Hội đồng thành viên",
+    "position_en": "Chairman Hội đồng thành viên",
+    "photo": "uploads/leadership/0010_sam_anh_dao.jpg",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-2",
+    "name": "Thượng tá Đỗ Văn Bàn",
+    "position_vi": "Tổng Giám đốc",
+    "position_en": "General Director",
+    "photo": "uploads/leadership/0015_a_Ban.png",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-3",
+    "name": "Thượng tá Nguyễn Văn Dũng",
+    "position_vi": "Phó Tổng Giám đốc",
+    "position_en": "Phó General Director",
+    "photo": "uploads/leadership/0029_a_Dung-Photoroom.png",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-4",
+    "name": "Trung tá Lê Thị Nga",
+    "position_vi": "Kiểm soát viên",
+    "position_en": "Kiểm soát viên",
+    "photo": "uploads/leadership/0012_c_Nga.png",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-5",
+    "name": "Trung tá Nguyễn Thị Vân",
+    "position_vi": "Kế toán trưởng",
+    "position_en": "Kế toán trưởng",
+    "photo": "uploads/leadership/0034_Chi_Van-Photoroom.png",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#leader-6",
+    "name": "Thiếu tá Trần Văn Tuấn",
+    "position_vi": "Phó Tổng Giám đốc Kỹ thuật",
+    "position_en": "Phó General Director Kỹ thuật",
+    "photo": "uploads/leadership/0041_tuan_678-Photoroom.png",
+    "sort_order": 6,
+    "is_active": true
+  }
+]

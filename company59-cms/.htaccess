@@ -1,0 +1,30 @@
+# ==============================================================================
+# COMPANY 59 CMS - ENTERPRISE SECURITY & REWRITE CONFIGURATION
+# ==============================================================================
+
+# Disable directory browsing & multi-views
+Options -Indexes -MultiViews
+
+# Block access to hidden files and critical server resources
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)^(\.env|\.git|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan|\.htaccess|\.user\.ini|web\.config|\.sql|\.bak|\.log|\.md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(?i)^(\.env|\.git|composer\.(json|lock)|package\.(json|lock)|phpunit\.xml|artisan|\.htaccess|\.user\.ini|web\.config|\.sql|\.bak|\.log|\.md)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Block access to storage and sensitive internal directories
+RedirectMatch 404 ^/(storage/app/private|\.tmp|\.git|execution|directives)/
+
+# Route all incoming web requests securely through the public/ directory
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

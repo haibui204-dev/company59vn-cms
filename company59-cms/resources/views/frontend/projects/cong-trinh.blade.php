@@ -1,0 +1,81 @@
+@extends('frontend.layouts.main')
+
+@section('title', 'Danh Sách Công Trình Xây Dựng | CÔNG TY TNHH MTV 59')
+
+@section('content')
+<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}');">
+    <div class="banner-overlay"></div>
+    <div class="container banner-content">
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('cong_trinh', $langId, $langId == 2 ? 'FEATURED ENGINEERING & CONSTRUCTION WORKS' : 'CÔNG TRÌNH XÂY DỰNG TIÊU BIỂU') }}</h1>
+        <p class="breadcrumbs"><a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / <span>{{ $langId == 2 ? 'Projects' : 'Công trình xây dựng' }}</span></p>
+    </div>
+</div>
+
+<section class="section projects-section">
+    <div class="container">
+        <!-- Category Filter Tabs -->
+        <div class="project-filter-tabs" style="margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+            <a href="{{ route('projects.index') }}" class="filter-btn {{ !$catSlug ? 'active' : '' }}">
+                {{ $langId == 2 ? 'All Projects' : 'Tất Cả Công Trình' }}
+            </a>
+            @foreach($categories as $c)
+                @php $cDesc = $c->description($langId); @endphp
+                @if($cDesc)
+                    <a href="{{ route('projects.index', ['cat' => $c->slug]) }}" class="filter-btn {{ $catSlug === $c->slug ? 'active' : '' }}">
+                        {{ $cDesc->name }}
+                    </a>
+                @endif
+            @endforeach
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            @foreach($projects as $p)
+                @php 
+                    $pDesc = $p->description($langId); 
+                    $projImg = $p->image && file_exists(public_path($p->image)) ? asset($p->image) : asset('images/hero/hero-civil-landmark.jpg');
+                @endphp
+                @if($pDesc)
+                    <div class="project-card">
+                        <div class="project-thumb-box">
+                            <img src="{{ $projImg }}" alt="{{ $pDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-civil-landmark.jpg') }}';">
+                            <span class="project-category-badge">{{ $p->category?->description($langId)?->name ?? 'Dân dụng' }}</span>
+                            <div class="project-overlay-btn">
+                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" onclick="openProjectModalFromElement(this);">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-details">
+                            <h3 class="project-name"><a href="{{ url('cong-trinh/' . $p->congtrinhxaydung_id) }}">{{ $pDesc->name }}</a></h3>
+                            <p class="project-snippet">{{ \Illuminate\Support\Str::limit($pDesc->intro, 100) }}</p>
+
+                            <div class="project-metrics-strip">
+                                <div class="p-metric-item">
+                                    <span class="p-metric-val">{{ $p->scale ?? '22,000 m²' }}</span>
+                                    <span class="p-metric-lbl">Quy mô</span>
+                                </div>
+                                <div class="p-metric-item">
+                                    <span class="p-metric-val">{{ $p->location ?? 'Hà Nội' }}</span>
+                                    <span class="p-metric-lbl">Địa điểm</span>
+                                </div>
+                                <div class="p-metric-item">
+                                    <span class="p-metric-val">100% Đúng Hạn</span>
+                                    <span class="p-metric-lbl">Tiến độ</span>
+                                </div>
+                            </div>
+                            <a href="{{ url('cong-trinh/' . $p->congtrinhxaydung_id) }}" class="btn-detail-link">
+                                Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                @endif
+            @endforeach
+        </div>
+
+        <div style="margin-top: 2rem;">
+            {{ $projects->links('vendor.pagination.custom') }}
+        </div>
+    </div>
+</section>
+@endsection

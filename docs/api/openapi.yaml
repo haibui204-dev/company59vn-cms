@@ -1,0 +1,381 @@
+openapi: 3.0.3
+info:
+  title: Company 59 Corporate REST API
+  description: |
+    RESTful API v1 specification for CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG (Company 59 - Ministry of National Defence).
+    Provides structured access to public information (projects, news, careers, sitewide search) and authenticated administrative operations.
+  version: 1.0.0
+  contact:
+    name: Company 59 Engineering Team
+    email: contact@company59.vn
+    url: https://company59.vn
+
+servers:
+  - url: http://192.168.100.91:8000/api/v1
+    description: Local LAN Staging Server
+  - url: http://127.0.0.1:8000/api/v1
+    description: Localhost Development Server
+  - url: https://company59.vn/api/v1
+    description: Production Server
+
+paths:
+  /health:
+    get:
+      summary: Health & System Status Check
+      description: Returns health status, service name, and active environment.
+      operationId: getHealth
+      tags:
+        - System
+      responses:
+        '200':
+          description: System is operational.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /config:
+    get:
+      summary: Public System Configuration
+      description: Returns public metadata, hotline, email, company address, and working hours.
+      operationId: getPublicConfig
+      tags:
+        - System
+      responses:
+        '200':
+          description: Public configuration retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigResponse'
+
+  /navigation:
+    get:
+      summary: Public Menu Navigation Tree
+      description: Returns the hierarchical navigation menu with active child items and bilingual labels.
+      operationId: getNavigation
+      tags:
+        - Navigation
+      responses:
+        '200':
+          description: Navigation tree retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NavigationResponse'
+
+  /search:
+    get:
+      summary: Public Sitewide Multi-Model Search
+      description: Performs full-text search across Construction Projects, News Articles, and Career Vacancies.
+      operationId: searchSitewide
+      tags:
+        - Search
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Search keyword
+          schema:
+            type: string
+            example: "59"
+        - name: locale
+          in: query
+          required: false
+          description: Language locale code
+          schema:
+            type: string
+            enum: [vi, en]
+            default: vi
+      responses:
+        '200':
+          description: Search results matched.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+
+  /projects:
+    get:
+      summary: Construction Projects Catalog
+      description: Returns paginated construction projects filtered optionally by category slug.
+      operationId: getProjects
+      tags:
+        - Projects
+      parameters:
+        - name: cat
+          in: query
+          required: false
+          description: Category slug (e.g., dan-dung, ha-tang, quoc-phong, cong-nghiep)
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          description: Pagination page number
+          schema:
+            type: integer
+            default: 1
+      responses:
+        '200':
+          description: Paginated project list.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectListResponse'
+
+  /projects/{id}:
+    get:
+      summary: Project Detail
+      description: Retrieves single construction project details, gallery images, and metadata by ID or Slug.
+      operationId: getProjectDetail
+      tags:
+        - Projects
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Numeric project ID or URL slug
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Project detail retrieved.
+        '404':
+          description: Project not found.
+
+  /news:
+    get:
+      summary: News & Events Feed
+      description: Returns paginated news and press releases.
+      operationId: getNews
+      tags:
+        - News
+      responses:
+        '200':
+          description: News feed.
+
+  /news/{id}:
+    get:
+      summary: News Article Detail
+      description: Retrieves news article content, category, and related posts.
+      operationId: getNewsDetail
+      tags:
+        - News
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Article ID or Slug
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Article detail.
+        '404':
+          description: Article not found.
+
+  /careers:
+    get:
+      summary: Active Career Vacancies
+      description: Lists active recruitment postings and requirements.
+      operationId: getCareers
+      tags:
+        - Careers
+      responses:
+        '200':
+          description: List of job vacancies.
+
+  /careers/apply:
+    post:
+      summary: Submit Online Job Application
+      description: Submits candidate CV and details with private storage isolation.
+      operationId: applyCareer
+      tags:
+        - Careers
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - fullname
+                - phone
+                - email
+                - file_cv
+              properties:
+                fullname:
+                  type: string
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                position:
+                  type: string
+                notes:
+                  type: string
+                file_cv:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: CV uploaded and application saved.
+        '422':
+          description: Validation error.
+        '429':
+          description: Rate limit exceeded.
+
+  /contact:
+    post:
+      summary: Submit Public Contact Inquiry
+      description: Submits inquiry message to Company 59 administration.
+      operationId: submitContact
+      tags:
+        - Contact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - fullname
+                - phone
+                - email
+                - message
+              properties:
+                fullname:
+                  type: string
+                phone:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                title:
+                  type: string
+                message:
+                  type: string
+      responses:
+        '201':
+          description: Contact inquiry received.
+        '422':
+          description: Validation error.
+
+components:
+  schemas:
+    MetaEnvelope:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: "req_66c2459b7df1"
+        timestamp:
+          type: string
+          format: date-time
+        locale:
+          type: string
+          example: "vi"
+
+    ErrorDetail:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "VALIDATION_ERROR"
+        details:
+          type: object
+
+    HealthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            status:
+              type: string
+              example: "healthy"
+            service:
+              type: string
+              example: "Company 59 CMS API"
+            env:
+              type: string
+              example: "local"
+        message:
+          type: string
+        meta:
+          $ref: '#/components/schemas/MetaEnvelope'
+        error:
+          type: string
+          nullable: true
+
+    ConfigResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+        meta:
+          $ref: '#/components/schemas/MetaEnvelope'
+
+    NavigationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            type: object
+        meta:
+          $ref: '#/components/schemas/MetaEnvelope'
+
+    SearchResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            query:
+              type: string
+            total_hits:
+              type: integer
+            projects:
+              type: array
+              items:
+                type: object
+            news:
+              type: array
+              items:
+                type: object
+            careers:
+              type: array
+              items:
+                type: object
+        message:
+          type: string
+        meta:
+          $ref: '#/components/schemas/MetaEnvelope'
+
+    ProjectListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+          properties:
+            projects:
+              type: array
+              items:
+                type: object
+        meta:
+          $ref: '#/components/schemas/MetaEnvelope'

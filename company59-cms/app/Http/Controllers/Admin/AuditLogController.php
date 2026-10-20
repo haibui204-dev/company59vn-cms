@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
+use App\Services\AuditLogService;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class AuditLogController extends Controller
+{
+    public function index(Request $request)
+    {
+        $action = $request->input('action');
+        $module = $request->input('module');
+        $keyword = $request->input('q');
+
+        $query = AuditLog::orderBy('created_at', 'desc');
+
+        if ($action) {
+            $query->where('action', $action);
+        }
+
+        if ($module) {
+            $query->where('module', $module);
+        }
+
+        if ($keyword) {
+            $query->where(function ($q) use ($keyword) {
+                $q->where('username', 'like', "%{$keyword}%")
+                  ->orWhere('ip_address', 'like', "%{$keyword}%")
+                  ->orWhere('entity_id', 'like', "%{$keyword}%")
+                  ->orWhere('action', 'like', "%{$keyword}%")
+                  ->orWhere('module', 'like', "%{$keyword}%");
+            });
+        }
+
+        $logs = $query->paginate(25)->withQueryString();
+
+        // Storage & Log metrics
+        $totalLogsCount = AuditLog::count();
+        $oldestLog = AuditLog::oldest('created_at')->first();
+        $estimatedSizeKb = round($totalLogsCount * 0.35, 1);
+
+        $modules = AuditLog::select('module')->distinct()->whereNotNull('module')->pluck('module');
+        $actions = AuditLog::select('action')->distinct()->whereNotNull('action')->pluck('action');
+
+        return view('admin.audit_logs.index', compact(
+            'logs',
+            'action',
+            'module',
+            'keyword',
+            'modules',
+            'actions',
+            'totalLogsCount',
+            'oldestLog',
+            'estimatedSizeKb'
+        ));
+    }
+
+    /**
+     * Prune old audit logs based on retention days or prune all.
+     */
+    public function prune(Request $request)
+    {
+        $validated = $request->validate([
+            'retention' => 'required|string|in:30,60,90,180,all',
+        ]);
+
+        $retention = $validated['retention'];
+        $currentUser = Auth::user();
+
+        if ($retention === 'all') {
+            $deletedCount = AuditLog::count();
+            AuditLog::truncate();
+
+            AuditLogService::log('prune_all', 'audit_logs', null, [
+                'deleted_count' => $deletedCount,
+                'initiated_by'  => $currentUser->username ?? 'admin',
+            ]);
+
+            return redirect()->route('admin.audit-logs.index')
+                ->with('success', "Đã xóa toàn bộ {$deletedCount} bản ghi nhật ký hệ thống thành công. Dung lượng cơ sở dữ liệu đã được giải phóng.");
+        }
+
+        $days = (int) $retention;
+        $cutoffDate = Carbon::now()->subDays($days);
+        $deletedCount = AuditLog::where('created_at', '<', $cutoffDate)->delete();
+
+        AuditLogService::log('prune', 'audit_logs', null, [
+            'deleted_count'  => $deletedCount,
+            'retention_days' => $days,
+            'cutoff_date'    => $cutoffDate->toDateTimeString(),
+            'initiated_by'   => $currentUser->username ?? 'admin',
+        ]);
+
+        return redirect()->route('admin.audit-logs.index')
+            ->with('success', "Đã dọn dẹp {$deletedCount} bản ghi nhật ký cũ hơn {$days} ngày (trước ngày {$cutoffDate->format('d/m/Y')}) thành công.");
+    }
+
+    /**
+     * Export audit logs as CSV archive.
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $action = $request->input('action');
+        $module = $request->input('module');
+        $keyword = $request->input('q');
+
+        $query = AuditLog::orderBy('created_at', 'desc');
+
+        if ($action) {
+            $query->where('action', $action);
+        }
+        if ($module) {
+            $query->where('module', $module);
+        }
+        if ($keyword) {
+            $query->where(function ($q) use ($keyword) {
+                $q->where('username', 'like', "%{$keyword}%")
+                  ->orWhere('ip_address', 'like', "%{$keyword}%")
+                  ->orWhere('entity_id', 'like', "%{$keyword}%");
+            });
+        }
+
+        $filename = 'company59_audit_logs_' . date('Ymd_His') . '.csv';
+
+        return response()->streamDownload(function () use ($query) {
+            $handle = fopen('php://output', 'w');
+
+            // Add UTF-8 BOM for Microsoft Excel compatibility
+            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+            // CSV Header
+            fputcsv($handle, ['ID', 'Thời Gian', 'Tài Khoản', 'Hành Động', 'Module', 'Thực Thể ID', 'Địa Chỉ IP', 'Chi Tiết Dữ Liệu']);
+
+            $query->chunk(200, function ($logs) use ($handle) {
+                foreach ($logs as $log) {
+                    $detailsStr = is_array($log->details)
+                        ? json_encode($log->details, JSON_UNESCAPED_UNICODE)
+                        : (string) $log->details;
+
+                    fputcsv($handle, [
+                        $log->id,
+                        $log->created_at ? $log->created_at->format('Y-m-d H:i:s') : '',
+                        $log->username,
+                        $log->action,
+                        $log->module,
+                        $log->entity_id ?? '',
+                        $log->ip_address,
+                        $detailsStr,
+                    ]);
+                }
+            });
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ]);
+    }
+}

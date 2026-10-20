@@ -1,0 +1,18 @@
+# Security Hardening: Deny script execution in public uploads directory
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(php|phtml|phar|pl|py|cgi|asp|aspx|js|sh|exe|shtml|bat|cmd)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(?i)\.(php|phtml|phar|pl|py|cgi|asp|aspx|js|sh|exe|shtml|bat|cmd)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Disable execution of scripts and directory listing
+Options -ExecCGI -Indexes
+RemoveHandler .php .phtml .phar
+RemoveType .php .phtml .phar

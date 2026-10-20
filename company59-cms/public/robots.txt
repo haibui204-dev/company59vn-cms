@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cpanellogin/
+Disallow: /api/
+
+Sitemap: http://company59.vn/sitemap.xml

@@ -1,0 +1,38 @@
+[
+  {
+    "migration_source_key": "https://company59.vn/gioi-thieu/phim-tu-lieu.html",
+    "title_vi": "Phim tư liệu",
+    "title_en": "Documentary Movie - Company 59",
+    "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "thumbnail": "0003_bg4.jpg",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/view-video.html?gioithieu_id=32",
+    "title_vi": "Phim Tư Liệu Tổng Công Ty 59",
+    "title_en": "Documentary Movie - Company 59",
+    "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "thumbnail": "pictures/video/video.jpg",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/view-video.html?gioithieu_id=33",
+    "title_vi": "Phim Tư Liệu Tổng Công Ty 59",
+    "title_en": "Documentary Movie - Company 59",
+    "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "thumbnail": "pictures/video/video.jpg",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "migration_source_key": "https://company59.vn/view-video.html?gioithieu_id=46",
+    "title_vi": "Phim Tư Liệu Tổng Công Ty 59",
+    "title_en": "Documentary Movie - Company 59",
+    "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "thumbnail": "pictures/video/video.jpg",
+    "sort_order": 4,
+    "is_active": true
+  }
+]
