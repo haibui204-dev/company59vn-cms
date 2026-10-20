@@ -69,6 +69,10 @@ Trong thư mục dự án đã tạo sẵn 2 file cốt lõi cho triển khai:
    * Nhấp nút **Import** (hoặc **Go**) ở cuối trang.
 4. Chờ hệ thống báo xanh: *"Import has been successfully finished. 88 queries executed."*
 
+> **Lưu ý bảo mật:** File dump chuẩn đã được làm sạch, không còn tài khoản, liên hệ, hồ sơ ứng tuyển
+> hay nhật ký kiểm toán. Sau khi import, đặt `BOOTSTRAP_ADMIN_PASSWORD` trong `.env.production` rồi chạy:
+> `php artisan db:seed --class=UserSeeder --force` để tạo tài khoản quản trị đầu tiên.
+
 ---
 
 ### BƯỚC 4: Upload và Giải Nén Mã Nguồn

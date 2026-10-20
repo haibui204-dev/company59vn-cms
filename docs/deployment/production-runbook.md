@@ -79,6 +79,14 @@ composer install --no-dev --optimize-autoloader --no-interaction
 php artisan migrate --force
 ```
 
+### Step 3b: Create the Bootstrap Administrator
+The sanitized SQL dump (and a fresh migration) intentionally contains no user accounts.
+Set `BOOTSTRAP_ADMIN_PASSWORD` in `.env` first, then run:
+```bash
+php artisan db:seed --class=UserSeeder --force
+```
+`UserSeeder` uses `firstOrCreate` and will not reset an existing administrator password.
+
 ### Step 4: Link Public Storage & Verify Isolation
 ```bash
 php artisan storage:link

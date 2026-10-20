@@ -4,7 +4,8 @@
 **Auditor role:** Senior Full-Stack PM / System Auditor  
 **Scope:** Live application at `http://127.0.0.1:8000/` (Laravel 10.x / PHP 8.2.12), admin CMS (`/cpanellogin`), API v1, storage, security headers, codebase, automated tests.  
 **Baseline:** `C:\xampp\php\php.exe artisan test --compact` → **156 passed, 876 assertions, 0 failures** (26.76s).  
-**Git state:** single initial commit `2bbcf2a`, working tree clean.
+**Git state:** post-remediation history on `main` (7 commits, baseline tag `baseline-2026-10-20`),
+working tree clean. The pre-rewrite initial commit was `2bbcf2a`.
 
 ---
 

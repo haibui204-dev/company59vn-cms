@@ -4,6 +4,8 @@
 **Session:** `20261020_212945_34f266`
 **Date:** 2026-10-20
 **Candidate:** `D:\Web 59`, HEAD `2bbcf2a54466dc8d85a17b21d7bc212723f83f01`, plus the current working tree
+**Post-review note:** history was rewritten after this review. `2bbcf2a` is the pre-rewrite candidate;
+the current baseline is `main` tagged `baseline-2026-10-20`, with a sanitized database dump.
 **Constraint:** read-only; no files modified, staged, committed, or pushed
 
 ## Verdict

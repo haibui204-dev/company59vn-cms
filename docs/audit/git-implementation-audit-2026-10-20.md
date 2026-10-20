@@ -23,6 +23,17 @@ and review workflow only.
 > 4. The reference has 41 commits reachable from `HEAD` and 16 merge commits, not "16 merged PRs".
 >    Only 14 distinct PR numbers appear in merge subjects (#2–#16, no #12).
 
+> **Post-remediation state (end of 2026-10-20 session).** Phase 0 is implemented and verified:
+> 7 commits on `main`, tag `baseline-2026-10-20`; 172 tests pass on a freshly seeded SQLite database;
+> `deploy:verify` passes before tests; CI bootstraps its own database; `.env.example` is tracked;
+> seeder credentials are environment-driven; and the history was rewritten so the PII dump is replaced
+> by a sanitized copy and `company59_export.sql` is removed. No bcrypt hash or test email remains in
+> reachable history. `.git` is 114.8 MiB, fully packed. Remaining work: publish a private remote with
+> branch protection; decide the media/thumbnail/raw-media baseline (kept because the database
+> references those paths and no regeneration path is proven); de-duplicate content paths; add
+> CODEOWNERS, Dependabot, and secret scanning. The evidence tables below describe the **pre-remediation**
+> state (`2bbcf2a`).
+
 ---
 
 ## 1. Verdict
