@@ -60,6 +60,9 @@ CI bootstraps a clean SQLite database (`migrate:fresh --seed`), runs
 - Never commit `.env`, database dumps, applicant CVs, or runtime uploads.
 - Keep `BOOTSTRAP_ADMIN_PASSWORD` out of source and rotate any leaked credential.
 - Work on a short-lived branch, open a PR with evidence, and merge only after CI.
+- GitHub Free cannot enforce branch protection on private repositories. Until the repo is on
+  GitHub Pro (or made public), PR + green CI is mandatory by convention rather than enforced by
+  GitHub. See the note in `docs/audit/git-implementation-audit-2026-10-20.md`.
 - Production deployment is manual and separately authorized; a merge does not deploy.
 
 See `docs/deployment/production-runbook.md` and `SECURITY.md`.

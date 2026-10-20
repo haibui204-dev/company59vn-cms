@@ -23,19 +23,22 @@ and review workflow only.
 > 4. The reference has 41 commits reachable from `HEAD` and 16 merge commits, not "16 merged PRs".
 >    Only 14 distinct PR numbers appear in merge subjects (#2–#16, no #12).
 
-> **Post-remediation state (end of 2026-10-20 session).** Phase 0 is implemented and verified:
-> a rewritten, multi-commit history on `main`, tag `baseline-2026-10-20`; 172 tests pass on a freshly
-> seeded SQLite database; `deploy:verify` passes before tests on an isolated database; CI bootstraps
-> its own database; `.env.example` is tracked;
-> seeder credentials are environment-driven and random locally; and the history was rewritten so the
-> PII dump is replaced by a sanitized copy, `company59_export.sql` is removed, and hardcoded credential
-> strings are redacted. No bcrypt hash or seeded password remains in reachable history. `.git` is
-> 114.8 MiB, fully packed, with no unreachable commits. Remaining work: publish a private remote with
-> branch protection; decide the media/thumbnail/raw-media baseline (kept because the database
-> references those paths and no regeneration path is proven); de-duplicate content paths; add
-> CODEOWNERS, Dependabot, and secret scanning. A concurrent RBAC patch (`AdminDestructive` + per-request
-> status check) is present in the working tree but **uncommitted and not part of the baseline** — it
-> currently fails 8 tests. The evidence tables below describe the **pre-remediation** state (`2bbcf2a`).
+> **Post-remediation state (end of 2026-10-20 session).** Phase 0 and the safe part of Option B are
+> implemented and verified: a rewritten, multi-commit history on `main`, tag
+> `baseline-2026-10-20`; 172 tests pass on a freshly seeded SQLite database; `deploy:verify` passes
+> before tests; CI bootstraps its own database and is green on `main`; the secret-scan workflow is
+> green; `.env.example` is tracked; seeder credentials are environment-driven and random locally;
+> and the history was rewritten so the PII dump is replaced by a sanitized copy,
+> `company59_export.sql` is removed, and hardcoded credential strings are redacted. No bcrypt hash or
+> seeded password remains in reachable history. `.git` is 114.8 MiB, fully packed, with no unreachable
+> commits. Published privately at `github.com/haibui204-dev/company59vn-cms`; CODEOWNERS, Dependabot,
+> a PR template, and gitleaks are in place.
+> **Blocked:** GitHub Free does not allow branch protection or rulesets on private repositories
+> (HTTP 403). Requires GitHub Pro or a public repo; until then, PR + green CI is mandatory by
+> convention. Remaining: decide the media/thumbnail/raw-media baseline (kept because the database
+> references those paths and no regeneration path is proven); de-duplicate content paths. The
+> concurrent RBAC patch is now committed and verified (172/893). The evidence tables below describe
+> the **pre-remediation** state (`2bbcf2a`).
 
 ---
 
