@@ -38,6 +38,11 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
     });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    Route::middleware('admin.auth')->group(function () {
+        Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change-password');
+        Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password.submit');
+    });
+
     // Protected Admin routes
     Route::middleware('admin.auth')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

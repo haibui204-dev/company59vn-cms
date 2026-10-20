@@ -57,11 +57,23 @@ Route::get('/tim-kiem', [SearchController::class, 'index'])->name('search');
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
 // Interactive API Documentation (OpenAPI 3.0 / Swagger UI)
-Route::get('/api/docs', function () {
+// Gated: only available in local/testing or to authenticated superadmins.
+$docsGate = function () {
+    if (app()->environment('local', 'testing')) {
+        return;
+    }
+    if (auth()->check() && auth()->user()->role === 'superadmin') {
+        return;
+    }
+    abort(404);
+};
+Route::get('/api/docs', function () use ($docsGate) {
+    $docsGate();
     return view('api.docs');
 })->name('api.docs');
 
-Route::get('/api/openapi.yaml', function () {
+Route::get('/api/openapi.yaml', function () use ($docsGate) {
+    $docsGate();
     $path = base_path('../docs/api/openapi.yaml');
     if (!file_exists($path)) {
         $path = base_path('docs/api/openapi.yaml');

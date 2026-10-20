@@ -30,7 +30,6 @@ class ApiV1EndpointsTest extends TestCase
             'data' => [
                 'status',
                 'service',
-                'env',
             ],
             'meta' => [
                 'timestamp',

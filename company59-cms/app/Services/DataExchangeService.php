@@ -11,6 +11,7 @@ use App\Models\Formtuyendung;
 use App\Models\News;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DataExchangeService
@@ -177,12 +178,12 @@ class DataExchangeService
 
                     fputcsv($handle, [
                         $sub->formtuyendung_id,
-                        $sub->fullname ?? '',
-                        $sub->email ?? '',
-                        $sub->phone ?? '',
-                        $jobTitle,
-                        $sub->cv_file ?? 'Không có tệp',
-                        $sub->note ?? '',
+                        $this->csvCell($sub->fullname ?? ''),
+                        $this->csvCell($sub->email ?? ''),
+                        $this->csvCell($sub->phone ?? ''),
+                        $this->csvCell($jobTitle),
+                        $this->csvCell($sub->cv_file ?? 'Không có tệp'),
+                        $this->csvCell($sub->note ?? ''),
                         $sub->created_at ? $sub->created_at->format('d/m/Y H:i') : '',
                     ]);
                 }
@@ -196,17 +197,29 @@ class DataExchangeService
         Contact::chunk(100, function ($contacts) use ($handle) {
             foreach ($contacts as $c) {
                 fputcsv($handle, [
-                    $c->contact_id,
-                    $c->fullname ?? '',
-                    $c->email ?? '',
-                    $c->phone ?? '',
-                    $c->title ?? '',
-                    $c->content ?? '',
-                    $c->address ?? '',
+                    $c->contact_id ?? '',
+                    $this->csvCell($c->fullname ?? ''),
+                    $this->csvCell($c->email ?? ''),
+                    $this->csvCell($c->phone ?? ''),
+                    $this->csvCell($c->subject ?? ''),
+                    $this->csvCell($c->message ?? ''),
+                    $this->csvCell($c->ip_address ?? ''),
                     $c->created_at ? $c->created_at->format('d/m/Y H:i') : '',
                 ]);
             }
         });
+    }
+
+    /**
+     * Neutralize CSV formula injection by prefixing dangerous leading chars.
+     */
+    protected function csvCell($value): string
+    {
+        $str = (string) $value;
+        if ($str !== '' && in_array($str[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $str;
+        }
+        return $str;
     }
 
     /**
@@ -235,10 +248,24 @@ class DataExchangeService
 
         $imported = 0;
         $skipped = 0;
+        $rowNumber = 0;
+        $maxRows = 2000;
+
+        // Count rows first to enforce the cap without partial commits.
+        $allRows = [];
+        while (($r = fgetcsv($handle)) !== false) {
+            $allRows[] = $r;
+            if (count($allRows) > $maxRows) {
+                fclose($handle);
+                return ['success' => false, 'message' => 'Tệp CSV vượt quá 2.000 dòng. Vui lòng chia nhỏ tệp để nhập.'];
+            }
+        }
+        // Rewind not needed; iterate $allRows.
 
         DB::beginTransaction();
         try {
-            while (($row = fgetcsv($handle)) !== false) {
+            foreach ($allRows as $row) {
+                $rowNumber++;
                 if (empty($row) || empty(trim($row[0] ?? '')) && empty(trim($row[1] ?? ''))) {
                     $skipped++;
                     continue;
@@ -260,10 +287,10 @@ class DataExchangeService
                 }
 
                 $eq = Equipment::create([
-                    'manufacturer' => $manufacturer,
+                    'manufacturer' => Str::limit($manufacturer, 100),
                     'quantity'     => $quantity > 0 ? $quantity : 1,
-                    'capacity'     => $capacity,
-                    'year_made'    => $yearMade,
+                    'capacity'     => Str::limit($capacity, 255),
+                    'year_made'    => Str::limit($yearMade, 50),
                     'status'       => 1,
                     'sort_order'   => 0,
                 ]);
@@ -271,18 +298,23 @@ class DataExchangeService
                 EquipmentDescription::create([
                     'equipment_id' => $eq->equipment_id,
                     'language_id'  => 1,
-                    'name'         => $viName,
-                    'description'  => $capacity,
+                    'name'         => Str::limit($viName, 255),
+                    'description'  => Str::limit($capacity, 255),
                 ]);
 
                 EquipmentDescription::create([
                     'equipment_id' => $eq->equipment_id,
                     'language_id'  => 2,
-                    'name'         => $enName,
-                    'description'  => $capacity,
+                    'name'         => Str::limit($enName, 255),
+                    'description'  => Str::limit($capacity, 255),
                 ]);
 
                 $imported++;
+
+                if ($imported % 200 === 0) {
+                    DB::commit();
+                    DB::beginTransaction();
+                }
             }
 
             DB::commit();
@@ -302,9 +334,10 @@ class DataExchangeService
         } catch (\Throwable $e) {
             DB::rollBack();
             fclose($handle);
+            \Illuminate\Support\Facades\Log::error('Equipment CSV import failed', ['error' => $e->getMessage(), 'row' => $rowNumber]);
             return [
                 'success' => false,
-                'message' => 'Lỗi khi nhập dữ liệu: ' . $e->getMessage(),
+                'message' => 'Nhập thất bại ở dòng ' . $rowNumber . '. Vui lòng kiểm tra lại tệp CSV.',
             ];
         }
     }

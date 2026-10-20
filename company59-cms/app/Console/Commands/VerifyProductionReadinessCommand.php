@@ -159,6 +159,50 @@ class VerifyProductionReadinessCommand extends Command
         ];
         if (!$hasSecHeaders) $allPassed = false;
 
+        // 7. APP_DEBUG must be false in production
+        $debugOff = config('app.debug') === false;
+        $results[] = [
+            'Category' => 'Environment',
+            'Check'    => 'Debug Mode Disabled (APP_DEBUG=false)',
+            'Status'   => $debugOff ? '<fg=green>PASS</>' : '<fg=red>FAIL</>',
+            'Details'  => $debugOff ? 'Debug mode is off' : 'APP_DEBUG is true — disable before deploy',
+        ];
+        if (!$debugOff) $allPassed = false;
+
+        // 8. APP_ENV must be production
+        $isProd = config('app.env') === 'production';
+        $results[] = [
+            'Category' => 'Environment',
+            'Check'    => 'Environment is production (APP_ENV=production)',
+            'Status'   => $isProd ? '<fg=green>PASS</>' : '<fg=red>FAIL</>',
+            'Details'  => $isProd ? 'APP_ENV=production' : 'APP_ENV is "' . config('app.env') . '"',
+        ];
+        if (!$isProd) $allPassed = false;
+
+        // 9. No active test/fixture accounts
+        $testUsers = [];
+        try {
+            $testUsers = DB::table('user')
+                ->where('status', 1)
+                ->where(function ($q) {
+                    $q->where('username', 'like', '%test%')
+                      ->orWhere('username', 'like', 'bulk_%')
+                      ->orWhere('username', 'like', '%_ui_%');
+                })
+                ->pluck('username')
+                ->toArray();
+        } catch (\Throwable $e) {
+            // ignore
+        }
+        $noTestUsers = empty($testUsers);
+        $results[] = [
+            'Category' => 'Security',
+            'Check'    => 'No Active Test/Fixture Accounts',
+            'Status'   => $noTestUsers ? '<fg=green>PASS</>' : '<fg=red>FAIL</>',
+            'Details'  => $noTestUsers ? 'No active test accounts found' : 'Active test accounts: ' . implode(', ', $testUsers),
+        ];
+        if (!$noTestUsers) $allPassed = false;
+
         // Render Summary Table
         $this->table(['Category', 'Check Item', 'Status', 'Diagnostic Details'], $results);
         $this->newLine();

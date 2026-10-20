@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Models\Contact;
 use App\Services\BulkActionService;
 use Illuminate\Http\Request;
 
 class ContactAdminController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $messages = Contact::orderBy('created_at', 'desc')->paginate(15);
@@ -23,6 +25,8 @@ class ContactAdminController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

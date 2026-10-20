@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Models\UrlAliasDescription;
 use Illuminate\Http\Request;
 
 class UrlAliasController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
         $search = $request->input('search');
@@ -45,6 +47,8 @@ class UrlAliasController extends Controller
 
     public function bulkDelete(Request $request, \App\Services\BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

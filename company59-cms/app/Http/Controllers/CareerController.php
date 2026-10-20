@@ -23,6 +23,14 @@ class CareerController extends Controller
 
     public function apply(CareerApplyRequest $request)
     {
+        if ($request->filled('website_url')) {
+            \Illuminate\Support\Facades\Log::info('Honeypot triggered (career)', ['ip' => $request->ip()]);
+            if ($request->wantsJson()) {
+                return ApiResponse::success(['application_id' => null], ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công!'], 201);
+            }
+            return redirect()->back()->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
+        }
+
         $app = $this->careerService->applyJob(
             $request->validated(),
             $request->file('cv_file')
@@ -30,7 +38,7 @@ class CareerController extends Controller
 
         if ($request->wantsJson()) {
             return ApiResponse::success(
-                ['application_id' => $app->form_id ?? $app->formtuyendung_id],
+                ['application_id' => $app->formtuyendung_id],
                 ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.'],
                 201
             );

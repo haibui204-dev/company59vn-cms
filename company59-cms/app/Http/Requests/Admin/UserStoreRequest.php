@@ -16,7 +16,7 @@ class UserStoreRequest extends FormRequest
     {
         return [
             'username' => 'required|string|min:3|max:64|unique:user,username',
-            'password' => 'required|string|min:6',
+            'password' => ['required', 'string', 'min:12', 'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[^A-Za-z0-9]/'],
             'fullname' => 'required|string|max:150',
             'email'    => 'nullable|email|max:100',
             'role'     => 'required|in:superadmin,admin,editor',

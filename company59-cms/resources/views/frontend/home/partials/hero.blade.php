@@ -23,7 +23,7 @@
                                 @endif
                             </div>
 
-                            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">{!! strip_tags($sDesc->title, '<br><br/><span><b><strong><i><em>') !!}</h1>
+                            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">{!! \App\Services\HtmlSanitizerService::clean(strip_tags($sDesc->title, '<br><br/><span><b><strong><i><em>')) !!}</h1>
                             <p class="hero-desc" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">{{ $sDesc->description }}</p>
 
                             <div class="hero-btn-group">

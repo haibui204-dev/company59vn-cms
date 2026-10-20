@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\CategoryStoreRequest;
 use App\Http\Requests\Admin\CategoryUpdateRequest;
 use App\Models\Category;
@@ -16,6 +17,7 @@ use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
         $selectedModule = $request->input('module');
@@ -194,6 +196,8 @@ class CategoryController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

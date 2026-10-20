@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             LanguageSeeder::class,
             UserSeeder::class,
+            ...(app()->environment('production') ? [] : [DemoUserSeeder::class]),
             SettingSeeder::class,
             LangSeeder::class,
             MenuSeeder::class,

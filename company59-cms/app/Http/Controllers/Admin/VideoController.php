@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Models\Video;
 use App\Models\VideoDescription;
 use App\Services\BulkActionService;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class VideoController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $videos = Video::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -38,7 +40,7 @@ class VideoController extends Controller
             $v = Video::create([
                 'image_poster'   => $request->input('image_poster'),
                 'video_type'     => $request->input('video_type'),
-                'youtube_script' => $request->input('youtube_script'),
+                'youtube_script' => $this->validatedYoutubeUrl($request->input('youtube_script')),
                 'filename_mp4'   => $request->input('filename_mp4'),
                 'filename_webm'  => $request->input('filename_webm'),
                 'isftp'          => $request->has('isftp') ? 1 : 0,
@@ -75,8 +77,10 @@ class VideoController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'vi_name' => 'required|string|max:255',
-            'en_name' => 'required|string|max:255',
+            'vi_name'    => 'required|string|max:255',
+            'en_name'    => 'required|string|max:255',
+            'video_type' => 'sometimes|in:youtube,mp4,webm',
+            'youtube_script' => 'nullable|string|max:500',
         ], [
             'vi_name.required' => 'Vui lòng nhập tên video (Tiếng Việt).',
             'en_name.required' => 'Vui lòng nhập tên video tiếng Anh (English Title) để đảm bảo tính song ngữ.',
@@ -87,7 +91,9 @@ class VideoController extends Controller
             $v->update([
                 'image_poster'   => $request->input('image_poster', $v->image_poster),
                 'video_type'     => $request->input('video_type', $v->video_type),
-                'youtube_script' => $request->input('youtube_script'),
+                'youtube_script' => $request->has('youtube_script')
+                    ? $this->validatedYoutubeUrl($request->input('youtube_script'))
+                    : $v->youtube_script,
                 'filename_mp4'   => $request->input('filename_mp4'),
                 'filename_webm'  => $request->input('filename_webm'),
                 'ishome'         => $request->has('ishome') ? 1 : 0,
@@ -131,6 +137,8 @@ class VideoController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -155,6 +163,8 @@ class VideoController extends Controller
 
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'    => 'required|array|min:1',
             'ids.*'  => 'integer',
@@ -175,5 +185,32 @@ class VideoController extends Controller
         }
 
         return redirect()->route('admin.videos.index')->with('success', $result['message']);
+    }
+
+    /**
+     * Validate and sanitize a YouTube embed URL. Returns null for anything
+     * that is not a youtube.com / youtube-nocookie.com embed URL.
+     */
+    protected function validatedYoutubeUrl(?string $value): ?string
+    {
+        $value = trim((string) $value);
+        if ($value === '' || strlen($value) > 500) {
+            return null;
+        }
+        $parts = parse_url($value);
+        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host']) || !empty($parts['user']) || !empty($parts['pass'])) {
+            return null;
+        }
+        if (!in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+            return null;
+        }
+        $host = strtolower($parts['host']);
+        if (!in_array($host, ['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com'], true)) {
+            return null;
+        }
+        if (!str_starts_with($parts['path'] ?? '', '/embed/')) {
+            return null;
+        }
+        return $value;
     }
 }

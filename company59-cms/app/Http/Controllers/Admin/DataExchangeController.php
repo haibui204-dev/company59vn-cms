@@ -17,11 +17,18 @@ class DataExchangeController extends Controller
      */
     public function export(Request $request, string $module)
     {
+        // Only superadmin/admin may export (PII exfiltration gate).
+        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $allowedModules = ['projects', 'congtrinhxaydung', 'investments', 'duandautu', 'news', 'equipment', 'formtuyendung', 'candidates', 'contact'];
 
         if (!in_array($module, $allowedModules)) {
             return redirect()->back()->with('error', 'Module không hợp lệ để xuất dữ liệu.');
         }
+
+        \App\Services\AuditLogService::log('export', 'data_exchange', null, ['module' => $module]);
 
         return $this->dataExchangeService->exportCsv($module);
     }
@@ -31,6 +38,10 @@ class DataExchangeController extends Controller
      */
     public function importEquipment(Request $request)
     {
+        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $request->validate([
             'csv_file' => 'required|file|mimes:csv,txt|max:10240',
         ], [

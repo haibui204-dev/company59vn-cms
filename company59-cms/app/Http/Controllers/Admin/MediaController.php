@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Services\BulkActionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,7 @@ use Illuminate\Support\Str;
 
 class MediaController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
         $query = DB::table('media')->orderBy('created_at', 'desc');
@@ -80,11 +82,16 @@ class MediaController extends Controller
         ]);
 
         $file = $request->file('file');
+        $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::MEDIA_ALLOW);
+        if (!$validated) {
+            return redirect()->back()->withErrors(['file' => 'Tệp không hợp lệ hoặc không được hỗ trợ.'])->withInput();
+        }
+        \App\Services\UploadValidator::reencode($file->getRealPath(), $validated['mime']);
         $uuid = (string) Str::uuid();
-        $ext = $file->getClientOriginalExtension() ?: 'jpg';
+        $ext = $validated['ext'];
         $originalName = $file->getClientOriginalName();
         $fileSize = $file->getSize() ?: 1024;
-        $clientMime = $file->getClientMimeType();
+        $clientMime = $validated['mime'];
 
         $fileName = $uuid . '.' . $ext;
         $destPath = 'uploads/' . date('Y/m');
@@ -149,7 +156,7 @@ class MediaController extends Controller
         $targetFolders = [public_path('uploads'), public_path('images')];
         $syncedCount = 0;
 
-        $validExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'svg'];
+        $validExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf'];
 
         foreach ($targetFolders as $folder) {
             if (!is_dir($folder)) continue;
@@ -179,7 +186,7 @@ class MediaController extends Controller
                     'png' => 'image/png',
                     'webp' => 'image/webp',
                     'gif' => 'image/gif',
-                    'svg' => 'image/svg+xml',
+
                     'pdf' => 'application/pdf',
                     default => 'application/octet-stream',
                 };
@@ -225,9 +232,11 @@ class MediaController extends Controller
             return redirect()->back()->withErrors(['error' => 'Tệp tin không tồn tại.']);
         }
 
-        $fullPath = public_path($media->file_path);
-        if (file_exists($fullPath)) {
-            @unlink($fullPath);
+        if (!str_contains($media->file_path, '..') && !str_starts_with($media->file_path, '/')) {
+            $fullPath = public_path($media->file_path);
+            if (file_exists($fullPath)) {
+                @unlink($fullPath);
+            }
         }
 
         DB::table('media')->where('id', $id)->delete();
@@ -243,6 +252,8 @@ class MediaController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -254,7 +265,7 @@ class MediaController extends Controller
             'id',
             function ($record) {
                 $filePath = is_object($record) ? ($record->file_path ?? null) : null;
-                if ($filePath) {
+                if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/')) {
                     $fullPath = public_path($filePath);
                     if (file_exists($fullPath)) {
                         @unlink($fullPath);

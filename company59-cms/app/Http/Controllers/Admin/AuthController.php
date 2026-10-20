@@ -63,6 +63,9 @@ class AuthController extends Controller
         }
 
         // 2. Fallback: Transparent legacy hash migration (MD5 / SHA1 to Bcrypt)
+        // Gated by config so it can be disabled once migration is complete.
+        // Defaults to false in production; enable only via LEGACY_HASH_MIGRATION=true during a dated window.
+        if (config('auth.legacy_hash_migration', false)) {
         $legacyUser = User::where('username', $credentials['username'])->where('status', 1)->first();
         if ($legacyUser) {
             $inputPassword = $credentials['password'];
@@ -87,6 +90,7 @@ class AuthController extends Controller
 
                 return redirect()->route('admin.dashboard')->with('success', 'Đăng nhập thành công và nâng cấp bảo mật tài khoản!');
             }
+        }
         }
 
         // Failed attempt
@@ -118,5 +122,29 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('admin.login')->with('info', 'Bạn đã đăng xuất thành công.');
+    }
+
+    public function showChangePassword()
+    {
+        return view('admin.change-password');
+    }
+
+    public function changePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required|string',
+            'password'         => ['required', 'string', 'min:12', 'confirmed', 'regex:/[a-z]/', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[^A-Za-z0-9]/'],
+        ]);
+
+        $user = Auth::user();
+        if (!$user || !Hash::check($request->input('current_password'), $user->password)) {
+            return back()->withErrors(['current_password' => 'Mật khẩu hiện tại không chính xác.']);
+        }
+
+        $user->update(['password' => Hash::make($request->input('password'))]);
+
+        Log::info('Admin password changed', ['user_id' => $user->user_id, 'username' => $user->username]);
+
+        return redirect()->route('admin.dashboard')->with('success', 'Đổi mật khẩu thành công.');
     }
 }

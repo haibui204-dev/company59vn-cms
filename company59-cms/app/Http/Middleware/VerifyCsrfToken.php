@@ -12,6 +12,9 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        'api/*',
+        // Only genuinely stateless public submission endpoints are CSRF-exempt.
+        // Admin API routes under /api/v1/admin/* remain CSRF-protected.
+        'api/v1/careers/apply',
+        'api/v1/contact',
     ];
 }

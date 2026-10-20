@@ -14,7 +14,7 @@ class SettingPolicy
      */
     public function viewAny(User $user): bool
     {
-        return in_array($user->role, ['superadmin', 'admin']) || ($user->user_group_id ?? 0) == 1;
+        return in_array($user->role, ['superadmin', 'admin'], true);
     }
 
     /**
@@ -22,7 +22,7 @@ class SettingPolicy
      */
     public function update(User $user): bool
     {
-        return in_array($user->role, ['superadmin', 'admin']) || ($user->user_group_id ?? 0) == 1;
+        return in_array($user->role, ['superadmin', 'admin'], true);
     }
 
 }

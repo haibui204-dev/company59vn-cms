@@ -32,6 +32,15 @@ class ContactFrontendController extends Controller
 
     public function submit(ContactRequest $request)
     {
+        // Honeypot: bots filling the hidden field are silently dropped.
+        if ($request->filled('website_url')) {
+            \Illuminate\Support\Facades\Log::info('Honeypot triggered (contact)', ['ip' => $request->ip()]);
+            if ($request->wantsJson()) {
+                return ApiResponse::success(['contact_id' => null], ['message' => 'Cảm ơn bạn đã gửi thông tin liên hệ!'], 201);
+            }
+            return redirect()->back()->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+        }
+
         $contact = $this->contactService->submitContact(
             $request->validated(),
             $request->ip()

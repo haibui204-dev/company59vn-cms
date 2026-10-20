@@ -73,10 +73,24 @@ class SubpageBannerController extends Controller
         $key = $request->input('page_key');
         $imagePath = $request->input('banner_image');
 
+        // Guard against path traversal / injection in stored image paths.
+        if ($imagePath) {
+            $lower = strtolower($imagePath);
+            if (str_contains($imagePath, '..') || str_contains($imagePath, '\\\\') || str_starts_with($imagePath, '/') ||
+                str_starts_with($lower, 'data:') || str_starts_with($lower, 'javascript:') || str_starts_with($lower, '//') ||
+                preg_match('/^[a-zA-Z]:/', $imagePath)) {
+                return redirect()->back()->withErrors(['banner_image' => 'Đường dẫn hình ảnh không hợp lệ.'])->withInput();
+            }
+        }
+
         // Handle direct file upload
         if ($request->hasFile('banner_file')) {
             $file = $request->file('banner_file');
-            $filename = 'banner_' . $key . '_' . time() . '.' . $file->getClientOriginalExtension();
+            $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::IMAGE_ALLOW);
+            if (!$validated) {
+                return redirect()->back()->withErrors(['banner_file' => 'Tệp hình ảnh không hợp lệ.'])->withInput();
+            }
+            $filename = 'banner_' . $key . '_' . time() . '.' . $validated['ext'];
             $path = $file->storeAs('uploads/banners', $filename, 'public');
             $imagePath = 'storage/' . $path;
         }

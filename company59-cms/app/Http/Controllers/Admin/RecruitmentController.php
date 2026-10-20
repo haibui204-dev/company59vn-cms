@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\RecruitmentStoreRequest;
 use App\Http\Requests\Admin\RecruitmentUpdateRequest;
 use App\Models\Recruitment;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class RecruitmentController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $jobs = Recruitment::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -130,6 +132,8 @@ class RecruitmentController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -154,6 +158,8 @@ class RecruitmentController extends Controller
 
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'    => 'required|array|min:1',
             'ids.*'  => 'integer',

@@ -31,17 +31,27 @@ class SecurityHeaders
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
         // Content Security Policy
+        // Allowlist must match the origins the templates actually load.
         $csp = "default-src 'self'; " .
-               "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; " .
-               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; " .
-               "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; " .
+               "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; " .
+               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " .
+               "font-src 'self' https://fonts.gstatic.com data:; " .
                "img-src 'self' data: https: blob:; " .
-               "frame-src 'self' https://www.google.com https://maps.google.com; " .
+               "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com; " .
+               "frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com; " .
                "frame-ancestors 'self'; " .
                "base-uri 'self'; " .
                "form-action 'self';";
 
         $response->headers->set('Content-Security-Policy', $csp);
+
+        // HSTS when the configured APP_URL is HTTPS or the request is secure.
+        // Behind a TLS-terminating proxy, set TRUSTED_PROXIES or rely on APP_URL.
+        $appUrl = (string) config('app.url', '');
+        $httpsConfigured = str_starts_with($appUrl, 'https://');
+        if ($httpsConfigured || $request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
 
         return $response;
     }

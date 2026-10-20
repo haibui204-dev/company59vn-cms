@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Models\CapacityReport;
 use App\Models\CapacityReportDescription;
 use App\Services\BulkActionService;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class CapacityReportController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $reports = CapacityReport::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -124,6 +126,8 @@ class CapacityReportController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

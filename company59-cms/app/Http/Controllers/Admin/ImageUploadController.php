@@ -19,6 +19,12 @@ class ImageUploadController extends Controller
         $file = $request->file('image');
         $module = $request->input('module', 'general');
 
+        $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::IMAGE_ALLOW);
+        if (!$validated) {
+            return response()->json(['success' => false, 'message' => 'Tệp hình ảnh không hợp lệ.'], 422);
+        }
+        \App\Services\UploadValidator::reencode($file->getRealPath(), $validated['mime']);
+
         // Target directory under public/uploads/images/{module}/YYYY/MM
         $year = date('Y');
         $month = date('m');
@@ -29,17 +35,12 @@ class ImageUploadController extends Controller
             mkdir($destinationPath, 0755, true);
         }
 
-        $extension = strtolower($file->getClientOriginalExtension());
         $originalName = $file->getClientOriginalName();
         $fileSize = $file->getSize() ?: 1024;
-        $clientMime = $file->getMimeType() ?: 'image/jpeg';
+        $clientMime = $validated['mime'];
+        $extension = $validated['ext'];
 
-        // If client optimized to WebP or sent webp, keep webp extension
-        if ($clientMime === 'image/webp' || $extension === 'webp') {
-            $filename = Str::random(20) . '.webp';
-        } else {
-            $filename = Str::random(20) . '.' . ($extension ?: 'jpg');
-        }
+        $filename = Str::random(20) . '.' . $extension;
 
         $file->move($destinationPath, $filename);
 

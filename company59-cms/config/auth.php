@@ -20,6 +20,15 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Legacy Hash Migration (MD5/SHA1 -> Bcrypt)
+    |--------------------------------------------------------------------------
+    | Disabled by default. Enable only during a dated migration window via
+    | LEGACY_HASH_MIGRATION=true. Disabled in production.
+    */
+    'legacy_hash_migration' => env('LEGACY_HASH_MIGRATION', false),
+
     'passwords' => [
         'users' => [
             'provider' => 'users',

@@ -49,7 +49,7 @@ class CareerService
             ]);
 
             Log::info('Candidate application submitted successfully', [
-                'application_id' => $application->form_id,
+                'application_id' => $application->formtuyendung_id,
                 'email'          => $data['email'],
                 'recruitment_id' => $data['recruitment_id'] ?? null,
             ]);

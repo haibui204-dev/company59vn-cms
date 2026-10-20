@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\EquipmentStoreRequest;
 use App\Http\Requests\Admin\EquipmentUpdateRequest;
 use App\Models\Equipment;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class EquipmentController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $equipment = Equipment::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -117,6 +119,8 @@ class EquipmentController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

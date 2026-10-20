@@ -66,6 +66,11 @@ class AuditLogController extends Controller
      */
     public function prune(Request $request)
     {
+        // Only superadmins may prune/truncate audit forensics.
+        if (Auth::user()?->role !== 'superadmin') {
+            abort(403, 'Chỉ quản trị viên cấp cao mới được phép dọn dẹp nhật ký hệ thống.');
+        }
+
         $validated = $request->validate([
             'retention' => 'required|string|in:30,60,90,180,all',
         ]);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\AwardStoreRequest;
 use App\Http\Requests\Admin\AwardUpdateRequest;
 use App\Models\Award;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 
 class AwardController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $awards = Award::with('translations')
@@ -125,6 +127,8 @@ class AwardController extends Controller
 
     public function bulkDelete(Request $request, \App\Services\BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

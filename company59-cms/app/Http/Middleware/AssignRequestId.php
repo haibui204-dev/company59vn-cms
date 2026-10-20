@@ -15,7 +15,11 @@ class AssignRequestId
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $requestId = $request->header('X-Request-ID') ?: (string) Str::uuid();
+        $incoming = (string) $request->header('X-Request-ID', '');
+        // Only trust a well-formed UUID from the client; otherwise generate.
+        $requestId = preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $incoming)
+            ? $incoming
+            : (string) Str::uuid();
         $request->headers->set('X-Request-ID', $requestId);
 
         // Bind request_id and client IP to structured logging context

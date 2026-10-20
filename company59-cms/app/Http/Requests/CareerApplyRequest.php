@@ -19,7 +19,7 @@ class CareerApplyRequest extends FormRequest
             'email'          => 'required|email|max:100',
             'phone'          => 'required|string|max:50',
             'cover_letter'   => 'nullable|string|max:2000',
-            'cv_file'        => 'required|file|mimes:pdf,doc,docx|max:10240',
+            'cv_file'        => 'required|file|mimes:pdf|max:10240',
         ];
     }
 
@@ -33,7 +33,7 @@ class CareerApplyRequest extends FormRequest
             'email.email'             => 'Email không đúng định dạng.',
             'phone.required'          => 'Vui lòng nhập số điện thoại liên hệ.',
             'cv_file.required'        => 'Vui lòng đính kèm tệp CV ứng tuyển.',
-            'cv_file.mimes'           => 'Tệp đính kèm phải có định dạng pdf, doc hoặc docx.',
+            'cv_file.mimes'           => 'Tệp đính kèm phải có định dạng PDF.',
             'cv_file.max'             => 'Dung lượng tệp CV không được vượt quá 10MB.',
         ];
     }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Services\BulkActionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 
 class RedirectController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
         $query = DB::table('redirects')->orderBy('hit_count', 'desc')->orderBy('created_at', 'desc');
@@ -71,6 +73,8 @@ class RedirectController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

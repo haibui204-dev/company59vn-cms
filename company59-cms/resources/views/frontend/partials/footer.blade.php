@@ -33,7 +33,7 @@
                     <img src="{{ $logo }}" alt="Company 59 Logo">
                 </a>
                 <h3 class="footer-company-name">{{ $footerTitle }}</h3>
-                <p class="footer-desc">{!! strip_tags($footerDesc, '<br><br/><span><b><strong><i><em>') !!}</p>
+                <p class="footer-desc">{!! \App\Services\HtmlSanitizerService::clean(strip_tags($footerDesc, '<br><br/><span><b><strong><i><em>')) !!}</p>
                 <div class="footer-social font-icons">
                     <a href="{{ $fb }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                     <a href="{{ $yt }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>

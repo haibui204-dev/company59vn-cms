@@ -13,6 +13,16 @@ return [
     'key' => env('APP_KEY'),
     'cipher' => 'AES-256-CBC',
 
+    /*
+    |--------------------------------------------------------------------------
+    | Bootstrap credentials
+    |--------------------------------------------------------------------------
+    | Used only by Database\Seeders\UserSeeder. Production must set these
+    | explicitly; local/testing falls back to development defaults.
+    */
+    'bootstrap_admin_password'  => env('BOOTSTRAP_ADMIN_PASSWORD'),
+    'bootstrap_editor_password' => env('BOOTSTRAP_EDITOR_PASSWORD'),
+
     'providers' => [
         Illuminate\Auth\AuthServiceProvider::class,
         Illuminate\Broadcasting\BroadcastServiceProvider::class,

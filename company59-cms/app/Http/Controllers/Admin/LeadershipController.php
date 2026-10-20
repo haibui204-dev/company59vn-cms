@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\LeadershipStoreRequest;
 use App\Http\Requests\Admin\LeadershipUpdateRequest;
 use App\Models\Leadership;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class LeadershipController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $leaders = Leadership::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -124,6 +126,8 @@ class LeadershipController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

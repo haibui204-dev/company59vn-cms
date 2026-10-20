@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\ProjectStoreRequest;
 use App\Http\Requests\Admin\ProjectUpdateRequest;
 use App\Models\Category;
@@ -16,6 +17,7 @@ use Illuminate\Http\Request;
 
 class CongtrinhxaydungController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function __construct(
         protected ProjectService $projectService
     ) {}
@@ -93,6 +95,8 @@ class CongtrinhxaydungController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -119,6 +123,8 @@ class CongtrinhxaydungController extends Controller
 
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'    => 'required|array|min:1',
             'ids.*'  => 'integer',
@@ -143,6 +149,8 @@ class CongtrinhxaydungController extends Controller
 
     public function bulkCategory(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'         => 'required|array|min:1',
             'ids.*'       => 'integer',

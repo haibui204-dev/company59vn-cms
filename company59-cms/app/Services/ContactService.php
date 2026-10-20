@@ -17,9 +17,9 @@ class ContactService
             'email'    => $data['email'],
             'phone'    => $data['phone'] ?? null,
             'subject'  => $data['subject'] ?? 'Liên hệ từ website',
-            'content'  => $data['message'] ?? ($data['content'] ?? ''),
-            'status'   => 0,
-            'ip'       => $ip,
+            'message'    => $data['message'] ?? ($data['content'] ?? ''),
+            'status'     => 0,
+            'ip_address' => $ip,
         ]);
 
         Log::info('Contact message received', [

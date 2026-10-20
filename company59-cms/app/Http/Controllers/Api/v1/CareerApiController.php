@@ -40,7 +40,7 @@ class CareerApiController extends Controller
 
         return ApiResponse::success(
             [
-                'application_id' => $application->form_id,
+                'application_id' => $application->formtuyendung_id,
                 'status'         => 'RECEIVED',
             ],
             ['message' => 'Hồ sơ ứng tuyển của bạn đã được tiếp nhận an toàn và chuyển tới Ban Nhân sự.'],

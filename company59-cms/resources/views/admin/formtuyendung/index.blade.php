@@ -21,7 +21,7 @@
         </div>
         <div>
             <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Hồ sơ đính kèm CV</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#16a34a;">{{ $submissions->whereNotNull('cv_file')->count() + $submissions->whereNotNull('file_cv')->count() }}</div>
+            <div style="font-size:1.4rem; font-weight:800; color:#16a34a;">{{ $submissions->whereNotNull('cv_file')->count() }}</div>
         </div>
     </div>
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
@@ -85,7 +85,7 @@
                             'phone'        => $s->phone,
                             'note'         => $s->note ?? $s->cover_letter ?? 'Không có thư giới thiệu kèm theo.',
                             'date'         => optional($s->created_at)->format('d/m/Y H:i') ?? 'N/A',
-                            'has_cv'       => (bool)($s->cv_file || $s->file_cv),
+                            'has_cv'       => (bool)($s->cv_file),
                             'download_url' => route('admin.formtuyendung.download', $s->formtuyendung_id),
                             'delete_url'   => route('admin.formtuyendung.destroy', $s->formtuyendung_id)
                         ]), ENT_QUOTES, 'UTF-8') }}">
@@ -107,7 +107,7 @@
                                 <span style="color:#475569; font-size:0.85rem;">{{ \Illuminate\Support\Str::limit($s->note ?? $s->cover_letter, 55, '...') }}</span>
                             </td>
                             <td style="text-align: center;">
-                                @if($s->cv_file || $s->file_cv)
+                                @if($s->cv_file)
                                     <a href="{{ route('admin.formtuyendung.download', $s->formtuyendung_id) }}" class="btn btn-success" style="padding: 0.3rem 0.65rem; font-size: 0.75rem; text-decoration:none; border-radius:4px;" title="Tải CV ứng viên">
                                         <i class="fa-solid fa-download"></i> Tải CV
                                     </a>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Models\HeroSlide;
 use App\Models\HeroSlideDescription;
 use App\Services\BulkActionService;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class HeroSlideController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $slides = HeroSlide::with('descriptions')->orderBy('sort_order', 'asc')->get();
@@ -156,6 +158,8 @@ class HeroSlideController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -180,6 +184,8 @@ class HeroSlideController extends Controller
 
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'    => 'required|array|min:1',
             'ids.*'  => 'integer',

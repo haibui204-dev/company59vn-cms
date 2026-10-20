@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+/**
+ * Demo/editor account for local and testing environments only.
+ * DatabaseSeeder does not call this in production.
+ */
+class DemoUserSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $password = config('app.bootstrap_editor_password') ?: 'editor123';
+
+        User::firstOrCreate(
+            ['username' => 'editor'],
+            [
+                'password' => Hash::make($password),
+                'email' => 'editor@company59.vn',
+                'fullname' => 'Biên tập viên Nội dung',
+                'role' => 'editor',
+                'status' => 1,
+            ]
+        );
+    }
+}

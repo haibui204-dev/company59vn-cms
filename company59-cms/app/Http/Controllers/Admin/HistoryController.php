@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Traits\AuthorizesDestructiveActions;
 use App\Http\Requests\Admin\HistoryStoreRequest;
 use App\Http\Requests\Admin\HistoryUpdateRequest;
 use App\Models\HistoryTimeline;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class HistoryController extends Controller
 {
+    use AuthorizesDestructiveActions;
     public function index()
     {
         $events = HistoryTimeline::with('descriptions')->orderBy('year', 'asc')->get();
@@ -109,6 +111,8 @@ class HistoryController extends Controller
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizeDestructive();
+        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

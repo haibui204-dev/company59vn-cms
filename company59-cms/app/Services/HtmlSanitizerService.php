@@ -13,17 +13,20 @@ class HtmlSanitizerService
             return '';
         }
 
-        // 1. Remove dangerous script, object, embed, applet tags and their contents
-        $html = preg_replace('/<(script|object|embed|applet|meta|link|style)[^>]*>.*?<\/\\1>/is', '', $html);
+        // Primary: HTMLPurifier with a tight allowlist (config/purifier.php -> company59_content).
+        if (function_exists('clean')) {
+            try {
+                return trim(clean($html, 'company59_content'));
+            } catch (\Throwable $e) {
+                // fall through to legacy regex cleaner
+            }
+        }
 
-        // 2. Remove inline event handlers (e.g. onload=, onclick=, onerror=, onmouseover=)
+        // Legacy regex fallback (defense-in-depth)
+        $html = preg_replace('/<(script|object|embed|applet|meta|link|style|iframe)[^>]*>.*?<\/\\1>/is', '', $html);
+        $html = preg_replace('/<iframe\b[^>]*\/?>/is', '', $html);
         $html = preg_replace('/\s*on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html);
-
-        // 3. Remove javascript: pseudo-protocol from href or src
         $html = preg_replace('/(href|src)\s*=\s*["\']\s*javascript:[^"\']*["\']/i', '', $html);
-
-        // 4. Strip data: URIs in script contexts
-        $html = preg_replace('/(src)\s*=\s*["\']\s*data:text\/html[^"\']*["\']/i', '', $html);
 
         return trim($html);
     }

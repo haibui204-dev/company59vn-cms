@@ -22,7 +22,6 @@ Route::prefix('v1')->group(function () {
         return ApiResponse::success([
             'status'  => 'healthy',
             'service' => 'Company 59 CMS API',
-            'env'     => config('app.env'),
         ]);
     });
 

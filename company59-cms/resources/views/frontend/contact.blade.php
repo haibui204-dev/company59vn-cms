@@ -30,6 +30,7 @@
                 </h2>
                 <form action="{{ route('contact.submit') }}" method="POST">
                     @csrf
+                    <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                     <div style="margin-bottom: 1.25rem;">
                         <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên *' }}</label>
                         <input type="text" name="fullname" class="form-control" required placeholder="{{ $langId == 2 ? 'Enter your full name' : 'Nhập họ và tên đầy đủ' }}">
