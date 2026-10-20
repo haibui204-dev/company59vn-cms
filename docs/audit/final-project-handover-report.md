@@ -88,7 +88,7 @@ Success Rate      : 100.0%
 | Service / View | URL | Access / Credentials |
 | :--- | :--- | :--- |
 | **Public Website** | `http://192.168.100.91:8000/` | Public Access (Bilingual VI / EN) |
-| **Admin CMS** | `http://192.168.100.91:8000/cpanellogin/login` | Superadmin: `admin` / `<redacted>`<br>Editor: `editor` / `<redacted>` |
+| **Admin CMS** | `http://192.168.100.91:8000/cpanellogin/login` | Superadmin: `admin` / (see secure credential vault)<br>Editor: `editor` / (see secure credential vault) |
 | **Audit Logs Viewer** | `http://192.168.100.91:8000/cpanellogin/audit-logs` | Superadmin only |
 | **Swagger UI Docs** | `http://192.168.100.91:8000/api/docs` | Public / Developer Access |
 | **OpenAPI 3.0 Spec** | `http://192.168.100.91:8000/api/openapi.yaml` | Raw OpenAPI 3.0.3 specification |
