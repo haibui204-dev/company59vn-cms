@@ -24,8 +24,9 @@ and review workflow only.
 >    Only 14 distinct PR numbers appear in merge subjects (#2–#16, no #12).
 
 > **Post-remediation state (end of 2026-10-20 session).** Phase 0 is implemented and verified:
-> 9 commits on `main`, tag `baseline-2026-10-20`; 172 tests pass on a freshly seeded SQLite database;
-> `deploy:verify` passes before tests; CI bootstraps its own database; `.env.example` is tracked;
+> a rewritten, multi-commit history on `main`, tag `baseline-2026-10-20`; 172 tests pass on a freshly
+> seeded SQLite database; `deploy:verify` passes before tests on an isolated database; CI bootstraps
+> its own database; `.env.example` is tracked;
 > seeder credentials are environment-driven and random locally; and the history was rewritten so the
 > PII dump is replaced by a sanitized copy, `company59_export.sql` is removed, and hardcoded credential
 > strings are redacted. No bcrypt hash or seeded password remains in reachable history. `.git` is
