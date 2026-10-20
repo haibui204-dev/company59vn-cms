@@ -19,8 +19,6 @@ class HomepageSectionController extends Controller
 
     public function update(Request $request)
     {
-        $data = $request->except(['_token', '_method']);
-
         $toggles = [
             'home_section_hero_enable',
             'home_section_metrics_enable',
@@ -36,16 +34,38 @@ class HomepageSectionController extends Controller
         ];
 
         foreach ($toggles as $key) {
-            if ($request->has($key)) {
-                $val = $request->input($key);
-                $data[$key] = (!in_array($val, [0, '0', false, null], true)) ? '1' : '0';
-            } else {
-                $data[$key] = '0';
-            }
+            $val = $request->input($key);
+            $value = $request->has($key) && !in_array($val, [0, '0', false, null], true) ? '1' : '0';
+            Setting::setKey($key, $value);
         }
 
-        foreach ($data as $key => $value) {
-            Setting::setKey($key, (string) $value);
+        // Allow only known homepage content families; block dangerous tracking/embed keys.
+        $blockedKeys = ['config_google_analytics', 'config_map_iframe'];
+        $allowedPrefixes = [
+            'hero_stat_',
+            'evidence_section_',
+            'stat_',
+            'video_section_',
+            'video_stat_',
+            'compliance_',
+            'iso_card_',
+            'careers_',
+        ];
+
+        foreach ($request->except(['_token', '_method']) as $key => $value) {
+            if (!is_string($key) || in_array($key, $toggles, true) || is_array($value)) {
+                continue;
+            }
+            if (in_array($key, $blockedKeys, true)) {
+                continue;
+            }
+
+            foreach ($allowedPrefixes as $prefix) {
+                if (str_starts_with($key, $prefix)) {
+                    Setting::setKey($key, (string) $value);
+                    break;
+                }
+            }
         }
 
         Cache::forget('app_settings_dict');
