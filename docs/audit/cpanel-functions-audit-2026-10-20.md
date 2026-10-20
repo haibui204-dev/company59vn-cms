@@ -111,7 +111,7 @@ The panel supports the full content lifecycle for a bilingual corporate site: cr
 - Routing is cleanly split: `web` + `admin` middleware groups; `admin.auth` gate on protected routes; login POST throttled (`throttle:admin-login`, 5/min/IP).
 - CRUD controllers use Eloquent with bound parameters; no raw SQL interpolation observed in admin paths.
 - Bulk operations are wrapped in `DB::transaction` and log to `AuditLogService`.
-- Upload validation uses server-side `finfo` + `getimagesize` + GD re-encode, with an allowlist; this is a solid logical pipeline.
+- Upload validation uses server-side `finfo` + `getimagesize` + an allowlist; GD re-encode is attempted but its return value is ignored by both upload controllers, so content normalization is best-effort rather than guaranteed.
 - CSV export neutralizes formula injection (`csvCell`) and adds UTF-8 BOM; import caps at 2000 rows.
 - CV download has a private-disk canonical path with a guarded legacy fallback and `realpath` containment.
 
@@ -204,7 +204,7 @@ Severity scale: **Critical / High / Medium / Low**. Evidence references are rela
 | SEC-D3 | **SubpageBanner path guard is partial.** Rejects `..` and `javascript:` but allows `data:`, `//evil`, absolute URLs, drive letters, backslashes. | Low (img-src context) | `SubpageBannerController::update` |
 | SEC-D4 | **Legacy CV fallback remains (guarded).** `downloadCv` still has a guarded legacy public fallback (`uploads|cv` + `realpath` containment); orphaned-file cleanup is partial. Verify migration status and retain containment in any shared helper. | Low | `FormtuyendungController:36-44` |
 | SEC-D5 | **No AV scanning / macro ingress.** Career apply allows `doc/docx`; admin downloads them; macro risk is operational. | Low | `CareerApplyRequest` |
-| SEC-D6 | **Upload pipeline is solid.** `finfo` + `getimagesize` + GD re-encode + allowlist; extension derived from MIME. Keep as the reference implementation. | — (strength) | `UploadValidator` |
+| SEC-D6 | **Upload pipeline is mostly solid (best-effort re-encode).** `finfo` + `getimagesize` + allowlist; extension derived from MIME. GD re-encode is attempted but its return value is ignored by `ImageUploadController` and `MediaController`, so normalization is not guaranteed. Keep as reference implementation with a hardening gap. | - (strength, qualified) | `UploadValidator`, `ImageUploadController:26`, `MediaController:89` |
 
 ### 6.5 Data protection & PII
 
