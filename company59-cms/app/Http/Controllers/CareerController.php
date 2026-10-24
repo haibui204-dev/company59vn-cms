@@ -6,6 +6,7 @@ use App\Http\Requests\CareerApplyRequest;
 use App\Http\Responses\ApiResponse;
 use App\Services\CareerService;
 use App\Services\LanguageService;
+use App\Services\PublicFormGuard;
 
 class CareerController extends Controller
 {
@@ -23,12 +24,24 @@ class CareerController extends Controller
 
     public function apply(CareerApplyRequest $request)
     {
-        if ($request->filled('website_url')) {
-            \Illuminate\Support\Facades\Log::info('Honeypot triggered (career)', ['ip' => $request->ip()]);
+        if ($request->filled('website_url') || PublicFormGuard::submittedTooFast($request)) {
+            \Illuminate\Support\Facades\Log::info('Honeypot/time-trap triggered (career)', ['ip' => $request->ip()]);
             if ($request->wantsJson()) {
                 return ApiResponse::success(['application_id' => null], ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công!'], 201);
             }
             return redirect()->back()->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
+        }
+
+        if (!PublicFormGuard::allowSubmission(
+            'career',
+            $request->ip(),
+            (int) config('cms.public_forms.career_daily_limit', 5)
+        )) {
+            abort(429, 'Bạn đã gửi quá nhiều hồ sơ. Vui lòng thử lại sau.');
+        }
+
+        if (PublicFormGuard::cvQuotaExceeded()) {
+            return redirect()->back()->with('error', 'Hệ thống tạm thời không nhận thêm hồ sơ. Vui lòng thử lại sau.');
         }
 
         $app = $this->careerService->applyJob(

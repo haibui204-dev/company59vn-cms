@@ -94,6 +94,7 @@
                                 @csrf
                                 <input type="hidden" name="recruitment_id" value="{{ $j->recruitment_id }}">
                                 <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+                                <input type="hidden" name="form_loaded_at" value="{{ time() }}">
                                 
                                 <div class="form-group" style="margin-bottom: 1rem;">
                                     <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên của bạn *' }}</label>

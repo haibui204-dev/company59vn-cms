@@ -7,6 +7,7 @@ use App\Http\Responses\ApiResponse;
 use App\Models\Setting;
 use App\Services\ContactService;
 use App\Services\LanguageService;
+use App\Services\PublicFormGuard;
 
 class ContactFrontendController extends Controller
 {
@@ -32,13 +33,21 @@ class ContactFrontendController extends Controller
 
     public function submit(ContactRequest $request)
     {
-        // Honeypot: bots filling the hidden field are silently dropped.
-        if ($request->filled('website_url')) {
-            \Illuminate\Support\Facades\Log::info('Honeypot triggered (contact)', ['ip' => $request->ip()]);
+        // Honeypot + time trap: bots are silently dropped with a success-shaped response.
+        if ($request->filled('website_url') || PublicFormGuard::submittedTooFast($request)) {
+            \Illuminate\Support\Facades\Log::info('Honeypot/time-trap triggered (contact)', ['ip' => $request->ip()]);
             if ($request->wantsJson()) {
                 return ApiResponse::success(['contact_id' => null], ['message' => 'Cảm ơn bạn đã gửi thông tin liên hệ!'], 201);
             }
             return redirect()->back()->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+        }
+
+        if (!PublicFormGuard::allowSubmission(
+            'contact',
+            $request->ip(),
+            (int) config('cms.public_forms.contact_daily_limit', 20)
+        )) {
+            abort(429, 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.');
         }
 
         $contact = $this->contactService->submitContact(

@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Contact;
 use App\Models\Formtuyendung;
 use App\Models\Recruitment;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -46,7 +45,7 @@ class PublicFormSubmissionTest extends TestCase
         }
 
         $uniqueEmail = 'ungvientest_' . uniqid() . '@gmail.com';
-        $pdfFile = UploadedFile::fake()->create('candidate_cv.pdf', 300, 'application/pdf');
+        $pdfFile = $this->fakePdfUpload('candidate_cv.pdf');
 
         $response = $this->post('/tuyen-dung/nop-ho-so', [
             'recruitment_id' => $job->recruitment_id,

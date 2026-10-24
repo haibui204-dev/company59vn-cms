@@ -6,7 +6,6 @@ use App\Models\Congtrinhxaydung;
 use App\Models\News;
 use App\Models\Recruitment;
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -153,7 +152,7 @@ class ApiV1EndpointsTest extends TestCase
         }
 
         $uniqueEmail = 'candidate_api_' . uniqid() . '@company59.vn';
-        $pdfFile = UploadedFile::fake()->create('test_candidate_resume.pdf', 250, 'application/pdf');
+        $pdfFile = $this->fakePdfUpload('test_candidate_resume.pdf');
 
         $response = $this->post('/api/v1/careers/apply', [
             'recruitment_id' => $job->recruitment_id,

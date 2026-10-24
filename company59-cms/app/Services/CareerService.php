@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class CareerService
 {
@@ -34,8 +35,14 @@ class CareerService
             $cvPath = null;
 
             if ($file && $file->isValid()) {
-                $ext = $file->getClientOriginalExtension() ?: 'pdf';
-                $storedName = 'cv_' . Str::uuid() . '.' . $ext;
+                $validated = UploadValidator::validate($file, ['application/pdf']);
+                if (!$validated) {
+                    throw ValidationException::withMessages([
+                        'cv_file' => 'Tệp đính kèm phải là PDF hợp lệ.',
+                    ]);
+                }
+
+                $storedName = 'cv_' . Str::uuid() . '.' . $validated['ext'];
                 $cvPath = $file->storeAs('private/cv', $storedName, 'local');
             }
 
