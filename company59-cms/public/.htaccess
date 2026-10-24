@@ -50,4 +50,10 @@
     <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|js|css|swf|woff|woff2|ttf)$">
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
+
+    # PDFs are user-supplied documents: never sniff or render inline from the site origin.
+    <FilesMatch "\.pdf$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set Content-Disposition "attachment"
+    </FilesMatch>
 </IfModule>

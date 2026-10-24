@@ -6,6 +6,7 @@ use App\Helpers\BannerHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Services\AuditLogService;
+use App\Services\PathContainment;
 use Illuminate\Http\Request;
 
 class SubpageBannerController extends Controller
@@ -73,20 +74,15 @@ class SubpageBannerController extends Controller
         $key = $request->input('page_key');
         $imagePath = $request->input('banner_image');
 
-        // Guard against path traversal / injection in stored image paths.
-        if ($imagePath) {
-            $lower = strtolower($imagePath);
-            if (str_contains($imagePath, '..') || str_contains($imagePath, '\\\\') || str_starts_with($imagePath, '/') ||
-                str_starts_with($lower, 'data:') || str_starts_with($lower, 'javascript:') || str_starts_with($lower, '//') ||
-                preg_match('/^[a-zA-Z]:/', $imagePath)) {
-                return redirect()->back()->withErrors(['banner_image' => 'Đường dẫn hình ảnh không hợp lệ.'])->withInput();
-            }
+        // Guard against path traversal / injection in stored image references.
+        if ($imagePath && !PathContainment::isSafeImageReference($imagePath)) {
+            return redirect()->back()->withErrors(['banner_image' => 'Đường dẫn hình ảnh không hợp lệ.'])->withInput();
         }
 
         // Handle direct file upload
         if ($request->hasFile('banner_file')) {
             $file = $request->file('banner_file');
-            $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::IMAGE_ALLOW);
+            $validated = \App\Services\UploadValidator::normalize($file, \App\Services\UploadValidator::IMAGE_ALLOW);
             if (!$validated) {
                 return redirect()->back()->withErrors(['banner_file' => 'Tệp hình ảnh không hợp lệ.'])->withInput();
             }
@@ -140,6 +136,10 @@ class SubpageBannerController extends Controller
 
     public function reset(Request $request, string $pageKey)
     {
+        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+            abort(403);
+        }
+
         $pages = BannerHelper::getPageList();
         if (!isset($pages[$pageKey])) {
             return redirect()->back()->with('error', 'Trang không tồn tại.');

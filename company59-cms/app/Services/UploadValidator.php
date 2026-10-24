@@ -47,6 +47,32 @@ class UploadValidator
         return ['mime' => $mime, 'ext' => $extMap[$mime] ?? 'bin'];
     }
 
+    /**
+     * Validate and normalize an upload. Images must be successfully re-encoded
+     * (fail closed when GD is unavailable); PDFs pass through unchanged.
+     */
+    public static function normalize(\Illuminate\Http\UploadedFile $file, array $allow): ?array
+    {
+        $validated = self::validate($file, $allow);
+        if (!$validated) {
+            return null;
+        }
+
+        if (str_starts_with($validated['mime'], 'image/')) {
+            if (!self::reencode($file->getRealPath(), $validated['mime'])) {
+                return null;
+            }
+
+            // Re-detect after re-encoding so the stored MIME/extension reflect bytes on disk.
+            $validated = self::validate($file, $allow);
+            if (!$validated) {
+                return null;
+            }
+        }
+
+        return $validated;
+    }
+
     public static function reencode(string $path, string $mime): bool
     {
         if (!extension_loaded('gd')) {

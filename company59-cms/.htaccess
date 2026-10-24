@@ -22,6 +22,14 @@ Options -Indexes -MultiViews
 # Block access to storage and sensitive internal directories
 RedirectMatch 404 ^/(storage/app/private|\.tmp|\.git|execution|directives)/
 
+# User-supplied PDFs must not be rendered inline or MIME-sniffed.
+<IfModule mod_headers.c>
+    <FilesMatch "\.pdf$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set Content-Disposition "attachment"
+    </FilesMatch>
+</IfModule>
+
 # Route all incoming web requests securely through the public/ directory
 <IfModule mod_rewrite.c>
     RewriteEngine On

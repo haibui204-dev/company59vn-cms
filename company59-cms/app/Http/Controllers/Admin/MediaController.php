@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
 use App\Services\BulkActionService;
+use App\Services\PathContainment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -82,16 +83,14 @@ class MediaController extends Controller
         ]);
 
         $file = $request->file('file');
-        $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::MEDIA_ALLOW);
+        $validated = \App\Services\UploadValidator::normalize($file, \App\Services\UploadValidator::MEDIA_ALLOW);
         if (!$validated) {
             return redirect()->back()->withErrors(['file' => 'Tệp không hợp lệ hoặc không được hỗ trợ.'])->withInput();
         }
-        \App\Services\UploadValidator::reencode($file->getRealPath(), $validated['mime']);
         $uuid = (string) Str::uuid();
         $ext = $validated['ext'];
         $originalName = $file->getClientOriginalName();
-        $fileSize = $file->getSize() ?: 1024;
-        $clientMime = $validated['mime'];
+        $serverMime = $validated['mime'];
 
         $fileName = $uuid . '.' . $ext;
         $destPath = 'uploads/' . date('Y/m');
@@ -104,9 +103,11 @@ class MediaController extends Controller
         $file->move($targetDir, $fileName);
         $fullRelativePath = $destPath . '/' . $fileName;
 
+        $fileSize = filesize(public_path($fullRelativePath)) ?: 1024;
+
         $width = null;
         $height = null;
-        if (str_starts_with($clientMime, 'image/')) {
+        if (str_starts_with($serverMime, 'image/')) {
             $imageSize = @getimagesize(public_path($fullRelativePath));
             if ($imageSize) {
                 $width = $imageSize[0];
@@ -119,7 +120,7 @@ class MediaController extends Controller
             'disk'       => 'public',
             'file_path'  => $fullRelativePath,
             'file_name'  => $originalName,
-            'mime_type'  => $clientMime,
+            'mime_type'  => $serverMime,
             'file_size'  => $fileSize,
             'width'      => $width,
             'height'     => $height,
@@ -233,12 +234,9 @@ class MediaController extends Controller
         }
 
         $filePath = $media->file_path;
-        if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/') && !preg_match('/^[a-zA-Z]:/', $filePath) && !str_contains($filePath, '\\\\')) {
-            $candidate = realpath(public_path($filePath));
-            $root = realpath(public_path());
-            if ($candidate && $root && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
-                @unlink($candidate);
-            }
+        $candidate = $filePath ? PathContainment::publicPath($filePath, ['uploads', 'images']) : null;
+        if ($candidate && is_file($candidate)) {
+            @unlink($candidate);
         }
 
         DB::table('media')->where('id', $id)->delete();
@@ -255,7 +253,6 @@ class MediaController extends Controller
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
         $this->authorizeDestructive();
-        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -267,12 +264,9 @@ class MediaController extends Controller
             'id',
             function ($record) {
                 $filePath = is_object($record) ? ($record->file_path ?? null) : null;
-                if ($filePath && !str_contains($filePath, '..') && !str_starts_with($filePath, '/') && !preg_match('/^[a-zA-Z]:/', $filePath) && !str_contains($filePath, '\\\\')) {
-                    $candidate = realpath(public_path($filePath));
-                    $root = realpath(public_path());
-                    if ($candidate && $root && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
-                        @unlink($candidate);
-                    }
+                $candidate = $filePath ? PathContainment::publicPath($filePath, ['uploads', 'images']) : null;
+                if ($candidate && is_file($candidate)) {
+                    @unlink($candidate);
                 }
             },
             'tệp tin media'

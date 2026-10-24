@@ -19,11 +19,10 @@ class ImageUploadController extends Controller
         $file = $request->file('image');
         $module = $request->input('module', 'general');
 
-        $validated = \App\Services\UploadValidator::validate($file, \App\Services\UploadValidator::IMAGE_ALLOW);
+        $validated = \App\Services\UploadValidator::normalize($file, \App\Services\UploadValidator::IMAGE_ALLOW);
         if (!$validated) {
             return response()->json(['success' => false, 'message' => 'Tệp hình ảnh không hợp lệ.'], 422);
         }
-        \App\Services\UploadValidator::reencode($file->getRealPath(), $validated['mime']);
 
         // Target directory under public/uploads/images/{module}/YYYY/MM
         $year = date('Y');
@@ -36,8 +35,7 @@ class ImageUploadController extends Controller
         }
 
         $originalName = $file->getClientOriginalName();
-        $fileSize = $file->getSize() ?: 1024;
-        $clientMime = $validated['mime'];
+        $serverMime = $validated['mime'];
         $extension = $validated['ext'];
 
         $filename = Str::random(20) . '.' . $extension;
@@ -47,6 +45,8 @@ class ImageUploadController extends Controller
         $relativePath = $relativeFolder . '/' . $filename;
         $fullPath = public_path($relativePath);
 
+        $fileSize = filesize($fullPath) ?: 1024;
+
         $width = null;
         $height = null;
         $imageSize = @getimagesize($fullPath);
@@ -54,7 +54,7 @@ class ImageUploadController extends Controller
             $width = $imageSize[0];
             $height = $imageSize[1];
             if (!empty($imageSize['mime'])) {
-                $clientMime = $imageSize['mime'];
+                $serverMime = $imageSize['mime'];
             }
         }
 
@@ -64,7 +64,7 @@ class ImageUploadController extends Controller
             'disk'       => 'public',
             'file_path'  => $relativePath,
             'file_name'  => $originalName ?: $filename,
-            'mime_type'  => $clientMime,
+            'mime_type'  => $serverMime,
             'file_size'  => $fileSize,
             'width'      => $width,
             'height'     => $height,
