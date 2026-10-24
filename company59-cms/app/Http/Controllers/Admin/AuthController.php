@@ -63,17 +63,28 @@ class AuthController extends Controller
         }
 
         // 2. Fallback: Transparent legacy hash migration (MD5 / SHA1 to Bcrypt)
-        // Gated by config so it can be disabled once migration is complete.
-        // Defaults to false in production; enable only via LEGACY_HASH_MIGRATION=true during a dated window.
-        if (config('auth.legacy_hash_migration', false)) {
+        // Requires an explicit dated window. After the window, legacy users must
+        // use the password-reset flow instead of transparent lazy migration.
         $legacyUser = User::where('username', $credentials['username'])->where('status', 1)->first();
-        if ($legacyUser) {
+        if ($legacyUser && $this->hasLegacyHash((string) $legacyUser->password)) {
             $inputPassword = $credentials['password'];
-            $isLegacyMatch = ($legacyUser->password === md5($inputPassword)) ||
-                             ($legacyUser->password === sha1($inputPassword));
+            $isLegacyMatch = hash_equals(strtolower((string) $legacyUser->password), md5($inputPassword))
+                || hash_equals(strtolower((string) $legacyUser->password), sha1($inputPassword));
+
+            if ($isLegacyMatch && !$this->legacyMigrationActive()) {
+                Log::warning('Legacy hash login blocked after migration window', [
+                    'user_id'  => $legacyUser->user_id,
+                    'username' => $legacyUser->username,
+                ]);
+                RateLimiter::hit($throttleKey, 60);
+
+                return back()->withErrors([
+                    'username' => 'Mật khẩu của tài khoản này đã hết thời hạn nâng cấp. Vui lòng sử dụng chức năng quên mật khẩu để đặt lại.',
+                ])->onlyInput('username');
+            }
 
             if ($isLegacyMatch) {
-                // Seamlessly upgrade legacy weak hash to Bcrypt
+                // Upgrade legacy weak hash to Bcrypt during the approved window.
                 $legacyUser->update([
                     'password'   => Hash::make($inputPassword),
                     'last_login' => now(),
@@ -90,7 +101,6 @@ class AuthController extends Controller
 
                 return redirect()->route('admin.dashboard')->with('success', 'Đăng nhập thành công và nâng cấp bảo mật tài khoản!');
             }
-        }
         }
 
         // Failed attempt
@@ -146,5 +156,28 @@ class AuthController extends Controller
         Log::info('Admin password changed', ['user_id' => $user->user_id, 'username' => $user->username]);
 
         return redirect()->route('admin.dashboard')->with('success', 'Đổi mật khẩu thành công.');
+    }
+
+    private function legacyMigrationActive(): bool
+    {
+        if (!config('auth.legacy_hash_migration', false)) {
+            return false;
+        }
+
+        $until = config('auth.legacy_hash_migration_until');
+        if (blank($until)) {
+            return false;
+        }
+
+        try {
+            return now()->lte(\Carbon\Carbon::parse($until)->endOfDay());
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    private function hasLegacyHash(string $hash): bool
+    {
+        return (bool) preg_match('/^[a-f0-9]{32}$|^[a-f0-9]{40}$/i', $hash);
     }
 }

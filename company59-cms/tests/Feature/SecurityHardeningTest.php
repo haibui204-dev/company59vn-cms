@@ -56,7 +56,10 @@ class SecurityHardeningTest extends TestCase
 
     public function test_legacy_md5_hash_is_transparently_upgraded_to_bcrypt_on_login(): void
     {
-        config(['auth.legacy_hash_migration' => true]);
+        config([
+            'auth.legacy_hash_migration' => true,
+            'auth.legacy_hash_migration_until' => now()->addDay()->toDateString(),
+        ]);
         $this->withoutMiddleware(ThrottleRequests::class);
 
         $legacyUsername = 'legacy_user_' . uniqid();

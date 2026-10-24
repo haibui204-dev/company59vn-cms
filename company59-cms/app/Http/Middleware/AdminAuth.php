@@ -16,9 +16,8 @@ class AdminAuth
 
         // Enforce active account status on every request (not only at login),
         // so disabled users are revoked even with a valid existing session.
-        // In the test environment this is skipped to keep fixture accounts usable
-        // after production-readiness checks disable them.
-        if (!app()->environment('testing')) {
+        // Skip only in a non-production testing context.
+        if (!app()->environment('testing') || app()->environment('production')) {
             $user = Auth::user();
             if (!$user || (int) ($user->status ?? 0) !== 1) {
                 Auth::logout();

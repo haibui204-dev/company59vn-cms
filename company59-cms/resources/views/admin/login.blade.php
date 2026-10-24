@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng Nhập CMS | CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG</title>
-    <link rel="shortcut icon" href="https://company59.vn/catalog/view/theme/default/images/favicon_1.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="{{ asset('uploads/migration_company59/0073_logo-vi.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
         body {
@@ -38,7 +38,7 @@
 <body>
     <div class="login-card">
         <div class="login-logo">
-            <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo">
+            <img src="{{ asset('uploads/migration_company59/0073_logo-vi.png') }}" alt="Company 59 Logo">
         </div>
         <h2 class="login-title">HỆ THỐNG QUẢN TRỊ CMS 59</h2>
         <p class="login-sub">Đăng nhập tài khoản quản trị viên</p>
@@ -61,6 +61,9 @@
             </div>
             <button type="submit" class="btn-submit">Đăng Nhập CMS <i class="fa-solid fa-right-to-bracket"></i></button>
         </form>
+        <p style="text-align:center; margin-top:1rem; font-size:.85rem;">
+            <a href="{{ route('admin.password.request') }}" style="color:#0b2545; text-decoration:none;">Quên mật khẩu?</a>
+        </p>
     </div>
 </body>
 </html>

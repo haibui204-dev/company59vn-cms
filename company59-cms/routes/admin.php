@@ -38,6 +38,14 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
     });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Password reset (Laravel password broker; tokens live in password_reset_tokens).
+    Route::middleware('throttle:6,1')->group(function () {
+        Route::get('/forgot-password', [\App\Http\Controllers\Admin\ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+        Route::post('/forgot-password', [\App\Http\Controllers\Admin\ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+        Route::get('/reset-password/{token}', [\App\Http\Controllers\Admin\ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+        Route::post('/reset-password', [\App\Http\Controllers\Admin\ResetPasswordController::class, 'reset'])->name('password.store');
+    });
+
     Route::middleware('admin.auth')->group(function () {
         Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change-password');
         Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password.submit');

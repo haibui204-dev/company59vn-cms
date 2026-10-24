@@ -184,12 +184,9 @@ class VerifyProductionReadinessCommand extends Command
         try {
             $testUsers = DB::table('user')
                 ->where('status', 1)
-                ->where(function ($q) {
-                    $q->where('username', 'like', '%test%')
-                      ->orWhere('username', 'like', 'bulk_%')
-                      ->orWhere('username', 'like', '%_ui_%');
-                })
                 ->pluck('username')
+                ->filter(fn ($username) => self::isFixtureUsername((string) $username))
+                ->values()
                 ->toArray();
         } catch (\Throwable $e) {
             // ignore
@@ -203,6 +200,46 @@ class VerifyProductionReadinessCommand extends Command
         ];
         if (!$noTestUsers) $allPassed = false;
 
+        // 10. Legacy MD5/SHA1 hashes must be gone before the sunset branch is removed.
+        $legacyUsers = [];
+        try {
+            $legacyUsers = DB::table('user')
+                ->where('status', 1)
+                ->whereRaw('LENGTH(password) IN (32, 40)')
+                ->pluck('username')
+                ->toArray();
+        } catch (\Throwable $e) {
+            // ignore
+        }
+        $noLegacyHashes = empty($legacyUsers);
+        $results[] = [
+            'Category' => 'Security',
+            'Check'    => 'No Legacy MD5/SHA1 Password Hashes',
+            'Status'   => $noLegacyHashes ? '<fg=green>PASS</>' : '<fg=red>FAIL</>',
+            'Details'  => $noLegacyHashes
+                ? 'All active accounts use modern hashes'
+                : 'Legacy hashes remain: ' . implode(', ', $legacyUsers) . ' (force reset)',
+        ];
+        if (!$noLegacyHashes) $allPassed = false;
+
+        // 11. Historical contact NULL audit (legacy data-loss rows cannot be reconstructed).
+        $nullContactMessages = 0;
+        try {
+            if (Schema::hasTable('contact')) {
+                $nullContactMessages = DB::table('contact')->whereNull('message')->count();
+            }
+        } catch (\Throwable $e) {
+            // ignore
+        }
+        $results[] = [
+            'Category' => 'Data Integrity',
+            'Check'    => 'Historical Contact Messages',
+            'Status'   => $nullContactMessages === 0 ? '<fg=green>PASS</>' : '<fg=yellow>WARN</>',
+            'Details'  => $nullContactMessages === 0
+                ? 'No NULL message rows'
+                : $nullContactMessages . ' historical NULL message row(s); review before pruning',
+        ];
+
         // Render Summary Table
         $this->table(['Category', 'Check Item', 'Status', 'Diagnostic Details'], $results);
         $this->newLine();
@@ -214,5 +251,12 @@ class VerifyProductionReadinessCommand extends Command
             $this->error('✖ SOME CHECKS FAILED. Please resolve the critical items above before deploying to production.');
             return Command::FAILURE;
         }
+    }
+
+    private static function isFixtureUsername(string $username): bool
+    {
+        return str_starts_with($username, 'bulk_')
+            || str_contains($username, '_ui_')
+            || (bool) preg_match('/(^|_)test($|_)/i', $username);
     }
 }

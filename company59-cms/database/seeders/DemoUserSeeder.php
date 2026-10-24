@@ -6,15 +6,20 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Demo/editor account for local and testing environments only.
- * DatabaseSeeder does not call this in production.
+ * DatabaseSeeder does not call this in production; direct invocation is also blocked.
  */
 class DemoUserSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new RuntimeException('DemoUserSeeder must not run in production.');
+        }
+
         $password = config('app.bootstrap_editor_password');
         $generated = false;
 

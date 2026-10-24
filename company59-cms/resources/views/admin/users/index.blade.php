@@ -12,7 +12,7 @@
         <form action="{{ route('admin.users.store') }}" method="POST" style="margin-bottom: 1.5rem; background:#f8fafc; padding:1.25rem; border-radius:6px; border:1px solid #e2e8f0;">
             @csrf
             <h4 style="margin-bottom: 0.75rem; color:#0b2545;"><i class="fa-solid fa-user-plus"></i> Tạo Tài Khoản Quản Trị Viên Mới</h4>
-            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:0.75rem;">
+            <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:0.75rem;">
                 <div>
                     <label class="form-label">Tên đăng nhập</label>
                     <input type="text" name="username" class="form-control" placeholder="editor1" required>
@@ -24,6 +24,10 @@
                 <div>
                     <label class="form-label">Họ và tên</label>
                     <input type="text" name="fullname" class="form-control" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div>
+                    <label class="form-label">Email khôi phục</label>
+                    <input type="email" name="email" class="form-control" placeholder="admin@company59.vn" required>
                 </div>
                 <div>
                     <label class="form-label">Vai trò (Role)</label>

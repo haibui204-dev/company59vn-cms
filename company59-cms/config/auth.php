@@ -25,9 +25,11 @@ return [
     | Legacy Hash Migration (MD5/SHA1 -> Bcrypt)
     |--------------------------------------------------------------------------
     | Disabled by default. Enable only during a dated migration window via
-    | LEGACY_HASH_MIGRATION=true. Disabled in production.
+    | LEGACY_HASH_MIGRATION=true and LEGACY_HASH_MIGRATION_UNTIL=YYYY-MM-DD.
+    | After the window, legacy hashes must use the password-reset flow.
     */
     'legacy_hash_migration' => env('LEGACY_HASH_MIGRATION', false),
+    'legacy_hash_migration_until' => env('LEGACY_HASH_MIGRATION_UNTIL'),
 
     'passwords' => [
         'users' => [
