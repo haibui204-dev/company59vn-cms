@@ -24,7 +24,9 @@ class SettingService
                 }
                 // Only superadmins may change raw tracking/embed code (stored-XSS sink).
                 if (in_array($key, $dangerousKeys, true) && !$isSuperAdmin) {
-                    continue;
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        $key => 'Chỉ Superadmin mới được thay đổi mã theo dõi/nhúng.',
+                    ]);
                 }
                 // Sanitize the Google Maps iframe on save.
                 if ($key === 'config_map_iframe') {

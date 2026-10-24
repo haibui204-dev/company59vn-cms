@@ -6,6 +6,31 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class SettingUpdateRequest extends FormRequest
 {
+    /**
+     * Settings exposed by the cPanel settings form. Keeping this list explicit
+     * rejects arbitrary key creation while still validating every known field.
+     */
+    private const ALLOWED_SETTINGS = [
+        'config_logo',
+        'config_logo_en',
+        'config_logo_min',
+        'config_logo_en_min',
+        'config_slogan',
+        'config_slogan_en',
+        'config_address',
+        'config_address_en',
+        'config_hotline',
+        'config_fax',
+        'config_email',
+        'config_website',
+        'config_link_webmail',
+        'config_link_facebook',
+        'config_link_youtube',
+        'config_link_linkedin',
+        'config_map_iframe',
+        'config_google_analytics',
+    ];
+
     public function authorize(): bool
     {
         return $this->user()?->role === 'superadmin' || $this->user()?->role === 'admin';
@@ -13,8 +38,42 @@ class SettingUpdateRequest extends FormRequest
 
     public function rules(): array
     {
+        $text = ['nullable', 'string', 'max:5000'];
+
         return [
-            '*' => 'nullable',
+            'config_logo'              => ['nullable', 'string', 'max:500'],
+            'config_logo_en'           => ['nullable', 'string', 'max:500'],
+            'config_logo_min'          => ['nullable', 'string', 'max:500'],
+            'config_logo_en_min'       => ['nullable', 'string', 'max:500'],
+            'config_slogan'            => ['nullable', 'string', 'max:500'],
+            'config_slogan_en'         => ['nullable', 'string', 'max:500'],
+            'config_address'           => ['nullable', 'string', 'max:500'],
+            'config_address_en'        => ['nullable', 'string', 'max:500'],
+            'config_hotline'           => ['nullable', 'string', 'max:100'],
+            'config_fax'               => ['nullable', 'string', 'max:100'],
+            'config_email'             => ['nullable', 'email', 'max:100'],
+            'config_website'           => ['nullable', 'string', 'max:500'],
+            'config_link_webmail'      => ['nullable', 'string', 'max:500'],
+            'config_link_facebook'     => ['nullable', 'string', 'max:500'],
+            'config_link_youtube'      => ['nullable', 'string', 'max:500'],
+            'config_link_linkedin'     => ['nullable', 'string', 'max:500'],
+            'config_map_iframe'        => $text,
+            'config_google_analytics'  => ['nullable', 'string', 'max:20000'],
         ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+            $submitted = array_keys($this->except(['_token', '_method']));
+            $unknown = array_values(array_diff($submitted, self::ALLOWED_SETTINGS));
+
+            if (!empty($unknown)) {
+                $validator->errors()->add(
+                    'settings',
+                    'Unknown setting key(s): ' . implode(', ', $unknown)
+                );
+            }
+        });
     }
 }
