@@ -4,17 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
+use App\Traits\HandlesBulkActions;
 use App\Http\Requests\Admin\AwardStoreRequest;
 use App\Http\Requests\Admin\AwardUpdateRequest;
 use App\Models\Award;
 use App\Models\AwardTranslation;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class AwardController extends Controller
 {
-    use AuthorizesDestructiveActions;
+    use AuthorizesDestructiveActions, HandlesBulkActions;
+
+    protected string $bulkModel = Award::class;
+    protected string $bulkPrimaryKey = 'id';
+    protected string $bulkModuleName = 'danh hiệu / huân chương';
+
     public function index()
     {
         $awards = Award::with('translations')
@@ -125,29 +130,8 @@ class AwardController extends Controller
         return redirect()->route('admin.awards.index')->with('success', 'Đã xóa danh hiệu thành công!');
     }
 
-    public function bulkDelete(Request $request, \App\Services\BulkActionService $bulkService)
+    public function bulkCleanup(Award $award): void
     {
-        $this->authorizeDestructive();
-        $this->authorizeDestructive();
-        $request->validate([
-            'ids'   => 'required|array|min:1',
-            'ids.*' => 'integer',
-        ]);
-
-        $result = $bulkService->executeBulkDelete(
-            Award::class,
-            $request->input('ids'),
-            'id',
-            function (Award $award) {
-                AwardTranslation::where('award_id', $award->id)->delete();
-            },
-            'danh hiệu / huân chương'
-        );
-
-        if ($request->wantsJson()) {
-            return response()->json($result);
-        }
-
-        return redirect()->route('admin.awards.index')->with('success', $result['message']);
+        AwardTranslation::where('award_id', $award->id)->delete();
     }
 }

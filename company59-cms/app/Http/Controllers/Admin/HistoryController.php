@@ -4,17 +4,21 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
+use App\Traits\HandlesBulkActions;
 use App\Http\Requests\Admin\HistoryStoreRequest;
 use App\Http\Requests\Admin\HistoryUpdateRequest;
 use App\Models\HistoryTimeline;
 use App\Models\HistoryTimelineDescription;
-use App\Services\BulkActionService;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class HistoryController extends Controller
 {
-    use AuthorizesDestructiveActions;
+    use AuthorizesDestructiveActions, HandlesBulkActions;
+
+    protected string $bulkModel = HistoryTimeline::class;
+    protected string $bulkPrimaryKey = 'timeline_id';
+    protected string $bulkModuleName = 'mốc lịch sử';
+
     public function index()
     {
         $events = HistoryTimeline::with('descriptions')->orderBy('year', 'asc')->get();
@@ -109,29 +113,8 @@ class HistoryController extends Controller
         return redirect()->back()->with('success', 'Đã xóa mốc lịch sử.');
     }
 
-    public function bulkDelete(Request $request, BulkActionService $bulkService)
+    public function bulkCleanup(HistoryTimeline $timeline): void
     {
-        $this->authorizeDestructive();
-        $this->authorizeDestructive();
-        $request->validate([
-            'ids'   => 'required|array|min:1',
-            'ids.*' => 'integer',
-        ]);
-
-        $result = $bulkService->executeBulkDelete(
-            HistoryTimeline::class,
-            $request->input('ids'),
-            'timeline_id',
-            function (HistoryTimeline $h) {
-                HistoryTimelineDescription::where('timeline_id', $h->timeline_id)->delete();
-            },
-            'mốc lịch sử'
-        );
-
-        if ($request->wantsJson()) {
-            return response()->json($result);
-        }
-
-        return redirect()->route('admin.history.index')->with('success', $result['message']);
+        HistoryTimelineDescription::where('timeline_id', $timeline->timeline_id)->delete();
     }
 }

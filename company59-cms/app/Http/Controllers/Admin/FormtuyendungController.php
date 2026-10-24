@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
 use App\Models\Formtuyendung;
 use App\Services\BulkActionService;
+use App\Services\PathContainment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -20,27 +21,28 @@ class FormtuyendungController extends Controller
 
     public function downloadCv($id)
     {
+        $this->authorizePiiAccess();
+
         $submission = Formtuyendung::where('formtuyendung_id', $id)->firstOrFail();
         $cvPath = $submission->cv_file;
 
-        if (!$cvPath || str_contains($cvPath, '..') || str_starts_with($cvPath, '/') || preg_match('/^[a-zA-Z]:/', $cvPath)) {
+        if (!$cvPath || !PathContainment::isSafeRelative($cvPath)) {
             return redirect()->back()->with('error', 'Hồ sơ này không đính kèm tệp CV.');
         }
 
         // Private storage disk is the canonical location.
-        if (Storage::disk('local')->exists($cvPath)) {
+        $privatePath = PathContainment::storagePath('local', $cvPath, ['private/cv', 'cv']);
+        if ($privatePath && is_file($privatePath)) {
             \App\Services\AuditLogService::log('cv_download', 'formtuyendung', $id, ['cv_file' => $cvPath]);
             return Storage::disk('local')->download($cvPath, 'CV_' . \Illuminate\Support\Str::slug($submission->fullname) . '.' . pathinfo($cvPath, PATHINFO_EXTENSION));
         }
 
         // Guarded legacy fallback for pre-migration CVs stored under public/.
         // Only relative paths under uploads/ or cv/ are allowed, with realpath containment.
-        if (preg_match('#^(uploads|cv)/[A-Za-z0-9._/\-]+$#', $cvPath)) {
-            $candidate = realpath(public_path($cvPath));
-            $root = realpath(public_path());
-            if ($candidate && $root && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
-                return response()->download($candidate);
-            }
+        $legacyPath = PathContainment::publicPath($cvPath, ['uploads', 'cv']);
+        if ($legacyPath && is_file($legacyPath)) {
+            \App\Services\AuditLogService::log('cv_download', 'formtuyendung', $id, ['cv_file' => $cvPath]);
+            return response()->download($legacyPath);
         }
 
         return redirect()->back()->with('error', 'Không tìm thấy tệp CV trên hệ thống máy chủ.');
@@ -50,8 +52,9 @@ class FormtuyendungController extends Controller
     {
         $submission = Formtuyendung::where('formtuyendung_id', $id)->first();
         if ($submission) {
-            if ($submission->cv_file && !str_contains($submission->cv_file, '..') && !str_starts_with($submission->cv_file, '/')) {
-                if (Storage::disk('local')->exists($submission->cv_file)) {
+            if ($submission->cv_file) {
+                $privatePath = PathContainment::storagePath('local', $submission->cv_file, ['private/cv', 'cv']);
+                if ($privatePath && is_file($privatePath)) {
                     Storage::disk('local')->delete($submission->cv_file);
                 }
             }
@@ -64,7 +67,6 @@ class FormtuyendungController extends Controller
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
         $this->authorizeDestructive();
-        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -75,8 +77,9 @@ class FormtuyendungController extends Controller
             $request->input('ids'),
             'formtuyendung_id',
             function (Formtuyendung $submission) {
-                if ($submission->cv_file && !str_contains($submission->cv_file, '..') && !str_starts_with($submission->cv_file, '/')) {
-                    if (Storage::disk('local')->exists($submission->cv_file)) {
+                if ($submission->cv_file) {
+                    $privatePath = PathContainment::storagePath('local', $submission->cv_file, ['private/cv', 'cv']);
+                    if ($privatePath && is_file($privatePath)) {
                         Storage::disk('local')->delete($submission->cv_file);
                     }
                 }
@@ -96,6 +99,8 @@ class FormtuyendungController extends Controller
      */
     public function bulkDownloadCvZip(Request $request)
     {
+        $this->authorizePiiAccess();
+
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -141,10 +146,7 @@ class FormtuyendungController extends Controller
             $cvPath = $sub->cv_file;
             if (!$cvPath) continue;
 
-            $absolutePath = null;
-            if (!str_contains($cvPath, '..') && !str_starts_with($cvPath, '/') && Storage::disk('local')->exists($cvPath)) {
-                $absolutePath = Storage::disk('local')->path($cvPath);
-            }
+            $absolutePath = PathContainment::storagePath('local', $cvPath, ['private/cv', 'cv']);
 
             if ($absolutePath && file_exists($absolutePath) && is_readable($absolutePath)) {
                 $ext = pathinfo($absolutePath, PATHINFO_EXTENSION);

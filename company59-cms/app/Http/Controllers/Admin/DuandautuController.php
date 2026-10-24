@@ -150,7 +150,6 @@ class DuandautuController extends Controller
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
         $this->authorizeDestructive();
-        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -176,7 +175,6 @@ class DuandautuController extends Controller
 
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
-        $this->authorizeDestructive();
         $this->authorizeDestructive();
         $request->validate([
             'ids'    => 'required|array|min:1',

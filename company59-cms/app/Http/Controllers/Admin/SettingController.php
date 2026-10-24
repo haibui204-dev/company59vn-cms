@@ -24,7 +24,7 @@ class SettingController extends Controller
     public function update(SettingUpdateRequest $request)
     {
         $this->authorize('update', Setting::class);
-        $data = $request->except(['_token', '_method']);
+        $data = $request->validated();
         $this->settingService->updateSettings($data);
 
         return redirect()->back()->with('success', 'Cấu hình hệ thống đã được cập nhật thành công!');

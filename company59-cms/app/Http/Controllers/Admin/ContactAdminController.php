@@ -26,7 +26,6 @@ class ContactAdminController extends Controller
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
         $this->authorizeDestructive();
-        $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',

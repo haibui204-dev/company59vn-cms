@@ -12,6 +12,10 @@ trait HandlesBulkActions
      */
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        if (method_exists($this, 'authorizeDestructive')) {
+            $this->authorizeDestructive();
+        }
+
         $request->validate([
             'ids'   => 'required|array|min:1',
             'ids.*' => 'integer',
@@ -23,7 +27,12 @@ trait HandlesBulkActions
         $modelClass = property_exists($this, 'bulkModel') ? $this->bulkModel : null;
         $primaryKey = property_exists($this, 'bulkPrimaryKey') ? $this->bulkPrimaryKey : 'id';
         $moduleName = property_exists($this, 'bulkModuleName') ? $this->bulkModuleName : 'bản ghi';
-        $cleanupCallback = property_exists($this, 'bulkCleanupCallback') ? $this->bulkCleanupCallback : null;
+        $cleanupCallback = null;
+        if (method_exists($this, 'bulkCleanup')) {
+            $cleanupCallback = [$this, 'bulkCleanup'];
+        } elseif (property_exists($this, 'bulkCleanupCallback')) {
+            $cleanupCallback = $this->bulkCleanupCallback;
+        }
 
         if (!$modelClass) {
             throw new \RuntimeException('Property $bulkModel is not defined in ' . static::class);
@@ -49,6 +58,10 @@ trait HandlesBulkActions
      */
     public function bulkStatus(Request $request, BulkActionService $bulkService)
     {
+        if (method_exists($this, 'authorizeDestructive')) {
+            $this->authorizeDestructive();
+        }
+
         $request->validate([
             'ids'    => 'required|array|min:1',
             'ids.*'  => 'integer',
