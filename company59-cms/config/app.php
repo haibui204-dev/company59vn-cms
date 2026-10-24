@@ -23,6 +23,9 @@ return [
     'bootstrap_admin_password'  => env('BOOTSTRAP_ADMIN_PASSWORD'),
     'bootstrap_editor_password' => env('BOOTSTRAP_EDITOR_PASSWORD'),
 
+    // Comma-separated proxy IPs or '*' behind a TLS-terminating proxy.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'providers' => [
         Illuminate\Auth\AuthServiceProvider::class,
         Illuminate\Broadcasting\BroadcastServiceProvider::class,

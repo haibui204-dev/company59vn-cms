@@ -59,7 +59,7 @@ Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'ind
 // Interactive API Documentation (OpenAPI 3.0 / Swagger UI)
 // Gated: only available in local/testing or to authenticated superadmins.
 $docsGate = function () {
-    if (app()->environment('local', 'testing')) {
+    if (in_array(config('app.env'), ['local', 'testing'], true)) {
         return;
     }
     if (auth()->check() && auth()->user()->role === 'superadmin') {
