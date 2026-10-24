@@ -11,7 +11,9 @@
 ```ini
 APP_NAME="Company 59 CMS"
 APP_ENV=production
-APP_KEY=base64:YguJIIZvdts6u8sJ6tqS59bTpdD18BNMXHB/0u6wTbU=
+# Generate on the production server only: php artisan key:generate --force
+# Never copy a key from docs, examples, or another environment.
+APP_KEY=<set-via-key-generate-on-server>
 APP_DEBUG=false
 APP_URL=https://company59.vn
 
@@ -23,7 +25,7 @@ DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=company59_db
 DB_USERNAME=company59_user
-DB_PASSWORD=SecurePassword2026!
+DB_PASSWORD=<set-in-password-manager>
 DB_PREFIX=oc_
 
 SESSION_DRIVER=database
@@ -150,7 +152,7 @@ server {
 * * * * * cd /var/www/company59-cms && php artisan schedule:run >> /dev/null 2>&1
 
 # Daily Automated Database Backup (At 02:00 AM)
-0 2 * * * mysqldump -u company59_user -p'SecurePassword2026!' company59_db | gzip > /backups/db/company59_db_$(date +\%Y\%m\%d_\%H\%M\%S).sql.gz
+0 2 * * * mysqldump --defaults-extra-file=/etc/company59/.my.cnf company59_db | gzip > /backups/db/company59_db_$(date +\%Y\%m\%d_\%H\%M\%S).sql.gz
 
 # Retain Backups for 30 Days
 0 3 * * * find /backups/db -type f -mtime +30 -name "*.sql.gz" -delete

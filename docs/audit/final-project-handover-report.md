@@ -90,9 +90,14 @@ Success Rate      : 100.0%
 | **Public Website** | `http://192.168.100.91:8000/` | Public Access (Bilingual VI / EN) |
 | **Admin CMS** | `http://192.168.100.91:8000/cpanellogin/login` | Superadmin: `admin` / (see secure credential vault)<br>Editor: `editor` / (see secure credential vault) |
 | **Audit Logs Viewer** | `http://192.168.100.91:8000/cpanellogin/audit-logs` | Superadmin only |
-| **Swagger UI Docs** | `http://192.168.100.91:8000/api/docs` | Public / Developer Access |
-| **OpenAPI 3.0 Spec** | `http://192.168.100.91:8000/api/openapi.yaml` | Raw OpenAPI 3.0.3 specification |
+| **Swagger UI Docs** | `http://192.168.100.91:8000/api/docs` | Local/testing or superadmin only |
+| **OpenAPI 3.0 Spec** | `http://192.168.100.91:8000/api/openapi.yaml` | Local/testing or superadmin only |
 | **Search API** | `http://192.168.100.91:8000/api/v1/search?q=59` | REST API v1 Endpoint |
+
+> Seeded credentials are never committed. Production seeding requires
+> `BOOTSTRAP_ADMIN_PASSWORD`; local/testing generates random passwords. Rotate the
+> admin/editor passwords in the credential vault after handover and run
+> `php artisan deploy:verify` to confirm no active `*test*`/`bulk_*` accounts remain.
 
 ---
 

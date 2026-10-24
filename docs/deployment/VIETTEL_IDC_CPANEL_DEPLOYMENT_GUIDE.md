@@ -103,7 +103,8 @@ Có 2 phương pháp triển khai cấu trúc thư mục trên cPanel:
    ```env
    APP_NAME="Công ty TNHH MTV 59 - Bộ Quốc Phòng"
    APP_ENV=production
-   APP_KEY=base64:YguJIIZvdts6u8sJ6tqS59bTpdD18BNMXHB/0u6wTbU=
+   # Tao key MOI tren server: php artisan key:generate --force (khong sao chep key mau).
+   APP_KEY=<tao-moi-tren-server>
    APP_DEBUG=false
    APP_URL=https://company59.vn
 
