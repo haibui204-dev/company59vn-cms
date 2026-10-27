@@ -5,16 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\Award;
 use App\Models\CapacityReport;
 use App\Models\Category;
-use App\Models\Congtrinhxaydung;
 use App\Models\Congtythanhvien;
 use App\Models\HeroSlide;
 use App\Models\News;
 use App\Models\Setting;
 use App\Models\Video;
 use App\Services\LanguageService;
+use App\Services\ProjectService;
+use App\Services\SeoPresenter;
+use App\Support\PublicCache;
 
 class HomeController extends Controller
 {
+    public function __construct(
+        protected ProjectService $projectService,
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index()
     {
         $langId = LanguageService::getLanguageId();
@@ -117,15 +124,29 @@ class HomeController extends Controller
             ],
         ];
 
-        // Featured Projects (across all active categories)
-        $featuredProjects = Congtrinhxaydung::with(['descriptions', 'category'])->where('status', 1)->orderBy('noibat', 'desc')->orderBy('sort_order', 'asc')->get();
+        // B-09: bounded homepage fragment. The project grid is hard-limited to
+        // 6-12 cards, category descriptions are eager-loaded, and the fragment
+        // is cached for 5-15 minutes and invalidated on content changes.
+        $projectLimit = max(6, min((int) config('public_cache.homepage.projects_limit', 9), 12));
 
-        // Project Categories (for dynamic homepage filter tabs)
-        $projectCategories = Category::with('descriptions')
-            ->where('module_type', 'congtrinhxaydung')
-            ->where('status', 1)
-            ->orderBy('sort_order', 'asc')
-            ->get();
+        $homepageFragment = PublicCache::remember(
+            PublicCache::CONTENT,
+            'homepage:'.$langId.':'.$projectLimit,
+            (int) config('public_cache.homepage.ttl', 600),
+            function () use ($projectLimit) {
+                return [
+                    'projects' => $this->projectService->getFeaturedProjects($projectLimit),
+                    'categories' => Category::with('descriptions')
+                        ->where('module_type', 'congtrinhxaydung')
+                        ->where('status', 1)
+                        ->orderBy('sort_order', 'asc')
+                        ->get(),
+                ];
+            }
+        );
+
+        $featuredProjects = $homepageFragment['projects'];
+        $projectCategories = $homepageFragment['categories'];
 
         // Featured News
         $featuredNews = News::with(['descriptions', 'category'])->where('status', 1)->orderBy('sort_order', 'asc')->take(3)->get();
@@ -208,7 +229,10 @@ class HomeController extends Controller
             'url'     => Setting::getByKey('config_url', 'https://company59.vn'),
         ];
 
+        $seo = $this->seoPresenter->forHome($langId);
+
         return view('frontend.home', compact(
+            'seo',
             'slides',
             'videos',
             'heroStats',

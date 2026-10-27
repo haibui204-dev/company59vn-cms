@@ -4,70 +4,75 @@ namespace App\Http\Controllers;
 
 use App\Models\Congtythanhvien;
 use App\Services\LanguageService;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
+use App\Services\SeoPresenter;
+use App\Services\SlugService;
 
 class SubsidiaryController extends Controller
 {
+    public function __construct(
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index()
     {
         $langId = LanguageService::getLanguageId();
         $subsidiaries = Congtythanhvien::with('descriptions')->where('status', 1)->orderBy('sort_order', 'asc')->get();
-        return view('frontend.subsidiaries.danh-sach', compact('subsidiaries', 'langId'));
+        $seo = $this->seoPresenter->forPage('subsidiaries.index', $langId);
+
+        return view('frontend.subsidiaries.danh-sach', compact('seo', 'subsidiaries', 'langId'));
     }
 
-    public function show($idOrSlug)
+    public function show(string $slug)
     {
+        // B-13: the route also carries {locale}; read the named route value.
+        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
-        $subsidiary = null;
 
-        if (is_numeric($idOrSlug)) {
-            $subsidiary = Congtythanhvien::with('descriptions')->where('status', 1)->where('congtythanhvien_id', (int)$idOrSlug)->first();
+        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
+        $subsidiary = SlugService::findBySlug(
+            SlugService::SUBSIDIARY,
+            $slug,
+            ['descriptions']
+        );
+
+        if ($subsidiary !== null) {
+            return $this->render($subsidiary, $langId);
         }
 
-        if (!$subsidiary && preg_match('/(?:^(\d+)-|-(\d+)$)/', $idOrSlug, $m)) {
-            $extractedId = !empty($m[1]) ? (int)$m[1] : (int)$m[2];
-            $subsidiary = Congtythanhvien::with('descriptions')->where('status', 1)->where('congtythanhvien_id', $extractedId)->first();
-        }
+        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
+        $legacyId = SlugService::legacyId($slug);
 
-        if (!$subsidiary && Schema::hasTable('url_alias_description')) {
-            $alias = DB::table('url_alias_description')->where('link_than_thien', $idOrSlug)->first();
-            if ($alias && preg_match('/congtythanhvien_id=(\d+)/', $alias->query, $match)) {
-                $subsidiary = Congtythanhvien::with('descriptions')->where('status', 1)->where('congtythanhvien_id', (int)$match[1])->first();
+        if ($legacyId !== null) {
+            $subsidiary = Congtythanhvien::with('descriptions')
+                ->where('status', 1)
+                ->find($legacyId);
+
+            if ($subsidiary !== null) {
+                return SlugService::canonicalRedirect($subsidiary, null, locale_prefix()) ?? $this->render($subsidiary, $langId);
             }
         }
 
-        if (!$subsidiary && Schema::hasTable('redirects')) {
-            $redir = DB::table('redirects')
-                ->where(function ($q) use ($idOrSlug) {
-                    $q->where('target_path', '/cong-ty-thanh-vien/' . $idOrSlug)
-                      ->orWhere('target_path', $idOrSlug);
-                })
-                ->where('is_active', true)
-                ->first();
+        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
+        $subsidiary = SlugService::findByLegacyAlias(SlugService::SUBSIDIARY, $slug);
 
-            if ($redir && preg_match('/(?:congtythanhvien_id=|(?:\/cong-ty-thanh-vien\/))(\d+)/', $redir->source_path, $match)) {
-                $subsidiary = Congtythanhvien::with('descriptions')->where('status', 1)->where('congtythanhvien_id', (int)$match[1])->first();
-            }
+        if ($subsidiary !== null) {
+            return SlugService::canonicalRedirect($subsidiary, null, locale_prefix()) ?? $this->render($subsidiary, $langId);
         }
 
-        if (!$subsidiary) {
-            $allActive = Congtythanhvien::with('descriptions')->where('status', 1)->get();
-            foreach ($allActive as $candidate) {
-                foreach ($candidate->descriptions as $desc) {
-                    if (Str::slug($desc->name) === $idOrSlug || Str::slug($desc->name, '-') === $idOrSlug) {
-                        $subsidiary = $candidate;
-                        break 2;
-                    }
-                }
-            }
+        // 4. A direct hit on an old redirect row's target path -> 301.
+        $subsidiary = SlugService::findByRedirectTarget(SlugService::SUBSIDIARY, '/cong-ty-thanh-vien/'.$slug);
+
+        if ($subsidiary !== null) {
+            return SlugService::canonicalRedirect($subsidiary, null, locale_prefix()) ?? $this->render($subsidiary, $langId);
         }
 
-        if (!$subsidiary) {
-            abort(404);
-        }
+        abort(404);
+    }
 
-        return view('frontend.subsidiaries.chi-tiet', compact('subsidiary', 'langId'));
+    private function render(Congtythanhvien $subsidiary, int $langId)
+    {
+        $seo = $this->seoPresenter->forEntity(SlugService::SUBSIDIARY, $subsidiary, $langId);
+
+        return view('frontend.subsidiaries.chi-tiet', compact('seo', 'subsidiary', 'langId'));
     }
 }

@@ -53,18 +53,35 @@
                 @endif
                 <form action="{{ route('contact.submit') }}" method="POST">
                     @csrf
+                    <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+                    <input type="hidden" name="form_loaded_at" value="{{ time() }}">
+
+                    @if($errors->any())
+                        <div role="alert" style="background:#fef2f2; color:#991b1b; padding:0.7rem 0.9rem; border-radius:6px; margin-bottom:1rem; border-left:4px solid #ef4444; font-size:0.85rem;">
+                            {{ $errors->first() }}
+                        </div>
+                    @endif
+
                     <div class="form-group">
-                        <input type="text" name="fullname" class="form-control" placeholder="Họ và tên của bạn *" required>
+                        <label class="sr-only" for="home-contact-fullname">Họ và tên</label>
+                        <input type="text" id="home-contact-fullname" name="fullname" class="form-control" autocomplete="name" placeholder="Họ và tên của bạn *" value="{{ old('fullname') }}" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" name="email" class="form-control" placeholder="Địa chỉ Email *" required>
+                        <label class="sr-only" for="home-contact-email">Email</label>
+                        <input type="email" id="home-contact-email" name="email" class="form-control" autocomplete="email" inputmode="email" placeholder="Địa chỉ Email *" value="{{ old('email') }}" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" name="phone" class="form-control" placeholder="Số điện thoại liên hệ *" required>
+                        <label class="sr-only" for="home-contact-phone">Số điện thoại</label>
+                        <input type="tel" id="home-contact-phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="Số điện thoại liên hệ *" value="{{ old('phone') }}" required>
                     </div>
                     <div class="form-group">
-                        <textarea name="message" class="form-control" placeholder="Nội dung lời nhắn..." rows="4" required></textarea>
+                        <label class="sr-only" for="home-contact-message">Nội dung lời nhắn</label>
+                        <textarea id="home-contact-message" name="message" class="form-control" autocomplete="off" placeholder="Nội dung lời nhắn..." rows="4" required>{{ old('message') }}</textarea>
                     </div>
+
+                    @include('frontend.partials.privacy-consent', ['consentId' => 'home-contact-consent'])
+                    @include('frontend.partials.challenge')
+
                     <button type="submit" class="btn-primary" style="width: 100%;">
                         Gửi Liên Hệ <i class="fa-solid fa-paper-plane"></i>
                     </button>

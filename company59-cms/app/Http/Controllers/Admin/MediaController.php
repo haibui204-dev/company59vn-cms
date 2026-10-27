@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
 use App\Services\BulkActionService;
 use App\Services\PathContainment;
+use App\Services\Uploads\VirusScanner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -74,7 +75,7 @@ class MediaController extends Controller
         ]);
     }
 
-    public function upload(Request $request)
+    public function upload(Request $request, VirusScanner $virusScanner)
     {
         $request->validate([
             'file'     => 'required|file|mimes:jpeg,jpg,png,gif,webp,pdf|max:10240',
@@ -87,6 +88,10 @@ class MediaController extends Controller
         if (!$validated) {
             return redirect()->back()->withErrors(['file' => 'Tệp không hợp lệ hoặc không được hỗ trợ.'])->withInput();
         }
+
+        // B-12: malware scan hook for PDFs (disabled by default; fail closed).
+        $virusScanner->assertClean($file, 'file');
+
         $uuid = (string) Str::uuid();
         $ext = $validated['ext'];
         $originalName = $file->getClientOriginalName();

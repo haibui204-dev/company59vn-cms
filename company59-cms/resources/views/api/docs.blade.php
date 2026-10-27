@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Company 59 - REST API Documentation (OpenAPI 3.0)</title>
     <link rel="icon" href="/pictures/logo/logo-vi.png" type="image/png">
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
@@ -47,7 +48,7 @@
 <body>
     <div class="topbar-header">
         <h1 style="display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1.15rem;">
-            <img src="{{ asset('images/logo-vi-m.png') }}" alt="Company 59" style="height: 32px; width: 32px; background: #fff; border-radius: 50%; padding: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.3);">
+            <img src="{{ asset_versioned('images/logo-vi-m.png') }}" alt="Company 59" style="height: 32px; width: 32px; background: #fff; border-radius: 50%; padding: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.3);">
             Company 59 Corporate REST API v1
         </h1>
         <div>
@@ -61,22 +62,6 @@
 
     <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"></script>
     <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js"></script>
-    <script>
-        window.onload = function() {
-            window.ui = SwaggerUIBundle({
-                url: "/api/openapi.yaml",
-                dom_id: '#swagger-ui',
-                deepLinking: true,
-                presets: [
-                    SwaggerUIBundle.presets.apis,
-                    SwaggerUIStandalonePreset
-                ],
-                plugins: [
-                    SwaggerUIBundle.plugins.DownloadUrl
-                ],
-                layout: "StandaloneLayout"
-            });
-        };
-    </script>
+    <script src="{{ asset_versioned('js/api-docs.js') }}"></script>
 </body>
 </html>

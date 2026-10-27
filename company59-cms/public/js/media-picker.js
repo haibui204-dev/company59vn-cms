@@ -14,6 +14,39 @@ window.AdminMediaPicker = (function() {
         return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
     }
 
+    function safeMediaUrl(value) {
+        if (typeof value !== 'string') return null;
+
+        const trimmed = value.trim();
+        if (!trimmed) return null;
+
+        try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+            if (parsed.origin !== window.location.origin && parsed.protocol !== 'https:') return null;
+            return parsed.href;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function safeExtension(filePath) {
+        const raw = typeof filePath === 'string' ? filePath.split('.').pop() : '';
+        const ext = String(raw || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8).toUpperCase();
+        return ext || 'IMG';
+    }
+
+    function safeDimension(item) {
+        const width = parseInt(item.width, 10);
+        const height = parseInt(item.height, 10);
+
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+            return '';
+        }
+
+        return `${width}x${height}`;
+    }
+
     function init() {
         const modal = document.getElementById('global-media-picker-modal');
         if (!modal) return;
@@ -60,7 +93,14 @@ window.AdminMediaPicker = (function() {
                 const file = directUploadInput.files[0];
                 try {
                     const statusMeta = document.getElementById('media-picker-selected-meta');
-                    if (statusMeta) statusMeta.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tải lên ảnh mới...`;
+                    if (statusMeta) {
+                        const spinner = document.createElement('i');
+                        spinner.className = 'fa-solid fa-spinner fa-spin';
+                        statusMeta.replaceChildren(
+                            spinner,
+                            document.createTextNode(' Đang tải lên ảnh mới...')
+                        );
+                    }
                     
                     const optimized = window.optimizeImage ? await window.optimizeImage(file, 1920, 0.82) : file;
                     const res = window.uploadFileToServer ? await window.uploadFileToServer(optimized, '/cpanellogin/upload-image', getCsrfToken(), activeFolder !== 'all' ? activeFolder : 'general') : null;
@@ -191,7 +231,7 @@ window.AdminMediaPicker = (function() {
         if (empty) empty.style.display = 'none';
         if (grid) {
             grid.style.display = 'grid';
-            grid.innerHTML = '';
+            grid.replaceChildren();
 
             mediaData.forEach(item => {
                 const card = document.createElement('div');
@@ -202,23 +242,65 @@ window.AdminMediaPicker = (function() {
                 const isSelected = selectedItems.some(s => s.file_path === item.file_path);
                 if (isSelected) card.classList.add('selected');
 
-                const ext = (item.file_path.split('.').pop() || 'IMG').toUpperCase();
-                const dim = (item.width && item.height) ? `${item.width}x${item.height}` : '';
+                const fileName = typeof item.file_name === 'string' && item.file_name.trim() !== ''
+                    ? item.file_name
+                    : String(item.file_path || '').split('/').pop();
+                const ext = safeExtension(item.file_path);
+                const dim = safeDimension(item);
 
-                card.innerHTML = `
-                    <div class="media-picker-card-thumb-box">
-                        <img src="${item.url}" class="media-picker-card-thumb" alt="${item.file_name}" loading="lazy">
-                    </div>
-                    <span class="media-picker-badge">${ext}</span>
-                    <div class="media-picker-check"><i class="fa-solid fa-check"></i></div>
-                    <div class="media-picker-card-info">
-                        <div class="media-picker-card-name" title="${item.file_name}">${item.file_name}</div>
-                        <div class="media-picker-card-meta">
-                            <span>${item.formatted_size || ''}</span>
-                            <span>${dim}</span>
-                        </div>
-                    </div>
-                `;
+                const thumbBox = document.createElement('div');
+                thumbBox.className = 'media-picker-card-thumb-box';
+
+                const thumbSrc = safeMediaUrl(item.url);
+                if (thumbSrc) {
+                    const thumb = document.createElement('img');
+                    thumb.src = thumbSrc;
+                    thumb.className = 'media-picker-card-thumb';
+                    thumb.alt = fileName || '';
+                    thumb.loading = 'lazy';
+                    thumbBox.appendChild(thumb);
+                } else {
+                    const fallbackIcon = document.createElement('i');
+                    fallbackIcon.className = 'fa-solid fa-image';
+                    thumbBox.appendChild(fallbackIcon);
+                }
+
+                const badge = document.createElement('span');
+                badge.className = 'media-picker-badge';
+                badge.textContent = ext;
+
+                const check = document.createElement('div');
+                check.className = 'media-picker-check';
+                const checkIcon = document.createElement('i');
+                checkIcon.className = 'fa-solid fa-check';
+                check.appendChild(checkIcon);
+
+                const info = document.createElement('div');
+                info.className = 'media-picker-card-info';
+
+                const name = document.createElement('div');
+                name.className = 'media-picker-card-name';
+                name.textContent = fileName || '';
+                name.title = fileName || '';
+
+                const meta = document.createElement('div');
+                meta.className = 'media-picker-card-meta';
+
+                const size = document.createElement('span');
+                size.textContent = typeof item.formatted_size === 'string' ? item.formatted_size : '';
+
+                const dimensions = document.createElement('span');
+                dimensions.textContent = dim;
+
+                meta.appendChild(size);
+                meta.appendChild(dimensions);
+                info.appendChild(name);
+                info.appendChild(meta);
+
+                card.appendChild(thumbBox);
+                card.appendChild(badge);
+                card.appendChild(check);
+                card.appendChild(info);
 
                 // Single Click: Select
                 card.addEventListener('click', function(e) {
@@ -276,15 +358,17 @@ window.AdminMediaPicker = (function() {
             if (confirmBtnText) confirmBtnText.textContent = currentOptions?.mode === 'gallery' ? 'Chèn Các Ảnh Đã Chọn' : 'Sử Dụng Ảnh Này';
         } else if (selectedItems.length === 1) {
             const item = selectedItems[0];
+            const thumbSrc = safeMediaUrl(item.url);
             if (thumbBox) thumbBox.style.display = 'flex';
-            if (thumb) thumb.src = item.url;
+            if (thumb && thumbSrc) thumb.src = thumbSrc;
             if (nameEl) nameEl.textContent = item.file_name || item.file_path;
             if (metaEl) metaEl.textContent = `${item.file_path} (${item.formatted_size || ''})`;
             if (confirmBtn) confirmBtn.disabled = false;
             if (confirmBtnText) confirmBtnText.textContent = 'Sử Dụng Ảnh Này';
         } else {
+            const thumbSrc = safeMediaUrl(selectedItems[0].url);
             if (thumbBox) thumbBox.style.display = 'flex';
-            if (thumb) thumb.src = selectedItems[0].url;
+            if (thumb && thumbSrc) thumb.src = thumbSrc;
             if (nameEl) nameEl.textContent = `Đã chọn ${selectedItems.length} hình ảnh`;
             if (metaEl) metaEl.textContent = selectedItems.map(s => s.file_name).slice(0, 3).join(', ') + '...';
             if (confirmBtn) confirmBtn.disabled = false;

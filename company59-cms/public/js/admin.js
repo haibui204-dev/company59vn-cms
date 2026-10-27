@@ -379,3 +379,81 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     }
 });
+
+// 5. DECLARATIVE ACTION BRIDGE (CSP: no inline handlers in Blade)
+// Templates declare data-csp-action="name"; the shared dispatcher in
+// public/js/csp-actions.js calls the handler registered here.
+(function() {
+    const registry = window.CspActions;
+    if (!registry) return;
+
+    const moduleOf = (el) => el.getAttribute('data-module') || '';
+    const statusOf = (el) => parseInt(el.getAttribute('data-status') || '0', 10);
+
+    // Language tab switcher for the award create/edit forms. Previously an
+    // inline <script> function called from onclick.
+    function switchLangTab(lang) {
+        const tabContentVi = document.getElementById('tab-content-vi');
+        const tabContentEn = document.getElementById('tab-content-en');
+        if (tabContentVi) tabContentVi.style.display = (lang === 'vi') ? 'block' : 'none';
+        if (tabContentEn) tabContentEn.style.display = (lang === 'en') ? 'block' : 'none';
+
+        const btnVi = document.getElementById('tab-btn-vi');
+        const btnEn = document.getElementById('tab-btn-en');
+        if (btnVi) {
+            btnVi.style.background = (lang === 'vi') ? '#0b2545' : '#e2e8f0';
+            btnVi.style.color = (lang === 'vi') ? '#fff' : '#475569';
+        }
+        if (btnEn) {
+            btnEn.style.background = (lang === 'en') ? '#0b2545' : '#e2e8f0';
+            btnEn.style.color = (lang === 'en') ? '#fff' : '#475569';
+        }
+    }
+
+    registry.register('shortcuts-open', openShortcutsModal);
+    registry.register('shortcuts-close', closeShortcutsModal);
+    registry.register('lang-tab', (el) => switchLangTab(el.getAttribute('data-lang') || 'vi'));
+
+    registry.register('copy-path', function(el) {
+        const path = el.getAttribute('data-path') || '';
+        navigator.clipboard.writeText(path).then(function() {
+            alert('Đã sao chép đường dẫn: ' + path);
+        });
+    });
+
+    registry.register('palette-open', function() {
+        if (window.AdminCommandPalette) window.AdminCommandPalette.open();
+    });
+    registry.register('palette-close', function() {
+        if (window.AdminCommandPalette) window.AdminCommandPalette.close();
+    });
+
+    registry.register('media-picker-close', function() {
+        if (window.AdminMediaPicker) window.AdminMediaPicker.close();
+    });
+    registry.register('media-picker-confirm', function() {
+        if (window.AdminMediaPicker) window.AdminMediaPicker.confirmSelection();
+    });
+
+    registry.register('bulk-open-category', (el) => AdminBulkActions.openCategoryModal(moduleOf(el)));
+    registry.register('bulk-close-category', () => AdminBulkActions.closeCategoryModal());
+    registry.register('bulk-execute-category', () => AdminBulkActions.executeBulkCategory());
+    registry.register('bulk-cv-zip', (el) => AdminBulkActions.executeBulkCvZip(moduleOf(el)));
+    registry.register('bulk-status', (el) => AdminBulkActions.executeBulkStatus(moduleOf(el), statusOf(el)));
+    registry.register('bulk-confirm-delete', (el) => AdminBulkActions.confirmDelete(moduleOf(el)));
+    registry.register('bulk-close-modal', () => AdminBulkActions.closeModal());
+    registry.register('bulk-execute-delete', () => AdminBulkActions.executeBulkDelete());
+    registry.register('bulk-clear', (el) => AdminBulkActions.clearSelection(moduleOf(el)));
+})();
+
+// 6. BULK CATEGORY OPTIONS
+// News/projects list pages render their category list inside an inert
+// <template id="bulk-category-options">; move it into the shared modal select.
+// This replaces an inline script that interpolated Blade data into innerHTML.
+document.addEventListener('DOMContentLoaded', function() {
+    const source = document.getElementById('bulk-category-options');
+    const select = document.getElementById('bulk-category-select');
+    if (source && select && source.content) {
+        select.replaceChildren(source.content.cloneNode(true));
+    }
+});

@@ -9,9 +9,9 @@ use App\Http\Requests\Admin\NewsUpdateRequest;
 use App\Models\Category;
 use App\Models\News;
 use App\Models\NewsDescription;
-use App\Models\UrlAliasDescription;
 use App\Services\BulkActionService;
 use App\Services\NewsService;
+use App\Services\SlugService;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
@@ -129,7 +129,7 @@ class NewsController extends Controller
             function (News $news) {
                 \App\Models\NewsImage::where('news_id', $news->news_id)->delete();
                 NewsDescription::where('news_id', $news->news_id)->delete();
-                UrlAliasDescription::where('query', 'LIKE', "%news_id={$news->news_id}%")->delete();
+                SlugService::deleteAliasesForEntity(SlugService::NEWS, $news->news_id);
             },
             'bài viết tin tức'
         );

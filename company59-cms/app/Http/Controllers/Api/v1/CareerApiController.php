@@ -34,7 +34,7 @@ class CareerApiController extends Controller
      */
     public function apply(CareerApplyRequest $request): JsonResponse
     {
-        if ($request->filled('website_url') || PublicFormGuard::submittedTooFast($request)) {
+        if (PublicFormGuard::looksAutomated($request)) {
             return ApiResponse::success(
                 ['application_id' => null, 'status' => 'RECEIVED'],
                 ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công!'],

@@ -1,0 +1,11 @@
+--- current/routes/api.php
++++ b10/routes/api.php
+@@ -53,7 +53,7 @@
+     // same role matrix as the HTML admin routes (route names are required so an
+     // unclassified endpoint fails closed). Controllers repeat the role check as
+     // defence in depth.
+-    Route::prefix('admin')->middleware(['web', 'admin.auth', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
++    Route::prefix('admin')->middleware(['web', 'admin.auth', 'mfa', 'password.change', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
+         // Project Management
+         Route::post('/projects', [ProjectApiController::class, 'store'])->name('api.admin.projects.store');
+         Route::put('/projects/{id}', [ProjectApiController::class, 'update'])->name('api.admin.projects.update');

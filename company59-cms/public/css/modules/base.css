@@ -5,6 +5,12 @@
 
 /* Fonts are preloaded in layout head */
 
+/* B-15: <picture> is only a format wrapper. display:contents keeps the <img>
+   in the existing card/hero layout without adding an inline box. */
+.media-picture {
+  display: contents;
+}
+
 /* --- COLOR PALETTE & DESIGN TOKENS --- */
 :root {
   /* Corporate Primary Blues (Exact Company 59 Palette) */
@@ -123,5 +129,98 @@ button {
   max-width: 1340px;
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   B-14 ACCESSIBILITY BASICS
+   ========================================================================== */
+
+/* Visually hidden but available to assistive technology. */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Keyboard skip link: hidden until focused, then a visible first stop. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0.75rem;
+  z-index: 100000;
+  padding: 0.65rem 1rem;
+  background: #0b2545;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0 0 6px 6px;
+  transform: translateY(-150%);
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: #ffffff;
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* The base reset removes outlines; restore a high-contrast keyboard ring. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Visible language indicator (B-14). */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lang-switch .lang-label {
+  color: inherit;
+  opacity: 0.8;
+  font-size: 0.85rem;
+}
+
+.lang-switch .lang-btn[aria-current="true"] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Respect the operating-system motion preference. AOS elements are forced
+   visible so content never depends on an animation that does not run. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 

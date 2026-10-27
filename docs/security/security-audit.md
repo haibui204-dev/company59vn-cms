@@ -1,5 +1,10 @@
 # Enterprise Security Audit Report
 
+> **HISTORICAL AUDIT (undated; pre-B-01) — NOT CURRENT ASSURANCE.**
+> The "REMEDIATED" statuses record the August 2026 remediation wave. They do not
+> cover the later OpenCode audit findings, B-01..B-18 changes or external
+> provider controls. Current state: [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
+
 ## 1. Executive Summary
 A comprehensive security review was conducted across the Company 59 web application covering Authentication, Authorization & RBAC, API Security, Database Integrity, File Upload Handling, Content Security, Secrets Management, and Legacy Architecture Risks.
 

@@ -48,10 +48,12 @@
                         <td><code>{{ $a->query }}</code></td>
                         <td><strong style="color:#0284c7;">/{{ $a->link_than_thien }}</strong></td>
                         <td>
-                            <form action="{{ route('admin.url-alias.destroy', $a->url_alias_id) }}" method="POST" onsubmit="return confirm('Xóa SEO slug này?');">
+                            @if(admin_can('content.delete'))
+                            <form action="{{ route('admin.url-alias.destroy', $a->url_alias_id) }}" method="POST" data-confirm="Xóa SEO slug này?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Xóa</button>
                             </form>
+                            @endif
                         </td>
                     </tr>
                 @empty

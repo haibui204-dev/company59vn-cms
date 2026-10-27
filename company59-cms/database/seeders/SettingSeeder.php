@@ -4,11 +4,16 @@ namespace Database\Seeders;
 
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class SettingSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $settings = [
             // Logo & Slogan variants
             ['group' => 'header', 'key' => 'config_logo', 'value' => 'https://company59.vn/pictures/logo/logo-vi.png'],

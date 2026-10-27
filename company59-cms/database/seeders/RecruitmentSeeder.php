@@ -6,11 +6,16 @@ use App\Models\Recruitment;
 use App\Models\RecruitmentDescription;
 use App\Models\RecruitmentForm;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class RecruitmentSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $jobs = [
             [
                 'id' => 1, 'deadline' => '2026-12-31', 'qty' => 5, 'salary' => '18 - 25 Triệu VNĐ',

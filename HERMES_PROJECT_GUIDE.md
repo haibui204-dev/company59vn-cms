@@ -25,7 +25,9 @@ team defined in `C:/Users/roman/Documents/Company59-AI-OS` (`WORKFLOW.md`, `ROUT
 - **Handoff format:** `status: complete | needs_work | blocked` with `result`,
   `verification`, `remaining`, `next`.
 - **Verification:** run `C:\xampp\php\php.exe artisan test --compact` (0 regressions)
-  and browser QA before requesting review.
+  and browser QA before requesting review. Current baseline: **542 tests /
+  4,107 assertions** on PHP 8.2/SQLite; MySQL, CI and browser QA are still
+  **NOT RUN**. Current card status: [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md).
 
 ### Source-of-Truth Hierarchy (Hermes)
 1. Explicit user requirement for the current task
@@ -55,7 +57,8 @@ This repository is in **continuous refinement mode**, not greenfield rebuild mod
 ### Source-of-Truth Hierarchy
 1. Explicit user requirement for current task
 2. This Operating Guide & [Gemini.md](file:///d:/Web%2059/Gemini.md)
-3. Active repository code and 156 automated test suites (876 assertions)
+3. Active repository code and **79 PHP test files / 542 tests / 4,107 assertions**
+   (see [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md))
 4. Architecture & migration specifications
 
 ---
@@ -155,7 +158,7 @@ When an error or bug is reported, follow this sequence:
 
 A task is complete **only** when all applicable gates pass:
 - **Gate A (Code Quality & Modularity):** PSR-12 standard, no orphan imports, no dead abstractions, and **zero files exceeding 500 lines**.
-- **Gate B (Automated Tests):** Run `C:\xampp\php\php.exe artisan test --compact` — all 156 tests (876 assertions) must pass with 0 failures in under 14 seconds with compact token footprint.
+- **Gate B (Automated Tests):** Run `C:\xampp\php\php.exe artisan test --compact` — all **542 tests (4,107 assertions)** must pass with 0 failures; the suite also runs in CI on PHP 8.3 (CI **NOT RUN** yet).
 - **Gate C (Security & Validation):** Strict FormRequest validation, CSRF active, RBAC enforced, private files protected.
 - **Gate D (Browser QA):** Layout intact across desktop/mobile, no console errors, no broken assets.
 - **Gate E (Architecture & Docs Synchronization):** Whenever new features, database tables, or services are added, synchronize `docs/architecture/SYSTEM_ARCHITECTURE_2026.md`, `docs/architecture/backend.md`, and test metrics in guide/Gemini.md before completion.

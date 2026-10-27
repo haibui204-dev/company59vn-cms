@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\SettingUpdateRequest;
 use App\Http\Responses\ApiResponse;
 use App\Models\Setting;
 use App\Services\SettingService;
+use App\Support\AdminPermissions;
 use Illuminate\Http\JsonResponse;
 
 class SettingApiController extends Controller
@@ -36,6 +37,8 @@ class SettingApiController extends Controller
      */
     public function update(SettingUpdateRequest $request): JsonResponse
     {
+        AdminPermissions::authorize('settings.update');
+
         $this->settingService->updateSettings($request->validated());
 
         return ApiResponse::success(

@@ -42,12 +42,14 @@
             <!-- Live In-Table Filter -->
             <div style="position:relative; min-width:260px;">
                 <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>
-                <input type="text" id="candidate-live-filter" placeholder="Lọc nhanh tên, email, SĐT, vị trí..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;">
+                <input type="text" id="candidate-live-filter" placeholder="Lọc nhanh tên, email, SĐT, vị trí..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#candidates-table tbody tr.candidate-row" data-filter-empty="#no-filter-results" data-filter-clear="#candidate-filter-clear">
                 <button type="button" id="candidate-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
             </div>
+            @if(admin_can('exports.run'))
             <a href="{{ route('admin.export.csv', 'formtuyendung') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất danh sách ứng viên ra CSV/Excel">
                 <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV
             </a>
+            @endif
         </div>
     </div>
     <div class="card-body">
@@ -72,6 +74,7 @@
                         <th>Thư giới thiệu</th>
                         <th style="text-align: center;">File CV</th>
                         <th>Ngày nộp</th>
+                        <th style="text-align:center; width:170px;">Trạng thái</th>
                         <th style="text-align: center; width: 140px;">Thao tác</th>
                     </tr>
                 </thead>
@@ -84,6 +87,8 @@
                             'email'        => $s->email,
                             'phone'        => $s->phone,
                             'note'         => $s->note ?? $s->cover_letter ?? 'Không có thư giới thiệu kèm theo.',
+                            'admin_note'   => $s->admin_note ?? '',
+                            'status_label' => $s->statusLabel(),
                             'date'         => optional($s->created_at)->format('d/m/Y H:i') ?? 'N/A',
                             'has_cv'       => (bool)($s->cv_file),
                             'download_url' => route('admin.formtuyendung.download', $s->formtuyendung_id),
@@ -95,7 +100,7 @@
                             <td><span style="color:#64748b; font-weight:600;">#{{ $s->formtuyendung_id }}</span></td>
                             <td><span class="badge badge-info" style="background:#e0f2fe; color:#0284c7; font-weight:600;"><i class="fa-solid fa-briefcase" style="font-size:0.7rem; margin-right:3px;"></i> {{ $s->recruitment?->description(1)?->title ?? 'Chung' }}</span></td>
                             <td>
-                                <strong style="color:#0b2545; font-size:0.95rem; cursor:pointer;" onclick="openCandidateDossier(this)">{{ $s->fullname }}</strong>
+                                <strong style="color:#0b2545; font-size:0.95rem; cursor:pointer;" data-csp-action="candidate-open">{{ $s->fullname }}</strong>
                             </td>
                             <td>
                                 <div style="display:flex; flex-direction:column; gap:2px;">
@@ -116,21 +121,47 @@
                                 @endif
                             </td>
                             <td style="font-size:0.85rem; color:#64748b; white-space:nowrap;">{{ optional($s->created_at)->format('d/m/Y H:i') ?? 'N/A' }}</td>
+                            <td style="text-align:center; min-width:170px;">
+                                <span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700;">
+                                    {{ $s->statusLabel() }}
+                                </span>
+                                @if(admin_can('content.update'))
+                                    <details style="margin-top:0.35rem; text-align:left;">
+                                        <summary style="cursor:pointer; font-size:0.75rem; color:#0284c7; font-weight:600;">Cập nhật</summary>
+                                        <form action="{{ route('admin.formtuyendung.status', $s->formtuyendung_id) }}" method="POST" style="margin-top:0.4rem; display:flex; flex-direction:column; gap:0.35rem;">
+                                            @csrf
+                                            <label for="candidate-status-{{ $s->formtuyendung_id }}" style="font-size:0.72rem; font-weight:700; color:#475569;">Trạng thái</label>
+                                            <select id="candidate-status-{{ $s->formtuyendung_id }}" name="status" class="form-control" style="font-size:0.78rem; padding:0.35rem;">
+                                                @foreach($s->allowedStatuses() as $statusValue => $statusMeta)
+                                                    <option value="{{ $statusValue }}" @selected((int) $s->status === $statusValue)>{{ $statusMeta['label'] }}</option>
+                                                @endforeach
+                                            </select>
+                                            <label for="candidate-note-{{ $s->formtuyendung_id }}" style="font-size:0.72rem; font-weight:700; color:#475569;">Ghi chú nội bộ</label>
+                                            <textarea id="candidate-note-{{ $s->formtuyendung_id }}" name="note" maxlength="1000" rows="2" class="form-control" style="font-size:0.78rem; padding:0.35rem;" placeholder="Không nhập thông tin cá nhân không cần thiết">{{ $s->admin_note }}</textarea>
+                                            <button type="submit" class="btn btn-primary" style="padding:0.3rem 0.6rem; font-size:0.75rem;">
+                                                <i class="fa-solid fa-floppy-disk"></i> Lưu
+                                            </button>
+                                        </form>
+                                    </details>
+                                @endif
+                            </td>
                             <td style="text-align: center;">
                                 <div style="display:flex; justify-content:center; gap:0.35rem;">
-                                    <button type="button" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" onclick="openCandidateDossier(this)" title="Xem chi tiết hồ sơ">
+                                    <button type="button" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" data-csp-action="candidate-open" title="Xem chi tiết hồ sơ">
                                         <i class="fa-solid fa-eye"></i> Xem
                                     </button>
-                                    <form action="{{ route('admin.formtuyendung.destroy', $s->formtuyendung_id) }}" method="POST" onsubmit="return confirm('Xác nhận xóa hồ sơ này và tệp CV đính kèm?');" style="display:inline;">
+                                    @if(admin_can('content.delete'))
+                                    <form action="{{ route('admin.formtuyendung.destroy', $s->formtuyendung_id) }}" method="POST" data-confirm="Xác nhận xóa hồ sơ này và tệp CV đính kèm?" style="display:inline;">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Xóa hồ sơ"><i class="fa-solid fa-trash"></i></button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
+                            <td colspan="10" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
                                 <i class="fa-regular fa-folder-open" style="font-size:2rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
                                 Chưa có hồ sơ ứng tuyển nào được gửi tới.
                             </td>
@@ -152,7 +183,7 @@
 </div>
 
 <!-- ================= CANDIDATE DOSSIER MODAL ================= -->
-<div id="candidate-dossier-modal" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.7); backdrop-filter:blur(3px); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
+<div id="candidate-dossier-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.7); backdrop-filter:blur(3px); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
     <div style="background:#ffffff; border-radius:12px; max-width:650px; width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); border:1px solid #cbd5e1; display:flex; flex-direction:column;">
         <div style="background:#0b2545; color:#ffffff; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e65100; border-radius:12px 12px 0 0;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
@@ -164,7 +195,7 @@
                     <span id="modal-candidate-position" style="font-size:0.8rem; color:#94a3b8;">Vị trí ứng tuyển</span>
                 </div>
             </div>
-            <button type="button" onclick="closeCandidateDossier()" style="background:none; border:none; color:#ffffff; font-size:1.5rem; cursor:pointer; line-height:1; padding:0.25rem;">&times;</button>
+            <button type="button" data-csp-action="candidate-close" aria-label="Đóng hồ sơ ứng viên" style="background:none; border:none; color:#ffffff; font-size:1.5rem; cursor:pointer; line-height:1; padding:0.25rem;">&times;</button>
         </div>
 
         <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem;">
@@ -186,6 +217,10 @@
                     <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Trạng thái CV</div>
                     <span id="modal-candidate-cv-status" style="font-size:0.85rem; font-weight:600;"></span>
                 </div>
+                <div>
+                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Trạng thái xử lý</div>
+                    <span id="modal-candidate-status" style="font-size:0.85rem; font-weight:600; color:#0b2545;"></span>
+                </div>
             </div>
 
             <!-- Cover Letter / Note -->
@@ -195,10 +230,18 @@
                 </div>
                 <div id="modal-candidate-note" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; font-size:0.9rem; color:#334155; line-height:1.6; white-space:pre-line; max-height:220px; overflow-y:auto; border-left:4px solid #0284c7;"></div>
             </div>
+
+            <!-- Internal reviewer note (B-14) -->
+            <div id="modal-candidate-admin-note-wrap" style="display:none;">
+                <div style="font-size:0.8rem; font-weight:700; color:#0b2545; text-transform:uppercase; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
+                    <i class="fa-solid fa-lock" style="color:#b45309;"></i> Ghi Chú Nội Bộ (PII)
+                </div>
+                <div id="modal-candidate-admin-note" style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:1rem; font-size:0.9rem; color:#78350f; line-height:1.6; white-space:pre-line; max-height:180px; overflow-y:auto;"></div>
+            </div>
         </div>
 
         <div style="background:#f8fafc; padding:1rem 1.5rem; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; border-radius:0 0 12px 12px;">
-            <button type="button" onclick="closeCandidateDossier()" class="btn btn-outline-secondary" style="background:#ffffff; border:1px solid #cbd5e1; color:#475569;">Đóng</button>
+            <button type="button" data-csp-action="candidate-close" class="btn btn-outline-secondary" style="background:#ffffff; border:1px solid #cbd5e1; color:#475569;">Đóng</button>
             <div style="display:flex; gap:0.5rem;">
                 <a id="modal-candidate-download" href="#" class="btn btn-success" style="display:inline-flex; align-items:center; gap:0.4rem;">
                     <i class="fa-solid fa-download"></i> Tải Xuống CV
@@ -210,89 +253,6 @@
 @endsection
 
 @push('scripts')
-<script>
-// Candidate Dossier Modal Handlers
-function openCandidateDossier(btn) {
-    const row = btn.closest('.candidate-row');
-    if (!row) return;
-    try {
-        const data = JSON.parse(row.getAttribute('data-candidate'));
-        document.getElementById('modal-candidate-name').textContent = data.name || 'N/A';
-        document.getElementById('modal-candidate-position').textContent = data.position || 'Tuyển dụng chung';
-        
-        const emailEl = document.getElementById('modal-candidate-email');
-        emailEl.textContent = data.email || 'Chưa cung cấp';
-        emailEl.href = data.email ? 'mailto:' + data.email : '#';
-        
-        const phoneEl = document.getElementById('modal-candidate-phone');
-        phoneEl.textContent = data.phone || 'Chưa cung cấp';
-        phoneEl.href = data.phone ? 'tel:' + data.phone : '#';
-        
-        document.getElementById('modal-candidate-date').textContent = data.date || 'N/A';
-        document.getElementById('modal-candidate-note').textContent = data.note || 'Không có thư giới thiệu.';
-        
-        const cvStatusEl = document.getElementById('modal-candidate-cv-status');
-        const dlBtn = document.getElementById('modal-candidate-download');
-        if (data.has_cv) {
-            cvStatusEl.innerHTML = '<span style="color:#16a34a;"><i class="fa-solid fa-circle-check"></i> Đã đính kèm</span>';
-            dlBtn.style.display = 'inline-flex';
-            dlBtn.href = data.download_url;
-        } else {
-            cvStatusEl.innerHTML = '<span style="color:#94a3b8;"><i class="fa-solid fa-circle-xmark"></i> Không có file</span>';
-            dlBtn.style.display = 'none';
-        }
-        
-        const modal = document.getElementById('candidate-dossier-modal');
-        modal.style.display = 'flex';
-    } catch(e) {
-        console.error('Error parsing candidate data:', e);
-    }
-}
-
-function closeCandidateDossier() {
-    const modal = document.getElementById('candidate-dossier-modal');
-    if (modal) modal.style.display = 'none';
-}
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeCandidateDossier();
-});
-
-// Live In-Table Instant Filter
-document.addEventListener('DOMContentLoaded', function() {
-    const filterInput = document.getElementById('candidate-live-filter');
-    const clearBtn = document.getElementById('candidate-filter-clear');
-    const tableRows = document.querySelectorAll('#candidates-table tbody tr.candidate-row');
-    const noResults = document.getElementById('no-filter-results');
-
-    if (filterInput) {
-        filterInput.addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-            let matchCount = 0;
-
-            tableRows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    row.style.display = '';
-                    matchCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            if (noResults) {
-                noResults.style.display = (matchCount === 0 && query.length > 0) ? 'block' : 'none';
-            }
-        });
-
-        clearBtn.addEventListener('click', function() {
-            filterInput.value = '';
-            filterInput.dispatchEvent(new Event('input'));
-            filterInput.focus();
-        });
-    }
-});
-</script>
+<script src="{{ asset_versioned('js/admin-candidates.js') }}"></script>
 @endpush
 

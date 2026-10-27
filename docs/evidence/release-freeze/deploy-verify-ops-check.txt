@@ -1,0 +1,72 @@
+=== deploy:verify --full ===
+===============================================================
+  COMPANY 59 - PRODUCTION READINESS & DEPLOYMENT DIAGNOSTICS   
+===============================================================
+
++----------------+------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Category       | Check Item                                     | Status | Diagnostic Details                                                                                                                                                                                          |
++----------------+------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Environment    | Application Encryption Key (APP_KEY)           | PASS   | Configured (AES-256)                                                                                                                                                                                        |
+| Environment    | Application URL (APP_URL)                      | PASS   | http://127.0.0.1:8000                                                                                                                                                                                       |
+| Database       | Database Connection                            | PASS   | Driver: sqlite                                                                                                                                                                                              |
+| Database       | Required Schema Tables (12 tables)             | PASS   | All core tables verified                                                                                                                                                                                    |
+| Filesystem     | Writable Directories                           | PASS   | All runtime directories writable                                                                                                                                                                            |
+| Security       | Private CV Storage Isolation                   | PASS   | Storage isolated from public webroot                                                                                                                                                                        |
+| API Docs       | OpenAPI 3.0 Specification                      | PASS   | Specification file found                                                                                                                                                                                    |
+| Security       | Security Headers Middleware                    | PASS   | CSP, HSTS, X-Frame-Options active                                                                                                                                                                           |
+| Environment    | Debug Mode Disabled (APP_DEBUG=false)          | FAIL   | APP_DEBUG is true — disable before deploy                                                                                                                                                                   |
+| Environment    | Environment is production (APP_ENV=production) | FAIL   | APP_ENV is "local"                                                                                                                                                                                          |
+| Security       | No Active Test/Fixture Accounts                | PASS   | No active test accounts found                                                                                                                                                                               |
+| Security       | No Legacy MD5/SHA1 Password Hashes             | PASS   | All active accounts use modern hashes                                                                                                                                                                       |
+| Data Integrity | Historical Contact Messages                    | WARN   | 7 historical NULL message row(s); review before pruning                                                                                                                                                     |
+| Configuration  | Mail Transport                                 | FAIL   | Default mailer "log" uses the "log" transport and cannot deliver (OD-09)                                                                                                                                    |
+| Configuration  | Mail Sender Address                            | PASS   | MAIL_FROM_ADDRESS is configured                                                                                                                                                                             |
+| Configuration  | Queue Connection                               | PASS   | Default: sync (inline execution; no worker required)                                                                                                                                                        |
+| Observability  | Daily Logging Channel                          | WARN   | daily channel is defined; default is "stack" (set LOG_CHANNEL=daily)                                                                                                                                        |
+| Security       | Session Encryption (SESSION_ENCRYPT)           | FAIL   | SESSION_ENCRYPT is false; session payloads are plaintext                                                                                                                                                    |
+| Security       | Trusted Proxies                                | FAIL   | TRUSTED_PROXIES is empty; client IPs/rate limits collapse behind a proxy                                                                                                                                    |
+| Security       | Trusted Hosts Middleware                       | PASS   | Forged Host headers are rejected (APP_URL + TRUSTED_HOSTS)                                                                                                                                                  |
+| Environment    | HTTPS Application URL (APP_URL)                | FAIL   | APP_URL must use https:// in production                                                                                                                                                                     |
+| Security       | Content Security Policy                        | WARN   | CSP is report-only (not enforced); set CSP_REPORT_ONLY=false after browser QA (style-src 'unsafe-inline' is a documented residual)                                                                          |
+| Data Integrity | Demo Content Markers                           | FAIL   | 15 demo-content finding(s): setting (G-COMPANY59); setting (company59.vn/pictures); news (company59.vn/pictures). Run php artisan cms:demo-content-audit and follow docs/deployment/demo-content-cleanup.md |
++----------------+------------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+⚠ 3 warning(s) detected. Warnings do not fail this command unless --strict is used.
+
+✖ SOME CHECKS FAILED. Please resolve the critical items above before deploying to production.
+EXIT:1
+
+=== ops:check ===
+Company 59 runtime health
+
++----------+--------+----------------------------+
+| Check    | Status | Detail                     |
++----------+--------+----------------------------+
+| app      | OK     | application key configured |
+| database | OK     | connected                  |
+| cache    | OK     | read/write reachable       |
+| queue    | OK     | sync (inline)              |
+| storage  | OK     | 3 paths writable           |
++----------+--------+----------------------------+
+
+Operations controls
+
++----------------------------------+------------------------+
+| Control                          | Value                  |
++----------------------------------+------------------------+
+| edge_provider                    | not configured (OD-21) |
+| waf_enabled                      | disabled               |
+| cdn_enabled                      | disabled               |
+| origin_lockdown                  | disabled               |
+| uptime_monitoring                | disabled               |
+| alert_hook                       | disabled               |
+| log_shipping                     | disabled               |
+| audit_retention_days             | 90                     |
+| audit_offsite                    | disabled               |
+| database_separate_users_required | enabled                |
+| database_app_user                | not configured         |
+| database_backup_user             | not configured         |
+| incident_contact                 | not configured         |
++----------------------------------+------------------------+
+OPS CHECK PASSED
+EXIT:0

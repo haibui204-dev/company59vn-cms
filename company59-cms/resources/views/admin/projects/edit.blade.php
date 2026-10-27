@@ -11,7 +11,13 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title"><i class="fa-solid fa-pencil"></i> Sửa Công Trình #{{ $project->congtrinhxaydung_id }}</h3>
-        <a href="{{ route('admin.projects.index') }}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            @include('admin.components.publish-state', [
+                'status' => $project->status,
+                'previewUrl' => route('admin.previews.projects', $project->congtrinhxaydung_id),
+            ])
+            <a href="{{ route('admin.projects.index') }}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        </div>
     </div>
     <div class="card-body">
         <form action="{{ route('admin.projects.update', $project->congtrinhxaydung_id) }}" method="POST">
@@ -71,9 +77,26 @@
                     <div class="form-group"><label class="form-label">Full Description (EN)</label><textarea name="en_description" class="form-control" rows="5">{{ old('en_description', $en->description ?? '') }}</textarea></div>
                 </div>
             </div>
-            <div style="display: flex; gap: 1.5rem; margin-top: 1rem;">
-                <label><input type="checkbox" name="noibat" value="1" {{ $project->noibat ? 'checked' : '' }}> ⭐ Công trình nổi bật (Hiển thị trang chủ)</label>
-                <label><input type="checkbox" name="status" value="1" {{ $project->status ? 'checked' : '' }}> Hiển thị</label>
+
+            @include('admin.components.seo-fields', [
+                'viMeta' => $vi,
+                'enMeta' => $en,
+                'imageOg' => $project->image_og ?? '',
+                'fallbackTitle' => $vi->name ?? '',
+                'fallbackDescription' => $vi->intro ?? '',
+            ])
+
+            <div style="display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap:wrap;">
+                <label>
+                    <input type="hidden" name="noibat" value="0">
+                    <input type="checkbox" name="noibat" value="1" {{ (int) old('noibat', $project->noibat) === 1 ? 'checked' : '' }}>
+                    ⭐ Công trình nổi bật (Hiển thị trang chủ)
+                </label>
+                <label>
+                    <input type="hidden" name="status" value="0">
+                    <input type="checkbox" name="status" value="1" {{ (int) old('status', $project->status) === 1 ? 'checked' : '' }}>
+                    Xuất bản công trình (bỏ chọn để lưu bản nháp)
+                </label>
             </div>
             <button type="submit" class="btn btn-success" style="margin-top: 1rem; padding: 0.75rem 2rem;"><i class="fa-solid fa-save"></i> Lưu Thay Đổi</button>
         </form>

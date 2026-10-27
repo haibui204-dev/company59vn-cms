@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Contact Us' : 'Liên Hệ') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lien_he') }}');">
     <div class="banner-overlay"></div>
@@ -32,28 +30,39 @@
                     @csrf
                     <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                     <input type="hidden" name="form_loaded_at" value="{{ time() }}">
+
+                    @if($errors->any())
+                        <div role="alert" style="background:#fef2f2; color:#991b1b; padding:0.8rem 1rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #ef4444; font-size:0.88rem;">
+                            <i class="fa-solid fa-circle-exclamation"></i> {{ $errors->first() }}
+                        </div>
+                    @endif
+
                     <div style="margin-bottom: 1.25rem;">
-                        <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên *' }}</label>
-                        <input type="text" name="fullname" class="form-control" required placeholder="{{ $langId == 2 ? 'Enter your full name' : 'Nhập họ và tên đầy đủ' }}">
+                        <label class="form-label" for="contact-fullname" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên *' }}</label>
+                        <input type="text" id="contact-fullname" name="fullname" class="form-control" autocomplete="name" required placeholder="{{ $langId == 2 ? 'Enter your full name' : 'Nhập họ và tên đầy đủ' }}" value="{{ old('fullname') }}" @error('fullname') aria-invalid="true" @enderror>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
                         <div>
-                            <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">Email *</label>
-                            <input type="email" name="email" class="form-control" required placeholder="example@domain.com">
+                            <label class="form-label" for="contact-email" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">Email *</label>
+                            <input type="email" id="contact-email" name="email" class="form-control" autocomplete="email" inputmode="email" required placeholder="example@domain.com" value="{{ old('email') }}" @error('email') aria-invalid="true" @enderror>
                         </div>
                         <div>
-                            <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Phone Number' : 'Số điện thoại' }}</label>
-                            <input type="tel" name="phone" class="form-control" placeholder="0901234567">
+                            <label class="form-label" for="contact-phone" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Phone Number' : 'Số điện thoại' }}</label>
+                            <input type="tel" id="contact-phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="0901234567" value="{{ old('phone') }}">
                         </div>
                     </div>
                     <div style="margin-bottom: 1.25rem;">
-                        <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Subject' : 'Tiêu đề' }}</label>
-                        <input type="text" name="subject" class="form-control" placeholder="{{ $langId == 2 ? 'Engineering consultation / Bidding inquiry' : 'Về việc thi công / tư vấn dự án' }}">
+                        <label class="form-label" for="contact-subject" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Subject' : 'Tiêu đề' }}</label>
+                        <input type="text" id="contact-subject" name="subject" class="form-control" autocomplete="off" placeholder="{{ $langId == 2 ? 'Engineering consultation / Bidding inquiry' : 'Về việc thi công / tư vấn dự án' }}" value="{{ old('subject') }}">
                     </div>
-                    <div style="margin-bottom: 1.75rem;">
-                        <label class="form-label" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Message Content *' : 'Nội dung tin nhắn *' }}</label>
-                        <textarea name="message" rows="5" class="form-control" required placeholder="{{ $langId == 2 ? 'Enter details of your project or requirements...' : 'Nội dung cần liên hệ tư vấn...' }}"></textarea>
+                    <div style="margin-bottom: 1.25rem;">
+                        <label class="form-label" for="contact-message" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $langId == 2 ? 'Message Content *' : 'Nội dung tin nhắn *' }}</label>
+                        <textarea id="contact-message" name="message" rows="5" class="form-control" autocomplete="off" required placeholder="{{ $langId == 2 ? 'Enter details of your project or requirements...' : 'Nội dung cần liên hệ tư vấn...' }}" @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>
                     </div>
+
+                    @include('frontend.partials.privacy-consent', ['consentId' => 'contact-consent'])
+                    @include('frontend.partials.challenge')
+
                     <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2.25rem;">
                         <i class="fa-solid fa-paper-plane"></i> {{ $langId == 2 ? 'Send Message' : 'Gửi Tin Nhắn' }}
                     </button>
@@ -72,9 +81,9 @@
                     <p style="margin-bottom: 0.85rem; font-size: 0.95rem;"><i class="fa-solid fa-envelope" style="color: var(--accent-gold); width: 22px;"></i> Email: {{ $email }}</p>
                 </div>
 
-                @if($mapIframe)
+                @if($mapEmbedUrl)
                     <div style="border-radius: var(--radius-md); overflow: hidden; height: 280px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);">
-                        {!! $mapIframe !!}
+                        <iframe src="{{ $mapEmbedUrl }}" title="{{ $langId == 2 ? 'Company 59 location map' : 'Bản đồ trụ sở Công ty 59' }}" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 @endif
             </div>

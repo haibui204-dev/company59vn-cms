@@ -77,8 +77,8 @@ class AuditLogAndSwaggerTest extends TestCase
             'fullname' => 'Nguyễn Văn Kiểm Thử',
             'email'    => 'audit_test@company59.vn',
             'phone'    => '0901234567',
-            'title'    => 'Test Audit',
-            'content'  => 'Kiểm thử nhật ký tự động',
+            'subject'  => 'Test Audit',
+            'message'  => 'Kiểm thử nhật ký tự động',
             'status'   => 0,
         ]);
 

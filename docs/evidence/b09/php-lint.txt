@@ -1,0 +1,3 @@
+﻿PHP lint (php -l) over app/, config/, routes/, tests/, database/ and the B-09 evidence tool
+PHP files: 364
+Failures: 0

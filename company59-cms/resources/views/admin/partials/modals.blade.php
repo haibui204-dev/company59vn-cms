@@ -1,12 +1,12 @@
 <!-- GLOBAL BULK ACTION CONFIRMATION MODAL -->
-<div id="bulk-confirm-modal" class="modal-backdrop" style="display: none;">
+<div id="bulk-confirm-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="bulk-confirm-title" aria-hidden="true" style="display: none;">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" style="color: #dc2626; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
-                    <i class="fa-solid fa-triangle-exclamation"></i> Xác nhận xóa hàng loạt
+                <h4 id="bulk-confirm-title" class="modal-title" style="color: #dc2626; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Xác nhận xóa hàng loạt
                 </h4>
-                <button type="button" class="close-btn" onclick="window.AdminBulkActions.closeModal()">&times;</button>
+                <button type="button" class="close-btn" data-csp-action="bulk-close-modal" aria-label="Đóng hộp thoại">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="bulk-confirm-message" style="font-size: 0.95rem; color: #334155; margin-bottom: 0.75rem;"></p>
@@ -15,8 +15,8 @@
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-                <button type="button" class="btn btn-outline-secondary" onclick="window.AdminBulkActions.closeModal()">Hủy bỏ</button>
-                <button type="button" id="bulk-confirm-btn" class="btn btn-danger" onclick="window.AdminBulkActions.executeBulkDelete()">
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="bulk-close-modal">Hủy bỏ</button>
+                <button type="button" id="bulk-confirm-btn" class="btn btn-danger" data-csp-action="bulk-execute-delete">
                     <i class="fa-solid fa-trash-can"></i> <span id="bulk-confirm-btn-text">Xác nhận xóa</span>
                 </button>
             </div>
@@ -25,14 +25,14 @@
 </div>
 
 <!-- GLOBAL BULK CATEGORY TRANSFER MODAL -->
-<div id="bulk-category-modal" class="modal-backdrop" style="display: none;">
+<div id="bulk-category-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="bulk-category-title" aria-hidden="true" style="display: none;">
     <div class="modal-dialog" style="max-width: 480px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" style="color: var(--blue-primary); display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
-                    <i class="fa-solid fa-folder-tree" style="color: #0284c7;"></i> Chuyển danh mục hàng loạt
+                <h4 id="bulk-category-title" class="modal-title" style="color: var(--blue-primary); display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
+                    <i class="fa-solid fa-folder-tree" style="color: #0284c7;" aria-hidden="true"></i> Chuyển danh mục hàng loạt
                 </h4>
-                <button type="button" class="close-btn" onclick="window.AdminBulkActions.closeCategoryModal()">&times;</button>
+                <button type="button" class="close-btn" data-csp-action="bulk-close-category" aria-label="Đóng hộp thoại">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="bulk-category-message" style="font-size: 0.95rem; color: #334155; margin-bottom: 1rem;"></p>
@@ -44,8 +44,8 @@
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-                <button type="button" class="btn btn-outline-secondary" onclick="window.AdminBulkActions.closeCategoryModal()">Hủy bỏ</button>
-                <button type="button" id="bulk-category-submit-btn" class="btn btn-primary" onclick="window.AdminBulkActions.executeBulkCategory()">
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="bulk-close-category">Hủy bỏ</button>
+                <button type="button" id="bulk-category-submit-btn" class="btn btn-primary" data-csp-action="bulk-execute-category">
                     <i class="fa-solid fa-check"></i> <span id="bulk-category-btn-text">Xác nhận chuyển</span>
                 </button>
             </div>
@@ -54,13 +54,13 @@
 </div>
 
 <!-- GLOBAL COMMAND PALETTE MODAL (Ctrl + K) -->
-<div id="command-palette-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: flex-start; justify-content: center; padding-top: 10vh;">
+<div id="command-palette-modal" data-modal role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh toàn hệ thống" aria-hidden="true" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: flex-start; justify-content: center; padding-top: 10vh;">
     <div style="background: #ffffff; width: 100%; max-width: 650px; border-radius: 10px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1; overflow: hidden; display: flex; flex-direction: column; max-height: 75vh;">
         <!-- Header Search Bar -->
         <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
             <i class="fa-solid fa-magnifying-glass" style="font-size: 1.15rem; color: #0284c7;"></i>
             <input type="text" id="command-palette-input" placeholder="Tìm kiếm công trình, bài viết, thiết bị, ứng viên, hoặc lệnh CMS..." style="flex-grow: 1; border: none; outline: none; background: transparent; font-size: 1.05rem; font-weight: 500; color: #1e293b;" autocomplete="off">
-            <button type="button" onclick="window.AdminCommandPalette.close()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">&times;</button>
+            <button type="button" data-csp-action="palette-close" aria-label="Đóng tìm kiếm nhanh" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">&times;</button>
         </div>
         <!-- Results Container -->
         <div id="command-palette-results" style="overflow-y: auto; padding: 0.75rem; max-height: calc(75vh - 110px); min-height: 120px;">
@@ -82,13 +82,13 @@
 </div>
 
 <!-- KEYBOARD SHORTCUTS HELPER MODAL (?) -->
-<div id="shortcuts-helper-modal" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem;">
+<div id="shortcuts-helper-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem;">
     <div style="background: #ffffff; max-width: 540px; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1;">
         <div style="background: #0b2545; color: #ffffff; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e65100;">
-            <h4 style="margin: 0; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-keyboard" style="color: #38bdf8;"></i> Bảng Phím Tắt Tiện Ích CMS
+            <h4 id="shortcuts-title" style="margin: 0; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-keyboard" style="color: #38bdf8;" aria-hidden="true"></i> Bảng Phím Tắt Tiện Ích CMS
             </h4>
-            <button type="button" onclick="closeShortcutsModal()" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            <button type="button" data-csp-action="shortcuts-close" aria-label="Đóng bảng phím tắt" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer;">&times;</button>
         </div>
         <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
             <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">
@@ -115,13 +115,13 @@
             </div>
         </div>
         <div style="background: #f8fafc; padding: 1rem 1.5rem; border-top: 1px solid #e2e8f0; text-align: right;">
-            <button type="button" onclick="closeShortcutsModal()" class="btn btn-primary" style="padding: 0.4rem 1.25rem;">Đã Hiểu</button>
+            <button type="button" data-csp-action="shortcuts-close" class="btn btn-primary" style="padding: 0.4rem 1.25rem;">Đã Hiểu</button>
         </div>
     </div>
 </div>
 
 <!-- GLOBAL MEDIA PICKER MODAL -->
-<div id="global-media-picker-modal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1.5rem;">
+<div id="global-media-picker-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="media-picker-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1.5rem;">
     <div style="background: #ffffff; width: 100%; max-width: 980px; height: 85vh; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1; display: flex; flex-direction: column;">
         
         <!-- Header -->
@@ -131,7 +131,7 @@
                     <i class="fa-solid fa-photo-film"></i>
                 </div>
                 <div>
-                    <h4 style="margin: 0; font-size: 1.1rem; font-weight: 700; color: #ffffff;">Thư Viện Media Hệ Thống</h4>
+                    <h4 id="media-picker-title" style="margin: 0; font-size: 1.1rem; font-weight: 700; color: #ffffff;">Thư Viện Media Hệ Thống</h4>
                     <span style="font-size: 0.75rem; color: #94a3b8;">Chọn hình ảnh có sẵn từ máy chủ hoặc tải ảnh mới trực tiếp</span>
                 </div>
             </div>
@@ -140,7 +140,7 @@
                     <i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh mới lên
                 </label>
                 <input type="file" id="media-picker-direct-upload" accept="image/*" style="display: none;">
-                <button type="button" onclick="window.AdminMediaPicker.close()" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+                <button type="button" data-csp-action="media-picker-close" aria-label="Đóng thư viện media" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
             </div>
         </div>
 
@@ -205,10 +205,10 @@
 
             <!-- Action Buttons -->
             <div style="display: flex; gap: 0.5rem; flex-shrink: 0;">
-                <button type="button" class="btn btn-outline-secondary" onclick="window.AdminMediaPicker.close()" style="font-size: 0.85rem; padding: 0.45rem 1rem;">
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="media-picker-close" style="font-size: 0.85rem; padding: 0.45rem 1rem;">
                     Hủy bỏ
                 </button>
-                <button type="button" id="media-picker-confirm-btn" class="btn btn-primary" onclick="window.AdminMediaPicker.confirmSelection()" disabled style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 700;">
+                <button type="button" id="media-picker-confirm-btn" class="btn btn-primary" data-csp-action="media-picker-confirm" disabled style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 700;">
                     <i class="fa-solid fa-check"></i> <span id="media-picker-confirm-btn-text">Sử Dụng Ảnh Này</span>
                 </button>
             </div>

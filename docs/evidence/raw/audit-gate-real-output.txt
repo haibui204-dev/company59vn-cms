@@ -1,0 +1,22 @@
+Company59 composer audit gate
+  audit file : docs\evidence\raw\composer-audit-locked.json
+  allowlist  : C:\Users\roman\AppData\Local\Temp\opencode\c59-b01-20261027-100735\security\audit-allowlist.json
+  today      : 2026-10-27
+  records    : 5
+  advisories : 5 unique (deduplicated by advisory ID)
+  titles     : 5 distinct title strings
+  groups     : 4 distinct vulnerability groups (GHSA, title fallback)
+
+  [ALLOW] low      PKSA-d5tc-s1qs-h781  laravel/framework  expires 2026-12-31  card B-07
+  [ALLOW] medium   PKSA-m5cs-t1y6-qpcs  laravel/framework  expires 2026-12-31  card B-07
+  [BLOCK] critical PKSA-b41t-wbzk-9q51  laravel/framework  CVE-2026-114509
+          Laravel TokenGuard authentication bypass through non-string API credentials
+          CRITICAL severity is never allowlistable.
+  [BLOCK] high     PKSA-3r5d-mb8f-1qw9  laravel/framework
+          Laravel Framework: CRLF injection in default email rule
+          HIGH severity is never allowlistable.
+  [BLOCK] unknown  PKSA-mdq4-51ck-6kdq  laravel/framework  CVE-2026-48019
+          Laravel CRLF injection in default email rule
+          Severity missing from composer output; ungraded advisories fail closed.
+
+FAIL: 3 blocking advisories, 2 allowlisted.

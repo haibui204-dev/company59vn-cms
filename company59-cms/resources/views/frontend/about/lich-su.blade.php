@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Traditional History (1977 - 2026)' : 'Lịch Sử Truyền Thống (1977 - 2026)') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lich_su') }}');">
     <div class="banner-overlay"></div>

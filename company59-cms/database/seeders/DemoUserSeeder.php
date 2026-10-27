@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 /**
  * Demo/editor account for local and testing environments only.
@@ -14,8 +15,12 @@ use RuntimeException;
  */
 class DemoUserSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         if (app()->environment('production')) {
             throw new RuntimeException('DemoUserSeeder must not run in production.');
         }

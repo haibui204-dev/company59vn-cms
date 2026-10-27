@@ -67,11 +67,13 @@
                             </td>
                             <td style="text-align: right;">
                                 <a href="{{ route('admin.awards.edit', $award->id) }}" class="btn btn-secondary btn-sm"><i class="fa-solid fa-pen-to-square"></i> Sửa</a>
-                                <form action="{{ route('admin.awards.destroy', $award->id) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh hiệu này?');">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.awards.destroy', $award->id) }}" method="POST" style="display: inline-block;" data-confirm="Bạn có chắc chắn muốn xóa danh hiệu này?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                     @empty

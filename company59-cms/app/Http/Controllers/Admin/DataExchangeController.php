@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\DataExchangeService;
+use App\Support\AdminPermissions;
 use Illuminate\Http\Request;
 
 class DataExchangeController extends Controller
@@ -17,12 +18,19 @@ class DataExchangeController extends Controller
      */
     public function export(Request $request, string $module)
     {
-        // Only superadmin/admin may export (PII exfiltration gate).
-        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+        // Only admin+ may export (PII exfiltration gate; matrix exports.run).
+        if (! AdminPermissions::allows(auth()->user(), 'exports.run')) {
             abort(403);
         }
 
         $allowedModules = ['projects', 'congtrinhxaydung', 'investments', 'duandautu', 'news', 'equipment', 'formtuyendung', 'candidates', 'contact'];
+
+        // Candidate/contact modules are PII exports: require pii.export as well
+        // as exports.run (both admin+ in the default matrix).
+        if (in_array($module, ['formtuyendung', 'candidates', 'contact'], true)
+            && ! AdminPermissions::allows(auth()->user(), 'pii.export')) {
+            abort(403);
+        }
 
         if (!in_array($module, $allowedModules)) {
             return redirect()->back()->with('error', 'Module không hợp lệ để xuất dữ liệu.');
@@ -38,7 +46,7 @@ class DataExchangeController extends Controller
      */
     public function importEquipment(Request $request)
     {
-        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+        if (! AdminPermissions::allows(auth()->user(), 'content.import')) {
             abort(403);
         }
 

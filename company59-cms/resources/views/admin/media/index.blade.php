@@ -17,7 +17,7 @@
                     <i class="fa-solid fa-arrows-rotate"></i> Quét & Đồng bộ
                 </button>
             </form>
-            <button type="button" class="btn btn-primary" onclick="document.getElementById('upload-modal').style.display='flex'">
+            <button type="button" class="btn btn-primary" data-csp-action="modal-open" data-csp-target="upload-modal">
                 <i class="fa-solid fa-cloud-arrow-up"></i> Tải tệp lên
             </button>
         </div>
@@ -56,7 +56,9 @@
                         @if(str_starts_with($item->mime_type, 'image/'))
                             <img src="{{ asset($item->file_path) }}" alt="{{ $item->alt_text }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                         @else
-                            <i class="fa-solid fa-file-pdf fa-3x" style="color: #ef4444;"></i>
+                            <a href="{{ $item->uuid ? route('media.download', $item->uuid) : asset($item->file_path) }}" title="Tải tài liệu PDF" style="display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #ef4444;">
+                                <i class="fa-solid fa-file-pdf fa-3x"></i>
+                            </a>
                         @endif
                     </div>
                     <div style="padding: 0.5rem 0.25rem; font-size: 0.8rem; text-align: left;">
@@ -67,14 +69,16 @@
                             {{ round($item->file_size / 1024) }} KB • {{ $item->width ? $item->width . 'x' . $item->height : 'Document' }}
                         </p>
                         <div style="display: flex; gap: 0.5rem; justify-content: space-between;">
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="copyPath('{{ $item->file_path }}')" title="Sao chép đường dẫn">
+                            <button type="button" class="btn btn-secondary btn-sm" data-csp-action="copy-path" data-path="{{ $item->file_path }}" title="Sao chép đường dẫn">
                                 <i class="fa-solid fa-copy"></i>
                             </button>
-                            <form action="{{ route('admin.media.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tệp tin này?');">
+                            @if(admin_can('content.delete'))
+                            <form action="{{ route('admin.media.destroy', $item->id) }}" method="POST" data-confirm="Bạn có chắc chắn muốn xóa tệp tin này?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                             </form>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -95,11 +99,11 @@
 </div>
 
 <!-- UPLOAD MODAL -->
-<div id="upload-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+<div id="upload-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
     <div style="background: #fff; border-radius: 8px; max-width: 500px; width: 90%; padding: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <h4 style="font-weight: 700; color: var(--blue-primary); margin: 0;"><i class="fa-solid fa-cloud-arrow-up"></i> Tải tệp tin lên</h4>
-            <button type="button" onclick="document.getElementById('upload-modal').style.display='none'" style="border: none; background: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
+            <h4 id="upload-modal-title" style="font-weight: 700; color: var(--blue-primary); margin: 0;"><i class="fa-solid fa-cloud-arrow-up"></i> Tải tệp tin lên</h4>
+            <button type="button" data-csp-action="modal-close" data-csp-target="upload-modal" aria-label="Đóng hộp thoại tải tệp" style="border: none; background: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
         </div>
         <form action="{{ route('admin.media.upload') }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -116,18 +120,12 @@
                 <input type="text" name="alt_text" class="form-control" placeholder="Mô tả hình ảnh cho SEO...">
             </div>
             <div style="text-align: right; margin-top: 1.5rem;">
-                <button type="button" class="btn btn-secondary" onclick="document.getElementById('upload-modal').style.display='none'">Hủy</button>
+                <button type="button" class="btn btn-secondary" data-csp-action="modal-close" data-csp-target="upload-modal">Hủy</button>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Tải lên</button>
             </div>
         </form>
     </div>
 </div>
 
-<script>
-function copyPath(path) {
-    navigator.clipboard.writeText(path).then(function() {
-        alert('Đã sao chép đường dẫn: ' + path);
-    });
-}
-</script>
+
 @endsection

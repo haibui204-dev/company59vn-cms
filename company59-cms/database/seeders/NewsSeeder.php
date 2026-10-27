@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\News;
 use App\Models\NewsDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class NewsSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $articles = [
             [
                 'id' => 1, 'cat' => 5, 'img' => 'https://company59.vn/pictures/news/company/2026/KTDL1.jpg',

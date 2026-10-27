@@ -7,6 +7,8 @@ tmp/
 .env
 .env.*
 !.env.example
+# Committed non-secret production template (placeholders only, no credentials).
+!company59-cms/.env.production.example
 credentials.json
 token.json
 config.local.php
@@ -61,3 +63,8 @@ Thumbs.db
 *.zip
 *.tar
 *.tar.gz
+*.enc
+
+# Backup encryption keys (never commit; default path is storage/backup-keys)
+company59-cms/storage/backup-keys/
+*.key

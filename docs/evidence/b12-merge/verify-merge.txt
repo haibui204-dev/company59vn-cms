@@ -1,0 +1,132 @@
+﻿==========================================================================================
+company59-cms\app\Support\helpers.php  ->  23 diff lines
+--- B12SRC
++++ MERGED
+@@ -1,4 +1,5 @@
+ <?php
+ 
++use App\Support\AdminPermissions;
+ use App\Support\AssetVersion;
+ use App\Support\CspNonce;
+@@ -49,2 +50,14 @@
+     }
+ }
++
++if (! function_exists('admin_can')) {
++    /**
++     * Matrix check for Blade (navigation/action visibility).
++     *
++     * Usage: @if(admin_can('content.delete')) ... @endif
++     */
++    function admin_can(string $ability): bool
++    {
++        return AdminPermissions::allows(auth()->user(), $ability);
++    }
++}
+==========================================================================================
+company59-cms\routes\admin.php  ->  13 diff lines
+--- B12SRC
++++ MERGED
+@@ -52,6 +52,8 @@
+     });
+ 
+-    // Protected Admin routes
+-    Route::middleware(['admin.auth', 'admin.destructive'])->group(function () {
++    // Protected Admin routes. AdminAbility enforces the config matrix from the
++    // route name before the controller runs; AdminDestructive is a second
++    // method-level DELETE guard.
++    Route::middleware(['admin.auth', 'admin.ability', 'admin.destructive'])->group(function () {
+         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+         Route::get('/dashboard', [DashboardController::class, 'index']);
+==========================================================================================
+company59-cms\routes\web.php  ->  9 diff lines
+--- B12SRC
++++ MERGED
+@@ -69,5 +69,5 @@
+         return;
+     }
+-    if (auth()->check() && auth()->user()->role === 'superadmin') {
++    if (\App\Support\AdminPermissions::allows(auth()->user(), 'api.docs.view')) {
+         return;
+     }
+==========================================================================================
+company59-cms\resources\views\admin\contact\index.blade.php  ->  23 diff lines
+--- B12SRC
++++ MERGED
+@@ -37,7 +37,9 @@
+                 <button type="button" id="contact-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
+             </div>
++            @if(admin_can('exports.run'))
+             <a href="{{ route('admin.export.csv', 'contact') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuß║Ñt danh s├ích li├¬n hß╗ç ra CSV/Excel">
+                 <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuß║Ñt CSV
+             </a>
++            @endif
+         </div>
+     </div>
+@@ -103,8 +105,10 @@
+                                         <i class="fa-solid fa-eye"></i> Xem
+                                     </button>
++                                    @if(admin_can('content.delete'))
+                                     <form action="{{ route('admin.contact.destroy', $m->contact_id) }}" method="POST" data-confirm="X├│a th╞░ li├¬n hß╗ç n├áy?" style="display:inline;">
+                                         @csrf @method('DELETE')
+                                         <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="X├│a th╞░"><i class="fa-solid fa-trash"></i></button>
+                                     </form>
++                                    @endif
+                                 </div>
+                             </td>
+==========================================================================================
+company59-cms\resources\views\admin\formtuyendung\index.blade.php  ->  23 diff lines
+--- B12SRC
++++ MERGED
+@@ -46,7 +46,9 @@
+                 <button type="button" id="candidate-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
+             </div>
++            @if(admin_can('exports.run'))
+             <a href="{{ route('admin.export.csv', 'formtuyendung') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuß║Ñt danh s├ích ß╗⌐ng vi├¬n ra CSV/Excel">
+                 <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuß║Ñt CSV
+             </a>
++            @endif
+         </div>
+     </div>
+@@ -122,8 +124,10 @@
+                                         <i class="fa-solid fa-eye"></i> Xem
+                                     </button>
++                                    @if(admin_can('content.delete'))
+                                     <form action="{{ route('admin.formtuyendung.destroy', $s->formtuyendung_id) }}" method="POST" data-confirm="X├íc nhß║¡n x├│a hß╗ô s╞í n├áy v├á tß╗çp CV ─æ├¡nh k├¿m?" style="display:inline;">
+                                         @csrf @method('DELETE')
+                                         <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="X├│a hß╗ô s╞í"><i class="fa-solid fa-trash"></i></button>
+                                     </form>
++                                    @endif
+                                 </div>
+                             </td>
+==========================================================================================
+company59-cms\resources\views\admin\hero-slides\index.blade.php  ->  13 diff lines
+--- B12SRC
++++ MERGED
+@@ -48,8 +48,10 @@
+                             <div style="display:flex; gap:0.4rem;">
+                                 <a href="{{ route('admin.hero-slides.edit', $s->hero_slide_id) }}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sß╗¡a</a>
++                                @if(admin_can('content.delete'))
+                                 <form action="{{ route('admin.hero-slides.destroy', $s->hero_slide_id) }}" method="POST" data-confirm="X├│a slide n├áy?">
+                                     @csrf @method('DELETE')
+                                     <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> X├│a</button>
+                                 </form>
++                                @endif
+                             </div>
+                         </td>
+==========================================================================================
+company59-cms\resources\views\admin\media\index.blade.php  ->  14 diff lines
+--- B12SRC
++++ MERGED
+@@ -73,4 +73,5 @@
+                                 <i class="fa-solid fa-copy"></i>
+                             </button>
++                            @if(admin_can('content.delete'))
+                             <form action="{{ route('admin.media.destroy', $item->id) }}" method="POST" data-confirm="Bß║ín c├│ chß║»c chß║»n muß╗æn x├│a tß╗çp tin n├áy?">
+                                 @csrf
+@@ -78,4 +79,5 @@
+                                 <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                             </form>
++                            @endif
+                         </div>
+                     </div>

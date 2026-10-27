@@ -8,8 +8,6 @@
         : (str_starts_with($subsidiary->logo ?? '', 'http') ? $subsidiary->logo : asset('images/logo-vi.png'));
 @endphp
 
-@section('title', $subTitle . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_ty_thanh_vien') }}');">
     <div class="banner-overlay"></div>
@@ -38,7 +36,7 @@
             <div>
                 <div class="spec-panel">
                     @if($subsidiary->logo)
-                        <img src="{{ $logoPath }}" alt="Logo" onerror="this.onerror=null; this.src='{{ asset('images/logo-vi.png') }}';" style="height: 60px; object-fit: contain; margin-bottom: 1.25rem;">
+                        <img src="{{ $logoPath }}" alt="Logo" data-fallback-src="{{ asset('images/logo-vi.png') }}" style="height: 60px; object-fit: contain; margin-bottom: 1.25rem;">
                     @endif
                     <h3 class="spec-panel-title">{{ $langId == 2 ? 'CONTACT INFORMATION' : 'THÔNG TIN LIÊN HỆ' }}</h3>
                     <div class="spec-row">

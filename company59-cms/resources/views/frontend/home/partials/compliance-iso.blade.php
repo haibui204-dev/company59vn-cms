@@ -3,7 +3,20 @@
     <div class="container">
         <div class="section-header" data-aos="fade-up">
             <span class="section-subtitle">{{ $complianceSection['subtitle'] ?? 'Tín Nhiệm & Tuân Thủ' }}</span>
-            <h2 class="section-title">{!! $complianceSection['title'] ?? 'CHỨNG CHỈ <span>ISO, HSE & ESG BỀN VỮNG</span>' !!}</h2>
+            @php
+                $complianceTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+                    $complianceSection['title'] ?? 'CHỨNG CHỈ <span>ISO, HSE & ESG BỀN VỮNG</span>'
+                );
+            @endphp
+            <h2 class="section-title">
+                @foreach($complianceTitleParts as $titlePart)
+                    @if($titlePart['highlight'])
+                        <span>{{ $titlePart['text'] }}</span>
+                    @else
+                        {{ $titlePart['text'] }}
+                    @endif
+                @endforeach
+            </h2>
             <div class="section-divider"></div>
         </div>
 

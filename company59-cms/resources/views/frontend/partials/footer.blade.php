@@ -79,7 +79,10 @@
     <div class="footer-bottom">
         <div class="container footer-bottom-container">
             <p>&copy; {{ date('Y') }} {{ $currLang === 'en' ? 'COMPANY 59 ONE MEMBER LIMITED LIABILITY COMPANY - MINISTRY OF NATIONAL DEFENSE. All Rights Reserved.' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG. All Rights Reserved.' }}</p>
-            <p>{{ $currLang === 'en' ? 'Designed & Developed according to MOD & ISO 9001:2015 standards.' : 'Thiết kế & Phát triển theo tiêu chuẩn BQP & ISO 9001:2015.' }}</p>
+            <p>
+                <a href="{{ route('privacy') }}" style="color:inherit; text-decoration:underline;">{{ $currLang === 'en' ? 'Privacy Policy' : 'Chính sách bảo mật' }}</a>
+                · {{ $currLang === 'en' ? 'Designed & Developed according to MOD & ISO 9001:2015 standards.' : 'Thiết kế & Phát triển theo tiêu chuẩn BQP & ISO 9001:2015.' }}
+            </p>
         </div>
     </div>
 </footer>

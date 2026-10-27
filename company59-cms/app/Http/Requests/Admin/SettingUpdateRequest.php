@@ -33,7 +33,7 @@ class SettingUpdateRequest extends FormRequest
 
     public function authorize(): bool
     {
-        return $this->user()?->role === 'superadmin' || $this->user()?->role === 'admin';
+        return \App\Support\AdminPermissions::allows($this->user(), 'settings.update');
     }
 
     public function rules(): array
@@ -72,6 +72,27 @@ class SettingUpdateRequest extends FormRequest
                 $validator->errors()->add(
                     'settings',
                     'Unknown setting key(s): ' . implode(', ', $unknown)
+                );
+            }
+
+            $analytics = $this->input('config_google_analytics');
+            if (is_string($analytics) && trim($analytics) !== '') {
+                $analyticsId = \App\Services\HtmlSanitizerService::googleAnalyticsId($analytics);
+
+                if ($analyticsId === null || strtoupper(trim($analytics)) !== $analyticsId) {
+                    $validator->errors()->add(
+                        'config_google_analytics',
+                        'Chỉ chấp nhận Google Analytics 4 Measurement ID (dạng G-XXXXXXXXXX). Không dán HTML/JavaScript hoặc mã nhúng; hệ thống chỉ xuất snippet gtag cố định.'
+                    );
+                }
+            }
+
+            $map = $this->input('config_map_iframe');
+            if (is_string($map) && trim($map) !== ''
+                && \App\Services\HtmlSanitizerService::mapEmbedUrl($map) === null) {
+                $validator->errors()->add(
+                    'config_map_iframe',
+                    'Chỉ chấp nhận URL nhúng Google Maps (https://www.google.com/maps/embed?...) hoặc thẻ <iframe> Google Maps hợp lệ.'
                 );
             }
         });

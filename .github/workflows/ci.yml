@@ -1,5 +1,15 @@
 name: CI
 
+# B-01 additions (2026-10-27):
+#   audit        blocking composer-audit policy gate (critical/high fail, low/medium expire)
+#   php-lint     php -l on changed PHP files
+#   test-mysql   full suite against MySQL 8 (SQLite job kept for speed)
+#   static-analysis-advisory  documented PHPStan/Larastan placeholder; not blocking
+#
+# B-07 (2026-10-27): Laravel 12.70.1 upgrade. The audit gate now runs on an empty
+# allowlist and reports 0 advisories. PHP 8.3 is the proposed target runtime
+# (OD-08 pending); keep every php-version pin below in lockstep with production.
+
 on:
   push:
     branches: [main, master]
@@ -14,6 +24,83 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  audit:
+    name: Composer audit gate (blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Capture composer audit output
+        working-directory: company59-cms
+        run: |
+          mkdir -p ../build
+          composer audit --locked --format=json > ../build/composer-audit.json || true
+          test -s ../build/composer-audit.json
+
+      - name: Enforce advisory policy
+        run: php security/audit-gate.php build/composer-audit.json
+
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: composer-audit-${{ github.sha }}
+          path: build/composer-audit.json
+          if-no-files-found: warn
+
+  php-lint:
+    name: PHP syntax (changed files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: php -l changed PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="$(git rev-parse --verify HEAD^ 2>/dev/null || true)"
+          fi
+
+          if [ -z "${base}" ]; then
+            mapfile -t files < <(git ls-files '*.php')
+          else
+            mapfile -t files < <(git diff --name-only --diff-filter=ACMR "${base}...HEAD" -- '*.php')
+          fi
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No PHP files changed; nothing to lint."
+            exit 0
+          fi
+
+          status=0
+          for file in "${files[@]}"; do
+            echo "php -l ${file}"
+            php -l "${file}" || status=1
+          done
+
+          echo "Linted ${#files[@]} PHP file(s)."
+          exit "${status}"
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -37,7 +124,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           extensions: sqlite3, gd, mbstring, xml, dom, curl, zip, fileinfo
           coverage: none
 
@@ -75,3 +162,89 @@ jobs:
       - name: Whitespace check
         if: github.event_name == 'pull_request'
         run: git diff --check "${{ github.event.pull_request.base.sha }}...HEAD"
+
+  test-mysql:
+    name: Tests (MySQL 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: company59_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    defaults:
+      run:
+        working-directory: company59-cms
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_DATABASE: company59_test
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DB_PREFIX: oc_
+      CACHE_DRIVER: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: log
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, gd, mbstring, xml, dom, curl, zip, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+
+      - name: Wait for MySQL
+        run: |
+          for attempt in $(seq 1 30); do
+            if php -r 'try { new PDO("mysql:host=127.0.0.1;port=3306;dbname=company59_test", "root", "root"); exit(0); } catch (Throwable $e) { exit(1); }'; then
+              echo "MySQL is ready."
+              exit 0
+            fi
+            echo "Waiting for MySQL (${attempt}/30)..."
+            sleep 2
+          done
+          echo "MySQL did not become ready in time." >&2
+          exit 1
+
+      - name: Bootstrap a clean MySQL test database
+        run: php artisan migrate:fresh --force
+
+      - name: Run tests on MySQL
+        run: php artisan test --compact
+
+  static-analysis-advisory:
+    name: Static analysis (advisory, not blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: PHPStan/Larastan placeholder
+        run: |
+          echo "::notice title=Static analysis::Larastan/PHPStan is intentionally NOT installed by B-01."
+          echo "No new Composer packages are allowed in the evidence/CI slice."
+          echo "B-07 owns the baseline, level and blocking cut-over. See docs/evidence/BASELINE-B.md."

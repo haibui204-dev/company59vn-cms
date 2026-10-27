@@ -1,0 +1,34 @@
+--- current/docs\deployment\backup-restore.md
++++ b17/docs\deployment\backup-restore.md
+@@ -136,13 +136,24 @@
+ 
+ - writes a `critical` log line (`Backup failure`);
+ - records `backup_failed` in `audit_logs` with the type and a bounded error;
+-- optionally POSTs a secret-free payload to `BACKUP_ALERT_WEBHOOK_URL`.
+-
+-The payload contains `event`, `application`, `environment`, `stage`, a bounded
+-error string, a small allowlisted context and a timestamp. It contains no
+-credentials, environment values or candidate PII. B-17 wires the real receiver
+-and escalation policy. Until then, monitor the critical log and the
+-`backup_failed` audit rows.
++- sends a secret-free `backup.failed` event through the B-17 operations hook.
++
++Delivery precedence (B-17):
++
++1. `OPS_ALERT_WEBHOOK_URL` when `OPS_ALERTS_ENABLED=true` — the shared
++   operations receiver for backup, 5xx, mail, queue and login alerts;
++2. otherwise `BACKUP_ALERT_WEBHOOK_URL` (B-06 fallback while OD-21 is open);
++3. otherwise log-only (no network call).
++
++Production requires an HTTPS receiver. The payload contains `event`,
++`severity`, `application`, `environment`, `stage`, a bounded error string, a
++small allowlisted context and a timestamp. Secret-looking keys (`password`,
++`token`, `api_key`, `authorization`, `cookie`, `dsn`, …) are dropped and
++secret-looking values are redacted by `App\Services\Operations\OperationsAlertHook`.
++A webhook failure never masks the backup failure. B-17 wires the real receiver
++and escalation policy; until then, monitor the critical log and the
++`backup_failed` audit rows. The full alert-rule table is in
++[`docs/deployment/production-runbook.md`](production-runbook.md) §9.6.
+ 
+ A backup run is only successful when the command exits 0 and `backup_created`
+ is present. A skipped offsite copy is not a failure while OD-11 is open, but it

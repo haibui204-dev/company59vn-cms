@@ -1,0 +1,34 @@
+﻿B-09 tree comparison: D:\Web 59\company59-cms vs isolated copy
+Files compared (app/config/routes/tests/resources/migrations/seeders/css/js + root config): 509
+Changed (19 expected B-09 modifications): 19
+Added in copy (6 expected B-09 files): 6
+Only in original: 0
+
+-- changed --
+.env.example
+.env.production.example
+app\Http\Controllers\Admin\CategoryController.php
+app\Http\Controllers\Api\v1\NewsApiController.php
+app\Http\Controllers\Api\v1\ProjectApiController.php
+app\Http\Controllers\HomeController.php
+app\Http\Controllers\InvestmentController.php
+app\Http\Controllers\NewsFrontendController.php
+app\Http\Controllers\ProjectController.php
+app\Http\Controllers\SitemapController.php
+app\Http\Kernel.php
+app\Http\Middleware\UrlAliasMiddleware.php
+app\Http\Middleware\UrlRedirectMiddleware.php
+app\Providers\AppServiceProvider.php
+app\Services\BulkActionService.php
+app\Services\NewsService.php
+app\Services\ProjectService.php
+routes\admin.php
+routes\api.php
+
+-- added --
+app\Http\Middleware\FlushPublicCacheOnWrite.php
+app\Services\ViewCounterService.php
+app\Support\PublicCache.php
+app\Support\QueryLimit.php
+config\public_cache.php
+tests\Feature\PublicQueryBoundsAndCachingTest.php

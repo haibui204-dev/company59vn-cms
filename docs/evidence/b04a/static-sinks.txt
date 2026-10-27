@@ -1,0 +1,22 @@
+﻿== B-04a static sink checks ==
+
+RAW_ECHO_SINKS=PASS (0 occurrences of {!! in the 6 sink views)
+
+JS_HTML_STRING_SINKS=PASS (no innerHTML/outerHTML/insertAdjacentHTML/document.write)
+  public/js/admin-command-palette.js: textContent=True createElement=True
+  public/js/media-picker.js: textContent=True createElement=True
+
+LEGACY_RAW_VARIABLES=PASS (no trackingCode/mapIframe raw output)
+
+== Replacement sink wiring ==
+admin hero: <td><strong>{{ \App\Services\HtmlSanitizerService::plainText($s->description(1)->title ?? '') }}</strong></td>
+home title: $videoTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+home title: $evidenceTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+home title: $complianceTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+GA: $gaMeasurementId = HtmlSanitizerService::googleAnalyticsId(Setting::getByKey('config_google_analytics'));
+GA: <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaMeasurementId }}"></script>
+map: @if($mapEmbedUrl)
+map: <iframe src="{{ $mapEmbedUrl }}" title="{{ $langId == 2 ? 'Company 59 location map' : 'Bản đồ trụ sở Công ty 59' }}" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+map: $mapEmbedUrl = \App\Services\HtmlSanitizerService::mapEmbedUrl($rawMap)
+map: ?? \App\Services\HtmlSanitizerService::mapEmbedUrl($defaultMap);
+map: return view('frontend.contact', compact('hotline', 'fax', 'email', 'address', 'mapEmbedUrl', 'langId'));

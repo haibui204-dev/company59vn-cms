@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\Formtuyendung;
 use App\Models\Recruitment;
+use App\Services\Notifications\PublicFormNotifier;
+use App\Services\Uploads\VirusScanner;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +16,12 @@ use Illuminate\Validation\ValidationException;
 
 class CareerService
 {
+    public function __construct(
+        private VirusScanner $virusScanner,
+        private PublicFormNotifier $notifier
+    ) {
+    }
+
     /**
      * Get active recruitment postings.
      */
@@ -31,7 +39,7 @@ class CareerService
      */
     public function applyJob(array $data, ?UploadedFile $file = null): Formtuyendung
     {
-        return DB::transaction(function () use ($data, $file) {
+        $application = DB::transaction(function () use ($data, $file) {
             $cvPath = null;
 
             if ($file && $file->isValid()) {
@@ -42,9 +50,14 @@ class CareerService
                     ]);
                 }
 
+                // B-12: malware scan hook (disabled by default; fail closed).
+                $this->virusScanner->assertClean($file, 'cv_file');
+
                 $storedName = 'cv_' . Str::uuid() . '.' . $validated['ext'];
                 $cvPath = $file->storeAs('private/cv', $storedName, 'local');
             }
+
+            $consented = (bool) ($data['consent'] ?? false);
 
             $application = Formtuyendung::create([
                 'fullname'       => $data['fullname'],
@@ -53,6 +66,9 @@ class CareerService
                 'recruitment_id' => $data['recruitment_id'] ?? null,
                 'cv_file'        => $cvPath,
                 'note'           => $data['cover_letter'] ?? ($data['note'] ?? null),
+                'status'         => 0,
+                'consent_at'     => $consented ? now() : null,
+                'consent_version' => $consented ? (string) config('privacy.policy.version', 'draft') : null,
             ]);
 
             Log::info('Candidate application submitted successfully', [
@@ -63,6 +79,12 @@ class CareerService
 
             return $application;
         });
+
+        // B-14: notify only after the transaction commits, so a rollback never
+        // produces a "new application" email with no row behind it.
+        $this->notifier->candidateReceived($application);
+
+        return $application;
     }
 
     /**

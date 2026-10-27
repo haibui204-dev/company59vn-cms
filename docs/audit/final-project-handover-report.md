@@ -1,19 +1,30 @@
 # CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG
 ## Final Project Handover & Architectural Modernization Report
 
+> **HISTORICAL DOCUMENT — NOT A CURRENT STATUS OR RELEASE AUTHORIZATION.**
+> This report is an August 2026 snapshot. Its blanket launch-readiness and
+> zero-defect language is withdrawn: later audits found P0/P1 issues and the
+> remediation programme (B-01..B-18) is still in progress. Use
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) for the current state, open owner
+> decisions and evidence. The test metrics and access inventory below are
+> historical and must not be used as a go-live checklist.
+
 **Document ID:** DOC-59-FINAL-HANDOVER  
-**Version:** 1.0.0 (Final Release)  
+**Version:** 1.0.0 (Final Release — historical)  
 **Date:** August 18, 2026  
 **Auditor / Architect:** Lead Enterprise Software Architect & Security Auditor  
-**System Status:** **100% Operational / Production Ready / 0 Critical Defects**  
+**Document status:** **HISTORICAL / SUPERSEDED** — no production authorization is implied.  
 
 ---
 
 ## 1. Executive Summary
 
-This final handover document certifies the complete stabilization, security hardening, architectural normalization, and automated quality assurance of the full-stack web application for **CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG** (Company 59 - Ministry of National Defence).
+This historical handover described the stabilization, security hardening, architectural normalization, and automated quality assurance work completed by August 2026 for **CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG** (Company 59 - Ministry of National Defence).
 
-All legacy OpenCart composite-key exceptions, SEO routing failures, CSRF vulnerabilities, private CV data exposure risks, and bilingual form constraints have been resolved without altering existing content, while maintaining high performance, strict military-grade security, and 100% automated regression test coverage.
+It recorded the work known at that date. It did **not** constitute an independent
+security review, a production penetration test or a release authorization. Later
+audits (including the OpenCode CMS audit and the B-01..B-18 programme) found
+additional issues; see [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
 ---
 
@@ -46,7 +57,7 @@ All legacy OpenCart composite-key exceptions, SEO routing failures, CSRF vulnera
 
 ---
 
-## 3. Automated Test Suite Metrics
+## 3. Automated Test Suite Metrics (historical, August 2026)
 
 ```
 Total Test Suites : 22 Test Suites
@@ -54,8 +65,11 @@ Total Tests Passed: 112 passed
 Total Assertions  : 633 assertions
 Failed / Errors   : 0
 Execution Time    : ~30 seconds
-Success Rate      : 100.0%
 ```
+
+> These numbers are from August 2026 and are **superseded**. The current baseline
+> is **542 tests / 4,107 assertions** on Laravel 12.70.1/PHP 8.2/SQLite; MySQL,
+> CI and browser QA are **NOT RUN**. See [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
 ### Complete Test Catalog:
 1. `AdminBulkActionsTest` — Bulk deletion safety and CV unlinking.
@@ -122,6 +136,14 @@ php artisan test
 
 ---
 
-## 6. Handover Sign-off Certification
+## 6. Handover Sign-off Certification (historical template — unsigned)
 
-The system has passed all security, performance, regression, and usability gates. The codebase is clean, well-commented, robustly tested, and ready for immediate staging and production deployment.
+This section was drafted as a handover template in August 2026. It is **not a
+current release sign-off**. No independent review, staging validation, MySQL run,
+browser QA, CSP enforcement or production authorization has been completed. The
+current gate list and evidence links are in
+[`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) and
+[`../deployment/production-runbook.md`](../deployment/production-runbook.md).
+
+An actual sign-off must name the reviewer, date, evidence paths and the owner
+release decision (OD-15).

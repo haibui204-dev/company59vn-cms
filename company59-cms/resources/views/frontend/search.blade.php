@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Search Results: ' : 'Kết Quả Tìm Kiếm: ') . '"' . $query . '" | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tim_kiem') }}');">
     <div class="banner-overlay"></div>
@@ -24,19 +22,23 @@
                 @foreach($projects as $p)
                     @php 
                         $pDesc = $p->description($langId); 
-                        $pImg = ($p->image && file_exists(public_path($p->image))) 
-                            ? asset($p->image) 
-                            : (str_starts_with($p->image ?? '', 'http') ? $p->image : asset('images/hero/hero_banner_infrastructure.jpg'));
+                        $pImg = image_display_url($p->image, 'images/hero/hero_banner_infrastructure.jpg');
                     @endphp
                     @if($pDesc)
                         <div class="project-card">
                             <div class="project-thumb-box">
-                                <img src="{{ $pImg }}" alt="{{ $pDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';">
+                                <x-responsive-image
+                                    :src="$pImg"
+                                    :alt="$pDesc->name"
+                                    sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                    loading="lazy"
+                                    fallback="images/hero/hero_banner_infrastructure.jpg"
+                                    data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}" />
                             </div>
                             <div class="project-details">
-                                <h3 class="project-name"><a href="{{ route('projects.show', $p->congtrinhxaydung_id) }}">{{ $pDesc->name }}</a></h3>
+                                <h3 class="project-name"><a href="{{ detail_url($p, 'projects.show') }}">{{ $pDesc->name }}</a></h3>
                                 <p class="project-snippet"><i class="fa-solid fa-location-dot" style="color: var(--accent-gold);"></i> {{ $p->location }}</p>
-                                <a href="{{ route('projects.show', $p->congtrinhxaydung_id) }}" class="btn-detail-link">
+                                <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link">
                                     {{ $langId == 2 ? 'View Details' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
@@ -54,20 +56,24 @@
                 @foreach($newsList as $n)
                     @php 
                         $nDesc = $n->description($langId); 
-                        $nImg = ($n->image && file_exists(public_path($n->image))) 
-                            ? asset($n->image) 
-                            : (str_starts_with($n->image ?? '', 'http') ? $n->image : asset('images/hero/hero_banner_infrastructure.jpg'));
+                        $nImg = image_display_url($n->image, 'images/hero/hero_banner_infrastructure.jpg');
                     @endphp
                     @if($nDesc)
                         <div class="news-card">
                             <div class="news-thumb-box">
-                                <img src="{{ $nImg }}" alt="{{ $nDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';">
+                                <x-responsive-image
+                                    :src="$nImg"
+                                    :alt="$nDesc->name"
+                                    sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                    loading="lazy"
+                                    fallback="images/hero/hero_banner_infrastructure.jpg"
+                                    data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}" />
                                 <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ $n->created_at->format('d/m/Y') }}</span>
                             </div>
                             <div class="news-body">
-                                <h3 class="news-title"><a href="{{ url('tin-tuc/' . $n->news_id) }}">{{ $nDesc->name }}</a></h3>
+                                <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
                                 <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                                <a href="{{ url('tin-tuc/' . $n->news_id) }}" class="news-link">
+                                <a href="{{ detail_url($n, 'news.show') }}" class="news-link">
                                     {{ $langId == 2 ? 'Read More' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>

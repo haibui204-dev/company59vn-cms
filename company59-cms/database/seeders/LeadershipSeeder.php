@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Leadership;
 use App\Models\LeadershipDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class LeadershipSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $leaders = [
             [
                 'id' => 1, 'avatar' => 'images/hero/hero-defense-hq.jpg', 'rank' => 'Đại tá',

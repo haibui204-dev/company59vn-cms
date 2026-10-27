@@ -14,15 +14,21 @@
                     <div class="news-card">
                         <div class="news-thumb-box">
                             @php 
-                                $newsImg = $n->image && file_exists(public_path($n->image)) ? asset($n->image) : asset('images/hero/hero-defense-hq.jpg'); 
+                                $newsImg = image_display_url($n->image, 'images/hero/hero-defense-hq.jpg');
                             @endphp
-                            <img src="{{ $newsImg }}" alt="{{ $nDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-defense-hq.jpg') }}';">
+                            <x-responsive-image
+                                :src="$newsImg"
+                                :alt="$nDesc->name"
+                                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                loading="lazy"
+                                fallback="images/hero/hero-defense-hq.jpg"
+                                data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}" />
                             <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ $n->created_at->format('d/m/Y') }}</span>
                         </div>
                         <div class="news-body">
-                            <h3 class="news-title"><a href="{{ url('tin-tuc/' . $n->news_id) }}">{{ $nDesc->name }}</a></h3>
+                            <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
                             <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                            <a href="{{ url('tin-tuc/' . $n->news_id) }}" class="news-link">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="{{ detail_url($n, 'news.show') }}" class="news-link">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                 @endif

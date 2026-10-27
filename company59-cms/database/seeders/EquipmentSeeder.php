@@ -4,11 +4,16 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class EquipmentSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         DB::table('equipment_description')->truncate();
         DB::table('equipment')->truncate();
 

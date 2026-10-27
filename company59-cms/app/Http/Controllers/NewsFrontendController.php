@@ -5,13 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\News;
 use App\Services\LanguageService;
+use App\Services\SeoPresenter;
+use App\Services\SlugService;
+use App\Services\ViewCounterService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
 
 class NewsFrontendController extends Controller
 {
+    public function __construct(
+        protected ViewCounterService $viewCounter,
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index(Request $request)
     {
         $langId = LanguageService::getLanguageId();
@@ -29,91 +34,76 @@ class NewsFrontendController extends Controller
 
         $newsList = $query->orderBy('sort_order', 'asc')->paginate(9);
         $hotNews = News::with('descriptions')->where('status', 1)->where('tinhot', 1)->take(5)->get();
+        $seo = $this->seoPresenter->forListing(
+            'news.index',
+            $langId,
+            is_string($catSlug) ? $catSlug : null,
+            $newsList->currentPage()
+        );
 
-        return view('frontend.news.danh-sach', compact('newsList', 'categories', 'hotNews', 'catSlug', 'langId'));
+        return view('frontend.news.danh-sach', compact('seo', 'newsList', 'categories', 'hotNews', 'catSlug', 'langId'));
     }
 
-    public function show($idOrSlug)
+    public function show(string $slug)
     {
+        // B-13: the route also carries {locale}; read the named route value.
+        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
-        $news = null;
 
-        // 1. Exact numeric ID match
-        if (is_numeric($idOrSlug)) {
-            $news = News::with(['descriptions', 'category', 'images'])->where('status', 1)->where('news_id', (int)$idOrSlug)->first();
+        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
+        $news = SlugService::findBySlug(
+            SlugService::NEWS,
+            $slug,
+            ['descriptions', 'category', 'images']
+        );
+
+        if ($news !== null) {
+            return $this->render($news, $langId);
         }
 
-        // 2. Trailing or leading ID suffix in slug (e.g. "slug-8" or "8-slug")
-        if (!$news && preg_match('/(?:^(\d+)-|-(\d+)$)/', $idOrSlug, $m)) {
-            $extractedId = !empty($m[1]) ? (int)$m[1] : (int)$m[2];
-            $news = News::with(['descriptions', 'category', 'images'])->where('status', 1)->where('news_id', $extractedId)->first();
-        }
+        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
+        $legacyId = SlugService::legacyId($slug);
 
-        // 3. OpenCart SEO alias match in url_alias_description table
-        if (!$news && Schema::hasTable('url_alias_description')) {
-            $alias = DB::table('url_alias_description')->where('link_than_thien', $idOrSlug)->first();
-            if ($alias && preg_match('/news_id=(\d+)/', $alias->query, $match)) {
-                $news = News::with(['descriptions', 'category', 'images'])->where('status', 1)->where('news_id', (int)$match[1])->first();
-            }
-        }
-
-        // 4. Match against target_path in redirects table
-        if (!$news && Schema::hasTable('redirects')) {
-            $redir = DB::table('redirects')
-                ->where(function ($q) use ($idOrSlug) {
-                    $q->where('target_path', '/tin-tuc/' . $idOrSlug)
-                      ->orWhere('target_path', $idOrSlug);
-                })
-                ->where('is_active', true)
-                ->first();
-
-            if ($redir && preg_match('/(?:news_id=|(?:\/tin-tuc\/))(\d+)/', $redir->source_path, $match)) {
-                $news = News::with(['descriptions', 'category', 'images'])->where('status', 1)->where('news_id', (int)$match[1])->first();
-            }
-        }
-
-        // 5. Match against news title slugs (Vietnamese or English)
-        if (!$news) {
-            $allActive = News::with(['descriptions', 'category', 'images'])->where('status', 1)->get();
-            foreach ($allActive as $candidate) {
-                foreach ($candidate->descriptions as $desc) {
-                    if (Str::slug($desc->name) === $idOrSlug || Str::slug($desc->name, '-') === $idOrSlug) {
-                        $news = $candidate;
-                        break 2;
-                    }
-                }
-            }
-        }
-
-        // 6. Check if idOrSlug is a Category slug/name
-        if (!$news) {
-            $category = Category::where('module_type', 'news')
+        if ($legacyId !== null) {
+            $news = News::with(['descriptions', 'category', 'images'])
                 ->where('status', 1)
-                ->where('slug', $idOrSlug)
-                ->first();
+                ->find($legacyId);
 
-            if (!$category) {
-                $allCats = Category::where('module_type', 'news')->where('status', 1)->with('descriptions')->get();
-                foreach ($allCats as $c) {
-                    foreach ($c->descriptions as $cd) {
-                        if (Str::slug($cd->name) === $idOrSlug) {
-                            $category = $c;
-                            break 2;
-                        }
-                    }
-                }
-            }
-
-            if ($category) {
-                return redirect()->route('news.index', ['cat' => $category->slug]);
+            if ($news !== null) {
+                return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
             }
         }
 
-        if (!$news) {
-            abort(404);
+        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
+        $news = SlugService::findByLegacyAlias(SlugService::NEWS, $slug);
+
+        if ($news !== null) {
+            return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
         }
 
-        $news->increment('viewed');
+        // 4. A direct hit on an old redirect row's target path -> 301.
+        $news = SlugService::findByRedirectTarget(SlugService::NEWS, '/tin-tuc/'.$slug);
+
+        if ($news !== null) {
+            return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
+        }
+
+        // 5. A category slug still lands on the filtered list.
+        $category = Category::where('module_type', 'news')
+            ->where('status', 1)
+            ->where('slug', $slug)
+            ->first();
+
+        if ($category !== null) {
+            return redirect()->route('news.index', ['cat' => $category->slug]);
+        }
+
+        abort(404);
+    }
+
+    private function render(News $news, int $langId)
+    {
+        $this->viewCounter->incrementViewed($news);
 
         $relatedNews = News::with('descriptions')
             ->where('status', 1)
@@ -121,6 +111,8 @@ class NewsFrontendController extends Controller
             ->where('news_id', '!=', $news->news_id)
             ->take(3)->get();
 
-        return view('frontend.news.chi-tiet', compact('news', 'relatedNews', 'langId'));
+        $seo = $this->seoPresenter->forEntity(SlugService::NEWS, $news, $langId);
+
+        return view('frontend.news.chi-tiet', compact('seo', 'news', 'relatedNews', 'langId'));
     }
 }

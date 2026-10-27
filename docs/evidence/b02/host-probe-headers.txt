@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Host: cms.company59.test
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: text/html; charset=UTF-8
+Cache-Control: no-cache, private
+Date: Tue, 27 Oct 2026 03:52:35 GMT
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Request-ID: bd26cff5-fa62-464e-aa76-8b2c4791cc5f
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjUreDlWMElId1BMUG44NkVhR2xQTXc9PSIsInZhbHVlIjoiSmtmNTc2d1o1bTlKMmF6VG9XdkxnMmhiZnl1cDNZci9GYzJtaWltM0lsSFFUcEpiTTcyWW5uaTNiaU9FYlNnY0FsNVNVbFdJSlVOU0xpWFFySmFOQW5QM0c0V2xkRWFPSDJQZGR4OFVIOHgxV1NWWjhDNlR5a0E1VUpMMVFoSGUiLCJtYWMiOiJlMWFiMDYxOTlhYmFhNjI0MjEyYjI1M2IyNTA5NzZhZjUxYjU1MjE2Y2Q1ZTdkY2Y1ZGI2NmU0MjViMDI1NDk4IiwidGFnIjoiIn0%3D; expires=Tue, 27 Oct 2026 05:52:35 GMT; Max-Age=7200; path=/; secure; samesite=lax
+Set-Cookie: company_59_cms_session=eyJpdiI6IkVYTCt4c2VBL2ZDajVNUUYyYi9EY0E9PSIsInZhbHVlIjoiS0dLTXVzaW5CMjdSM05iT0prdWowSnhzUHMxR1EyU3lwZk9HZ2ZRV01zdHVzYmMzNDhzNmVXS3owWGNkZE8ra3FsQnNhaXMzMFN3TEdjS2w2b3Z1N2hiUi9kTzRsMjNpSmtnUzhmbmNNaFZnaFY2NWRlYVB5YnlRYmhiUHhxeGEiLCJtYWMiOiI4NWZmYzA4MjMzZTkzY2I5NzU1MjQzMTdhMThkYjgzZGZlYjNhOWQ5ZTE2ZTQ5MGI5ZGUxMDMzY2U3NWIwZWQ5IiwidGFnIjoiIn0%3D; expires=Tue, 27 Oct 2026 05:52:35 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax
+

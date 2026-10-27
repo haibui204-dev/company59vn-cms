@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Leadership Board' : 'Ban Lãnh Đạo') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('ban_lanh_dao') }}');">
     <div class="banner-overlay"></div>
@@ -39,7 +37,7 @@
                     @if($lDesc)
                         <div class="person-card">
                             <div class="person-card-avatar-box">
-                                <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-defense-hq.jpg') }}';">
+                                <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
                                 @if($l->military_rank)
                                     <span class="person-card-rank-badge"><i class="fa-solid fa-star"></i> {{ $l->military_rank }}</span>
                                 @endif
@@ -99,7 +97,7 @@
                         @if($lDesc)
                             <div class="person-card" style="border-top: 3px solid #0284c7;">
                                 <div class="person-card-avatar-box">
-                                    <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-defense-hq.jpg') }}';">
+                                    <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
                                     @if($l->military_rank)
                                         <span class="person-card-rank-badge" style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #bae6fd; border-color: rgba(186, 230, 253, 0.4);">
                                             <i class="fa-solid fa-shield-halved"></i> {{ $l->military_rank }}

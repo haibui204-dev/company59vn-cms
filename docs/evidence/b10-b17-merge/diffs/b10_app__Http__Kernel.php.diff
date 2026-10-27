@@ -1,0 +1,19 @@
+--- current/app/Http/Kernel.php
++++ b10/app/Http/Kernel.php
+@@ -23,6 +23,7 @@
+             \Illuminate\Cookie\Middleware\EncryptCookies::class,
+             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+             \Illuminate\Session\Middleware\StartSession::class,
++            \App\Http\Middleware\AuthenticateSession::class,
+             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+             \App\Http\Middleware\VerifyCsrfToken::class,
+             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+@@ -43,6 +44,8 @@
+         'admin.ability' => \App\Http\Middleware\AdminAbility::class,
+         'admin.destructive' => \App\Http\Middleware\AdminDestructive::class,
+         'public.cache.flush' => \App\Http\Middleware\FlushPublicCacheOnWrite::class,
++        'mfa' => \App\Http\Middleware\RequireMfa::class,
++        'password.change' => \App\Http\Middleware\ForcePasswordChange::class,
+         'guest'      => \Illuminate\Auth\Middleware\RedirectIfAuthenticated::class,
+         'throttle'   => \Illuminate\Routing\Middleware\ThrottleRequests::class,
+     ];

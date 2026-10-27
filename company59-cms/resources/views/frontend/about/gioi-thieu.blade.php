@@ -9,14 +9,12 @@
     
     $heroImg = ($about && $about->image_home && !str_contains($about->image_home, 'hero_military_hq.png')) 
         ? (str_starts_with($about->image_home, 'http') ? $about->image_home : asset($about->image_home))
-        : asset('images/hero/hero_banner_defense_hq.jpg');
+        : asset_versioned('images/hero/hero_banner_defense_hq.jpg');
 
     $featureImg = ($about && $about->image_chutich && !str_starts_with($about->image_chutich, 'http://') && !str_contains($about->image_chutich, 'chairman.jpg'))
         ? (str_starts_with($about->image_chutich, 'http') ? $about->image_chutich : asset($about->image_chutich))
         : asset('images/hero/hero-defense-hq.jpg');
 @endphp
-
-@section('title', $aboutTitle . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('gioi_thieu', $heroImg) }}');">
@@ -86,7 +84,7 @@
 
             <div>
                 <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-lg); border: 2px solid var(--border-light);">
-                    <img src="{{ $featureImg }}" alt="{{ $aboutTitle }}" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-defense-hq.jpg') }}';" style="width: 100%; height: auto; display: block; object-fit: cover;">
+                    <img src="{{ $featureImg }}" alt="{{ $aboutTitle }}" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}" style="width: 100%; height: auto; display: block; object-fit: cover;">
                     <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(10,37,64,0.92)); padding: 1.5rem; color: #fff;">
                         <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700; margin-bottom: 0.25rem;">
                             {{ $langId == 2 ? 'Defense & Key Projects' : 'Trụ Sở & Công Trình Trọng Điểm' }}

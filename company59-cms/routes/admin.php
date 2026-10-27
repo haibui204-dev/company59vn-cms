@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BatchOperationController;
 use App\Http\Controllers\Admin\CapacityReportController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CongtrinhxaydungController;
+use App\Http\Controllers\Admin\ContentPreviewController;
 use App\Http\Controllers\Admin\CongtythanhvienController;
 use App\Http\Controllers\Admin\CopyrightController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Admin\ImageUploadController;
 use App\Http\Controllers\Admin\LangController;
 use App\Http\Controllers\Admin\LeadershipController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\MfaController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\SearchAdminController;
 use App\Http\Controllers\Admin\SettingController;
@@ -46,13 +48,35 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
         Route::post('/reset-password', [\App\Http\Controllers\Admin\ResetPasswordController::class, 'reset'])->name('password.store');
     });
 
-    Route::middleware('admin.auth')->group(function () {
-        Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change-password');
-        Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password.submit');
+    // MFA challenge: reached after a valid password but before the user is
+    // authenticated. Throttled per pending account/IP.
+    Route::prefix('mfa')->name('mfa.')->group(function () {
+        Route::get('/challenge', [MfaController::class, 'challenge'])->name('challenge');
+        Route::post('/challenge', [MfaController::class, 'verifyChallenge'])
+            ->middleware('throttle:mfa-challenge')
+            ->name('challenge.submit');
+
+        Route::middleware(['admin.auth', 'mfa', 'password.change'])->group(function () {
+            Route::get('/setup', [MfaController::class, 'showSetup'])->name('setup');
+            Route::post('/setup', [MfaController::class, 'beginSetup'])->name('setup.begin');
+            Route::post('/enable', [MfaController::class, 'enable'])->name('enable');
+            Route::get('/recovery-codes', [MfaController::class, 'showRecoveryCodes'])->name('recovery-codes');
+            Route::post('/recovery-codes', [MfaController::class, 'regenerateRecoveryCodes'])->name('recovery-codes.regenerate');
+            Route::post('/disable', [MfaController::class, 'disable'])->name('disable');
+        });
     });
 
-    // Protected Admin routes
-    Route::middleware(['admin.auth', 'admin.destructive'])->group(function () {
+    Route::middleware(['admin.auth', 'mfa', 'password.change'])->group(function () {
+        Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change-password');
+        Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password.submit');
+        Route::post('/logout-other-sessions', [AuthController::class, 'logoutOtherSessions'])->name('logout-other-sessions');
+    });
+
+    // Protected Admin routes. AdminAbility enforces the config matrix from the
+    // route name before the controller runs; AdminDestructive is a second
+    // method-level DELETE guard. mfa/password.change enforce the B-10 session
+    // gates before the ability matrix.
+    Route::middleware(['admin.auth', 'mfa', 'password.change', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard', [DashboardController::class, 'index']);
 
@@ -168,6 +192,8 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
         Route::delete('/projects/{id}', [CongtrinhxaydungController::class, 'destroy'])->name('projects.destroy');
         Route::post('/projects/bulk-delete', [CongtrinhxaydungController::class, 'bulkDelete'])->name('projects.bulk-delete');
         Route::post('/projects/bulk-status', [CongtrinhxaydungController::class, 'bulkStatus'])->name('projects.bulk-status');
+        // B-16: draft preview. Authenticated + content.view; no public route.
+        Route::get('/preview/projects/{id}', [ContentPreviewController::class, 'project'])->name('previews.projects');
 
         // Investments (Duandautu)
         Route::get('/investments', [DuandautuController::class, 'index'])->name('investments.index');
@@ -188,6 +214,8 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
         Route::delete('/news/{id}', [NewsController::class, 'destroy'])->name('news.destroy');
         Route::post('/news/bulk-delete', [NewsController::class, 'bulkDelete'])->name('news.bulk-delete');
         Route::post('/news/bulk-status', [NewsController::class, 'bulkStatus'])->name('news.bulk-status');
+        // B-16: draft preview. Authenticated + content.view; no public route.
+        Route::get('/preview/news/{id}', [ContentPreviewController::class, 'news'])->name('previews.news');
 
         // URL Alias (SEO Slugs)
         Route::get('/url-alias', [UrlAliasController::class, 'index'])->name('url-alias.index');
@@ -197,12 +225,14 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
 
         // Form Tuyendung Submissions
         Route::get('/formtuyendung', [\App\Http\Controllers\Admin\FormtuyendungController::class, 'index'])->name('formtuyendung.index');
+        Route::post('/formtuyendung/{id}/status', [\App\Http\Controllers\Admin\FormtuyendungController::class, 'updateWorkflow'])->name('formtuyendung.status');
         Route::get('/formtuyendung/download/{id}', [\App\Http\Controllers\Admin\FormtuyendungController::class, 'downloadCv'])->name('formtuyendung.download');
         Route::delete('/formtuyendung/{id}', [\App\Http\Controllers\Admin\FormtuyendungController::class, 'destroy'])->name('formtuyendung.destroy');
         Route::post('/formtuyendung/bulk-delete', [\App\Http\Controllers\Admin\FormtuyendungController::class, 'bulkDelete'])->name('formtuyendung.bulk-delete');
 
         // Contact Messages
         Route::get('/contact', [\App\Http\Controllers\Admin\ContactAdminController::class, 'index'])->name('contact.index');
+        Route::post('/contact/{id}/status', [\App\Http\Controllers\Admin\ContactAdminController::class, 'updateWorkflow'])->name('contact.status');
         Route::delete('/contact/{id}', [\App\Http\Controllers\Admin\ContactAdminController::class, 'destroy'])->name('contact.destroy');
         Route::post('/contact/bulk-delete', [\App\Http\Controllers\Admin\ContactAdminController::class, 'bulkDelete'])->name('contact.bulk-delete');
 
@@ -228,7 +258,9 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
         // Centralized Media Asset Manager
         Route::get('/media', [\App\Http\Controllers\Admin\MediaController::class, 'index'])->name('media.index');
         Route::get('/media/api', [\App\Http\Controllers\Admin\MediaController::class, 'api'])->name('media.api');
-        Route::post('/media/upload', [\App\Http\Controllers\Admin\MediaController::class, 'upload'])->name('media.upload');
+        Route::post('/media/upload', [\App\Http\Controllers\Admin\MediaController::class, 'upload'])
+            ->middleware('throttle:media-upload')
+            ->name('media.upload');
         Route::post('/media/sync', [\App\Http\Controllers\Admin\MediaController::class, 'sync'])->name('media.sync');
         Route::delete('/media/{id}', [\App\Http\Controllers\Admin\MediaController::class, 'destroy'])->name('media.destroy');
         Route::post('/media/bulk-delete', [\App\Http\Controllers\Admin\MediaController::class, 'bulkDelete'])->name('media.bulk-delete');
@@ -249,9 +281,16 @@ Route::prefix('cpanellogin')->name('admin.')->group(function () {
         Route::post('/videos/bulk-delete', [VideoController::class, 'bulkDelete'])->name('videos.bulk-delete');
         Route::post('/videos/bulk-status', [VideoController::class, 'bulkStatus'])->name('videos.bulk-status');
 
-        // Admin Users
+        // Admin Users (B-10 lifecycle: edit, role, disable, force reset,
+        // revoke sessions and reset MFA; all gated by users.manage).
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+        Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.status');
+        Route::post('/users/{id}/force-password-reset', [UserController::class, 'forcePasswordReset'])->name('users.force-password-reset');
+        Route::post('/users/{id}/logout-all', [UserController::class, 'logoutAllSessions'])->name('users.logout-all');
+        Route::post('/users/{id}/reset-mfa', [UserController::class, 'resetMfa'])->name('users.reset-mfa');
         Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
         // Audit Logs (Compliance & Security)

@@ -11,7 +11,7 @@
         <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
             <!-- Filter by Module Type -->
             <form method="GET" action="{{ route('admin.categories.index') }}" style="display: flex; gap: 0.5rem; align-items: center;">
-                <select name="module" class="form-control" onchange="this.form.submit()" style="width: auto; min-width: 180px;">
+                <select name="module" class="form-control" data-auto-submit style="width: auto; min-width: 180px;">
                     <option value="">-- Tất cả loại Module --</option>
                     @foreach($moduleTypes as $mKey => $mLabel)
                         <option value="{{ $mKey }}" {{ ($selectedModule === $mKey) ? 'selected' : '' }}>{{ $mLabel }}</option>
@@ -106,12 +106,14 @@
                                 <a href="{{ route('admin.categories.edit', $c->category_id) }}" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" title="Chỉnh sửa">
                                     <i class="fa-solid fa-pencil"></i> Sửa
                                 </a>
-                                <form action="{{ route('admin.categories.destroy', $c->category_id) }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');" style="display: inline;">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.categories.destroy', $c->category_id) }}" method="POST" data-confirm="Bạn có chắc chắn muốn xóa danh mục này?" style="display: inline;">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" title="Xóa danh mục">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </form>
+                                @endif
                             </div>
                         </td>
                     </tr>

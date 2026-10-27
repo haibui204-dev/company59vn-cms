@@ -42,15 +42,19 @@
             <!-- Live In-Table Filter -->
             <div style="position:relative; min-width:240px;">
                 <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>
-                <input type="text" id="equipment-live-filter" placeholder="Lọc nhanh tên thiết bị, chủng loại..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;">
+                <input type="text" id="equipment-live-filter" placeholder="Lọc nhanh tên thiết bị, chủng loại..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#equipment-table tbody tr.equipment-row" data-filter-empty="#no-equipment-results" data-filter-clear="#equipment-filter-clear">
                 <button type="button" id="equipment-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
             </div>
+            @if(admin_can('exports.run'))
             <a href="{{ route('admin.export.csv', 'equipment') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất danh sách thiết bị ra CSV/Excel">
                 <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV
             </a>
-            <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('import-equipment-modal').style.display='flex'" style="background:#f0f9ff; border:1px solid #bae6fd; color:#0284c7; height:36px;">
+            @endif
+            @if(admin_can('content.import'))
+            <button type="button" class="btn btn-outline-primary" data-csp-action="modal-open" data-csp-target="import-equipment-modal" style="background:#f0f9ff; border:1px solid #bae6fd; color:#0284c7; height:36px;">
                 <i class="fa-solid fa-file-import"></i> Nhập CSV
             </button>
+            @endif
             <a href="{{ route('admin.equipment.create') }}" class="btn btn-primary" style="height:36px;"><i class="fa-solid fa-plus"></i> Thêm Thiết Bị Mới</a>
         </div>
     </div>
@@ -101,10 +105,12 @@
                             <td style="text-align: center;">
                                 <div style="display:flex; justify-content:center; gap:0.35rem;">
                                     <a href="{{ route('admin.equipment.edit', $eq->equipment_id) }}" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sửa</a>
-                                    <form action="{{ route('admin.equipment.destroy', $eq->equipment_id) }}" method="POST" onsubmit="return confirm('Xóa thiết bị này?');" style="display:inline;">
+                                    @if(admin_can('content.delete'))
+                                    <form action="{{ route('admin.equipment.destroy', $eq->equipment_id) }}" method="POST" data-confirm="Xóa thiết bị này?" style="display:inline;">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Xóa"><i class="fa-solid fa-trash"></i></button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
@@ -128,16 +134,17 @@
 </div>
 
 <!-- IMPORT EQUIPMENT CSV MODAL -->
-<div id="import-equipment-modal" class="modal-backdrop" style="display: none; position:fixed; inset:0; background:rgba(10,25,47,0.7); backdrop-filter:blur(3px); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
+@if(admin_can('content.import'))
+<div id="import-equipment-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="import-equipment-title" aria-hidden="true" style="display: none; position:fixed; inset:0; background:rgba(10,25,47,0.7); backdrop-filter:blur(3px); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
     <div class="modal-dialog" style="max-width: 520px; width:100%; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); border:1px solid #cbd5e1;">
         <div class="modal-content">
             <form action="{{ route('admin.equipment.import-csv') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header" style="background:#0b2545; color:#ffffff; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e65100;">
-                    <h4 class="modal-title" style="color: #ffffff; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
+                    <h4 id="import-equipment-title" class="modal-title" style="color: #ffffff; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">
                         <i class="fa-solid fa-file-import" style="color: #38bdf8;"></i> Nhập Danh Sách Thiết Bị (CSV)
                     </h4>
-                    <button type="button" class="close-btn" onclick="document.getElementById('import-equipment-modal').style.display='none'" style="background:none; border:none; color:#ffffff; font-size:1.5rem; cursor:pointer;">&times;</button>
+                    <button type="button" class="close-btn" data-csp-action="modal-close" data-csp-target="import-equipment-modal" style="background:none; border:none; color:#ffffff; font-size:1.5rem; cursor:pointer;">&times;</button>
                 </div>
                 <div class="modal-body" style="padding:1.5rem;">
                     <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem; line-height:1.5;">
@@ -150,51 +157,17 @@
                     </div>
                 </div>
                 <div class="modal-footer" style="background:#f8fafc; padding:1rem 1.5rem; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:0.5rem;">
-                    <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('import-equipment-modal').style.display='none'" style="background:#ffffff; border:1px solid #cbd5e1; color:#475569;">Hủy</button>
+                    <button type="button" class="btn btn-outline-secondary" data-csp-action="modal-close" data-csp-target="import-equipment-modal" style="background:#ffffff; border:1px solid #cbd5e1; color:#475569;">Hủy</button>
                     <button type="submit" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Bắt Đầu Nhập</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+@endif
 @endsection
 
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const filterInput = document.getElementById('equipment-live-filter');
-    const clearBtn = document.getElementById('equipment-filter-clear');
-    const tableRows = document.querySelectorAll('#equipment-table tbody tr.equipment-row');
-    const noResults = document.getElementById('no-equipment-results');
 
-    if (filterInput) {
-        filterInput.addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-            let matchCount = 0;
-
-            tableRows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    row.style.display = '';
-                    matchCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            if (noResults) {
-                noResults.style.display = (matchCount === 0 && query.length > 0) ? 'block' : 'none';
-            }
-        });
-
-        clearBtn.addEventListener('click', function() {
-            filterInput.value = '';
-            filterInput.dispatchEvent(new Event('input'));
-            filterInput.focus();
-        });
-    }
-});
-</script>
 @endpush
 

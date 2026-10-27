@@ -134,7 +134,8 @@ class InvestmentGalleryManagementTest extends TestCase
             'image_sort_order' => 1,
         ]);
 
-        $response = $this->get('/du-an-dau-tu/' . $inv->duandautu_id);
+        $inv->refresh();
+        $response = $this->get('/du-an-dau-tu/' . $inv->slug);
         $response->assertStatus(200);
         $response->assertSee('THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ');
         $response->assertSee('glightbox');

@@ -191,6 +191,8 @@ class CategoryController extends Controller
             CategoryDescription::where('category_id', $id)->delete();
         });
 
+        \App\Support\PublicCache::flushContent();
+
         return redirect()->back()->with('success', 'Đã xóa danh mục thành công.');
     }
 

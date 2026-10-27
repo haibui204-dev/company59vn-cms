@@ -16,6 +16,7 @@ use App\Models\CapacityReport;
 use App\Models\CapacityReportDescription;
 use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 /**
  * Demo Data Enrichment Seeder
@@ -28,12 +29,16 @@ use Illuminate\Database\Seeder;
  */
 class DemoDataEnrichmentSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     private string $img1 = 'images/hero/hero-defense-hq.jpg';
     private string $img2 = 'images/hero/hero-infrastructure.jpg';
     private string $img3 = 'images/hero/hero-civil-landmark.jpg';
 
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $this->seedMoreNews();
         $this->seedMoreProjects();
         $this->seedMoreInvestments();

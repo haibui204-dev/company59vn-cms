@@ -25,7 +25,12 @@ class SecurityHardeningTest extends TestCase
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('X-XSS-Protection', '1; mode=block');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $this->assertTrue($response->headers->has('Content-Security-Policy'));
+        // B-04b: the policy ships report-only until browser QA is clean.
+        $this->assertTrue(
+            $response->headers->has('Content-Security-Policy')
+            || $response->headers->has('Content-Security-Policy-Report-Only'),
+            'Expected a CSP header (enforcing or report-only).'
+        );
         $this->assertTrue($response->headers->has('Permissions-Policy'));
     }
 

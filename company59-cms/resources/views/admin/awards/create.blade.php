@@ -24,10 +24,10 @@
 
             <!-- DUAL LANGUAGE TABS -->
             <div style="display: flex; gap: 0.5rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.5rem;">
-                <button type="button" class="tab-btn active" onclick="switchLangTab('vi')" id="tab-btn-vi" style="padding: 0.6rem 1.2rem; font-weight: 700; border: none; background: #0b2545; color: #fff; border-radius: 6px 6px 0 0; cursor: pointer;">
+                <button type="button" class="tab-btn active" data-csp-action="lang-tab" data-lang="vi" id="tab-btn-vi" style="padding: 0.6rem 1.2rem; font-weight: 700; border: none; background: #0b2545; color: #fff; border-radius: 6px 6px 0 0; cursor: pointer;">
                     <i class="fa-solid fa-flag"></i> Tiếng Việt (Mặc định)
                 </button>
-                <button type="button" class="tab-btn" onclick="switchLangTab('en')" id="tab-btn-en" style="padding: 0.6rem 1.2rem; font-weight: 700; border: none; background: #e2e8f0; color: #475569; border-radius: 6px 6px 0 0; cursor: pointer;">
+                <button type="button" class="tab-btn" data-csp-action="lang-tab" data-lang="en" id="tab-btn-en" style="padding: 0.6rem 1.2rem; font-weight: 700; border: none; background: #e2e8f0; color: #475569; border-radius: 6px 6px 0 0; cursor: pointer;">
                     <i class="fa-solid fa-globe"></i> English (Tiếng Anh)
                 </button>
             </div>
@@ -108,17 +108,4 @@
         </form>
     </div>
 </div>
-
-<script>
-function switchLangTab(lang) {
-    document.getElementById('tab-content-vi').style.display = (lang === 'vi') ? 'block' : 'none';
-    document.getElementById('tab-content-en').style.display = (lang === 'en') ? 'block' : 'none';
-    
-    document.getElementById('tab-btn-vi').style.background = (lang === 'vi') ? '#0b2545' : '#e2e8f0';
-    document.getElementById('tab-btn-vi').style.color = (lang === 'vi') ? '#fff' : '#475569';
-    
-    document.getElementById('tab-btn-en').style.background = (lang === 'en') ? '#0b2545' : '#e2e8f0';
-    document.getElementById('tab-btn-en').style.color = (lang === 'en') ? '#fff' : '#475569';
-}
-</script>
 @endsection

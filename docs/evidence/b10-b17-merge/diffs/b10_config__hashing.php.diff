@@ -1,0 +1,14 @@
+--- current/config/hashing.php
++++ b10/config/hashing.php
+@@ -29,7 +29,10 @@
+     */
+ 
+     'bcrypt' => [
+-        'rounds' => env('BCRYPT_ROUNDS', 10),
++        // B-10: cost 12 is the production default (benchmarked at ~0.2-0.4 s
++        // per hash on the target VPS, which is acceptable for admin login).
++        // Tests override BCRYPT_ROUNDS=4 in phpunit.xml for speed.
++        'rounds' => env('BCRYPT_ROUNDS', 12),
+     ],
+ 
+     /*

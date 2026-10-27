@@ -37,7 +37,9 @@ class DuandautuController extends Controller
                 'land_area'      => $request->input('land_area'),
                 'project_status' => $request->input('project_status', 'Đang triển khai'),
                 'sort_order'     => $request->input('sort_order', 0),
-                'status'         => $request->has('status') ? 1 : 0,
+                // B-16: absent status defaults to draft (0); the form always
+                // posts the hidden 0 + optional checkbox 1 pair.
+                'status'         => (int) $request->input('status', 0) === 1 ? 1 : 0,
             ]);
 
             DuandautuDescription::create([
@@ -92,7 +94,11 @@ class DuandautuController extends Controller
                 'land_area'      => $request->input('land_area'),
                 'project_status' => $request->input('project_status', $inv->project_status),
                 'sort_order'     => $request->input('sort_order', $inv->sort_order),
-                'status'         => $request->has('status') ? 1 : 0,
+                // B-16: a partial update that omits status keeps the stored
+                // value; a form unchecking the box posts the hidden 0.
+                'status'         => $request->has('status')
+                    ? ((int) $request->input('status') === 1 ? 1 : 0)
+                    : (int) $inv->status,
             ]);
 
             $viData = [

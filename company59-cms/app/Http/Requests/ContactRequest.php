@@ -13,13 +13,23 @@ class ContactRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        $rules = [
             'fullname' => 'required|string|min:2|max:150',
             'email'    => 'required|email|max:100',
             'phone'    => 'nullable|string|max:50',
             'subject'  => 'nullable|string|max:255',
             'message'  => 'required|string|min:5|max:3000',
         ];
+
+        // B-14: the public Blade form sets privacy_notice=1 and a required
+        // consent checkbox. Legacy API clients that predate the notice are
+        // still accepted (consent_at stays null) until OD-13 approves the
+        // migration; the browser form itself can never submit without it.
+        $rules['consent'] = $this->boolean('privacy_notice')
+            ? 'required|accepted'
+            : 'nullable';
+
+        return $rules;
     }
 
     public function messages(): array

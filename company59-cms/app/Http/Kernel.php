@@ -7,8 +7,11 @@ use Illuminate\Foundation\Http\Kernel as HttpKernel;
 class Kernel extends HttpKernel
 {
     protected $middleware = [
+        \App\Http\Middleware\TrustHosts::class,
         \App\Http\Middleware\TrustProxies::class,
+        \App\Http\Middleware\LocalizeRoutes::class,
         \App\Http\Middleware\AssignRequestId::class,
+        \App\Http\Middleware\CspNonce::class,
         \App\Http\Middleware\SecurityHeaders::class,
         \Illuminate\Foundation\Http\Middleware\CheckForMaintenanceMode::class,
         \Illuminate\Foundation\Http\Middleware\ValidatePostSize::class,
@@ -21,6 +24,7 @@ class Kernel extends HttpKernel
             \Illuminate\Cookie\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\AuthenticateSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
@@ -38,7 +42,12 @@ class Kernel extends HttpKernel
     protected $routeMiddleware = [
         'auth'       => \Illuminate\Auth\Middleware\Authenticate::class,
         'admin.auth' => \App\Http\Middleware\AdminAuth::class,
+        'admin.ability' => \App\Http\Middleware\AdminAbility::class,
         'admin.destructive' => \App\Http\Middleware\AdminDestructive::class,
+        'public.cache.flush' => \App\Http\Middleware\FlushPublicCacheOnWrite::class,
+        'public.challenge' => \App\Http\Middleware\VerifyPublicChallenge::class,
+        'mfa' => \App\Http\Middleware\RequireMfa::class,
+        'password.change' => \App\Http\Middleware\ForcePasswordChange::class,
         'guest'      => \Illuminate\Auth\Middleware\RedirectIfAuthenticated::class,
         'throttle'   => \Illuminate\Routing\Middleware\ThrottleRequests::class,
     ];

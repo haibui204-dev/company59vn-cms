@@ -7,24 +7,27 @@ use App\Http\Responses\ApiResponse;
 use App\Services\CareerService;
 use App\Services\LanguageService;
 use App\Services\PublicFormGuard;
+use App\Services\SeoPresenter;
 
 class CareerController extends Controller
 {
     public function __construct(
-        protected CareerService $careerService
+        protected CareerService $careerService,
+        protected SeoPresenter $seoPresenter
     ) {}
 
     public function index()
     {
         $langId = LanguageService::getLanguageId();
         $jobs = $this->careerService->getActiveJobs();
+        $seo = $this->seoPresenter->forCareers($jobs, $langId);
 
-        return view('frontend.careers', compact('jobs', 'langId'));
+        return view('frontend.careers', compact('seo', 'jobs', 'langId'));
     }
 
     public function apply(CareerApplyRequest $request)
     {
-        if ($request->filled('website_url') || PublicFormGuard::submittedTooFast($request)) {
+        if (PublicFormGuard::looksAutomated($request)) {
             \Illuminate\Support\Facades\Log::info('Honeypot/time-trap triggered (career)', ['ip' => $request->ip()]);
             if ($request->wantsJson()) {
                 return ApiResponse::success(['application_id' => null], ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công!'], 201);

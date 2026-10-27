@@ -136,7 +136,7 @@ class SubpageBannerController extends Controller
 
     public function reset(Request $request, string $pageKey)
     {
-        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+        if (! \App\Support\AdminPermissions::allows(auth()->user(), 'content.delete')) {
             abort(403);
         }
 

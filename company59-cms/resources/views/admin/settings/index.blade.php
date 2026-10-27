@@ -72,11 +72,13 @@
                     <label class="form-label">Link Webmail Nội Bộ</label>
                     <input type="text" name="config_link_webmail" class="form-control" value="{{ $settings['config_link_webmail'] ?? '' }}">
                 </div>
+                @if(admin_can('tracking.update'))
                 <div class="form-group" style="grid-column: span 2;">
-                    <label class="form-label">Google Maps Embed Iframe / URL (Bản đồ chỉ đường)</label>
-                    <input type="text" name="config_map_iframe" class="form-control" value="{{ $settings['config_map_iframe'] ?? '' }}" placeholder="https://www.google.com/maps/embed?pb=... hoặc thẻ <iframe> Google Maps">
-                    <small style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; display: block;">Nhập link Embed hoặc mã nhúng &lt;iframe&gt; của Google Maps cho Trụ sở Công ty 59.</small>
+                    <label class="form-label">Google Maps Embed URL (Bản đồ chỉ đường)</label>
+                    <input type="text" name="config_map_iframe" class="form-control" value="{{ \App\Services\HtmlSanitizerService::mapEmbedUrl($settings['config_map_iframe'] ?? '') ?? '' }}" placeholder="https://www.google.com/maps/embed?pb=...">
+                    <small style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; display: block;">Chỉ chấp nhận URL nhúng Google Maps (https) hoặc mã &lt;iframe&gt; Google Maps hợp lệ. Hệ thống chỉ lưu URL đã kiểm duyệt và tự tạo iframe an toàn.</small>
                 </div>
+                @endif
             </div>
 
             <h4 style="color: #0b2545; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin: 1.5rem 0 1rem;">
@@ -92,10 +94,13 @@
                     <label class="form-label">Link YouTube Channel</label>
                     <input type="text" name="config_link_youtube" class="form-control" value="{{ $settings['config_link_youtube'] ?? '' }}">
                 </div>
+                @if(admin_can('tracking.update'))
                 <div class="form-group" style="grid-column: span 2;">
-                    <label class="form-label">Mã Google Analytics / Tracking Scripts Code</label>
-                    <textarea name="config_google_analytics" class="form-control" rows="4">{{ $settings['config_google_analytics'] ?? '' }}</textarea>
+                    <label class="form-label">Google Analytics 4 Measurement ID</label>
+                    <textarea name="config_google_analytics" class="form-control" rows="2" placeholder="G-XXXXXXXXXX">{{ \App\Services\HtmlSanitizerService::googleAnalyticsId($settings['config_google_analytics'] ?? '') ?? '' }}</textarea>
+                    <small style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; display: block;">Chỉ nhập Measurement ID (dạng G-XXXXXXXXXX), không dán mã script. Giá trị cũ dạng snippet được tự động trích xuất ID khi hiển thị; website chỉ xuất snippet gtag cố định.</small>
                 </div>
+                @endif
             </div>
 
             <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1rem; margin-top: 1rem;">

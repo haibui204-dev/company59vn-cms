@@ -1,5 +1,11 @@
 # Company 59 Website & CMS — Current-State Map & Forensic Architecture Report
 
+> **HISTORICAL AUDIT (2026-08-17) — NOT CURRENT.**
+> This map predates B-01..B-18. It is retained as an audit record; use
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) for the current architecture,
+> framework version and verification status. Statements about "Laravel 10",
+> "72 tests" and "100% pass" are as-of the audit date and are superseded.
+
 **Document ID:** `docs/audit/project-current-state.md`  
 **System:** Cổng Thông Tin Điện Tử & CMS Quản Trị — Tổng Công ty 59 (Bộ Quốc Phòng)  
 **Role:** Lead Engineer & Technical Project Manager  
@@ -12,7 +18,7 @@
 
 This current-state map establishes the baseline technical forensic audit of the Company 59 web platform across all architectural tiers: public frontend portal, domain-driven CMS admin panel, RESTful API v1 suite, data modeling & storage subsystems, ETL migration pipeline, automated test coverage, and deployment pipelines.
 
-The codebase is an active, hybrid Laravel 10 application designed to cleanly replace a legacy OpenCart 1.x/2.x system while preserving SEO authority, military branding, and multi-language content integrity.
+The codebase is an active, hybrid Laravel application designed to cleanly replace a legacy OpenCart 1.x/2.x system while preserving SEO authority, military branding, and multi-language content integrity. At this audit date it ran Laravel 10.50.2; it now runs Laravel 12.70.1 (B-07).
 
 ---
 
@@ -20,17 +26,17 @@ The codebase is an active, hybrid Laravel 10 application designed to cleanly rep
 
 | Subsystem Area | Status | Evidence Observed | Risk Level |
 |---|:---:|---|:---:|
-| **1. Architecture** | **Healthy** | Clean 3-layer separation (Directives / Orchestration / Execution) with domain-isolated Laravel 10 MVC core, unified ApiResponse formatting, and distinct staging ETL boundaries. | **Low** |
+| **1. Architecture** | **Healthy (historical)** | Clean 3-layer separation (Directives / Orchestration / Execution) with domain-isolated Laravel MVC core, unified ApiResponse formatting, and distinct staging ETL boundaries. Framework is now Laravel 12.70.1. | **Low** |
 | **2. Frontend** | **Healthy** | Server-Side Rendered (SSR) Blade architecture with Vanilla CSS design tokens (`style.css`), Vanilla ES6 interactive components (`main.js`, `image-uploader.js`), accessible navigation drawer, and zero heavy JS framework dependencies. | **Low** |
-| **3. Backend** | **Healthy** | Laravel 10.50.2 running on PHP 8.2.12 CLI (PHP 8.1+ compatible). Strict middleware stack (`SecurityHeaders`, `SetLanguage`, `UrlAliasMiddleware`, `UrlRedirectMiddleware`, `AssignRequestId`, `VerifyCsrfToken`). | **Low** |
+| **3. Backend** | **Healthy (historical)** | At audit date: Laravel 10.50.2 / PHP 8.2.12 (PHP 8.1+ compatible). Current: Laravel 12.70.1, PHP 8.2.12, target PHP 8.3. Strict middleware stack (`SecurityHeaders`, `CspNonce`, `SetLanguage`, `UrlAliasMiddleware`, `UrlRedirectMiddleware`, `AssignRequestId`, `VerifyCsrfToken`). | **Low** |
 | **4. Database** | **Healthy** | Local development runs on SQLite 3 (`d:/Web 59/company59-cms/database/database.sqlite`), production target MySQL 8.x InnoDB (`utf8mb4`). 32 migration files, 44 Eloquent models with composite key fixes and bilingual relations. | **Medium** *(Target schema dual-model synchronization)* |
-| **5. API** | **Healthy** | Standardized `/api/v1` routes with correlation IDs (`X-Request-Id`), uniform response envelope `{success, data, meta, error}`, throttling (`10 req/min`), and 100% automated contract pass rate. | **Low** |
+| **5. API** | **Healthy (historical)** | Standardized `/api/v1` routes with correlation IDs (`X-Request-Id`), uniform response envelope `{success, data, meta, error}`, throttling (`10 req/min` at audit; API `60/min` now), and a historical contract test pass recorded at the audit date. | **Low** |
 | **6. CMS** | **Healthy** | 22 functional admin modules under `/cpanellogin`, custom military UI styling, reusable bulk-delete floating toolbar across 15+ modules, and AJAX confirmation modals. | **Low** |
 | **7. Authentication** | **Healthy** | Custom session guard backed by `oc_user`. Dual-layer anti-brute-force rate limiting (`throttle:admin-login`), auto-hash upgrade from legacy MD5 to Bcrypt upon login, and token regeneration. | **Low** |
 | **8. Authorization** | **Healthy** | Role-Based Access Control (RBAC) in `AdminAuth` & controllers. Editors restricted from privilege escalation, user deletion, or system settings mutation. | **Low** |
 | **9. Storage** | **Healthy** | `config/filesystems.php` configured with `local`, `public`, and `private` disks. CV vault strictly isolated in `storage/app/private/cv/` with authenticated streaming downloads. Defensive missing-file handling active. | **Low** |
 | **10. Migration** | **Healthy** | Python ETL pipeline (`01_discover_inventory.py` → `04_dry_run_analysis.py`) with legacy HTML sanitization, media remapping, and protected domain boundaries (`oc_menu`, `oc_user` isolated). | **Medium** *(Ongoing batch sync with production)* |
-| **11. Testing** | **Healthy** | Automated suite: 16 test files (15 Feature, 1 Unit), 72 tests, 352 assertions passing (100% pass rate). Python QA scripts in `execution/`. | **Low** |
+| **11. Testing** | **Historical snapshot** | At audit date: 16 test files (15 Feature, 1 Unit), 72 tests, 352 assertions. Current baseline: 79 test files, 542 tests / 4,107 assertions on SQLite; MySQL/CI/browser QA **NOT RUN**. | **Medium** |
 | **12. Deployment** | **Warning** | Standalone directory workspace (no active local git repo). cPanel packaging automated via `execution/build_cpanel_package.py`. Production config requires manual `.env` file generation and symlink creation. | **Medium** |
 
 ---
@@ -39,7 +45,7 @@ The codebase is an active, hybrid Laravel 10 application designed to cleanly rep
 
 ### 3.1. Architecture & Repository Organization
 - **Structure:**
-  - `company59-cms/`: Core Laravel 10 application.
+  - `company59-cms/`: Core Laravel application (Laravel 10 at the audit date; now 12.70.1).
   - `legacy/public_html/`: Legacy OpenCart source files for route & asset auditing (read-only).
   - `directives/`: Standard Operating Procedures for deployments and operations.
   - `execution/`: Deterministic Python scripts for audits, packaging, and QA benchmarks.
@@ -58,7 +64,7 @@ The codebase is an active, hybrid Laravel 10 application designed to cleanly rep
 - **Risk:** **Low**
 
 ### 3.3. Backend Subsystem
-- **Runtime:** PHP 8.2.12 CLI / Laravel 10.50.2.
+- **Runtime:** At audit date PHP 8.2.12 CLI / Laravel 10.50.2. Current: PHP 8.2.12 / Laravel 12.70.1; target PHP 8.3 (OD-08).
 - **Middleware Pipeline:**
   - `SecurityHeaders`: Enforces HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy.
   - `AssignRequestId`: Attaches UUID correlation header `X-Request-Id` to all responses.
@@ -132,7 +138,7 @@ The codebase is an active, hybrid Laravel 10 application designed to cleanly rep
 - **Risk:** **Medium** (Tracking missing media during incremental legacy crawls).
 
 ### 3.11. Testing & QA Infrastructure
-- **PHPUnit / Artisan Test:** 16 test classes covering Features and Units. All 72 tests (352 assertions) pass.
+- **PHPUnit / Artisan Test:** At audit date: 16 test classes, 72 tests (352 assertions). Current baseline: 542 tests / 4,107 assertions (SQLite). MySQL, CI and browser QA are **NOT RUN**.
 - **Python Diagnostics:** Standalone scripts in `execution/` for storage integrity verification, query performance benchmarks, and automated cPanel UI checks.
 - **Status:** **Healthy**
 - **Risk:** **Low**

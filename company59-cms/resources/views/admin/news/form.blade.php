@@ -79,9 +79,25 @@
                 </div>
             </div>
 
-            <div style="display: flex; gap: 1.5rem; margin-top: 1rem;">
-                <label><input type="checkbox" name="tinhot" value="1"> 🔥 Đánh dấu là Tin Hot nổi bật</label>
-                <label><input type="checkbox" name="status" value="1" checked> Hiển thị bài viết này</label>
+            @include('admin.components.seo-fields', [
+                'viMeta' => null,
+                'enMeta' => null,
+                'imageOg' => '',
+                'fallbackTitle' => old('vi_name', ''),
+                'fallbackDescription' => old('vi_intro', ''),
+            ])
+
+            <div style="display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap:wrap;">
+                <label>
+                    <input type="hidden" name="tinhot" value="0">
+                    <input type="checkbox" name="tinhot" value="1" {{ (int) old('tinhot', 0) === 1 ? 'checked' : '' }}>
+                    🔥 Đánh dấu là Tin Hot nổi bật
+                </label>
+                <label>
+                    <input type="hidden" name="status" value="0">
+                    <input type="checkbox" name="status" value="1" {{ (int) old('status', 1) === 1 ? 'checked' : '' }}>
+                    Xuất bản ngay (bỏ chọn để lưu bản nháp)
+                </label>
             </div>
             <button type="submit" class="btn btn-success" style="margin-top: 1rem; padding: 0.75rem 2rem;"><i class="fa-solid fa-save"></i> Đăng Bài Viết</button>
         </form>

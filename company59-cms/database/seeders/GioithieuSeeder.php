@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Gioithieu;
 use App\Models\GioithieuDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class GioithieuSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $g = Gioithieu::updateOrCreate(
             ['gioithieu_id' => 1],
             [

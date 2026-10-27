@@ -52,6 +52,13 @@ class HomepageSectionController extends Controller
             'careers_',
         ];
 
+        // Section titles keep the <span> highlight but no other markup.
+        $sectionTitlePrefixes = [
+            'evidence_section_title_',
+            'video_section_title_',
+            'compliance_title_',
+        ];
+
         foreach ($request->except(['_token', '_method']) as $key => $value) {
             if (!is_string($key) || in_array($key, $toggles, true) || is_array($value)) {
                 continue;
@@ -62,7 +69,16 @@ class HomepageSectionController extends Controller
 
             foreach ($allowedPrefixes as $prefix) {
                 if (str_starts_with($key, $prefix)) {
-                    Setting::setKey($key, (string) $value);
+                    $stored = (string) $value;
+
+                    foreach ($sectionTitlePrefixes as $titlePrefix) {
+                        if (str_starts_with($key, $titlePrefix)) {
+                            $stored = \App\Services\HtmlSanitizerService::normalizeSectionTitle($stored);
+                            break;
+                        }
+                    }
+
+                    Setting::setKey($key, $stored);
                     break;
                 }
             }

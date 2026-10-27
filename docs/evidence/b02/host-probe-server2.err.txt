@@ -1,0 +1,5 @@
+[Tue Oct 27 10:52:32 2026] PHP 8.2.12 Development Server (http://127.0.0.1:8899) started
+[Tue Oct 27 10:52:35 2026] 127.0.0.1:55564 Accepted
+[Tue Oct 27 10:52:35 2026] 127.0.0.1:55564 Closing
+[Tue Oct 27 10:52:36 2026] 127.0.0.1:55565 Accepted
+[Tue Oct 27 10:52:36 2026] 127.0.0.1:55565 Closing

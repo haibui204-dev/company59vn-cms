@@ -42,14 +42,16 @@
             <!-- Live In-Table Filter -->
             <div style="position:relative; min-width:240px;">
                 <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>
-                <input type="text" id="news-live-filter" placeholder="Lọc nhanh tiêu đề, chuyên mục..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;">
+                <input type="text" id="news-live-filter" placeholder="Lọc nhanh tiêu đề, chuyên mục..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#news-table tbody tr.news-row" data-filter-empty="#no-news-results" data-filter-clear="#news-filter-clear">
                 <button type="button" id="news-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
             </div>
+            @if(admin_can('exports.run'))
             <a href="{{ route('admin.export.csv', 'news') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất danh sách tin tức ra file CSV/Excel">
                 <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV
             </a>
+            @endif
             <form method="GET" action="{{ route('admin.news.index') }}" style="display:flex; gap:0.5rem; margin:0;">
-                <select name="category_id" class="form-control" onchange="this.form.submit()" style="height:36px; font-size:0.85rem;">
+                <select name="category_id" class="form-control" data-auto-submit style="height:36px; font-size:0.85rem;">
                     <option value="">-- Tất cả danh mục --</option>
                     @foreach($categories as $c)
                         <option value="{{ $c->category_id }}" {{ $catId == $c->category_id ? 'selected' : '' }}>{{ $c->description(1)->name ?? '' }}</option>
@@ -79,6 +81,7 @@
                         <th style="width: 90px;">Hình ảnh</th>
                         <th>Tiêu đề bài viết (VI)</th>
                         <th>Danh mục</th>
+                        <th>Trạng thái</th>
                         <th>Tin Hot</th>
                         <th>Lượt xem</th>
                         <th style="text-align: center; width: 170px;">Thao tác</th>
@@ -92,12 +95,15 @@
                             </td>
                             <td><span style="color:#64748b; font-weight:600;">#{{ $n->news_id }}</span></td>
                             <td>
-                                <img src="{{ $n->image }}" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow:0 1px 2px rgba(0,0,0,0.05);" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-defense-hq.jpg') }}';">
+                                <img src="{{ $n->image }}" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow:0 1px 2px rgba(0,0,0,0.05);" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
                             </td>
                             <td>
                                 <strong style="color:#0b2545; font-size:0.95rem;">{{ $n->description(1)?->name ?? '' }}</strong>
                             </td>
                             <td><span class="badge badge-info" style="background:#e0f2fe; color:#0284c7; font-weight:600;"><i class="fa-solid fa-tag" style="font-size:0.7rem; margin-right:3px;"></i> {{ $n->category?->description(1)?->name ?? 'Chưa phân loại' }}</span></td>
+                            <td>
+                                @include('admin.components.publish-state', ['status' => $n->status, 'compact' => true])
+                            </td>
                             <td>
                                 @if($n->tinhot)
                                     <span class="badge" style="background:#fee2e2; color:#dc2626; font-weight:700;"><i class="fa-solid fa-fire"></i> Tin Hot</span>
@@ -108,18 +114,24 @@
                             <td><span style="color:#64748b; font-size:0.85rem;"><i class="fa-solid fa-eye" style="font-size:0.75rem; margin-right:3px;"></i> {{ number_format($n->viewed) }}</span></td>
                             <td style="text-align: center;">
                                 <div style="display:flex; justify-content:center; gap:0.35rem;">
-                                    <a href="{{ url('tin-tuc/' . $n->news_id) }}" target="_blank" class="btn btn-outline-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; color:#475569;" title="Xem trước bài viết"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    @if((int) $n->status === 1 && $n->slug)
+                                        <a href="{{ url('/tin-tuc/'.rawurlencode($n->slug)) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; color:#475569;" title="Xem trên website"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    @else
+                                        <a href="{{ route('admin.previews.news', $n->news_id) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; color:#475569;" title="Xem trước bản nháp (noindex)"><i class="fa-solid fa-eye"></i></a>
+                                    @endif
                                     <a href="{{ route('admin.news.edit', $n->news_id) }}" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sửa</a>
-                                    <form action="{{ route('admin.news.destroy', $n->news_id) }}" method="POST" onsubmit="return confirm('Xóa bài viết này?');" style="display:inline;">
+                                    @if(admin_can('content.delete'))
+                                    <form action="{{ route('admin.news.destroy', $n->news_id) }}" method="POST" data-confirm="Xóa bài viết này?" style="display:inline;">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Xóa"><i class="fa-solid fa-trash"></i></button>
                                     </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
+                            <td colspan="9" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
                                 <i class="fa-regular fa-newspaper" style="font-size:2rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
                                 Chưa có bài viết tin tức nào.
                             </td>
@@ -139,56 +151,12 @@
         </div>
     </div>
 </div>
-@endsection
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const categorySelect = document.getElementById('bulk-category-select');
-    if (categorySelect) {
-        categorySelect.innerHTML = `
+<template id="bulk-category-options">
             <option value="">-- Chọn danh mục đích --</option>
             @foreach($categories as $c)
                 <option value="{{ $c->category_id }}">{{ $c->description(1)->name ?? 'Danh mục #' . $c->category_id }}</option>
             @endforeach
-        `;
-    }
-
-    // Live in-table filter
-    const filterInput = document.getElementById('news-live-filter');
-    const clearBtn = document.getElementById('news-filter-clear');
-    const tableRows = document.querySelectorAll('#news-table tbody tr.news-row');
-    const noResults = document.getElementById('no-news-results');
-
-    if (filterInput) {
-        filterInput.addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
-            let matchCount = 0;
-
-            tableRows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    row.style.display = '';
-                    matchCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            if (noResults) {
-                noResults.style.display = (matchCount === 0 && query.length > 0) ? 'block' : 'none';
-            }
-        });
-
-        clearBtn.addEventListener('click', function() {
-            filterInput.value = '';
-            filterInput.dispatchEvent(new Event('input'));
-            filterInput.focus();
-        });
-    }
-});
-</script>
-@endpush
+</template>
+@endsection
 
 

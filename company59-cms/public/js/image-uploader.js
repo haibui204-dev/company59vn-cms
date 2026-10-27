@@ -113,6 +113,60 @@ async function uploadFileToServer(file, uploadUrl, csrfToken, moduleName = 'gene
 }
 
 /**
+ * Only same-origin relative paths and absolute HTTP(S) URLs may be used as an
+ * image source. Upload responses and media-library records are not trusted: a
+ * filename or path can contain javascript:, data: or attribute-breaking
+ * payloads, so the scheme is validated before assigning it to src.
+ */
+function safeMediaUrl(path) {
+    if (typeof path !== 'string') return '';
+
+    const value = path.trim();
+    if (value === '') return '';
+
+    if (value.startsWith('//')) {
+        return (window.location.protocol === 'https:' ? 'https:' : 'http:') + value;
+    }
+
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+        return /^https?:\/\//i.test(value) ? value : '';
+    }
+
+    return value.startsWith('/') ? value : '/' + value;
+}
+
+/**
+ * Build an upload-status line with DOM nodes. `segments` may contain strings
+ * and `{ strong: '…' }` objects; every value is written with textContent so a
+ * hostile filename or server error message can never become markup.
+ */
+function renderUploadStatus(statusElement, iconClass, segments) {
+    if (!statusElement) return;
+
+    const nodes = [];
+
+    if (iconClass) {
+        const icon = document.createElement('i');
+        icon.className = iconClass;
+        icon.setAttribute('aria-hidden', 'true');
+        nodes.push(icon, document.createTextNode(' '));
+    }
+
+    (Array.isArray(segments) ? segments : [segments]).forEach((segment) => {
+        if (segment && typeof segment === 'object') {
+            const strong = document.createElement('strong');
+            strong.textContent = String(segment.strong ?? '');
+            nodes.push(strong);
+            return;
+        }
+
+        nodes.push(document.createTextNode(String(segment ?? '')));
+    });
+
+    statusElement.replaceChildren(...nodes);
+}
+
+/**
  * Setup Single Image Uploader Component
  */
 function setupSingleUploader(wrapper) {
@@ -144,10 +198,13 @@ function setupSingleUploader(wrapper) {
             currentValue: hiddenInput.value,
             onSelect: function(item) {
                 hiddenInput.value = item.file_path;
-                previewImg.src = item.url || ('/' + item.file_path);
+                previewImg.src = safeMediaUrl(item.url || item.file_path);
                 dropzoneContent.style.display = 'none';
                 previewContainer.style.display = 'flex';
-                statusText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã chọn từ Thư Viện: <strong>${item.file_name}</strong>`;
+                renderUploadStatus(statusText, 'fa-solid fa-circle-check', [
+                    'Đã chọn từ Thư Viện: ',
+                    { strong: item.file_name ?? '' },
+                ]);
                 statusText.style.color = '#0284c7';
                 hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
             }
@@ -241,6 +298,20 @@ function setupSingleUploader(wrapper) {
         });
     }
 
+    // Manual URL/path entry (replaces the former inline onchange handler so
+    // the CSP does not need script 'unsafe-inline').
+    const manualInput = manualGroup ? manualGroup.querySelector('.manual-url-input') : null;
+    if (manualInput) {
+        manualInput.addEventListener('change', () => {
+            hiddenInput.value = manualInput.value;
+            if (!manualInput.value) return;
+
+            previewImg.src = safeMediaUrl(manualInput.value);
+            previewContainer.style.display = 'flex';
+            dropzoneContent.style.display = 'none';
+        });
+    }
+
     async function handleFileSelect(file) {
         if (!file.type.startsWith('image/')) {
             alert('Vui lòng chọn tệp hình ảnh hợp lệ (PNG, JPG, WebP, ...).');
@@ -248,23 +319,27 @@ function setupSingleUploader(wrapper) {
         }
 
         try {
-            statusText.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tối ưu dung lượng WebP...';
+            renderUploadStatus(statusText, 'fa-solid fa-spinner fa-spin', 'Đang tối ưu dung lượng WebP...');
             statusText.style.color = '#1e3a8a';
 
             const optimizedFile = await optimizeImage(file, maxWidth, quality);
             const oldSize = (file.size / 1024).toFixed(1);
             const newSize = (optimizedFile.size / 1024).toFixed(1);
 
-            statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Tối ưu: ${oldSize}KB ➔ <strong>${newSize}KB (WebP)</strong>. Đang tải lên...`;
+            renderUploadStatus(statusText, 'fa-solid fa-spinner fa-spin', [
+                'Tối ưu: ' + oldSize + 'KB ➔ ',
+                { strong: newSize + 'KB (WebP)' },
+                '. Đang tải lên...',
+            ]);
 
             const result = await uploadFileToServer(optimizedFile, uploadUrl, csrfToken, moduleName);
 
             if (result.success) {
                 hiddenInput.value = result.path;
-                previewImg.src = result.url || ('/' + result.path);
+                previewImg.src = safeMediaUrl(result.url || result.path);
                 dropzoneContent.style.display = 'none';
                 previewContainer.style.display = 'flex';
-                statusText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Tải lên thành công! Format WebP (${newSize}KB)`;
+                renderUploadStatus(statusText, 'fa-solid fa-circle-check', 'Tải lên thành công! Format WebP (' + newSize + 'KB)');
                 statusText.style.color = '#15803d';
                 hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
             } else {
@@ -272,7 +347,10 @@ function setupSingleUploader(wrapper) {
             }
         } catch (err) {
             console.error('Image Upload Error:', err);
-            statusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Lỗi: ${err.message}`;
+            const message = err && typeof err.message === 'string' && err.message !== ''
+                ? err.message
+                : 'Tải lên thất bại.';
+            renderUploadStatus(statusText, 'fa-solid fa-triangle-exclamation', 'Lỗi: ' + message);
             statusText.style.color = '#b91c1c';
         }
     }
@@ -317,17 +395,26 @@ function setupGalleryUploader(wrapper) {
         itemDiv.className = 'gallery-item';
         itemDiv.dataset.path = path;
 
-        const src = path.startsWith('http') || path.startsWith('/') ? path : '/' + path;
+        const src = safeMediaUrl(path);
+        if (src !== '') {
+            const image = document.createElement('img');
+            image.src = src;
+            image.alt = 'Gallery Image';
+            image.loading = 'lazy';
+            itemDiv.appendChild(image);
+        }
 
-        itemDiv.innerHTML = `
-            <img src="${src}" alt="Gallery Image">
-            <button type="button" class="btn-remove-gallery-item" title="Xóa ảnh này">&times;</button>
-        `;
-
-        itemDiv.querySelector('.btn-remove-gallery-item').addEventListener('click', () => {
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'btn-remove-gallery-item';
+        removeButton.title = 'Xóa ảnh này';
+        removeButton.textContent = '×';
+        removeButton.addEventListener('click', () => {
             removeHiddenInput(path);
             itemDiv.remove();
         });
+
+        itemDiv.appendChild(removeButton);
 
         galleryItemsContainer.appendChild(itemDiv);
     }
@@ -343,11 +430,11 @@ function setupGalleryUploader(wrapper) {
                         addHiddenInput(item.file_path);
                         renderGalleryItem(item.file_path);
                     });
-                    statusText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã chèn ${items.length} ảnh từ Thư Viện Media!`;
+                    renderUploadStatus(statusText, 'fa-solid fa-circle-check', 'Đã chèn ' + items.length + ' ảnh từ Thư Viện Media!');
                 } else if (items && items.file_path) {
                     addHiddenInput(items.file_path);
                     renderGalleryItem(items.file_path);
-                    statusText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã chèn ảnh từ Thư Viện Media!`;
+                    renderUploadStatus(statusText, 'fa-solid fa-circle-check', 'Đã chèn ảnh từ Thư Viện Media!');
                 }
                 statusText.style.color = '#0284c7';
             }
@@ -422,13 +509,17 @@ function setupGalleryUploader(wrapper) {
         const imageFiles = files.filter(f => f.type.startsWith('image/'));
         if (imageFiles.length === 0) return;
 
-        statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang tối ưu & tải lên ${imageFiles.length} hình ảnh...`;
+        renderUploadStatus(statusText, 'fa-solid fa-spinner fa-spin', 'Đang tối ưu & tải lên ' + imageFiles.length + ' hình ảnh...');
         statusText.style.color = '#1e3a8a';
 
         for (let i = 0; i < imageFiles.length; i++) {
             const file = imageFiles[i];
             try {
-                statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Xử lý (${i + 1}/${imageFiles.length}): ${file.name}...`;
+                renderUploadStatus(statusText, 'fa-solid fa-spinner fa-spin', [
+                    'Xử lý (' + (i + 1) + '/' + imageFiles.length + '): ',
+                    file.name,
+                    '...',
+                ]);
                 const optimized = await optimizeImage(file, maxWidth, quality);
                 const result = await uploadFileToServer(optimized, uploadUrl, csrfToken, moduleName);
 
@@ -441,7 +532,7 @@ function setupGalleryUploader(wrapper) {
             }
         }
 
-        statusText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đã tải lên tất cả hình ảnh bộ sưu tập!`;
+        renderUploadStatus(statusText, 'fa-solid fa-circle-check', 'Đã tải lên tất cả hình ảnh bộ sưu tập!');
         statusText.style.color = '#15803d';
         fileInput.value = '';
     }

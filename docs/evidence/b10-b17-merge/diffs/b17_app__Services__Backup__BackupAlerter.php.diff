@@ -1,0 +1,84 @@
+--- current/app/Services/Backup/BackupAlerter.php
++++ b17/app/Services/Backup/BackupAlerter.php
+@@ -2,15 +2,17 @@
+ 
+ namespace App\Services\Backup;
+ 
+-use Illuminate\Support\Facades\Http;
++use App\Services\Operations\OperationsAlertHook;
+ use Illuminate\Support\Facades\Log;
+ use Illuminate\Support\Str;
+ use Throwable;
+ 
+ /**
+  * Backup failure hook. Always writes a critical log entry; optionally POSTs a
+- * small, secret-free payload to the receiver configured by B-17/OD-11.
++ * small, secret-free payload through the B-17 operations alert hook.
+  *
++ * The transport lives in OperationsAlertHook so backup failures and future
++ * operations events share one receiver, one timeout and one redaction path.
+  * This class must never throw: an alert transport failure must not mask the
+  * original backup error.
+  */
+@@ -21,45 +23,27 @@
+         $message = $error instanceof Throwable ? $error->getMessage() : $error;
+         $message = Str::limit(trim(preg_replace('/\s+/', ' ', $message) ?? $message), 1000);
+ 
++        $hook = app(OperationsAlertHook::class);
++
++        // Redact before logging as well as before delivery: an exception
++        // message can contain a DSN, SMTP password or webhook token.
++        $message = $hook->redactString($message);
++
+         Log::critical('Backup failure', array_merge([
+             'stage' => $stage,
+             'error' => $message,
+             'environment' => config('app.env'),
+-        ], $context));
++        ], $this->safeContext($context)));
+ 
+-        $url = trim((string) config('backup.alerts.webhook_url'));
+-        if ($url === '') {
+-            return false;
+-        }
+-
+-        try {
+-            $response = Http::timeout(max(1, (int) config('backup.alerts.timeout_seconds', 10)))
+-                ->acceptJson()
+-                ->asJson()
+-                ->post($url, [
+-                    'event' => 'backup.failed',
+-                    'application' => config('app.name'),
+-                    'environment' => config('app.env'),
+-                    'stage' => $stage,
+-                    'error' => $message,
+-                    'context' => $this->safeContext($context),
+-                    'occurred_at' => now()->toIso8601String(),
+-                ]);
+-
+-            if (!$response->successful()) {
+-                Log::warning('Backup alert webhook returned a non-success response', [
+-                    'status' => $response->status(),
+-                ]);
+-                return false;
+-            }
+-
+-            return true;
+-        } catch (Throwable $e) {
+-            Log::warning('Backup alert webhook failed', [
+-                'error' => Str::limit($e->getMessage(), 300),
+-            ]);
+-            return false;
+-        }
++        return $hook->dispatch([
++            'event' => 'backup.failed',
++            'severity' => 'critical',
++            'application' => config('app.name'),
++            'environment' => config('app.env'),
++            'stage' => $stage,
++            'error' => $message,
++            'context' => $this->safeContext($context),
++        ]);
+     }
+ 
+     private function safeContext(array $context): array

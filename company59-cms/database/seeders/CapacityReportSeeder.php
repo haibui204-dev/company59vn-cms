@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\CapacityReport;
 use App\Models\CapacityReportDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class CapacityReportSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $reports = [
             [
                 'id' => 1, 'pdf' => 'pdf/ho-so-nang-luc-2026.pdf', 'size' => '18.5 MB', 'ver' => 'v2026.1', 'downloads' => 1420, 'sort' => 1,

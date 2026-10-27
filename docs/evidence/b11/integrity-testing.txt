@@ -1,0 +1,43 @@
+﻿+---------------------------------------------------------+----------+-------+--------+
+| Check                                                   | Severity | Count | Status |
++---------------------------------------------------------+----------+-------+--------+
+| contact.empty_message                                   | flag     | 0     | OK     |
+| cv.file_presence                                        | flag     | 147   | FLAG   |
+| cv.unsafe_path                                          | error    | 0     | OK     |
+| orphan.congtrinhxaydung_description.congtrinhxaydung_id | error    | 92    | ERROR  |
+| orphan.congtrinhxaydung_image.congtrinhxaydung_id       | error    | 0     | OK     |
+| orphan.news_description.news_id                         | error    | 92    | ERROR  |
+| orphan.news_image.news_id                               | error    | 0     | OK     |
+| orphan.duandautu_description.duandautu_id               | error    | 0     | OK     |
+| orphan.duandautu_image.duandautu_id                     | error    | 0     | OK     |
+| orphan.congtythanhvien_description.congtythanhvien_id   | error    | 0     | OK     |
+| orphan.category_description.category_id                 | error    | 46    | ERROR  |
+| orphan.equipment_description.equipment_id               | error    | 0     | OK     |
+| orphan.recruitment_description.recruitment_id           | error    | 0     | OK     |
+| orphan.recruitment_form.recruitment_id                  | error    | 0     | OK     |
+| orphan.formtuyendung.recruitment_id                     | error    | 0     | OK     |
+| orphan.menu_description.menu_id                         | error    | 0     | OK     |
+| orphan.hero_slide_description.hero_slide_id             | error    | 0     | OK     |
+| orphan.history_timeline_description.timeline_id         | error    | 0     | OK     |
+| orphan.leadership_description.leadership_id             | error    | 0     | OK     |
+| orphan.video_description.video_id                       | error    | 0     | OK     |
+| orphan.gioithieu_description.gioithieu_id               | error    | 0     | OK     |
+| orphan.copyright_description.copyright_id               | error    | 0     | OK     |
+| orphan.capacity_report_description.report_id            | error    | 0     | OK     |
+| orphan.user_roles.user_id                               | error    | 0     | OK     |
+| orphan.user_roles.role_id                               | error    | 0     | OK     |
+| orphan.audit_logs.user_id                               | error    | 20    | ERROR  |
+| duplicate_slug.congtrinhxaydung                         | error    | 0     | OK     |
+| duplicate_slug.news                                     | error    | 0     | OK     |
+| duplicate_slug.duandautu                                | error    | 0     | OK     |
+| duplicate_slug.congtythanhvien                          | error    | 0     | OK     |
+| duplicate_slug.category                                 | error    | 0     | OK     |
+| alias.empty_link                                        | error    | 0     | OK     |
+| alias.orphan_entity                                     | error    | 46    | ERROR  |
+| legacy_pii.unused_store                                 | flag     | 7617  | FLAG   |
+| audit.coverage                                          | info     | 1     | INFO   |
+| audit.retention                                         | info     | 0     | INFO   |
++---------------------------------------------------------+----------+-------+--------+
+36 checks, 5 errors, 2 data-quality flags (driver: sqlite)
+Integrity errors found. Review the JSON output (--json) for IDs; do not delete data without OD-13 and a verified backup.
+Data-quality flags found. Historical NULL messages and missing CV files cannot be reconstructed automatically.

@@ -4,71 +4,79 @@ namespace App\Http\Controllers;
 
 use App\Models\Duandautu;
 use App\Services\LanguageService;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
+use App\Services\SeoPresenter;
+use App\Services\SlugService;
+use App\Services\ViewCounterService;
 
 class InvestmentController extends Controller
 {
+    public function __construct(
+        protected ViewCounterService $viewCounter,
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index()
     {
         $langId = LanguageService::getLanguageId();
         $investments = Duandautu::with('descriptions')->where('status', 1)->orderBy('sort_order', 'asc')->paginate(6);
-        return view('frontend.investments.du-an', compact('investments', 'langId'));
+        $seo = $this->seoPresenter->forListing('investments.index', $langId, null, $investments->currentPage());
+
+        return view('frontend.investments.du-an', compact('seo', 'investments', 'langId'));
     }
 
-    public function show($idOrSlug)
+    public function show(string $slug)
     {
+        // B-13: the route also carries {locale}; read the named route value.
+        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
-        $investment = null;
 
-        if (is_numeric($idOrSlug)) {
-            $investment = Duandautu::with(['descriptions', 'images'])->where('status', 1)->where('duandautu_id', (int)$idOrSlug)->first();
+        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
+        $investment = SlugService::findBySlug(
+            SlugService::INVESTMENT,
+            $slug,
+            ['descriptions', 'images']
+        );
+
+        if ($investment !== null) {
+            return $this->render($investment, $langId);
         }
 
-        if (!$investment && preg_match('/(?:^(\d+)-|-(\d+)$)/', $idOrSlug, $m)) {
-            $extractedId = !empty($m[1]) ? (int)$m[1] : (int)$m[2];
-            $investment = Duandautu::with(['descriptions', 'images'])->where('status', 1)->where('duandautu_id', $extractedId)->first();
-        }
+        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
+        $legacyId = SlugService::legacyId($slug);
 
-        if (!$investment && Schema::hasTable('url_alias_description')) {
-            $alias = DB::table('url_alias_description')->where('link_than_thien', $idOrSlug)->first();
-            if ($alias && preg_match('/duandautu_id=(\d+)/', $alias->query, $match)) {
-                $investment = Duandautu::with(['descriptions', 'images'])->where('status', 1)->where('duandautu_id', (int)$match[1])->first();
+        if ($legacyId !== null) {
+            $investment = Duandautu::with(['descriptions', 'images'])
+                ->where('status', 1)
+                ->find($legacyId);
+
+            if ($investment !== null) {
+                return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
             }
         }
 
-        if (!$investment && Schema::hasTable('redirects')) {
-            $redir = DB::table('redirects')
-                ->where(function ($q) use ($idOrSlug) {
-                    $q->where('target_path', '/du-an-dau-tu/' . $idOrSlug)
-                      ->orWhere('target_path', $idOrSlug);
-                })
-                ->where('is_active', true)
-                ->first();
+        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
+        $investment = SlugService::findByLegacyAlias(SlugService::INVESTMENT, $slug);
 
-            if ($redir && preg_match('/(?:duandautu_id=|(?:\/du-an-dau-tu\/))(\d+)/', $redir->source_path, $match)) {
-                $investment = Duandautu::with(['descriptions', 'images'])->where('status', 1)->where('duandautu_id', (int)$match[1])->first();
-            }
+        if ($investment !== null) {
+            return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
         }
 
-        if (!$investment) {
-            $allActive = Duandautu::with(['descriptions', 'images'])->where('status', 1)->get();
-            foreach ($allActive as $candidate) {
-                foreach ($candidate->descriptions as $desc) {
-                    if (Str::slug($desc->name) === $idOrSlug || Str::slug($desc->name, '-') === $idOrSlug) {
-                        $investment = $candidate;
-                        break 2;
-                    }
-                }
-            }
+        // 4. A direct hit on an old redirect row's target path -> 301.
+        $investment = SlugService::findByRedirectTarget(SlugService::INVESTMENT, '/du-an-dau-tu/'.$slug);
+
+        if ($investment !== null) {
+            return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
         }
 
-        if (!$investment) {
-            abort(404);
-        }
+        abort(404);
+    }
 
-        $investment->increment('viewed');
-        return view('frontend.investments.chi-tiet', compact('investment', 'langId'));
+    private function render(Duandautu $investment, int $langId)
+    {
+        $this->viewCounter->incrementViewed($investment);
+
+        $seo = $this->seoPresenter->forEntity(SlugService::INVESTMENT, $investment, $langId);
+
+        return view('frontend.investments.chi-tiet', compact('seo', 'investment', 'langId'));
     }
 }

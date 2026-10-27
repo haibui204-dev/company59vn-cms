@@ -5,31 +5,38 @@ namespace App\Http\Controllers;
 use App\Models\Congtrinhxaydung;
 use App\Models\News;
 use App\Services\LanguageService;
+use App\Services\SeoPresenter;
+use App\Support\ContentSearch;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
+    public function __construct(
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index(Request $request)
     {
         $langId = LanguageService::getLanguageId();
-        $query = trim($request->input('q'));
+        $query = trim((string) $request->input('q'));
 
         $projects = collect();
         $newsList = collect();
 
         if ($query) {
-            $escapedQuery = addcslashes($query, '%_\\');
             $projects = Congtrinhxaydung::with(['descriptions', 'category'])
-                ->whereHas('descriptions', function($q) use ($escapedQuery) {
-                    $q->where('name', 'like', "%{$escapedQuery}%")->orWhere('intro', 'like', "%{$escapedQuery}%");
+                ->whereHas('descriptions', function($q) use ($query) {
+                    ContentSearch::apply($q, ['name', 'intro'], $query);
                 })->where('status', 1)->take(20)->get();
 
             $newsList = News::with(['descriptions', 'category'])
-                ->whereHas('descriptions', function($q) use ($escapedQuery) {
-                    $q->where('name', 'like', "%{$escapedQuery}%")->orWhere('intro', 'like', "%{$escapedQuery}%");
+                ->whereHas('descriptions', function($q) use ($query) {
+                    ContentSearch::apply($q, ['name', 'intro'], $query);
                 })->where('status', 1)->take(20)->get();
         }
 
-        return view('frontend.search', compact('query', 'projects', 'newsList', 'langId'));
+        $seo = $this->seoPresenter->forSearch($query, $langId);
+
+        return view('frontend.search', compact('seo', 'query', 'projects', 'newsList', 'langId'));
     }
 }

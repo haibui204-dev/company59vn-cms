@@ -26,7 +26,8 @@ class InvestmentStoreRequest extends FormRequest
             'en_intro'         => 'nullable|string',
             'en_description'   => 'nullable|string',
             'sort_order'       => 'nullable|integer',
-            'status'           => 'nullable',
+            // B-16: 1 = published, 0 = draft; absent = draft on create.
+            'status'           => 'nullable|boolean',
             'gallery_images'   => 'nullable|array',
             'gallery_images.*' => 'nullable|string',
         ];

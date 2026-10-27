@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Support\AdminPermissions;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class SettingPolicy
@@ -14,7 +15,7 @@ class SettingPolicy
      */
     public function viewAny(User $user): bool
     {
-        return in_array($user->role, ['superadmin', 'admin'], true);
+        return AdminPermissions::allows($user, 'settings.view');
     }
 
     /**
@@ -22,7 +23,7 @@ class SettingPolicy
      */
     public function update(User $user): bool
     {
-        return in_array($user->role, ['superadmin', 'admin'], true);
+        return AdminPermissions::allows($user, 'settings.update');
     }
 
 }

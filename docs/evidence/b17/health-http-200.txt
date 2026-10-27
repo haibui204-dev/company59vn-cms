@@ -1,0 +1,5 @@
+B-17 health endpoint over HTTP (isolated copy, php artisan serve 127.0.0.1:8097)
+Command: Invoke-WebRequest http://127.0.0.1:8097/health
+HTTP_STATUS=200
+BODY={"status":"ok","checks":{"app":"ok","database":"ok","cache":"ok","queue":"ok","storage":"ok"},"checked_at":"2026-10-27T16:53:46+07:00"}
+Port closed after the probe.

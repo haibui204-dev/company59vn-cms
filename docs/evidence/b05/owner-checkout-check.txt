@@ -1,0 +1,12 @@
+﻿B-05 owner-checkout integrity check
+generated: 2026-10-27 15:35:11
+
+non-SQLite files modified after session start: 0
+database/database.sqlite byte size: same (1998848)
+database/database.sqlite SQLite header change counter: 0x27a5 (snapshot) -> 0x27a7 (current) -- 2 metadata bytes
+database/database.sqlite logical content: 90/90 table hashes identical to the 14:57 copy snapshot
+database/database.sqlite mtime changed: yes (SQLite open metadata only; no logical change)
+database/testing.sqlite mtime: 10/27/2026 14:54:57
+
+Conclusion: no source/config/content file or table data changed in D:\Web 59; only the local dev
+SQLite header counter/mtime changed from a read-only open.

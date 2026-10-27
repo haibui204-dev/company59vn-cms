@@ -21,7 +21,7 @@ class ContactApiController extends Controller
      */
     public function submit(ContactRequest $request): JsonResponse
     {
-        if ($request->filled('website_url') || PublicFormGuard::submittedTooFast($request)) {
+        if (PublicFormGuard::looksAutomated($request)) {
             return ApiResponse::success(
                 ['contact_id' => null],
                 ['message' => 'Cảm ơn bạn đã gửi liên hệ!'],

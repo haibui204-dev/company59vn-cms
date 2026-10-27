@@ -3,12 +3,8 @@
 @php 
     $iDesc = $investment->description($langId); 
     $invTitle = $iDesc ? $iDesc->name : ($langId == 2 ? 'Investment Project Details' : 'Chi tiết dự án đầu tư');
-    $invImg = ($investment->image && file_exists(public_path($investment->image))) 
-        ? asset($investment->image) 
-        : (str_starts_with($investment->image ?? '', 'http') ? $investment->image : asset('images/hero/hero_banner_civil_landmark.jpg'));
+    $invImg = image_display_url($investment->image, 'images/hero/hero_banner_civil_landmark.jpg');
 @endphp
-
-@section('title', $invTitle . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}');">
@@ -29,7 +25,16 @@
             <div>
                 <!-- Main Image -->
                 <div style="margin-bottom: 2rem;">
-                    <img src="{{ $invImg }}" alt="{{ $invTitle }}" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}';" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                    <x-responsive-image
+                        :src="$invImg"
+                        :alt="$invTitle"
+                        sizes="(max-width: 900px) 100vw, 900px"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                        fallback="images/hero/hero_banner_civil_landmark.jpg"
+                        data-fallback-src="{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}"
+                        style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);" />
                 </div>
 
                 @if($investment->images && $investment->images->count() > 0)
@@ -46,7 +51,7 @@
                                 $gCaption = $gImg->caption ?: ($invTitle . ' - Ảnh ' . ($idx + 1));
                             @endphp
                             <a href="{{ $gPath }}" class="glightbox" data-gallery="investment-gallery" data-title="{{ $gCaption }}" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid var(--border-light, #e2e8f0); text-decoration: none;">
-                                <img src="{{ $gPath }}" alt="{{ $gCaption }}" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}';" style="width: 100%; height: 140px; object-fit: cover; transition: transform 0.3s ease; display: block;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                                <img src="{{ $gPath }}" alt="{{ $gCaption }}" data-fallback-src="{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}" style="width: 100%; height: 140px; object-fit: cover; transition: transform 0.3s ease; display: block;" class="gallery-zoom-img">
                                 <div style="position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%); padding: 0.4rem 0.6rem; color: #fff; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between;">
                                     <span><i class="fa-solid fa-camera"></i> {{ $langId == 2 ? 'Photo #' : 'Ảnh #' }}{{ $idx + 1 }}</span>
                                     <i class="fa-solid fa-magnifying-glass-plus"></i>

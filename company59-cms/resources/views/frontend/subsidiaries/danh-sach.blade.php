@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Member Enterprises & Branches' : 'Đơn Vị Thành Viên & Chi Nhánh') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_ty_thanh_vien') }}');">
     <div class="banner-overlay"></div>
@@ -33,8 +31,8 @@
                 @endphp
                 @if($subDesc)
                     <div class="sub-card">
-                        <img src="{{ $logoPath }}" alt="{{ $subDesc->name }}" class="sub-card-logo" onerror="this.onerror=null; this.src='{{ asset('images/logo-vi.png') }}';">
-                        <h3 class="sub-card-name"><a href="{{ url('cong-ty-thanh-vien/' . $sub->congtythanhvien_id) }}">{{ $subDesc->name }}</a></h3>
+                        <img src="{{ $logoPath }}" alt="{{ $subDesc->name }}" class="sub-card-logo" data-fallback-src="{{ asset('images/logo-vi.png') }}">
+                        <h3 class="sub-card-name"><a href="{{ detail_url($sub, 'subsidiaries.show') }}">{{ $subDesc->name }}</a></h3>
                         <p class="sub-card-intro">{{ $subDesc->short_intro }}</p>
                         <div class="sub-card-contact">
                             <p><i class="fa-solid fa-location-dot"></i> {{ $sub->address }}</p>

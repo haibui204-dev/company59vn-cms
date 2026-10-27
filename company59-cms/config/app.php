@@ -26,6 +26,10 @@ return [
     // Comma-separated proxy IPs or '*' behind a TLS-terminating proxy.
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
+    // Comma-separated extra hostnames (or *.example.com) accepted by TrustHosts.
+    // The APP_URL host and its subdomains are always trusted.
+    'trusted_hosts' => env('TRUSTED_HOSTS'),
+
     'providers' => [
         Illuminate\Auth\AuthServiceProvider::class,
         Illuminate\Broadcasting\BroadcastServiceProvider::class,

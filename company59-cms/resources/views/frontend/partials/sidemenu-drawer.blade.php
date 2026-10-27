@@ -17,13 +17,13 @@
 
 <!-- INTERACTIVE SIDEMENU DRAWER PANEL -->
 <div class="sidemenu-overlay" id="sidemenu-overlay"></div>
-<aside class="sidemenu-drawer" id="sidemenu-drawer">
+<aside class="sidemenu-drawer" id="sidemenu-drawer" role="dialog" aria-modal="true" aria-label="{{ $currLang === 'en' ? 'Navigation menu' : 'Menu điều hướng' }}" aria-hidden="true">
     <div class="drawer-header">
         <a href="{{ route('home') }}">
             <img src="{{ $logo }}" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">
         </a>
-        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Menu">
-            <i class="fa-solid fa-xmark"></i>
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="{{ $currLang === 'en' ? 'Close menu' : 'Đóng menu' }}">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
     </div>
 
@@ -41,12 +41,12 @@
                                 @foreach($m->children as $child)
                                     @php $cDesc = $child->description($langId); @endphp
                                     @if($cDesc)
-                                        <a href="{{ url($child->link) }}" class="drawer-sub-link">• {{ $cDesc->name }}</a>
+                                        <a href="{{ locale_url($child->link) }}" class="drawer-sub-link">• {{ $cDesc->name }}</a>
                                     @endif
                                 @endforeach
                             </div>
                         @else
-                            <a href="{{ url($m->link) }}" class="drawer-nav-link">{{ $mDesc->name }}</a>
+                            <a href="{{ locale_url($m->link) }}" class="drawer-nav-link">{{ $mDesc->name }}</a>
                         @endif
                     </li>
                 @endif
@@ -62,6 +62,10 @@
         <div class="drawer-contact-item">
             <i class="fa-solid fa-envelope"></i>
             <span>Email: {{ $email }}</span>
+        </div>
+        <div class="drawer-lang-switch" role="group" aria-label="{{ $currLang === 'en' ? 'Language' : 'Ngôn ngữ' }}" style="display:flex; gap:0.5rem; margin:0.75rem 0;">
+            <a href="{{ language_switch_url('vi') }}" class="lang-btn {{ $currLang === 'vi' ? 'active' : '' }}" hreflang="vi" @if($currLang === 'vi') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>
+            <a href="{{ language_switch_url('en') }}" class="lang-btn {{ $currLang === 'en' ? 'active' : '' }}" hreflang="en" @if($currLang === 'en') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>
         </div>
         <a href="{{ url('bao-cao-nang-luc.html') }}" class="download-profile-btn">
             <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026

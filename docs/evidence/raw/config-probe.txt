@@ -1,0 +1,16 @@
+{
+    "app_env": "local",
+    "app_debug": true,
+    "mail_default": null,
+    "mail_config_file": false,
+    "queue_default": null,
+    "queue_config_file": false,
+    "session_encrypt": false,
+    "session_driver": "file",
+    "log_default": "stack",
+    "log_channels": [
+        "stack",
+        "single",
+        "null"
+    ]
+}

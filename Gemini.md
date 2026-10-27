@@ -77,7 +77,7 @@ When editing existing code:
 Transform tasks into verifiable goals:
 - "Add validation" → "Write FormRequest and tests for invalid inputs, then make them pass"
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure all 156 tests in the test suite pass before and after"
+- "Refactor X" → "Ensure all 542 tests in the current suite pass before and after (MySQL/CI/browser QA are additional gates)"
 
 For multi-step tasks, state a brief plan:
 ```text
@@ -86,7 +86,7 @@ For multi-step tasks, state a brief plan:
 3. [Step] → verify: [check]
 ```
 
-Always execute automated verification (`C:\xampp\php\php.exe artisan test --compact`) to ensure zero regressions across the 156 test suite (876 assertions) in ~13s while saving LLM context tokens.
+Always execute automated verification (`C:\xampp\php\php.exe artisan test --compact`) to ensure zero regressions across the current **542-test / 4,107-assertion** SQLite suite (PHP 8.2). MySQL, CI and browser QA remain separate gates and are **NOT RUN** until evidenced. See [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md).
 
 ---
 

@@ -7,11 +7,16 @@ use App\Models\DuandautuDescription;
 use App\Models\DuandautuImage;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class DuandautuSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $items = [
             [
                 'id' => 1, 'img' => 'images/hero/hero_banner_civil_landmark.jpg', 'capital' => '1,850 Tỷ VNĐ',

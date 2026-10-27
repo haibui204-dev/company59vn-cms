@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Congtythanhvien;
 use App\Models\CongtythanhvienDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class CongtythanhvienSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $members = [
             [
                 'id' => 1, 'logo' => 'images/logo-vi.png', 'img' => 'images/hero/hero-defense-hq.jpg',

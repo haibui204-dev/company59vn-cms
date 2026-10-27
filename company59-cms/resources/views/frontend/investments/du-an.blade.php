@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Investment Projects & Real Estate' : 'Dự Án Đầu Tư & Bất Động Sản') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}');">
     <div class="banner-overlay"></div>
@@ -27,21 +25,25 @@
             @foreach($investments as $inv)
                 @php 
                     $iDesc = $inv->description($langId); 
-                    $invImg = ($inv->image && file_exists(public_path($inv->image))) 
-                        ? asset($inv->image) 
-                        : (str_starts_with($inv->image ?? '', 'http') ? $inv->image : asset('images/hero/hero_banner_civil_landmark.jpg'));
+                    $invImg = image_display_url($inv->image, 'images/hero/hero_banner_civil_landmark.jpg');
                 @endphp
                 @if($iDesc)
                     <div class="project-card">
                         <div class="project-thumb-box">
-                            <img src="{{ $invImg }}" alt="{{ $iDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}';">
+                            <x-responsive-image
+                                :src="$invImg"
+                                :alt="$iDesc->name"
+                                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                loading="lazy"
+                                fallback="images/hero/hero_banner_civil_landmark.jpg"
+                                data-fallback-src="{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}" />
                             <span class="project-category-badge" style="background: linear-gradient(135deg, #f37021 0%, #d8580c 100%); color: #fff; font-weight: 700;">{{ $inv->total_capital }}</span>
                         </div>
                         <div class="project-details">
-                            <h3 class="project-name"><a href="{{ route('investments.show', $inv->duandautu_id) }}">{{ $iDesc->name }}</a></h3>
+                            <h3 class="project-name"><a href="{{ detail_url($inv, 'investments.show') }}">{{ $iDesc->name }}</a></h3>
                             <p class="project-snippet"><i class="fa-solid fa-location-dot" style="color: var(--orange-accent);"></i> {{ $inv->location }} &bull; <i class="fa-solid fa-ruler" style="color: var(--blue-primary);"></i> {{ $inv->land_area }}</p>
                             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">{{ \Illuminate\Support\Str::limit($iDesc->intro, 110) }}</p>
-                            <a href="{{ route('investments.show', $inv->duandautu_id) }}" class="btn-detail-link">
+                            <a href="{{ detail_url($inv, 'investments.show') }}" class="btn-detail-link">
                                 {{ $langId == 2 ? 'View Details' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>

@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'Careers & Opportunities' : 'Tuyển Dụng & Cơ Hội Nghề Nghiệp') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tuyen_dung') }}');">
     <div class="banner-overlay"></div>
@@ -75,7 +73,7 @@
                     </div>
 
                     <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-primary" onclick="document.getElementById('apply-modal-{{ $j->recruitment_id }}').style.display='flex'">
+                        <button type="button" class="btn btn-primary" data-csp-action="modal-open" data-csp-target="apply-modal-{{ $j->recruitment_id }}">
                             <i class="fa-solid fa-file-arrow-up"></i> {{ $langId == 2 ? 'Apply Online' : 'Nộp Hồ Sơ Online' }}
                         </button>
                         <a href="mailto:tuyendung@company59.vn?subject=Ung tuyen {{ urlencode($jDesc->title) }}" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
@@ -84,10 +82,10 @@
                     </div>
 
                     <!-- Application Modal -->
-                    <div id="apply-modal-{{ $j->recruitment_id }}" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
+                    <div id="apply-modal-{{ $j->recruitment_id }}" data-modal role="dialog" aria-modal="true" aria-labelledby="apply-title-{{ $j->recruitment_id }}" aria-hidden="true" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
                         <div style="background: #fff; border-radius: 12px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;">
-                            <button type="button" onclick="document.getElementById('apply-modal-{{ $j->recruitment_id }}').style.display='none'" style="position: absolute; top: 1rem; right: 1rem; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
-                            <h3 style="color: #0b2545; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">{{ $langId == 2 ? 'SUBMIT APPLICATION' : 'NỘP HỒ SƠ ỨNG TUYỂN' }}</h3>
+                            <button type="button" data-csp-action="modal-close" data-csp-target="apply-modal-{{ $j->recruitment_id }}" aria-label="Đóng biểu mẫu ứng tuyển" style="position: absolute; top: 1rem; right: 1rem; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+                            <h3 id="apply-title-{{ $j->recruitment_id }}" style="color: #0b2545; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">{{ $langId == 2 ? 'SUBMIT APPLICATION' : 'NỘP HỒ SƠ ỨNG TUYỂN' }}</h3>
                             <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem;">{{ $langId == 2 ? 'Position:' : 'Vị trí:' }} <strong>{{ $jDesc->title }}</strong></p>
 
                             <form action="{{ route('careers.apply') }}" method="POST" enctype="multipart/form-data">
@@ -95,31 +93,35 @@
                                 <input type="hidden" name="recruitment_id" value="{{ $j->recruitment_id }}">
                                 <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                                 <input type="hidden" name="form_loaded_at" value="{{ time() }}">
-                                
+
                                 <div class="form-group" style="margin-bottom: 1rem;">
-                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên của bạn *' }}</label>
-                                    <input type="text" name="fullname" class="form-control" required placeholder="Nguyễn Văn A">
+                                    <label for="apply-name-{{ $j->recruitment_id }}" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Full Name *' : 'Họ và tên của bạn *' }}</label>
+                                    <input type="text" id="apply-name-{{ $j->recruitment_id }}" name="fullname" class="form-control" autocomplete="name" required placeholder="Nguyễn Văn A" value="{{ old('fullname') }}">
                                 </div>
 
                                 <div class="form-group" style="margin-bottom: 1rem;">
-                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Email Address *' : 'Địa chỉ Email *' }}</label>
-                                    <input type="email" name="email" class="form-control" required placeholder="email@example.com">
+                                    <label for="apply-email-{{ $j->recruitment_id }}" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Email Address *' : 'Địa chỉ Email *' }}</label>
+                                    <input type="email" id="apply-email-{{ $j->recruitment_id }}" name="email" class="form-control" autocomplete="email" inputmode="email" required placeholder="email@example.com" value="{{ old('email') }}">
                                 </div>
 
                                 <div class="form-group" style="margin-bottom: 1rem;">
-                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Phone Number *' : 'Số điện thoại liên hệ *' }}</label>
-                                    <input type="tel" name="phone" class="form-control" required placeholder="0988 123 456">
+                                    <label for="apply-phone-{{ $j->recruitment_id }}" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Phone Number *' : 'Số điện thoại liên hệ *' }}</label>
+                                    <input type="tel" id="apply-phone-{{ $j->recruitment_id }}" name="phone" class="form-control" autocomplete="tel" inputmode="tel" required placeholder="0988 123 456" value="{{ old('phone') }}">
                                 </div>
 
                                 <div class="form-group" style="margin-bottom: 1rem;">
-                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'CV Attachment (PDF, DOC, DOCX - Max 10MB) *' : 'Tệp CV đính kèm (PDF, DOC, DOCX - Tối đa 10MB) *' }}</label>
-                                    <input type="file" name="cv_file" class="form-control" required accept=".pdf,.doc,.docx">
+                                    <label for="apply-cv-{{ $j->recruitment_id }}" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'CV Attachment (PDF, Max 10MB) *' : 'Tệp CV đính kèm (PDF, Tối đa 10MB) *' }}</label>
+                                    <input type="file" id="apply-cv-{{ $j->recruitment_id }}" name="cv_file" class="form-control" required accept=".pdf,application/pdf">
+                                    <p style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">{{ $langId == 2 ? 'Only PDF files are accepted.' : 'Hệ thống chỉ chấp nhận tệp PDF.' }}</p>
                                 </div>
 
-                                <div class="form-group" style="margin-bottom: 1.5rem;">
-                                    <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Cover Letter / Notes' : 'Thư giới thiệu / Ghi chú' }}</label>
-                                    <textarea name="cover_letter" class="form-control" rows="3" placeholder="Tóm tắt kinh nghiệm và mong muốn ứng tuyển..."></textarea>
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label for="apply-note-{{ $j->recruitment_id }}" style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem;">{{ $langId == 2 ? 'Cover Letter / Notes' : 'Thư giới thiệu / Ghi chú' }}</label>
+                                    <textarea id="apply-note-{{ $j->recruitment_id }}" name="cover_letter" class="form-control" autocomplete="off" rows="3" placeholder="Tóm tắt kinh nghiệm và mong muốn ứng tuyển...">{{ old('cover_letter') }}</textarea>
                                 </div>
+
+                                @include('frontend.partials.privacy-consent', ['consentId' => 'apply-consent-' . $j->recruitment_id])
+                                @include('frontend.partials.challenge')
 
                                 <button type="submit" class="btn btn-primary" style="width: 100%;">
                                     <i class="fa-solid fa-paper-plane"></i> {{ $langId == 2 ? 'Submit Application' : 'Gửi Hồ Sơ Ứng Tuyển' }}

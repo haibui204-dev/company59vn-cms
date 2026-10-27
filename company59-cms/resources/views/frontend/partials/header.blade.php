@@ -28,7 +28,7 @@
                     @php $mDesc = $m->description($langId); @endphp
                     @if($mDesc)
                         <li class="nav-item {{ $m->children->count() > 0 ? 'has-dropdown' : '' }}">
-                            <a href="{{ url($m->link) }}" class="nav-link">
+                            <a href="{{ locale_url($m->link) }}" class="nav-link">
                                 {{ $mDesc->name }}
                                 @if($m->children->count() > 0)
                                     <i class="fa-solid fa-chevron-down"></i>
@@ -41,7 +41,7 @@
                                         @php $cDesc = $child->description($langId); @endphp
                                         @if($cDesc)
                                             <li>
-                                                <a href="{{ url($child->link) }}" class="dropdown-link">
+                                                <a href="{{ locale_url($child->link) }}" class="dropdown-link">
                                                     {{ $cDesc->name }}
                                                 </a>
                                             </li>
@@ -57,19 +57,20 @@
 
         <!-- Header Actions -->
         <div class="header-actions">
-            <button class="search-toggle-btn" id="search-toggle-btn" title="Tìm kiếm">
-                <i class="fa-solid fa-magnifying-glass"></i>
+            <button class="search-toggle-btn" id="search-toggle-btn" title="Tìm kiếm" aria-label="Mở tìm kiếm nhanh" aria-expanded="false" aria-controls="search-popover">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>
-            <button class="sidemenu-trigger" id="sidemenu-trigger" title="Menu hông">
-                <i class="fa-solid fa-bars-staggered"></i>
+            <button class="sidemenu-trigger" id="sidemenu-trigger" title="Menu hông" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidemenu-drawer">
+                <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
             </button>
         </div>
 
         <!-- Popover Quick Search Bar -->
-        <div class="search-popover" id="search-popover">
+        <div class="search-popover" id="search-popover" role="search">
             <form action="{{ route('search') }}" method="GET" class="search-form-inner">
-                <input type="text" name="q" placeholder="Tìm nhanh công trình, báo cáo năng lực..." id="search-input">
-                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <label class="sr-only" for="search-input">Tìm kiếm công trình, tin tức hoặc báo cáo năng lực</label>
+                <input type="text" name="q" placeholder="Tìm nhanh công trình, báo cáo năng lực..." id="search-input" autocomplete="off">
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             </form>
         </div>
     </div>

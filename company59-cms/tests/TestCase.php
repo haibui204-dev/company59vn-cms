@@ -2,6 +2,8 @@
 
 namespace Tests;
 
+use App\Support\AuthSession;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -9,6 +11,24 @@ use Illuminate\Support\Facades\DB;
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
+
+    /**
+     * B-10: actingAs() switches the guard user without performing a real
+     * login, so a password_hash/version marker from the previous fixture
+     * would look like a stolen session. Clear only those auth markers; the
+     * rest of the session (flashed messages, form state) is preserved.
+     */
+    public function actingAs(Authenticatable $user, $guard = null)
+    {
+        $guard = $guard ?: config('auth.defaults.guard');
+
+        session()->forget([
+            AuthSession::PASSWORD_HASH_PREFIX . $guard,
+            AuthSession::versionKey($guard),
+        ]);
+
+        return parent::actingAs($user, $guard);
+    }
 
     protected function setUp(): void
     {

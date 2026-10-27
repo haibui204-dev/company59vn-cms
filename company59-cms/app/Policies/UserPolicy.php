@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
+use App\Support\AdminPermissions;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class UserPolicy
@@ -14,7 +15,7 @@ class UserPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->role === 'superadmin';
+        return AdminPermissions::allows($user, 'users.manage');
     }
 
     /**
@@ -22,7 +23,7 @@ class UserPolicy
      */
     public function create(User $user): bool
     {
-        return $user->role === 'superadmin';
+        return AdminPermissions::allows($user, 'users.manage');
     }
 
     /**
@@ -30,7 +31,7 @@ class UserPolicy
      */
     public function update(User $user, User $model): bool
     {
-        return $user->role === 'superadmin';
+        return AdminPermissions::allows($user, 'users.manage');
     }
 
     /**
@@ -38,7 +39,7 @@ class UserPolicy
      */
     public function delete(User $user, User $model): bool
     {
-        if ($user->role !== 'superadmin') {
+        if (! AdminPermissions::allows($user, 'users.manage')) {
             return false;
         }
 
@@ -49,6 +50,13 @@ class UserPolicy
 
         // Cannot delete last remaining user
         if (User::count() <= 1) {
+            return false;
+        }
+
+        // Cannot delete the only superadmin account (even when other
+        // non-superadmin users exist), nor the last active superadmin while
+        // another superadmin row is disabled (B-10 lockout guard).
+        if ($model->isLastSuperadmin() || $model->isLastActiveSuperadmin()) {
             return false;
         }
 

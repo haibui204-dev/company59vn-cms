@@ -40,27 +40,31 @@ Route::prefix('v1')->group(function () {
 
     // Public Careers & Online Applications
     Route::get('/careers', [CareerApiController::class, 'index']);
-    Route::post('/careers/apply', [CareerApiController::class, 'apply'])->middleware('throttle:10,1');
+    Route::post('/careers/apply', [CareerApiController::class, 'apply'])->middleware(['throttle:10,1', 'public.challenge']);
 
     // Public Contact Form
-    Route::post('/contact', [ContactApiController::class, 'submit'])->middleware('throttle:10,1');
+    Route::post('/contact', [ContactApiController::class, 'submit'])->middleware(['throttle:10,1', 'public.challenge']);
 
     // Public Sitewide Search
     Route::get('/search', [SearchApiController::class, 'index']);
 
-    // Authenticated Admin API Routes
-    Route::prefix('admin')->middleware(['web', 'admin.auth'])->group(function () {
+    // Authenticated Admin API Routes.
+    // `admin.destructive` blocks DELETE for editors; `admin.ability` applies the
+    // same role matrix as the HTML admin routes (route names are required so an
+    // unclassified endpoint fails closed). Controllers repeat the role check as
+    // defence in depth.
+    Route::prefix('admin')->middleware(['web', 'admin.auth', 'mfa', 'password.change', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
         // Project Management
-        Route::post('/projects', [ProjectApiController::class, 'store']);
-        Route::put('/projects/{id}', [ProjectApiController::class, 'update']);
-        Route::delete('/projects/{id}', [ProjectApiController::class, 'destroy']);
+        Route::post('/projects', [ProjectApiController::class, 'store'])->name('api.admin.projects.store');
+        Route::put('/projects/{id}', [ProjectApiController::class, 'update'])->name('api.admin.projects.update');
+        Route::delete('/projects/{id}', [ProjectApiController::class, 'destroy'])->name('api.admin.projects.destroy');
 
         // News Management
-        Route::post('/news', [NewsApiController::class, 'store']);
-        Route::put('/news/{id}', [NewsApiController::class, 'update']);
-        Route::delete('/news/{id}', [NewsApiController::class, 'destroy']);
+        Route::post('/news', [NewsApiController::class, 'store'])->name('api.admin.news.store');
+        Route::put('/news/{id}', [NewsApiController::class, 'update'])->name('api.admin.news.update');
+        Route::delete('/news/{id}', [NewsApiController::class, 'destroy'])->name('api.admin.news.destroy');
 
         // System Settings
-        Route::put('/settings', [SettingApiController::class, 'update']);
+        Route::put('/settings', [SettingApiController::class, 'update'])->name('api.admin.settings.update');
     });
 });

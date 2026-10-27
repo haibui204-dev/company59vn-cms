@@ -1,0 +1,9 @@
+{
+    "schemaVersion": 1,
+    "notes": [
+        "Company59 CMS advisory allowlist (B-01). Policy is enforced by security/audit-gate.php.",
+        "B-07 (2026-10-27): every entry was removed after the Laravel 12.70.1 upgrade. composer audit now reports 0 advisories and composer.json config.audit.block is true, so the CI gate runs on an empty allowlist. The loader still fails closed on malformed input and still refuses critical/high/unknown severities.",
+        "Do not add entries for critical, high or unknown advisories; they can never be allowlisted. A future low/medium entry needs a reason, a linked B-xx card and an expiry date and must be owner-approved under OD-08."
+    ],
+    "entries": []
+}

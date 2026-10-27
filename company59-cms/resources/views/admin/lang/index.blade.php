@@ -8,7 +8,7 @@
     <div class="card-header">
         <h3 class="card-title"><i class="fa-solid fa-language"></i> Danh Sách Từ Khóa Nhãn Giao Diện</h3>
         <form method="GET" action="{{ route('admin.lang.index') }}" style="display: flex; gap: 0.5rem;">
-            <select name="module" class="form-control" onchange="this.form.submit()">
+            <select name="module" class="form-control" data-auto-submit>
                 <option value="">-- Tất cả Modules --</option>
                 @foreach($modules as $mod)
                     <option value="{{ $mod }}" {{ $module == $mod ? 'selected' : '' }}>Module: {{ $mod }}</option>

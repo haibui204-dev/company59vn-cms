@@ -26,7 +26,8 @@ class InvestmentUpdateRequest extends FormRequest
             'en_intro'         => 'nullable|string',
             'en_description'   => 'nullable|string',
             'sort_order'       => 'nullable|integer',
-            'status'           => 'nullable',
+            // B-16: absent status is preserved by DuandautuController::update.
+            'status'           => 'nullable|boolean',
             'gallery_images'   => 'nullable|array',
             'gallery_images.*' => 'nullable|string',
         ];

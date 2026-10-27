@@ -96,7 +96,11 @@
                 <input type="number" name="sort_order" class="form-control" value="0" style="width: 150px;">
             </div>
             <div class="form-group">
-                <label><input type="checkbox" name="status" value="1" checked> Hiển thị dự án này</label>
+                <label>
+                    <input type="hidden" name="status" value="0">
+                    <input type="checkbox" name="status" value="1" {{ (int) old('status', 1) === 1 ? 'checked' : '' }}>
+                    Xuất bản ngay (bỏ chọn để lưu bản nháp)
+                </label>
             </div>
             <button type="submit" class="btn btn-success"><i class="fa-solid fa-save"></i> Lưu Dự Án Đầu Tư</button>
         </form>

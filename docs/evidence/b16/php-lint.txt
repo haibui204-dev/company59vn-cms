@@ -1,0 +1,2 @@
+PHP files linted: 422
+Failures: 0

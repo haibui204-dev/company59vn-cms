@@ -47,10 +47,12 @@
                         <td>
                             <div style="display:flex; gap:0.4rem;">
                                 <a href="{{ route('admin.investments.edit', $inv->duandautu_id) }}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sửa</a>
-                                <form action="{{ route('admin.investments.destroy', $inv->duandautu_id) }}" method="POST" onsubmit="return confirm('Xóa dự án này?');">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.investments.destroy', $inv->duandautu_id) }}" method="POST" data-confirm="Xóa dự án này?">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Xóa</button>
                                 </form>
+                                @endif
                             </div>
                         </td>
                     </tr>

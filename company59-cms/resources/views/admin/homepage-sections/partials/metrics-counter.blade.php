@@ -23,11 +23,11 @@
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title VI)</label>
-                <input type="text" name="evidence_section_title_vi" class="form-control" value="{{ $settings['evidence_section_title_vi'] ?? 'BÁO CÁO NĂNG LỰC — <span>SỐ LIỆU THỰC TẾ</span>' }}">
+                <input type="text" name="evidence_section_title_vi" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['evidence_section_title_vi'] ?? 'BÁO CÁO NĂNG LỰC — <span>SỐ LIỆU THỰC TẾ</span>') }}">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title EN)</label>
-                <input type="text" name="evidence_section_title_en" class="form-control" value="{{ $settings['evidence_section_title_en'] ?? 'CAPACITY REPORT — <span>FACTUAL METRICS</span>' }}">
+                <input type="text" name="evidence_section_title_en" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['evidence_section_title_en'] ?? 'CAPACITY REPORT — <span>FACTUAL METRICS</span>') }}">
             </div>
         </div>
 

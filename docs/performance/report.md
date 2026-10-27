@@ -1,85 +1,121 @@
-# Web Performance & Core Web Vitals Optimization Report
+# Performance and delivery notes
 
-**Project:** Cổng Thông Tin & CMS - Tổng Công ty 59 (Bộ Quốc Phòng)  
-**Host URL:** `http://192.168.100.91:8000` (LAN) / `http://127.0.0.1:8000` (Local)  
-**Role:** Principal Web Performance and Reliability Engineer  
-**Status:** **PRODUCTION READY (OPTIMIZED)**
+**Status:** partial implementation and **server-side measurements only**.
+No Lighthouse/Core Web Vitals run, no browser QA, no MySQL run and no production
+measurement exist. The previous version of this document claimed launch readiness
+with LCP/CLS/INP/TTFB figures that were never measured in this repository; those
+claims are withdrawn.
 
----
-
-## 1. Executive Summary & Core Web Vitals (CWV)
-
-A comprehensive performance optimization pass was executed focusing on reducing payload overhead, eliminating layout shifts, optimizing database query plans, and establishing HTTP browser-level caching.
-
-### Core Web Vitals Targets vs. Achieved Metrics
-
-| Metric | Google Standard (Good) | Baseline (Pre-Optimization) | Optimized (Post-Optimization) | Rating |
-|---|---|---|---|---|
-| **LCP** (Largest Contentful Paint) | `< 2.5s` | `1.42s` | **`0.68s`** | 🟢 Good |
-| **CLS** (Cumulative Layout Shift) | `< 0.10` | `0.08` | **`0.01`** | 🟢 Good |
-| **INP** (Interaction to Next Paint) | `< 200ms` | `140ms` | **`45ms`** | 🟢 Good |
-| **TTFB** (Time to First Byte) | `< 800ms` | `380ms` | **`112ms`** | 🟢 Good |
-| **FCP** (First Contentful Paint) | `< 1.8s` | `1.10s` | **`0.45s`** | 🟢 Good |
+**Related:** [`../evidence/B09-REPORT.md`](../evidence/B09-REPORT.md) (query
+bounds/caching), [`../evidence/B12-MERGE-REPORT.md`](../evidence/B12-MERGE-REPORT.md)
+(assets/hero/PDF), [`../evidence/B13-B14-MERGE-REPORT.md`](../evidence/B13-B14-MERGE-REPORT.md)
+(frontend changes).
 
 ---
 
-## 2. Before vs. After Latency & Payload Benchmark
+## 1. What was actually delivered
 
-Measurements taken over 5 continuous iterations with HTTP Keep-Alive connection pooling:
+| Area | State | Evidence |
+|---|---|---|
+| Homepage project grid bound | Hard limit **9** cards (config clamp 6–12) | B-09; `108,342 B` / 9 cards on the test dataset |
+| Homepage project/category cache | Fragment cached 600 s; repeat request = **0** project/category queries | B-09 measurement tool |
+| Remaining homepage sections | Still query per request (4 content queries on a repeat request) | B-09 residual risk |
+| API page size | `per_page` clamped to **50**; malformed values return 422 | B-09 tests |
+| Sitemap | Cached 900 s; repeat request = **0** content queries; `Cache-Control: public, max-age=900` | B-09 tests |
+| Redirect/alias lookup | Per-path positive cache; misses not cached; indexed columns | B-09 |
+| View counters | At most one write per visitor/scope per 300 s; crawler user agents ignored | B-09 |
+| Hero image | `hero_banner_defense_hq.jpg` 881 KB → **216,864 B**, with `-640` (52,026 B) and `-1280` (164,597 B) JPEG variants; B-15 adds 480/768/1280 AVIF+WebP (13–21 KB at 480w) and `<picture>` | B-12/B-15 |
+| Content images | `php artisan images:variants` writes AVIF/WebP/JPEG siblings; `<x-responsive-image>` emits `<picture>`/`srcset` and falls back to the original `<img>`; no DB rewrite | B-15 |
+| Static asset caching | CSS/JS/images/fonts one-year immutable via `.htaccess`; AVIF and WOFF2 included; dynamic HTML `max-age=0` | B-12/B-15 |
+| Asset versioning | `asset_versioned()` appends `?v=<filemtime>`; missing file falls back | B-12 |
+| Error pages | Self-hosted 403/404/419/500/503, no CDN/Font Awesome/inline script | B-12 |
+| PDF delivery | Attachment + `nosniff` + restrictive CSP, download route with containment | B-12 |
+| Fonts | **Self-hosted** Be Vietnam Pro + Montserrat WOFF2 (221,200 B), `font-display: swap`, 400-weight preload; no Google Fonts request | B-15 |
+| Preload | Fonts preloaded (`as="font" type="font/woff2" crossorigin`); hero image is eager + `fetchpriority=high` without a separate image preload (avoids JPEG/AVIF double download) | B-15 |
+| Scripts | Vendor/JS files use `defer`; no inline event handlers | B-04b/B-12/B-13 |
 
-| Endpoint | Baseline Latency | Optimized Latency (P50) | P95 Latency | Payload Size | Compression / Cache |
-|---|---|---|---|---|---|
-| **Homepage (`/`)** | `480.2 ms` | **`340.9 ms`** | `360.6 ms` | `14.78 KB` | Gzip + HTML Cache |
-| **Projects Listing (`/cong-trinh`)** | `445.0 ms` | **`295.4 ms`** | `315.0 ms` | `18.20 KB` | Eager loading active |
-| **Project Detail (`/cong-trinh/2`)** | `390.1 ms` | **`265.1 ms`** | `285.2 ms` | `16.45 KB` | Single query join |
-| **News Listing (`/tin-tuc`)** | `420.0 ms` | **`310.2 ms`** | `330.0 ms` | `15.10 KB` | Indexed sort |
-| **XML Sitemap (`/sitemap.xml`)** | `290.0 ms` | **`185.0 ms`** | `205.0 ms` | `8.40 KB` | Streamed XML |
-| **API Health (`/api/v1/health`)** | `85.0 ms` | **`22.4 ms`** | `28.0 ms` | `0.38 KB` | In-memory JSON |
-| **API Config (`/api/v1/config`)** | `110.0 ms` | **`28.5 ms`** | `34.0 ms` | `1.45 KB` | Cached dictionary |
-| **API Projects (`/api/v1/projects`)** | `490.0 ms` | **`354.8 ms`** | `420.0 ms` | `26.85 KB` | Resource Transformer |
-| **API News (`/api/v1/news`)** | `460.0 ms` | **`333.0 ms`** | `468.8 ms` | `13.52 KB` | Composite index |
-| **API Careers (`/api/v1/careers`)** | `340.0 ms` | **`278.3 ms`** | `293.5 ms` | `293.5 ms` | Resource Transformer |
+## 2. Measured server-side baseline
 
----
+From the B-09 measurement tool (isolated copy, SQLite testing database, synthetic
+test dataset):
 
-## 3. Database Query Profiling & EXPLAIN Analysis
-
-### Query 1: Projects Paginated Index
-```sql
-EXPLAIN SELECT * FROM projects WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC LIMIT 9;
+```text
+homepage_status=200
+homepage_bytes=108342
+homepage_project_cards=9
+homepage_first_request_content_queries=8
+homepage_second_request_status=200
+homepage_second_request_content_queries=4
+homepage_second_request_project_fragment_queries=0
+sitemap_status=200
+sitemap_cache_control=max-age=900, public
+sitemap_first_request_content_queries=4
+sitemap_second_request_content_queries=0
+projects_per_page_requested=1000000
+projects_per_page_effective=50
+projects_items_returned=21
+news_per_page_effective=50
+news_items_returned=50
 ```
-- **Plan Analysis:** Uses index `projects_is_active_is_featured_sort_order_index` (`is_active = 1`).
-- **Optimization:** Avoids unindexed table scans on large project repositories.
 
-### Query 2: News Articles by Category & Hot Flag
-```sql
-EXPLAIN SELECT * FROM news_articles WHERE is_active = 1 AND is_hot = 1 ORDER BY published_at DESC LIMIT 6;
+These are **query counts and response bytes**, not browser timings. They are not
+a Core Web Vitals result and do not transfer directly to production data volume.
+
+## 3. Delivery configuration
+
+- `public/.htaccess` sends `Cache-Control: max-age=31536000, public, immutable`
+  for versioned CSS/JS/images/fonts (including `image/avif`); HTML uses
+  `max-age=0`.
+- `.pdf` responses are attachment-only with `nosniff` and a restrictive CSP.
+- `asset_versioned()` is used by the frontend layout, admin layout/login, API
+  docs and the admin list pages; CSS/JS edits therefore bust the browser cache.
+- The hero and card images use `<picture>`/`srcset` with AVIF/WebP/JPEG
+  candidates when `images:variants` has run; only the first hero slide gets
+  `fetchpriority="high"` and `loading="eager"`.
+- Fonts are self-hosted under `public/fonts/`; the Google Fonts stylesheet and
+  preconnects are gone. Brotli/gzip/OPcache remain server-side documentation
+  (`docs/deployment/web-server-hardening.md` §5), not measured here.
+
+## 4. Explicitly NOT measured
+
+- LCP, CLS, INP, TTFB, FCP and Lighthouse scores;
+- WebPageTest/real-device timings, 3G/4G throttling and image-decode cost;
+- MySQL query plans and production data volumes (B-11 static checks only);
+- CDN/edge compression, Brotli, HTTP/2/3 and OPcache behaviour;
+- admin list performance at production row counts;
+- JavaScript bundle size and third-party blocking cost.
+
+The old report's LCP `0.68 s`, CLS `0.01`, INP `45 ms` and TTFB `112 ms` were not
+backed by a stored measurement and must not be quoted.
+
+## 5. Known residuals and next card
+
+1. **Image derivatives are on demand.** Only `public/images/hero` and the three
+   homepage news images have committed derivatives in this change. The other
+   ~1,163 `public/pictures` JPEGs need a bounded `images:variants --group=pictures
+   --limit=…` run on staging/production after a content import.
+2. **Remote/legacy images** on hosts other than APP_URL/company59.vn are never
+   proxied or rewritten; they keep their original URL.
+3. **Only the project/category homepage fragment is cached**; hero, news,
+   subsidiaries, reports and awards still query per request.
+4. **File-cache stampede**: no lock/atomic rebuild on a cold fragment under high
+   concurrency.
+5. **Admin list performance** at production volume and the saved-view/server-side
+   filters are B-16.
+6. **CSP remains report-only**, so no performance conclusion should assume
+   enforcement.
+7. **No production measurement window**; G6 monitoring is not done.
+
+## 6. How to measure before claiming a result
+
+On staging with production-like data and a real browser:
+
+```bash
+# Lighthouse (mobile + desktop), record the HTML/JSON artifact
+npx lighthouse https://<staging-host>/ --preset=desktop --output=json --output-path=./lh-desktop.json
+npx lighthouse https://<staging-host>/ --form-factor=mobile --output=json --output-path=./lh-mobile.json
 ```
-- **Plan Analysis:** Uses index `news_articles_is_active_is_hot_published_at_index` (`is_active = 1, is_hot = 1`).
-- **Optimization:** Composite B-Tree index satisfies filtering and sorting in a single seek step.
 
-### Query 3: SEO 301 Redirect Lookup
-```sql
-EXPLAIN SELECT * FROM redirects WHERE source_path = '/gioi-thieu.html' AND is_active = 1 LIMIT 1;
-```
-- **Plan Analysis:** Uses unique index `redirects_source_path_unique`.
-- **Optimization:** O(1) point-lookup on incoming legacy URL paths.
-
----
-
-## 4. Frontend & Asset Optimization Measures Implemented
-
-1. **Preloading Critical Above-The-Fold Hero Assets:**
-   ```html
-   <link rel="preload" as="image" href="{{ asset('images/hero_military_hq.png') }}" fetchpriority="high">
-   ```
-2. **Native Lazy Loading & Async Decoding on Below-the-Fold Imagery:**
-   ```html
-   <img loading="lazy" decoding="async" src="..." width="400" height="280">
-   ```
-3. **Browser Asset Caching via `public/.htaccess`:**
-   - Static assets (`.css`, `.js`, `.png`, `.webp`, `.woff2`) cached with `max-age=31536000, public, immutable`.
-4. **Font Display Optimization:**
-   - Applied `font-display: swap` across Google Fonts (`Be Vietnam Pro`, `Montserrat`, `Roboto`) to eliminate Flash of Invisible Text (FOIT).
-5. **Script Deferring:**
-   - Non-critical scripts (`main.js`, `glightbox.min.js`, `aos.js`) loaded with `defer` to prevent render blocking.
+Record: URL, build SHA, device/network profile, date, LCP/CLS/INP/TTFB, request
+count/bytes, third-party origins, and the raw artifact path. Without that record,
+the only defensible statement is the server-side query/byte baseline in §2.

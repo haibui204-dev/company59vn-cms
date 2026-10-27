@@ -230,3 +230,11 @@
    RESPONSIVE DESIGN SYSTEM (TABLET & MOBILE OPTIMIZATIONS)
    ========================================================================== */
 
+/* Gallery hover zoom (B-04b: replaces inline onmouseover/onmouseout). */
+.gallery-zoom-img {
+    transition: transform 0.3s ease;
+}
+
+.gallery-zoom-img:hover {
+    transform: scale(1.04);
+}

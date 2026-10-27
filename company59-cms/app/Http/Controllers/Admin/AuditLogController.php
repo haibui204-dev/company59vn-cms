@@ -5,15 +5,22 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Services\AuditLogService;
+use App\Support\Csv;
+use App\Traits\AuthorizesDestructiveActions;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AuditLogController extends Controller
 {
+    use AuthorizesDestructiveActions;
+
     public function index(Request $request)
     {
+        // Audit data (usernames, IPs, metadata) is superadmin-only by default
+        // (OD-10). The check runs before any query.
+        $this->authorizeAuditRead();
+
         $action = $request->input('action');
         $module = $request->input('module');
         $keyword = $request->input('q');
@@ -66,17 +73,15 @@ class AuditLogController extends Controller
      */
     public function prune(Request $request)
     {
-        // Only superadmins may prune/truncate audit forensics.
-        if (Auth::user()?->role !== 'superadmin') {
-            abort(403, 'Chỉ quản trị viên cấp cao mới được phép dọn dẹp nhật ký hệ thống.');
-        }
+        // Only superadmins may prune/truncate audit forensics (OD-10 default).
+        $this->authorizeAuditPrune();
 
         $validated = $request->validate([
             'retention' => 'required|string|in:30,60,90,180,all',
         ]);
 
         $retention = $validated['retention'];
-        $currentUser = Auth::user();
+        $currentUser = auth()->user();
 
         if ($retention === 'all') {
             $deletedCount = AuditLog::count();
@@ -111,9 +116,7 @@ class AuditLogController extends Controller
      */
     public function export(Request $request): StreamedResponse
     {
-        if (!in_array(Auth::user()?->role, ['superadmin', 'admin'], true)) {
-            abort(403);
-        }
+        $this->authorizeAuditExport();
 
         $action = $request->input('action');
         $module = $request->input('module');
@@ -137,6 +140,16 @@ class AuditLogController extends Controller
 
         $filename = 'company59_audit_logs_' . date('Ymd_His') . '.csv';
 
+        // B-11: audit-log export is itself an auditable export action. The
+        // keyword value is deliberately not recorded (it can contain PII).
+        AuditLogService::log('audit_export', 'audit_logs', null, [
+            'filters' => [
+                'action'      => $action ?: null,
+                'module'      => $module ?: null,
+                'has_keyword' => $keyword !== null && $keyword !== '',
+            ],
+        ]);
+
         return response()->streamDownload(function () use ($query) {
             $handle = fopen('php://output', 'w');
 
@@ -144,7 +157,7 @@ class AuditLogController extends Controller
             fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
             // CSV Header
-            fputcsv($handle, ['ID', 'Thời Gian', 'Tài Khoản', 'Hành Động', 'Module', 'Thực Thể ID', 'Địa Chỉ IP', 'Chi Tiết Dữ Liệu']);
+            Csv::row($handle, ['ID', 'Thời Gian', 'Tài Khoản', 'Hành Động', 'Module', 'Thực Thể ID', 'Địa Chỉ IP', 'Chi Tiết Dữ Liệu']);
 
             $query->chunk(200, function ($logs) use ($handle) {
                 foreach ($logs as $log) {
@@ -152,7 +165,7 @@ class AuditLogController extends Controller
                         ? json_encode($log->details, JSON_UNESCAPED_UNICODE)
                         : (string) $log->details;
 
-                    fputcsv($handle, [
+                    Csv::row($handle, [
                         $log->id,
                         $log->created_at ? $log->created_at->format('Y-m-d H:i:s') : '',
                         $log->username,

@@ -1,9 +1,17 @@
 # TÀI LIỆU KIẾN TRÚC HỆ THỐNG & ĐẶC TẢ KỸ THUẬT (SYSTEM ARCHITECTURE 2026)
 **Dự án:** Cổng Thông tin & Hệ thống Quản trị Doanh nghiệp Công ty TNHH MTV 59 — Bộ Quốc Phòng  
 **Kiến trúc:** Layered MVC / Service-Repository Pattern  
-**Framework:** Laravel 10.x LTS / PHP 8.2+  
+**Framework:** Laravel **12.70.1** / PHP **8.2** (đã xác minh 8.2.12; mục tiêu PHP **8.3**, OD-08)  
 **Frontend:** Vanilla CSS Modern Architecture + Blade Templating  
-**Database:** MySQL 8.0+ / MariaDB 10.6+ (utf8mb4_unicode_ci) / SQLite Development  
+**Database:** MySQL 8.0+ / MariaDB 10.6+ (utf8mb4_unicode_ci) / SQLite cho test  
+**Cập nhật:** 2026-10-27 (B-18) — tài liệu mô tả trạng thái đã triển khai, không phải xác nhận production.
+
+> **TRẠNG THÁI HIỆN TẠI — CHƯA ĐƯỢC XÁC NHẬN SẴN SÀNG CHO PRODUCTION.**
+> Code/config B-01..B-14 và B-17 đã áp dụng; CSP vẫn **report-only**; MFA,
+> CAPTCHA, retention, AV và các kiểm soát `OPS_*` mặc định **tắt**; browser QA,
+> MySQL suite, CI, WAF/SIEM và migration production **CHƯA CHẠY**. Xem
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) để biết trạng thái từng card và
+> các quyết định owner còn mở (OD-08..OD-22).
 
 ---
 
@@ -19,7 +27,7 @@ graph TD
         Htaccess[Root & Public .htaccess Security Guard]
         Apache --> Htaccess
         
-        subgraph "Application Core (Laravel 10)"
+        subgraph "Application Core (Laravel 12.70.1)"
             Router[Routing Engine (web.php / admin.php / api.php)]
             Htaccess --> Router
             
@@ -79,16 +87,16 @@ company59-cms/
 │   │   │   ├── Admin/              # CMS Administration controllers (Projects, News, Equipment, Users, Media...)
 │   │   │   ├── Api/                # Versioned REST APIs (v1)
 │   │   │   └── ...                 # Public frontend controllers (Home, About, Projects, News, Contact...)
-│   │   ├── Middleware/             # Security headers, CSRF, URL alias & language resolvers
+│   │   ├── Middleware/             # Security headers, CSP nonce, CSRF, locale, URL alias & language resolvers, RBAC, health
 │   │   └── Requests/               # Validated Form Requests (ProjectRequest, NewsRequest, ContactRequest...)
 │   ├── Models/                     # 25+ Eloquent domain models with localized relationships
 │   ├── Traits/                     # HasDualLanguageDescriptions, HandlesBulkActions
-│   └── Services/                   # Transactional domain logic (HtmlSanitizer, MediaService, BulkActionService, DataExchangeService...)
-├── config/                         # Application, database, session, mail, security configs
+│   └── Services/                   # Transactional domain logic (HtmlSanitizer, MediaService, BulkActionService, SeoPresenter, Backup...)
+├── config/                         # Application, database, session, mail, security, SEO, cache, backup, operations configs
 ├── database/
 │   ├── migrations/                 # Automated database migrations
 │   ├── seeders/                    # Deterministic production seeders
-│   └── company59_production_clean.sql # Ready-to-import MySQL dump for Viettel IDC
+│   └── company59_production_clean.sql # Legacy sanitized dump — owner-gated; do not import without OD-14 approval
 ├── docs/                           # Handover, deployment, and architecture documentation
 ├── public/
 │   ├── css/
@@ -113,7 +121,7 @@ company59-cms/
 │   ├── web.php                     # Public routes & alias redirects
 │   ├── admin.php                   # CMS protected routes
 │   └── api.php                     # Rate-limited REST API endpoints
-└── tests/                          # 156 automated PHPUnit test suites (876 assertions)
+└── tests/                          # 79 file PHP test; 542 tests / 4,107 assertions (SQLite, B-07 baseline)
 ```
 
 ---
@@ -173,15 +181,100 @@ Nhằm đảm bảo tính mở rộng, khả năng bảo trì cao và dễ kiể
 
 ## 6. CHÍNH SÁCH BẢO MẬT & PHÒNG THỦ (SECURITY & HARDENING)
 
-1. **HTTP Security Headers & CSP:**
-   - Middleware `SecurityHeaders` đính kèm: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, và `Content-Security-Policy`.
+1. **HTTP Security Headers & CSP (B-04b/B-04c):**
+   - `CspNonce` tạo nonce cho mỗi response; `SecurityHeaders` đính kèm
+     `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`,
+     `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`,
+     HSTS (chỉ khi HTTPS) và CSP.
+   - CSP mặc định là **`Content-Security-Policy-Report-Only`**
+     (`CSP_REPORT_ONLY=true`). `script-src` dùng nonce và **không** có
+     `'unsafe-inline'`/`'unsafe-eval'`; `style-src` vẫn cần
+     `'unsafe-inline'` cho các thuộc tính `style=""` hiện có.
+   - **Chưa bật enforcement.** Việc chuyển sang header enforcing phải sau browser
+     QA sạch và được ghi trong [`../security/csp-policy.md`](../security/csp-policy.md).
 2. **Chống XSS & Rò rỉ Dữ liệu:**
-   - Tất cả nội dung HTML biên tập qua CMS đều được xử lý qua `HtmlSanitizerService` lọc bỏ các tag nguy hiểm (`<script>`, `<object>`, `javascript:`, `onerror=`, `onclick=`).
+   - Nội dung HTML biên tập qua CMS được xử lý bởi `HtmlSanitizerService`
+     (HTMLPurifier + DOM allowlist fallback), loại bỏ `<script>`, `<object>`,
+     `javascript:` và thuộc tính `on*`.
+   - Các sink DOM trong JS đã được chuyển sang `textContent`/`createElement`
+     (B-04a); không còn inline event handler (B-04b).
 3. **Chống Tấn công CSRF:**
-   - Toàn bộ các biểu mẫu POST / PUT / DELETE đều bắt buộc có mã token `@csrf`.
+   - Toàn bộ biểu mẫu POST/PUT/DELETE bắt buộc `@csrf`; API dùng cơ chế token
+     hiện có.
 4. **Chống Tấn công DoS & Brute-force:**
-   - Áp dụng Rate Limiting tối đa 5 lần đăng nhập/phút tại `/cpanellogin/login` (khóa tự động), 10 lần gửi form/phút tại `/lien-he` và `/tuyen-dung/nop-ho-so`.
+   - `throttle:admin-login` (5 lần/phút + lockout), public form
+     `throttle:10,1`, API `60/phút`, media upload `throttle:media-upload`, và
+     `throttle:public-detail` (mặc định 120/phút/IP cho trang chi tiết).
+   - Edge WAF/rate limit là lớp bổ sung, **chưa cấu hình** (B-17/OD-21).
 5. **Kho Lưu Trữ Hồ Sơ Ứng Tuyển Riêng Tư (Private CV Vault):**
-   - File CV ứng tuyển lưu trữ cách ly ngoài thư mục public (`storage/app/private/cv`) với tên file UUID ngẫu nhiên.
-6. **Nâng Cấp Mật Khẩu Tự Động (Transparent Hash Upgrade):**
-   - Tự động nâng cấp mã băm MD5/SHA1 cũ sang chuẩn bảo mật cao **Bcrypt** ngay khi người dùng đăng nhập thành công.
+   - CV lưu ngoài web root (`storage/app/private/cv`) với tên UUID; chỉ admin có
+     quyền tải qua controller đã kiểm tra `PathContainment`; CV không được public.
+6. **Xác thực & Phiên (B-10):**
+   - Bcrypt rounds 12; `session_version` thu hồi phiên; `AuthenticateSession`;
+     đổi mật khẩu bắt buộc; MFA **tắt mặc định** (`MFA_ENABLED=false`) và chờ
+     OD-12. Không bật MFA trước khi `APP_KEY` hợp lệ và `SESSION_ENCRYPT=true`.
+7. **RBAC (B-05):**
+   - Ma trận quyền `AdminPermissions` (superadmin/admin/editor) + middleware
+     `admin.auth → mfa → password.change → admin.ability → admin.destructive`.
+   - Quyền nhạy cảm (PII, audit, settings, users, export, delete) bị chặn theo
+     role; ma trận đang chờ owner xác nhận (OD-10).
+8. **Upload/PDF (B-12):**
+   - `.htaccess` chặn thực thi script trong `uploads/images/pictures/storage`;
+     PDF trả `attachment` + `nosniff` + CSP `default-src 'none'; sandbox`.
+   - AV hook (`UPLOAD_AV_ENABLED=false`) là **placeholder**, chưa cài ClamAV.
+9. **Nâng Cấp Mật Khẩu Tự Động (Transparent Hash Upgrade):**
+   - Hash MD5/SHA1 cũ được nâng lên Bcrypt khi đăng nhập thành công; migration
+     sunset legacy hash yêu cầu cờ thời hạn rõ ràng.
+
+---
+
+## 7. CANONICAL URL, SEO & BỘ NHỚ ĐỆM (B-08/B-09/B-13)
+
+1. **Slug canonical:** mỗi project/news/investment/subsidiary có một `slug` duy
+   nhất trên bảng entity; URL canonical là `/prefix/{slug}`. ID số, alias cũ và
+   legacy query trả **301 một bước**; slug không đổi khi đổi tên.
+2. **Locale:** tiếng Việt ở gốc, tiếng Anh tại `/en`; `/vi` chỉ là rewrite nội bộ.
+   `?lang=` chỉ còn là chuyển ngữ legacy, canonical luôn trỏ về cây đường dẫn.
+   Chi tiết: [`../seo/locale-and-canonical-policy.md`](../seo/locale-and-canonical-policy.md).
+3. **Sitemap:** chỉ slug, cache 900 giây, hreflang chỉ khi có bản dịch thật;
+   `robots.txt` trỏ `https://company59.vn/sitemap.xml`.
+4. **Public cache (B-09):** fragment project/category 600 giây; sitemap,
+   redirect và alias 900 giây; view counter ghi tối đa một lần/visitor/300 giây.
+   Các section homepage còn lại vẫn query mỗi request (residual).
+5. **Page size:** `per_page` API bị clamp **50**; homepage giới hạn **9** card
+   dự án.
+
+---
+
+## 8. SAO LƯU, HEALTH CHECK & VẬN HÀNH (B-06/B-17)
+
+1. **Backup:** `app:backup --type=database|full` tạo archive mã hoá
+   AES-256-CTR + HMAC, có manifest/checksum; lịch 01:30 hằng ngày và 02:30 Chủ
+   nhật; retention 30 ngày local / 90 ngày offsite. Offsite, key custody và
+   RPO/RTO chưa chốt (**OD-11**); MySQL dump/restore **CHƯA CHẠY**.
+2. **Health:** `GET /health` (readiness: app key, DB, cache, queue, storage) và
+   `GET /health/live` (liveness) đăng ký ngoài nhóm `web` để lỗi DB không thành
+   500. `/health` trả 200/503, không lộ DSN/exception; `ops:check` in trạng thái
+   runtime và các cờ `OPS_*` (không in webhook URL).
+3. **Operations:** WAF/CDN, alert receiver, log shipping/SIEM, DB least privilege
+   và TLS/HSTS preload là **OD-21**; code/config chỉ có placeholder tắt.
+   Runbook: [`../deployment/production-runbook.md`](../deployment/production-runbook.md),
+   [`../operations/incident-response.md`](../operations/incident-response.md),
+   [`../operations/logging-retention-siem.md`](../operations/logging-retention-siem.md).
+
+---
+
+## 9. TRẠNG THÁI XÁC MINH (2026-10-27)
+
+| Hạng mục | Trạng thái |
+|---|---|
+| PHPUnit SQLite | **PASS** — 542 tests / 4,107 assertions (Laravel 12.70.1) |
+| PHP 8.3/8.4, MySQL 8 | **NOT RUN** |
+| Browser QA / CSP console | **NOT RUN** |
+| GitHub Actions | **NOT RUN** |
+| Production migration/deploy | **NOT RUN** — chưa có authorization |
+| WAF/CDN, alerts, SIEM, TLS probes | **NOT RUN** — OD-21 |
+
+Xem [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) để biết danh sách card, owner
+decision và evidence mới nhất. Tài liệu này **không** thay thế release
+authorization.

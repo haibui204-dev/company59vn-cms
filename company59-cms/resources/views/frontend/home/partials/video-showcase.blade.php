@@ -3,7 +3,20 @@
     <div class="container">
         <div class="section-header" data-aos="fade-up" style="color: #ffffff;">
             <span class="section-subtitle">{{ $videoSection['subtitle'] ?? 'Trực Quan Hóa Thi Công' }}</span>
-            <h2 class="section-title" style="color: #ffffff;">{!! $videoSection['title'] ?? 'DRONE 4K & TIMELAPSE — <span>GIÁM SÁT CÔNG TRƯỜNG</span>' !!}</h2>
+            @php
+                $videoTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+                    $videoSection['title'] ?? 'DRONE 4K & TIMELAPSE — <span>GIÁM SÁT CÔNG TRƯỜNG</span>'
+                );
+            @endphp
+            <h2 class="section-title" style="color: #ffffff;">
+                @foreach($videoTitleParts as $titlePart)
+                    @if($titlePart['highlight'])
+                        <span>{{ $titlePart['text'] }}</span>
+                    @else
+                        {{ $titlePart['text'] }}
+                    @endif
+                @endforeach
+            </h2>
             <div class="section-divider"></div>
         </div>
 
@@ -16,11 +29,11 @@
                             @if($vid->video_type === 'youtube')
                                 <iframe src="{{ $vid->youtube_script }}" title="Company 59 Video Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border-radius: var(--radius-sm);"></iframe>
                             @else
-                                <img src="{{ asset($vid->image_poster ?? 'images/drone_construction_site.png') }}" alt="Drone Timelapse thi công" class="video-poster-img" loading="lazy">
+                                <img src="{{ asset($vid->image_poster ?? 'images/drone_construction_site.png') }}" alt="Drone Timelapse thi công" class="video-poster-img" loading="lazy" decoding="async">
                                 <div class="video-overlay-badge">
                                     <i class="fa-solid fa-drone"></i> TIMELAPSE 4K - {{ $vid->descriptions->first()?->name ?? 'SỞ CHỈ HUY BQP' }}
                                 </div>
-                                <button class="play-pulse-btn" onclick="alert('Đang phát Video...');">
+                                <button class="play-pulse-btn" data-csp-action="video-placeholder">
                                     <i class="fa-solid fa-play"></i>
                                 </button>
                                 <div class="timelapse-progress-bar">

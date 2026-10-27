@@ -1,10 +1,16 @@
 # Release QA Comprehensive Verification & Audit Report
 
+> **HISTORICAL QA REPORT (2026-08-14) — NOT A CURRENT RELEASE DECISION.**
+> The launch recommendation line below is withdrawn. Later audits found
+> additional issues and the B-01..B-18 remediation is still in progress. Current
+> state and gates: [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md). This report's
+> test counts and endpoint matrix describe the August 2026 build only.
+
 **System Name:** Cổng Thông Tin & CMS Quản Trị - Tổng Công ty 59 (Bộ Quốc Phòng)  
 **Target Environment:** Localhost / Staging (`http://127.0.0.1:8000`)  
 **Audit Date:** August 14, 2026  
 **Auditor:** Senior Release QA Engineer & API Reliability Auditor  
-**Release Decision:** **RECOMMENDED FOR PRODUCTION DEPLOYMENT (PASS)**
+**Release Decision (historical):** Superseded — **no production authorization**.  
 
 ---
 

@@ -39,18 +39,20 @@
                         </td>
                         <td>{{ $s->hero_slide_id }}</td>
                         <td>
-                            <img src="{{ asset($s->background_image) }}" style="width: 100px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">
+                            <img src="{{ asset_versioned($s->background_image) }}" style="width: 100px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">
                         </td>
-                        <td><strong>{!! $s->description(1)->title ?? '' !!}</strong></td>
+                        <td><strong>{{ \App\Services\HtmlSanitizerService::plainText($s->description(1)->title ?? '') }}</strong></td>
                         <td>{{ $s->description(1)->description ?? '' }}</td>
                         <td>{{ $s->sort_order }}</td>
                         <td>
                             <div style="display:flex; gap:0.4rem;">
                                 <a href="{{ route('admin.hero-slides.edit', $s->hero_slide_id) }}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sửa</a>
-                                <form action="{{ route('admin.hero-slides.destroy', $s->hero_slide_id) }}" method="POST" onsubmit="return confirm('Xóa slide này?');">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.hero-slides.destroy', $s->hero_slide_id) }}" method="POST" data-confirm="Xóa slide này?">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Xóa</button>
                                 </form>
+                                @endif
                             </div>
                         </td>
                     </tr>

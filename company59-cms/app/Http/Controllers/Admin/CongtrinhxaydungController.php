@@ -10,9 +10,9 @@ use App\Models\Category;
 use App\Models\Congtrinhxaydung;
 use App\Models\CongtrinhxaydungDescription;
 use App\Models\CongtrinhxaydungImage;
-use App\Models\UrlAliasDescription;
 use App\Services\BulkActionService;
 use App\Services\ProjectService;
+use App\Services\SlugService;
 use Illuminate\Http\Request;
 
 class CongtrinhxaydungController extends Controller
@@ -108,7 +108,7 @@ class CongtrinhxaydungController extends Controller
             function (Congtrinhxaydung $p) {
                 CongtrinhxaydungDescription::where('congtrinhxaydung_id', $p->congtrinhxaydung_id)->delete();
                 CongtrinhxaydungImage::where('congtrinhxaydung_id', $p->congtrinhxaydung_id)->delete();
-                UrlAliasDescription::where('query', 'LIKE', "%congtrinhxaydung_id={$p->congtrinhxaydung_id}%")->delete();
+                SlugService::deleteAliasesForEntity(SlugService::PROJECT, $p->congtrinhxaydung_id);
             },
             'công trình xây dựng'
         );

@@ -8,8 +8,6 @@
         : (str_starts_with($project->image ?? '', 'http') ? $project->image : asset('images/hero/hero_banner_infrastructure.jpg'));
 @endphp
 
-@section('title', $pTitle . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}');">
     <div class="banner-overlay"></div>
@@ -29,7 +27,16 @@
             <div>
                 <!-- Main Image -->
                 <div style="margin-bottom: 2rem;">
-                    <img src="{{ $pImg }}" alt="{{ $pTitle }}" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                    <x-responsive-image
+                        :src="$pImg"
+                        :alt="$pTitle"
+                        sizes="(max-width: 900px) 100vw, 900px"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                        fallback="images/hero/hero_banner_infrastructure.jpg"
+                        data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}"
+                        style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);" />
                 </div>
 
                 @if($project->images && $project->images->count() > 0)
@@ -44,7 +51,7 @@
                                     : (str_starts_with($gImg->image ?? '', 'http') ? $gImg->image : asset('images/hero/hero_banner_infrastructure.jpg'));
                             @endphp
                             <a href="{{ $gPath }}" class="glightbox" data-gallery="project-gallery">
-                                <img src="{{ $gPath }}" alt="Gallery Image" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';" style="width: 100%; height: 130px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-light); transition: transform 0.2s; cursor: zoom-in;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                                <img src="{{ $gPath }}" alt="Gallery Image" data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}" style="width: 100%; height: 130px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-light); transition: transform 0.2s; cursor: zoom-in;" class="gallery-zoom-img">
                             </a>
                         @endforeach
                     </div>

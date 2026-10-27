@@ -3,189 +3,104 @@
 namespace App\Console\Commands;
 
 use App\Services\AuditLogService;
+use App\Services\Backup\BackupAlerter;
+use App\Services\Backup\BackupManager;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use Throwable;
 
 class BackupApplicationCommand extends Command
 {
-    protected $signature = 'app:backup {--include-uploads : Also archive the public uploads directory}';
+    protected $signature = 'app:backup
+        {--type=full : Backup scope: full (database + private CVs + public uploads) or database}
+        {--include-uploads : Legacy alias for --type=full}
+        {--no-offsite : Skip the offsite upload hook for this run}
+        {--no-prune : Skip local retention pruning for this run}
+        {--json-fallback : Local/testing only: keep the legacy JSON row dump if the native dump fails}';
 
-    protected $description = 'Create an automated, timestamped disaster recovery backup of the database, configuration, and assets.';
+    protected $description = 'Create an encrypted disaster-recovery backup (database, private CVs, public uploads, manifest).';
 
     public function handle(): int
     {
         $this->info('===============================================================');
-        $this->info('  COMPANY 59 - AUTOMATED DISASTER RECOVERY BACKUP GENERATOR    ');
+        $this->info('  COMPANY 59 - ENCRYPTED DISASTER RECOVERY BACKUP             ');
         $this->info('===============================================================');
         $this->newLine();
 
-        $backupDir = storage_path('app/backups');
-        if (!File::isDirectory($backupDir)) {
-            File::makeDirectory($backupDir, 0755, true, true);
+        $type = strtolower((string) $this->option('type'));
+        if ($this->option('include-uploads')) {
+            $type = 'full';
         }
 
-        $timestamp = date('Y-m-d_His');
-        $hasZip = class_exists('ZipArchive');
-        $filesArchived = 0;
-        $dbDriver = DB::connection()->getDriverName();
+        try {
+            $result = app(BackupManager::class)->create(
+                $type,
+                [
+                    'offsite' => !(bool) $this->option('no-offsite'),
+                    'prune' => !(bool) $this->option('no-prune'),
+                    'json_fallback' => (bool) $this->option('json-fallback'),
+                ],
+                fn (string $message) => $this->line($message)
+            );
+        } catch (Throwable $e) {
+            app(BackupAlerter::class)->failure('backup', $e, ['type' => $type]);
 
-        if ($hasZip) {
-            $zipFilename = "company59_backup_{$timestamp}.zip";
-            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $zipFilename;
-            $zip = new \ZipArchive();
+            AuditLogService::log('backup_failed', 'system', null, [
+                'type' => $type,
+                'error' => Str::limit($e->getMessage(), 500),
+            ]);
 
-            if ($zip->open($targetPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-                $this->error("Failed to create ZIP archive at: {$targetPath}");
-                return Command::FAILURE;
-            }
+            $this->newLine();
+            $this->error('BACKUP FAILED: ' . $e->getMessage());
 
-            $this->info("Archiving database (Driver: {$dbDriver})...");
-
-            if ($dbDriver === 'sqlite') {
-                $sqlitePath = config('database.connections.sqlite.database');
-                if (File::exists($sqlitePath)) {
-                    $zip->addFile($sqlitePath, 'database/database.sqlite');
-                    $filesArchived++;
-                    $this->line("  ✔ Database snapshot included: {$sqlitePath}");
-                }
-            } else {
-                $tables = DB::select('SHOW TABLES');
-                $dbDump = [];
-                foreach ($tables as $tableObj) {
-                    $tableName = array_values((array)$tableObj)[0];
-                    $dbDump[$tableName] = DB::table($tableName)->get()->toArray();
-                }
-                $zip->addFromString('database/mysql_dump.json', json_encode($dbDump, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-                $filesArchived++;
-                $this->line("  ✔ MySQL data tables dump included (" . count($tables) . " tables)");
-            }
-
-            $this->info("Archiving configuration metadata...");
-            $envPath = base_path('.env');
-            if (File::exists($envPath)) {
-                $zip->addFile($envPath, 'config/.env.backup');
-                $filesArchived++;
-                $this->line("  ✔ Environment configuration included (.env)");
-            }
-
-            $manifest = [
-                'application' => config('app.name'),
-                'environment' => config('app.env'),
-                'backup_time' => date('c'),
-                'php_version' => PHP_VERSION,
-                'laravel_ver' => app()->version(),
-                'db_driver'   => $dbDriver,
-                'archive_mode'=> 'zip',
-            ];
-            $zip->addFromString('manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
-            $filesArchived++;
-
-            if ($this->option('include-uploads')) {
-                $uploadsPath = public_path('uploads');
-                if (File::isDirectory($uploadsPath)) {
-                    $this->info("Archiving public uploads directory...");
-                    $uploadFiles = File::allFiles($uploadsPath);
-                    foreach ($uploadFiles as $file) {
-                        $relativePath = 'uploads/' . $file->getRelativePathname();
-                        $zip->addFile($file->getRealPath(), $relativePath);
-                        $filesArchived++;
-                    }
-                    $this->line("  ✔ Public uploads included (" . count($uploadFiles) . " files)");
-                }
-            }
-
-            $zip->close();
-            $fileSizeBytes = File::size($targetPath);
-            $backupType = 'ZIP Archive';
-        } else {
-            // Standalone Directory Snapshot Mode (Pure PHP Fallback)
-            $snapshotFolder = "company59_backup_{$timestamp}";
-            $targetPath = $backupDir . DIRECTORY_SEPARATOR . $snapshotFolder;
-            File::makeDirectory($targetPath . '/database', 0755, true, true);
-            File::makeDirectory($targetPath . '/config', 0755, true, true);
-
-            $this->info("Archiving database (Driver: {$dbDriver}, Snapshot mode)...");
-
-            if ($dbDriver === 'sqlite') {
-                $sqlitePath = config('database.connections.sqlite.database');
-                if (File::exists($sqlitePath)) {
-                    File::copy($sqlitePath, $targetPath . '/database/database.sqlite');
-                    $filesArchived++;
-                    $this->line("  ✔ Database snapshot included: {$sqlitePath}");
-                }
-            } else {
-                $tables = DB::select('SHOW TABLES');
-                $dbDump = [];
-                foreach ($tables as $tableObj) {
-                    $tableName = array_values((array)$tableObj)[0];
-                    $dbDump[$tableName] = DB::table($tableName)->get()->toArray();
-                }
-                File::put($targetPath . '/database/mysql_dump.json', json_encode($dbDump, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-                $filesArchived++;
-                $this->line("  ✔ MySQL data tables dump included (" . count($tables) . " tables)");
-            }
-
-            $this->info("Archiving configuration metadata...");
-            $envPath = base_path('.env');
-            if (File::exists($envPath)) {
-                File::copy($envPath, $targetPath . '/config/.env.backup');
-                $filesArchived++;
-                $this->line("  ✔ Environment configuration included (.env)");
-            }
-
-            $manifest = [
-                'application' => config('app.name'),
-                'environment' => config('app.env'),
-                'backup_time' => date('c'),
-                'php_version' => PHP_VERSION,
-                'laravel_ver' => app()->version(),
-                'db_driver'   => $dbDriver,
-                'archive_mode'=> 'directory_snapshot',
-            ];
-            File::put($targetPath . '/manifest.json', json_encode($manifest, JSON_PRETTY_PRINT));
-            $filesArchived++;
-
-            if ($this->option('include-uploads')) {
-                $uploadsPath = public_path('uploads');
-                if (File::isDirectory($uploadsPath)) {
-                    $this->info("Archiving public uploads directory...");
-                    File::copyDirectory($uploadsPath, $targetPath . '/uploads');
-                    $uploadFiles = File::allFiles($uploadsPath);
-                    $filesArchived += count($uploadFiles);
-                    $this->line("  ✔ Public uploads included (" . count($uploadFiles) . " files)");
-                }
-            }
-
-            $fileSizeBytes = 0;
-            foreach (File::allFiles($targetPath) as $f) {
-                $fileSizeBytes += $f->getSize();
-            }
-            $backupType = 'Directory Snapshot';
+            return Command::FAILURE;
         }
 
-        $fileSizeFormatted = round($fileSizeBytes / (1024 * 1024), 2) . ' MB';
-        if ($fileSizeBytes < 1024 * 1024) {
-            $fileSizeFormatted = round($fileSizeBytes / 1024, 2) . ' KB';
-        }
-
-        // Audit Trail Logging
         AuditLogService::log('backup_created', 'system', null, [
-            'type'           => $backupType,
-            'path'           => $targetPath,
-            'size'           => $fileSizeFormatted,
-            'files_archived' => $filesArchived,
+            'type' => $result['type'],
+            'path' => $result['archive'],
+            'size' => $result['size_human'],
+            'sha256' => $result['sha256'],
+            'encrypted' => $result['encrypted'],
+            'encryption_method' => $result['encryption_method'],
+            'key_fingerprint' => $result['key_fingerprint'],
+            'database_driver' => $result['database']['driver'],
+            'database_format' => $result['database']['format'],
+            'database_tables' => $result['database']['table_count'],
+            'files' => $result['files'],
+            'offsite' => $result['offsite'],
+            'pruned' => $result['pruned'],
         ]);
+
+        $offsiteLabel = $result['offsite']['status'] === 'uploaded'
+            ? 'UPLOADED (' . ($result['offsite']['disk'] ?? 'disk') . ':' . ($result['offsite']['path'] ?? '') . ')'
+            : 'SKIPPED (OD-11 pending)';
 
         $this->newLine();
-        $this->info("✔ BACKUP COMPLETED SUCCESSFULLY!");
+        $this->info('BACKUP COMPLETED SUCCESSFULLY');
         $this->table(['Parameter', 'Details'], [
-            ['Backup Mode',      $backupType],
-            ['Destination Path', $targetPath],
-            ['Archive Size',     $fileSizeFormatted],
-            ['Files Included',   $filesArchived],
+            ['Backup Type', $result['type']],
+            ['Destination Path', $result['archive']],
+            ['Archive Size', $result['size_human']],
+            ['Encrypted', $result['encrypted'] ? 'YES (' . $result['encryption_method'] . ')' : 'NO - WARNING'],
+            ['Key Fingerprint', $result['key_fingerprint'] ?? 'n/a'],
+            ['SHA-256', $result['sha256']],
+            ['Database', $result['database']['driver'] . ' / ' . $result['database']['format'] . ' / ' . $result['database']['table_count'] . ' tables'],
+            ['Files Included', (string) $result['files']],
+            ['Private CVs', (string) ($result['groups']['private_cv']['files'] ?? 0)],
+            ['Public Uploads', (string) (($result['groups']['public_uploads']['files'] ?? 0) + ($result['groups']['public_storage']['files'] ?? 0))],
+            ['Offsite Copy', $offsiteLabel],
+            ['Retention Pruned', (string) $result['pruned']],
             ['Audit Log Status', 'Recorded in database audit trail'],
         ]);
+
+        if (!$result['encrypted']) {
+            $this->warn('This archive is NOT encrypted. Production deployments must set a supported encryption method and key.');
+        }
+
+        if (($result['database']['restorable'] ?? true) === false) {
+            $this->warn('Database dump used the JSON row fallback and is not restorable with standard tooling.');
+        }
 
         return Command::SUCCESS;
     }

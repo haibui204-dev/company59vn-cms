@@ -1,0 +1,31 @@
+B-05 proposed default authorization matrix (OD-10 pending owner confirmation)
+generated: 2026-10-27 15:25:11 +07
+
+ABILITY            SUPERADMIN   ADMIN    EDITOR  
+----------------------------------------------------
+admin.access       allow        allow    allow   
+content.view       allow        allow    allow   
+content.create     allow        allow    allow   
+content.update     allow        allow    allow   
+content.delete     allow        allow    deny    
+content.import     allow        allow    deny    
+pii.view           allow        allow    deny    
+pii.export         allow        allow    deny    
+settings.view      allow        allow    deny    
+settings.update    allow        allow    deny    
+tracking.update    allow        deny     deny    
+seo.view           allow        allow    deny    
+seo.manage         allow        allow    deny    
+users.manage       allow        deny     deny    
+audit.view         allow        deny     deny    
+audit.export       allow        deny     deny    
+audit.prune        allow        deny     deny    
+exports.run        allow        allow    deny    
+api.docs.view      allow        deny     deny    
+
+Notes:
+- OD-10 is PENDING. These are the audit-recommended defaults, not an owner approval.
+- admin destructive = content delete/bulk (matches the previous AdminDestructive behaviour).
+- audit.* is superadmin-only by default; adding audit.view to admin is a config change.
+- tracking.update is superadmin-only; admin can change approved settings only.
+- redirects/url aliases are an SEO/settings surface: admin+ writes, editor denied.

@@ -23,11 +23,11 @@
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title VI)</label>
-                <input type="text" name="video_section_title_vi" class="form-control" value="{{ $settings['video_section_title_vi'] ?? 'DRONE 4K & TIMELAPSE — <span>GIÁM SÁT CÔNG TRƯỜNG</span>' }}">
+                <input type="text" name="video_section_title_vi" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['video_section_title_vi'] ?? 'DRONE 4K & TIMELAPSE — <span>GIÁM SÁT CÔNG TRƯỜNG</span>') }}">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title EN)</label>
-                <input type="text" name="video_section_title_en" class="form-control" value="{{ $settings['video_section_title_en'] ?? 'DRONE 4K & TIMELAPSE — <span>SITE SURVEILLANCE</span>' }}">
+                <input type="text" name="video_section_title_en" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['video_section_title_en'] ?? 'DRONE 4K & TIMELAPSE — <span>SITE SURVEILLANCE</span>') }}">
             </div>
         </div>
 

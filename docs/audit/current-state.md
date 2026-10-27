@@ -1,16 +1,23 @@
 # Comprehensive System Current State Forensic Report
 
+> **HISTORICAL AUDIT (2026-08-18) — NOT CURRENT.**
+> The framework/test/security statements below describe the code at the audit
+> date and are superseded. The current tree runs **Laravel 12.70.1** with a
+> **542-test / 4,107-assertion** SQLite suite; see
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md). Do not use this document as a
+> deployment checklist.
+
 **Project:** CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG (Company 59 - Ministry of National Defence)  
 **System Type:** Corporate Website & Content Management System (CMS)  
 **Audit Date:** August 18, 2026  
 **Auditor:** Lead Software Architect & Forensic System Auditor  
-**Runtime Environment:** PHP 8.2.12 / Laravel 10.x / SQLite 3 (Dev/Staging) / MySQL 5.7+ (Target Production) / Windows Server & cPanel Linux  
+**Runtime Environment (at audit date):** PHP 8.2.12 / Laravel 10.x / SQLite 3 (Dev/Staging) / MySQL 5.7+ (Target Production) / Windows Server & cPanel Linux  
 
 ---
 
 ## 1. Executive Summary & Architectural Overview
 
-The Company 59 web platform is a unified hybrid application comprising a **Server-Side Rendered (SSR) Public Frontend** and a **Custom Administrative CMS Control Panel** built on Laravel 10.x. It replaces a legacy OpenCart 1.x/2.x website (stored in `legacy/public_html`), maintaining data continuity with historical database tables (`oc_*` prefix) while establishing modernized REST API v1 endpoints and cloud storage integration.
+The Company 59 web platform is a unified hybrid application comprising a **Server-Side Rendered (SSR) Public Frontend** and a **Custom Administrative CMS Control Panel** built on Laravel 10.x at the audit date (now Laravel 12.70.1). It replaces a legacy OpenCart 1.x/2.x website (stored in `legacy/public_html`), maintaining data continuity with historical database tables (`oc_*` prefix) while establishing modernized REST API v1 endpoints and cloud storage integration.
 
 ```mermaid
 graph TD
@@ -61,14 +68,14 @@ graph TD
 | Directory / Layer | Purpose | Key Files & Artifacts | Status |
 | :--- | :--- | :--- | :--- |
 | **Root Configuration** | System instructions, governance & scripts | `HERMES_PROJECT_GUIDE.md`, `GEMINI.md`, `.gitignore` | **Active & Enforced** |
-| **`company59-cms/`** | Core Laravel 10 Application | `app/`, `config/`, `database/`, `resources/`, `routes/`, `tests/` | **Audited & Tested** |
+| **`company59-cms/`** | Core Laravel 10 Application (at audit date; now Laravel 12.70.1) | `app/`, `config/`, `database/`, `resources/`, `routes/`, `tests/` | **Historical** |
 | **`app/Http/Controllers/`** | 10 Public Controllers, 24 Admin CMS Controllers, 6 API v1 Controllers | `NewsFrontendController.php`, `ProjectController.php`, `CategoryController.php`, etc. | **Operational** |
 | **`app/Http/Middleware/`** | 7 Custom Middleware classes | `SecurityHeaders.php`, `AssignRequestId.php`, `VerifyCsrfToken.php`, `UrlRedirectMiddleware.php` | **Active in Kernel** |
 | **`app/Models/`** | 39 Eloquent Models | `Congtrinhxaydung.php`, `News.php`, `Duandautu.php`, `Category.php`, `User.php`, etc. | **Configured with Table Prefixes** |
 | **`app/Services/`** | Business Logic & Domain Services | `NewsService.php`, `ProjectService.php`, `LanguageService.php`, `BulkActionService.php`, `HtmlSanitizerService.php` | **Transactional & Defended** |
 | **`database/`** | Migrations, Seeders, SQLite DB, Legacy SQL | `database.sqlite`, `company59_export.sql`, 32 migration files | **Dual-Schema Synced** |
 | **`resources/views/`** | 22 Frontend Blade views, 38 Admin CMS views | `layouts/main.blade.php`, `layouts/admin.blade.php`, `projects/`, `news/`, `admin/` | **Bilingual & Responsive** |
-| **`tests/`** | 18 Test Suites (98 tests, 579 assertions) | `tests/Feature/FullSystemQATest.php`, `tests/Feature/NewsAndSlugResolutionTest.php`, etc. | **100% Passing** |
+| **`tests/`** | 18 Test Suites (98 tests, 579 assertions) at audit date; current baseline 542 / 4,107 | `tests/Feature/FullSystemQATest.php`, `tests/Feature/NewsAndSlugResolutionTest.php`, etc. | **Historical snapshot** |
 | **`legacy/public_html/`** | Original OpenCart source & assets | OpenCart 1.5 codebase for historical asset & URL comparison | **Read-Only Reference** |
 
 ---
@@ -77,8 +84,8 @@ graph TD
 
 | Layer | Dependency / Tool | Version | Evaluation |
 | :--- | :--- | :--- | :--- |
-| **PHP Runtime** | PHP Core | `8.2.12` | Fully compatible with Laravel 10 and strict type declarations. |
-| **Framework** | `laravel/framework` | `v10.48.28` | Modern LTS framework, utilizing standard session, routing, and blade engine. |
+| **PHP Runtime** | PHP Core | `8.2.12` | At audit date: Laravel 10 compatible. Current deployment target is PHP 8.3 (OD-08). |
+| **Framework** | `laravel/framework` | `v10.48.28` (audit date) | **Superseded** by Laravel 12.70.1 (B-07); 0 Composer advisories. |
 | **API Authentication**| `laravel/sanctum` | `v3.3.3` | Installed; ready for token-based mobile/API authentication if required. |
 | **HTTP Client** | `guzzlehttp/guzzle` | `^7.2` | Available for external webhook dispatching and HTTP testing. |
 | **Test Engine** | `phpunit/phpunit` | `10.5.45` | Configured and running via `artisan test`. |

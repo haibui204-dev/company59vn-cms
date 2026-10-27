@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\HistoryTimeline;
 use App\Models\HistoryTimelineDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class HistoryTimelineSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $events = [
             [
                 'id' => 1, 'year' => 1977, 'img' => 'images/hero/hero-defense-hq.jpg', 'sort' => 1,

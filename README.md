@@ -1,13 +1,22 @@
 # Company 59 CMS
 
-Laravel 10 content-management system and public website for Company 59.
+Laravel 12 content-management system and public website for Company 59.
 The legacy OpenCart reference project lives outside this repository.
+
+## Current status
+
+The code/config for B-01..B-14 and B-17 is applied; the latest local suite is
+**542 tests / 4,107 assertions**. **This is not a release-authorized state and
+must not be treated as launch-ready.** Browser QA, the MySQL suite, GitHub
+Actions, WAF/alert/log-shipping controls, CSP enforcement and the production
+migration have not run. See [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md)
+for the card-by-card state, open owner decisions and the latest evidence links.
 
 ## Requirements
 
-- PHP 8.1+ (CI uses 8.2) with `pdo_sqlite`, `gd`, `mbstring`, `xml`, `dom`, `curl`, `zip`, `fileinfo`
+- PHP **8.2+** (verified on 8.2.12; CI uses **8.3**; PHP 8.3 is the deployment target under OD-08) with `pdo_sqlite`, `gd`, `mbstring`, `xml`, `dom`, `curl`, `zip`, `fileinfo`
 - Composer 2
-- SQLite for local development/tests, MySQL/MariaDB for production
+- SQLite for local development/tests; MySQL 8/MariaDB for production (the MySQL suite is **NOT RUN** on this workstation)
 
 ## Quick start
 
@@ -33,6 +42,37 @@ php artisan serve
 local/testing a random password is generated and printed to the console.
 The seeded account is never overwritten by a later seed (`firstOrCreate`).
 
+## Seeding: demo vs production
+
+Every seeder is classified in
+`company59-cms/database/seeders/demo-content-manifest.php` as **real baseline**,
+**demo** or **unverified**. Demo and unverified seeders are gated to `local` and
+`testing`; a direct `db:seed --class=...` in any other environment throws.
+
+- **Local/testing:** `php artisan migrate --seed` still provides demo data for
+  development and browser QA.
+- **Production:** seed only through ProductionSeeder:
+  ```bash
+  php artisan db:seed --class=ProductionSeeder --force
+  ```
+  Until owner decision **OD-14** approves the truthful content baseline,
+  `ProductionSeeder` seeds structural rows only (languages, taxonomy, navigation,
+  UI labels, bootstrap admin) and then fails with an explicit message. It never
+  invents or publishes company content. Add only owner-approved seeders to
+  `production_content_seeders` in the manifest after sign-off.
+- **Never run `migrate:fresh` against an existing database.** It destroys real
+  content and candidate/contact data. Use `migrate --force` for additive
+  migrations.
+- Check an existing database read-only at any time:
+  ```bash
+  php artisan cms:demo-content-audit          # dry run, exit 1 on findings
+  php artisan cms:demo-content-audit --json   # structured report
+  ```
+  Cleanup is owner-gated; see
+  `docs/deployment/demo-content-cleanup.md`. There is no automatic purge command.
+- `php artisan deploy:verify --full` treats demo content as a **FAIL** (CSP is
+  still a WARN until B-04); `--strict` promotes all WARNs to failures.
+
 ## Tests
 
 ```bash
@@ -40,9 +80,21 @@ cd company59-cms
 php artisan test --compact
 ```
 
-CI bootstraps a clean SQLite database (`migrate:fresh --seed`), runs
-`php artisan deploy:verify`, then the test suite. Do not rely on a pre-populated
-`database/testing.sqlite`; CI creates its own.
+The current baseline is **542 passed / 4,107 assertions** on PHP 8.2/SQLite.
+CI uses PHP 8.3 and adds a MySQL 8 `test-mysql` job, but **CI has never executed
+on GitHub**. Do not rely on a pre-populated `database/testing.sqlite`; CI creates
+its own. Run the MySQL job before claiming a release gate.
+
+## Browser and security state
+
+- CSP is **report-only** (`CSP_REPORT_ONLY=true`) with a nonce-based script
+  policy; enforcement is blocked on browser QA. See
+  [`docs/security/csp-policy.md`](docs/security/csp-policy.md).
+- `php artisan deploy:verify --full` is the configuration gate; `php artisan
+  ops:check` and `GET /health` are the runtime probes. See
+  [`docs/deployment/production-runbook.md`](docs/deployment/production-runbook.md).
+- Vulnerabilities: see [`SECURITY.md`](SECURITY.md) and
+  `company59-cms/public/.well-known/security.txt`.
 
 ## Repository layout
 

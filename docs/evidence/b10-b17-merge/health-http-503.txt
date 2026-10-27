@@ -1,0 +1,2 @@
+STATUS=503
+{"status":"failed","checks":{"app":"ok","database":"failed","cache":"ok","queue":"ok","storage":"ok"},"checked_at":"2026-10-27T18:07:21+07:00"}

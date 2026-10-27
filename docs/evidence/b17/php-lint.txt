@@ -1,0 +1,8 @@
+config\operations.php: No syntax errors detected in config\operations.php
+app\Services\Operations\HealthChecker.php: No syntax errors detected in app\Services\Operations\HealthChecker.php
+app\Services\Operations\OperationsAlertHook.php: No syntax errors detected in app\Services\Operations\OperationsAlertHook.php
+app\Http\Controllers\HealthController.php: No syntax errors detected in app\Http\Controllers\HealthController.php
+app\Console\Commands\OperationsCheckCommand.php: No syntax errors detected in app\Console\Commands\OperationsCheckCommand.php
+app\Providers\RouteServiceProvider.php: No syntax errors detected in app\Providers\RouteServiceProvider.php
+app\Services\Backup\BackupAlerter.php: No syntax errors detected in app\Services\Backup\BackupAlerter.php
+tests\Feature\OperationsReadinessTest.php: No syntax errors detected in tests\Feature\OperationsReadinessTest.php

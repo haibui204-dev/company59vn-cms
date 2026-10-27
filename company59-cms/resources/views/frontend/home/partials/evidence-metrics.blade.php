@@ -3,7 +3,20 @@
     <div class="container">
         <div class="section-header" data-aos="fade-up">
             <span class="section-subtitle">{{ $evidenceSection['subtitle'] ?? 'Minh Bạch Năng Lực' }}</span>
-            <h2 class="section-title">{!! $evidenceSection['title'] ?? 'BÁO CÁO NĂNG LỰC — <span>SỐ LIỆU THỰC TẾ</span>' !!}</h2>
+            @php
+                $evidenceTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
+                    $evidenceSection['title'] ?? 'BÁO CÁO NĂNG LỰC — <span>SỐ LIỆU THỰC TẾ</span>'
+                );
+            @endphp
+            <h2 class="section-title">
+                @foreach($evidenceTitleParts as $titlePart)
+                    @if($titlePart['highlight'])
+                        <span>{{ $titlePart['text'] }}</span>
+                    @else
+                        {{ $titlePart['text'] }}
+                    @endif
+                @endforeach
+            </h2>
             <div class="section-divider"></div>
         </div>
 

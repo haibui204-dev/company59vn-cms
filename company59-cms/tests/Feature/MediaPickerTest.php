@@ -15,15 +15,22 @@ class MediaPickerTest extends TestCase
 
     protected function getAdminUser(): User
     {
-        return User::firstOrCreate(
+        $user = User::firstOrCreate(
             ['username' => 'admin_test_mediapicker'],
             [
                 'name'     => 'Test Admin Media',
                 'email'    => 'admin_media@company59.vn',
                 'password' => Hash::make('password123'),
+                'role'     => 'superadmin',
                 'status'   => 1,
             ]
         );
+
+        // B-05: the admin matrix denies a role-less account. Keep the fixture
+        // explicit even if an older test run created it without a role.
+        $user->update(['role' => 'superadmin', 'status' => 1]);
+
+        return $user;
     }
 
     /**

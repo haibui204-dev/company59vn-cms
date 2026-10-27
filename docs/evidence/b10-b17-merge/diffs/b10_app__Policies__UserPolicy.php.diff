@@ -1,0 +1,16 @@
+--- current/app/Policies/UserPolicy.php
++++ b10/app/Policies/UserPolicy.php
+@@ -53,6 +53,13 @@
+             return false;
+         }
+ 
++        // Cannot delete the only superadmin account (even when other
++        // non-superadmin users exist), nor the last active superadmin while
++        // another superadmin row is disabled (B-10 lockout guard).
++        if ($model->isLastSuperadmin() || $model->isLastActiveSuperadmin()) {
++            return false;
++        }
++
+         return true;
+     }
+ }

@@ -1,0 +1,7 @@
+﻿STATUS=200
+CONTENT_TYPE=text/plain; charset=UTF-8
+Contact=True
+Expires=True
+Preferred-Languages=True
+Canonical=True
+NoPrivateKey=True

@@ -1,10 +1,139 @@
 /**
  * Company 59 CMS - Global Command Palette (Ctrl + K)
  * Keyboard-driven quick navigation and search modal
+ *
+ * All server-provided strings are rendered with textContent (or safe DOM
+ * properties) and URLs/icon classes are validated before use. Never rebuild
+ * markup from API data with HTML string concatenation.
  */
 window.AdminCommandPalette = (function() {
     let debounceTimer = null;
     let selectedIndex = -1;
+
+    const FALLBACK_ICON = 'fa-solid fa-circle';
+
+    function createElement(tag, styles) {
+        const el = document.createElement(tag);
+        if (styles) Object.assign(el.style, styles);
+        return el;
+    }
+
+    function safeUrl(value) {
+        if (typeof value !== 'string') return null;
+
+        const trimmed = value.trim();
+        if (!trimmed) return null;
+
+        try {
+            const parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+            if (parsed.origin !== window.location.origin && parsed.protocol !== 'https:') return null;
+            return parsed.href;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function safeIconClass(value) {
+        const raw = typeof value === 'string' ? value.trim() : '';
+        if (!raw || !/^[a-z0-9\- ]+$/i.test(raw)) return FALLBACK_ICON;
+
+        const parts = raw.split(/\s+/);
+        if (parts.length > 4 || parts.some(part => !part.startsWith('fa-'))) {
+            return FALLBACK_ICON;
+        }
+
+        return parts.join(' ');
+    }
+
+    function notice(iconClass, nodes, options) {
+        const settings = options || {};
+        const container = createElement('div', {
+            textAlign: 'center',
+            padding: settings.padding || '2rem 1rem',
+            color: settings.color || '#64748b',
+            fontSize: '0.9rem'
+        });
+
+        const icon = createElement('i', {
+            fontSize: settings.iconSize || '1.5rem',
+            marginBottom: '0.5rem',
+            display: 'block',
+            color: settings.iconColor || ''
+        });
+        icon.className = iconClass;
+        container.appendChild(icon);
+
+        nodes.forEach(node => container.appendChild(node));
+
+        return container;
+    }
+
+    function buildResultItem(item, url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.className = 'palette-item';
+        Object.assign(link.style, {
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            padding: '0.6rem 0.75rem',
+            borderRadius: '6px',
+            textDecoration: 'none',
+            color: '#1e293b',
+            transition: 'background 0.15s',
+            marginBottom: '2px'
+        });
+
+        const iconBox = createElement('div', {
+            width: '32px',
+            height: '32px',
+            borderRadius: '6px',
+            background: '#e0f2fe',
+            color: '#0284c7',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '0.9rem',
+            flexShrink: '0'
+        });
+        const icon = document.createElement('i');
+        icon.className = safeIconClass(item.icon);
+        iconBox.appendChild(icon);
+
+        const body = createElement('div', { flexGrow: '1', minWidth: '0' });
+
+        const title = createElement('div', {
+            fontSize: '0.9rem',
+            fontWeight: '600',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+        });
+        title.textContent = item.title == null ? '' : String(item.title);
+
+        const subtitle = createElement('div', {
+            fontSize: '0.75rem',
+            color: '#64748b',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+        });
+        subtitle.textContent = item.subtitle == null ? '' : String(item.subtitle);
+
+        body.appendChild(title);
+        body.appendChild(subtitle);
+
+        const chevron = document.createElement('i');
+        chevron.className = 'fa-solid fa-chevron-right';
+        Object.assign(chevron.style, { fontSize: '0.75rem', color: '#cbd5e1' });
+
+        link.appendChild(iconBox);
+        link.appendChild(body);
+        link.appendChild(chevron);
+
+        return link;
+    }
 
     function open() {
         const modal = document.getElementById('command-palette-modal');
@@ -29,56 +158,69 @@ window.AdminCommandPalette = (function() {
         if (!resultsContainer) return;
 
         if (query.trim().length === 0) {
-            resultsContainer.innerHTML = `
-                <div style="text-align: center; padding: 2rem 1rem; color: #94a3b8; font-size: 0.9rem;">
-                    <i class="fa-solid fa-keyboard" style="font-size: 2rem; margin-bottom: 0.5rem; display: block; color: #cbd5e1;"></i>
-                    Nhập từ khóa để tìm kiếm nhanh các bản ghi hoặc trang chức năng...
-                </div>
-            `;
+            resultsContainer.replaceChildren(notice(
+                'fa-solid fa-keyboard',
+                [document.createTextNode('Nhập từ khóa để tìm kiếm nhanh các bản ghi hoặc trang chức năng...')],
+                { color: '#94a3b8', iconSize: '2rem', iconColor: '#cbd5e1' }
+            ));
             return;
         }
 
-        resultsContainer.innerHTML = `
-            <div style="text-align: center; padding: 2rem 1rem; color: #0284c7; font-size: 0.9rem;">
-                <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block;"></i>
-                Đang tìm kiếm dữ liệu...
-            </div>
-        `;
+        resultsContainer.replaceChildren(notice(
+            'fa-solid fa-spinner fa-spin',
+            [document.createTextNode('Đang tìm kiếm dữ liệu...')],
+            { color: '#0284c7' }
+        ));
 
         try {
             const response = await fetch(`/cpanellogin/api/quick-search?q=${encodeURIComponent(query)}`);
             const data = await response.json();
+            const groups = Array.isArray(data.results) ? data.results : [];
 
-            if (!data.results || data.results.length === 0) {
-                resultsContainer.innerHTML = `
-                    <div style="text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.9rem;">
-                        <i class="fa-solid fa-magnifying-glass" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block; color: #cbd5e1;"></i>
-                        Không tìm thấy kết quả nào phù hợp với "<strong>${query}</strong>".
-                    </div>
-                `;
+            if (groups.length === 0) {
+                const label = document.createElement('span');
+                label.appendChild(document.createTextNode('Không tìm thấy kết quả nào phù hợp với "'));
+                const strong = document.createElement('strong');
+                strong.textContent = String(query);
+                label.appendChild(strong);
+                label.appendChild(document.createTextNode('".'));
+
+                resultsContainer.replaceChildren(notice(
+                    'fa-solid fa-magnifying-glass',
+                    [label],
+                    { color: '#64748b', iconColor: '#cbd5e1' }
+                ));
                 return;
             }
 
-            let html = '';
-            data.results.forEach(group => {
-                html += `<div style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.5rem 0.5rem 0.25rem; margin-top: 0.25rem;">${group.group}</div>`;
+            const fragment = document.createDocumentFragment();
+
+            groups.forEach(group => {
+                if (!group || typeof group !== 'object' || !Array.isArray(group.items)) return;
+
+                const header = createElement('div', {
+                    fontSize: '0.75rem',
+                    fontWeight: '700',
+                    color: '#64748b',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.5px',
+                    padding: '0.5rem 0.5rem 0.25rem',
+                    marginTop: '0.25rem'
+                });
+                header.textContent = group.group == null ? '' : String(group.group);
+                fragment.appendChild(header);
+
                 group.items.forEach(item => {
-                    html += `
-                        <a href="${item.url}" class="palette-item" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 6px; text-decoration: none; color: #1e293b; transition: background 0.15s; margin-bottom: 2px;">
-                            <div style="width: 32px; height: 32px; border-radius: 6px; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;">
-                                <i class="${item.icon}"></i>
-                            </div>
-                            <div style="flex-grow: 1; min-width: 0;">
-                                <div style="font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
-                                <div style="font-size: 0.75rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.subtitle}</div>
-                            </div>
-                            <i class="fa-solid fa-chevron-right" style="font-size: 0.75rem; color: #cbd5e1;"></i>
-                        </a>
-                    `;
+                    if (!item || typeof item !== 'object') return;
+
+                    const url = safeUrl(item.url);
+                    if (!url) return;
+
+                    fragment.appendChild(buildResultItem(item, url));
                 });
             });
 
-            resultsContainer.innerHTML = html;
+            resultsContainer.replaceChildren(fragment);
             selectedIndex = -1;
 
             const items = resultsContainer.querySelectorAll('.palette-item');
@@ -90,7 +232,13 @@ window.AdminCommandPalette = (function() {
                 });
             });
         } catch (err) {
-            resultsContainer.innerHTML = `<div style="text-align:center; padding:1.5rem; color:#dc2626;">Lỗi khi tìm kiếm dữ liệu.</div>`;
+            const error = createElement('div', {
+                textAlign: 'center',
+                padding: '1.5rem',
+                color: '#dc2626'
+            });
+            error.textContent = 'Lỗi khi tìm kiếm dữ liệu.';
+            resultsContainer.replaceChildren(error);
         }
     }
 

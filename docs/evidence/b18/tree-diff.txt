@@ -1,0 +1,46 @@
+﻿CODE_CHANGED=0
+DOCS_CHANGED=25
+DOC: docs\architecture\backend.md
+DOC: docs\architecture\database.md
+DOC: docs\architecture\hermes-workflow.md
+DOC: docs\architecture\storage.md
+DOC: docs\architecture\SYSTEM_ARCHITECTURE_2026.md
+DOC: docs\audit\current-state.md
+DOC: docs\audit\final-project-handover-report.md
+DOC: docs\audit\project-current-state.md
+DOC: docs\audit\recommended-target-architecture.md
+DOC: docs\deployment\backup-restore.md
+DOC: docs\deployment\production-runbook.md
+DOC: docs\deployment\web-server-hardening.md
+DOC: docs\operations\ADMIN_HANDOVER_MANUAL.md
+DOC: docs\operations\production-checklist.md
+DOC: docs\performance\report.md
+DOC: docs\qa\release-report.md
+DOC: docs\security\csp-policy.md
+DOC: docs\security\security-audit.md
+DOC: docs\security\security-remediation.md
+DOC: docs\seo\report.md
+DOC: Gemini.md
+DOC: HERMES_PROJECT_GUIDE.md
+DOC: README.md
+DOC: SECURITY.md
+DOC: security\README.md
+ONLY_IN_ORIGINAL=0
+ONLY_IN_COPY=17
+ONLY_COPY: company59-cms\public\.well-known\security.txt
+ONLY_COPY: docs\CURRENT-STATUS.md
+ONLY_COPY: docs\evidence\b18\audit-gate.txt
+ONLY_COPY: docs\evidence\b18\baseline-tests.txt
+ONLY_COPY: docs\evidence\b18\composer-audit.json
+ONLY_COPY: docs\evidence\b18\final-tests.txt
+ONLY_COPY: docs\evidence\b18\laravel-version.txt
+ONLY_COPY: docs\evidence\b18\links.txt
+ONLY_COPY: docs\evidence\b18\markdown.txt
+ONLY_COPY: docs\evidence\b18\secret-scan.txt
+ONLY_COPY: docs\evidence\b18\security-txt.txt
+ONLY_COPY: docs\evidence\b18\stale-claims.txt
+ONLY_COPY: docs\evidence\b18\tree-diff.txt
+ONLY_COPY: docs\operations\dependency-review.md
+ONLY_COPY: docs\operations\incident-response.md
+ONLY_COPY: docs\operations\logging-retention-siem.md
+ONLY_COPY: docs\seo\locale-and-canonical-policy.md

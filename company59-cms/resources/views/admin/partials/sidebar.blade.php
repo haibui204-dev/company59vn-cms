@@ -1,5 +1,5 @@
 <!-- SIDEBAR -->
-<aside class="sidebar">
+<aside class="sidebar" aria-label="Điều hướng quản trị">
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand" style="text-decoration: none;">
         <div class="sidebar-logo-badge">
             <img src="{{ asset('images/logo-vi-m.png') }}" alt="Emblem Company 59">
@@ -10,9 +10,9 @@
         </div>
     </a>
 
-    <nav class="sidebar-nav">
-        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <i class="fa-solid fa-chart-line"></i> Bảng điều khiển
+    <nav class="sidebar-nav" aria-label="Chức năng quản trị">
+        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Bảng điều khiển
         </a>
 
         <!-- 1. OPERATIONS & CONTENT -->
@@ -32,9 +32,11 @@
         <a href="{{ route('admin.recruitment.index') }}" class="nav-link {{ request()->routeIs('admin.recruitment*') ? 'active' : '' }}">
             <i class="fa-solid fa-briefcase"></i> Vị trí Tuyển dụng
         </a>
+        @if(admin_can('pii.view'))
         <a href="{{ route('admin.formtuyendung.index') }}" class="nav-link {{ request()->routeIs('admin.formtuyendung*') ? 'active' : '' }}">
             <i class="fa-solid fa-user-graduate"></i> Hồ sơ Ứng tuyển (CV Vault)
         </a>
+        @endif
 
         <!-- 2. CORPORATE & MILITARY IDENTITY -->
         <div class="nav-section-label">2. Nhận diện & Tổng Công ty</div>
@@ -77,12 +79,16 @@
         <a href="{{ route('admin.media.index') }}" class="nav-link {{ request()->routeIs('admin.media*') ? 'active' : '' }}">
             <i class="fa-solid fa-photo-film"></i> Thư viện Media & Tệp
         </a>
+        @if(admin_can('pii.view'))
         <a href="{{ route('admin.contact.index') }}" class="nav-link {{ request()->routeIs('admin.contact*') ? 'active' : '' }}">
             <i class="fa-solid fa-envelope-open-text"></i> Hộp thư Liên hệ
         </a>
+        @endif
+        @if(admin_can('seo.view'))
         <a href="{{ route('admin.redirects.index') }}" class="nav-link {{ request()->routeIs('admin.redirects*') ? 'active' : '' }}">
             <i class="fa-solid fa-route"></i> SEO & Chuyển hướng 301
         </a>
+        @endif
         <a href="{{ route('admin.lang.index') }}" class="nav-link {{ request()->routeIs('admin.lang*') ? 'active' : '' }}">
             <i class="fa-solid fa-language"></i> Trình dịch Từ khóa
         </a>
@@ -95,17 +101,28 @@
 
         <!-- 4. SECURITY & ADMINISTRATION -->
         <div class="nav-section-label">4. Quản trị & An Toàn</div>
+        <a href="{{ route('admin.change-password') }}" class="nav-link {{ request()->routeIs('admin.change-password*', 'admin.mfa.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-user-shield"></i> Đổi mật khẩu & Bảo mật
+        </a>
+        @if(admin_can('users.manage'))
         <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
             <i class="fa-solid fa-users-gear"></i> Tài khoản Quản trị
         </a>
+        @endif
+        @if(admin_can('audit.view'))
         <a href="{{ route('admin.audit-logs.index') }}" class="nav-link {{ request()->routeIs('admin.audit-logs*') ? 'active' : '' }}">
             <i class="fa-solid fa-shield-halved"></i> Nhật Ký Hệ Thống (Audit Logs)
         </a>
+        @endif
+        @if(admin_can('settings.view'))
         <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings*') ? 'active' : '' }}">
             <i class="fa-solid fa-sliders"></i> Cấu hình Hệ thống
         </a>
+        @endif
+        @if(admin_can('api.docs.view'))
         <a href="/api/docs" target="_blank" class="nav-link">
             <i class="fa-solid fa-code"></i> Tài liệu API (Swagger) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.7rem; margin-left: auto;"></i>
         </a>
+        @endif
     </nav>
 </aside>

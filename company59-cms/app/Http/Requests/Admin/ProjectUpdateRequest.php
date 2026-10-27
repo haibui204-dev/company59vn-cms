@@ -27,9 +27,22 @@ class ProjectUpdateRequest extends FormRequest
             'vi_description'   => 'nullable|string',
             'en_intro'         => 'nullable|string',
             'en_description'   => 'nullable|string',
+            // B-13: absent keys are preserved by ProjectService::updateProject.
+            'image_og'              => 'nullable|string|max:255',
+            'vi_meta_title'         => 'nullable|string|max:255',
+            'vi_meta_description'   => 'nullable|string|max:500',
+            'vi_meta_title_og'      => 'nullable|string|max:255',
+            'vi_meta_description_og' => 'nullable|string|max:500',
+            'en_meta_title'         => 'nullable|string|max:255',
+            'en_meta_description'   => 'nullable|string|max:500',
+            'en_meta_title_og'      => 'nullable|string|max:255',
+            'en_meta_description_og' => 'nullable|string|max:500',
             'sort_order'       => 'nullable|integer',
             'gallery_images'   => 'nullable|array',
             'gallery_images.*' => 'nullable|string',
+            // B-16: absent keys are preserved by ProjectService::updateProject.
+            'status'           => 'nullable|boolean',
+            'noibat'           => 'nullable|boolean',
         ];
     }
 

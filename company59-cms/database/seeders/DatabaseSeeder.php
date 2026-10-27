@@ -4,33 +4,24 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
+/**
+ * Environment-aware entry point.
+ *
+ * In local/testing every classified seeder runs, in the historical order, so
+ * `migrate:fresh --seed` still provides demo data. In production the demo and
+ * unverified seeders are never called; production goes through ProductionSeeder,
+ * which refuses to write content until OD-14 is approved.
+ */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([
-            LanguageSeeder::class,
-            UserSeeder::class,
-            ...(app()->environment('production') ? [] : [DemoUserSeeder::class]),
-            SettingSeeder::class,
-            LangSeeder::class,
-            MenuSeeder::class,
-            HeroSlideSeeder::class,
-            VideoSeeder::class,
-            CopyrightSeeder::class,
-            CategorySeeder::class,
-            GioithieuSeeder::class,
-            LeadershipSeeder::class,
-            EquipmentSeeder::class,
-            HistoryTimelineSeeder::class,
-            CapacityReportSeeder::class,
-            CongtythanhvienSeeder::class,
-            CongtrinhxaydungSeeder::class,
-            DuandautuSeeder::class,
-            NewsSeeder::class,
-            RecruitmentSeeder::class,
-            AwardSeeder::class,
-            DemoDataEnrichmentSeeder::class,
-        ]);
+        if (app()->environment('production')) {
+            $this->call(ProductionSeeder::class);
+
+            return;
+        }
+
+        $this->call(SeederInventory::forEnvironment(app()->environment()));
     }
 }

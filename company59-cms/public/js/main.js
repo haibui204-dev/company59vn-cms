@@ -96,26 +96,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidemenuDrawer = document.getElementById('sidemenu-drawer');
   const sidemenuOverlay = document.getElementById('sidemenu-overlay');
   const drawerCloseBtn = document.getElementById('drawer-close-btn');
+  let drawerOpener = null;
+
+  function firstFocusable(container) {
+    if (!container) return null;
+    return container.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+  }
 
   function openDrawer() {
     if (sidemenuDrawer && sidemenuOverlay) {
+      drawerOpener = document.activeElement;
       sidemenuDrawer.classList.add('active');
       sidemenuOverlay.classList.add('active');
+      sidemenuDrawer.setAttribute('aria-hidden', 'false');
+      if (sidemenuTrigger) sidemenuTrigger.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
+      const first = firstFocusable(sidemenuDrawer);
+      if (first) first.focus();
     }
   }
 
-  function closeDrawer() {
+  function closeDrawer(restoreFocus) {
     if (sidemenuDrawer && sidemenuOverlay) {
       sidemenuDrawer.classList.remove('active');
       sidemenuOverlay.classList.remove('active');
-      document.body.style.overflow = 'auto';
+      sidemenuDrawer.setAttribute('aria-hidden', 'true');
+      if (sidemenuTrigger) sidemenuTrigger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (restoreFocus !== false && drawerOpener && typeof drawerOpener.focus === 'function') {
+        drawerOpener.focus();
+      }
+      drawerOpener = null;
     }
   }
 
-  if (sidemenuTrigger) sidemenuTrigger.addEventListener('click', openDrawer);
-  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
-  if (sidemenuOverlay) sidemenuOverlay.addEventListener('click', closeDrawer);
+  if (sidemenuTrigger) {
+    sidemenuTrigger.addEventListener('click', openDrawer);
+    sidemenuTrigger.setAttribute('aria-expanded', 'false');
+  }
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', function () { closeDrawer(true); });
+  if (sidemenuOverlay) sidemenuOverlay.addEventListener('click', function () { closeDrawer(true); });
+  if (sidemenuDrawer) sidemenuDrawer.setAttribute('aria-hidden', 'true');
 
   // Drawer Dropdown Toggles
   const drawerToggles = document.querySelectorAll('.drawer-toggle');
@@ -133,16 +154,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchPopover = document.getElementById('search-popover');
 
   if (searchToggleBtn && searchPopover) {
+    function setSearchOpen(open) {
+      searchPopover.classList.toggle('active', open);
+      searchToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const input = document.getElementById('search-input');
+        if (input) input.focus();
+      }
+    }
+
     searchToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      searchPopover.classList.toggle('active');
+      setSearchOpen(!searchPopover.classList.contains('active'));
     });
 
     document.addEventListener('click', (e) => {
       if (!searchPopover.contains(e.target) && e.target !== searchToggleBtn) {
-        searchPopover.classList.remove('active');
+        setSearchOpen(false);
       }
     });
+
+    searchToggleBtn.setAttribute('aria-expanded', 'false');
   }
 
   // --- 5.5 VIDEO CAROUSEL SHOWCASE ---
@@ -387,22 +419,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetElement) {
           e.preventDefault();
           targetElement.scrollIntoView({ behavior: 'smooth' });
-          closeDrawer();
+          closeDrawer(false);
         }
       }
     });
   });
 });
 
-function openProjectModalFromElement(el) {
-  if (!el) return;
-  const title = el.getAttribute('data-title') || '';
-  const imageSrc = el.getAttribute('data-image') || '';
-  const description = el.getAttribute('data-desc') || '';
-  openProjectModal(title, imageSrc, description);
-}
-
 // --- GLOBAL MODAL FUNCTIONALITY ---
+let projectModalOpener = null;
+
 function openProjectModal(title, imageSrc, description) {
   const overlay = document.getElementById('modal-overlay');
   const img = document.getElementById('modal-img');
@@ -410,11 +436,15 @@ function openProjectModal(title, imageSrc, description) {
   const modalDesc = document.getElementById('modal-desc');
 
   if (overlay && img && modalTitle && modalDesc) {
+    projectModalOpener = document.activeElement;
     img.src = imageSrc;
     modalTitle.textContent = title;
     modalDesc.textContent = description;
     overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    const closeBtn = overlay.querySelector('.modal-close-btn');
+    if (closeBtn) closeBtn.focus();
   }
 }
 
@@ -422,9 +452,72 @@ function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   if (overlay) {
     overlay.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (projectModalOpener && typeof projectModalOpener.focus === 'function') {
+      projectModalOpener.focus();
+    }
+    projectModalOpener = null;
   }
 }
+
+// B-14: Escape closes the open drawer/search/modal and Tab stays inside the
+// active dialog instead of escaping to the page behind it.
+function trapFocusIn(container, event) {
+  const focusables = Array.from(container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(function (el) {
+    return el.offsetParent !== null || el === document.activeElement;
+  });
+
+  if (focusables.length === 0) {
+    event.preventDefault();
+    return;
+  }
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape') {
+    const overlay = document.getElementById('modal-overlay');
+    const drawer = document.getElementById('sidemenu-drawer');
+    const popover = document.getElementById('search-popover');
+
+    if (overlay && overlay.classList.contains('active')) {
+      closeModal();
+    } else if (drawer && drawer.classList.contains('active')) {
+      closeDrawer(true);
+    } else if (popover && popover.classList.contains('active')) {
+      popover.classList.remove('active');
+      const toggle = document.getElementById('search-toggle-btn');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    }
+  }
+
+  if (event.key === 'Tab') {
+    const overlay = document.getElementById('modal-overlay');
+    const drawer = document.getElementById('sidemenu-drawer');
+
+    if (overlay && overlay.classList.contains('active')) {
+      trapFocusIn(overlay, event);
+    } else if (drawer && drawer.classList.contains('active')) {
+      trapFocusIn(drawer, event);
+    }
+  }
+});
 
 // --- 10. GLOBAL LIGHTBOX INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
@@ -439,4 +532,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// --- 11. DECLARATIVE ACTION BRIDGE (CSP: no inline handlers in Blade) ---
+// Templates declare data-csp-action="name"; public/js/csp-actions.js owns the
+// delegated listener and calls the handler registered here.
+(function () {
+  const registry = window.CspActions;
+  if (!registry) return;
+
+  registry.register('project-modal', function (element) {
+    openProjectModal(
+      element.getAttribute('data-title') || '',
+      element.getAttribute('data-image') || '',
+      element.getAttribute('data-desc') || ''
+    );
+  });
+
+  registry.register('project-modal-close', closeModal);
+
+  // The showcase play button is a decorative placeholder; keep the original
+  // feedback without inline JavaScript.
+  registry.register('video-placeholder', function () {
+    alert('Đang phát Video...');
+  });
+})();
+
 

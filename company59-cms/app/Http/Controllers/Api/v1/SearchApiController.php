@@ -8,6 +8,7 @@ use App\Models\Congtrinhxaydung;
 use App\Models\News;
 use App\Models\Recruitment;
 use App\Services\LanguageService;
+use App\Support\ContentSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -31,13 +32,10 @@ class SearchApiController extends Controller
             ], ['message' => 'Vui lòng cung cấp từ khóa tìm kiếm.']);
         }
 
-        $escapedQuery = addcslashes($query, '%_\\');
-
         $projects = Congtrinhxaydung::with(['descriptions', 'category.descriptions'])
             ->where('status', 1)
-            ->whereHas('descriptions', function ($q) use ($escapedQuery) {
-                $q->where('name', 'like', "%{$escapedQuery}%")
-                  ->orWhere('intro', 'like', "%{$escapedQuery}%");
+            ->whereHas('descriptions', function ($q) use ($query) {
+                ContentSearch::apply($q, ['name', 'intro'], $query);
             })
             ->take(15)
             ->get()
@@ -56,9 +54,8 @@ class SearchApiController extends Controller
 
         $newsList = News::with(['descriptions', 'category.descriptions'])
             ->where('status', 1)
-            ->whereHas('descriptions', function ($q) use ($escapedQuery) {
-                $q->where('name', 'like', "%{$escapedQuery}%")
-                  ->orWhere('intro', 'like', "%{$escapedQuery}%");
+            ->whereHas('descriptions', function ($q) use ($query) {
+                ContentSearch::apply($q, ['name', 'intro'], $query);
             })
             ->take(15)
             ->get()
@@ -78,10 +75,12 @@ class SearchApiController extends Controller
 
         $careers = Recruitment::with('descriptions')
             ->where('status', 1)
-            ->whereHas('descriptions', function ($q) use ($escapedQuery) {
-                $q->where('title', 'like', "%{$escapedQuery}%")
-                  ->orWhere('department', 'like', "%{$escapedQuery}%")
-                  ->orWhere('description', 'like', "%{$escapedQuery}%");
+            ->whereHas('descriptions', function ($q) use ($query) {
+                ContentSearch::apply(
+                    $q,
+                    ['title', 'department', 'requirements', 'benefits', 'description'],
+                    $query
+                );
             })
             ->take(15)
             ->get()

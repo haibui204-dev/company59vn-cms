@@ -247,6 +247,23 @@
   justify-content: center;
   align-items: center;
   transition: opacity 0.5s ease;
+  /* B-14 failsafe: hide even when main.js/frontend-init.js fails to load.
+     A <noscript> rule covers JavaScript being disabled entirely. */
+  animation: preloader-failsafe 0s linear 8s forwards;
+}
+
+#preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .loader {

@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\EquipmentStoreRequest;
 use App\Http\Requests\Admin\EquipmentUpdateRequest;
 use App\Models\Equipment;
 use App\Models\EquipmentDescription;
+use App\Services\AuditLogService;
 use App\Services\BulkActionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -114,6 +115,9 @@ class EquipmentController extends Controller
             Equipment::where('equipment_id', $id)->delete();
             EquipmentDescription::where('equipment_id', $id)->delete();
         });
+
+        AuditLogService::log('delete', 'equipment', (string) $id, ['scope' => 'single']);
+
         return redirect()->back()->with('success', 'Đã xóa thiết bị.');
     }
 

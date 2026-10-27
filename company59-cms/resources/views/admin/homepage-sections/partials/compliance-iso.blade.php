@@ -23,11 +23,11 @@
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title VI)</label>
-                <input type="text" name="compliance_title_vi" class="form-control" value="{{ $settings['compliance_title_vi'] ?? 'CHỨNG CHỈ <span>ISO, HSE & ESG BỀN VỮNG</span>' }}">
+                <input type="text" name="compliance_title_vi" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['compliance_title_vi'] ?? 'CHỨNG CHỈ <span>ISO, HSE & ESG BỀN VỮNG</span>') }}">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label" style="font-weight: 700;">Tiêu đề chính (Title EN)</label>
-                <input type="text" name="compliance_title_en" class="form-control" value="{{ $settings['compliance_title_en'] ?? 'SUSTAINABILITY <span>ISO, HSE & ESG CERTIFICATIONS</span>' }}">
+                <input type="text" name="compliance_title_en" class="form-control" value="{{ \App\Services\HtmlSanitizerService::sectionTitleInput($settings['compliance_title_en'] ?? 'SUSTAINABILITY <span>ISO, HSE & ESG CERTIFICATIONS</span>') }}">
             </div>
         </div>
 

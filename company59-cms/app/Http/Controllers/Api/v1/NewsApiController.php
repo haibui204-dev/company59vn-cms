@@ -8,6 +8,8 @@ use App\Http\Requests\Admin\NewsUpdateRequest;
 use App\Http\Resources\NewsResource;
 use App\Http\Responses\ApiResponse;
 use App\Services\NewsService;
+use App\Support\AdminPermissions;
+use App\Support\QueryLimit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -22,8 +24,14 @@ class NewsApiController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $catSlug = $request->query('category');
-        $perPage = (int) $request->query('per_page', 9);
+        $validated = $request->validate([
+            'category' => ['nullable', 'string', 'max:100'],
+            // Digits only: huge values are accepted and clamped to 50 below.
+            'per_page' => ['nullable', 'string', 'max:20', 'regex:/^\d+$/'],
+        ]);
+
+        $catSlug = $validated['category'] ?? null;
+        $perPage = QueryLimit::perPage($validated['per_page'] ?? null);
 
         $news = $this->newsService->getPublicNews($catSlug, $perPage);
         $hotNews = $this->newsService->getHotNews(5);
@@ -88,6 +96,10 @@ class NewsApiController extends Controller
      */
     public function destroy(int $id): JsonResponse
     {
+        // Defence in depth: the route group also carries admin.destructive and
+        // admin.ability, but the role check must not depend on route wiring.
+        AdminPermissions::authorize('content.delete');
+
         $this->newsService->deleteNews($id);
 
         return ApiResponse::success(

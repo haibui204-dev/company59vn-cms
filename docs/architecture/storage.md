@@ -3,7 +3,9 @@
 **Document ID:** `docs/architecture/storage.md`  
 **System:** Cổng Thông Tin & CMS - Tổng Công ty 59 (Bộ Quốc Phòng)  
 **Classification:** Internal Architectural Standard  
-**Status:** **ACTIVE / STANDARDIZED**  
+**Status:** **ACTIVE / STANDARDIZED** — private CV vault, public media and
+execution-deny rules implemented (B-06/B-12). Production vhost and live AV
+scanning are **NOT RUN**; see [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
 ---
 

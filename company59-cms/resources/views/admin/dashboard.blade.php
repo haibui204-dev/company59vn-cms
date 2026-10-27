@@ -159,6 +159,7 @@
         </div>
     </div>
 
+    @if(admin_can('pii.view'))
     <div class="metric-card">
         <div class="metric-top">
             <div>
@@ -185,6 +186,7 @@
             <a href="{{ route('admin.recruitment.index') }}" class="metric-btn bg-indigo"><i class="fa-solid fa-briefcase"></i> Vị Trí</a>
         </div>
     </div>
+    @endif
 </div>
 
 {{-- ============================
@@ -252,6 +254,7 @@
      ROW 3: RECENT DATA
 ============================== --}}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.75rem;">
+    @if(admin_can('pii.view'))
     <div class="card">
         <div class="card-header">
             <h3 class="card-title"><i class="fa-solid fa-paper-plane" style="color: #0284c7;"></i> Thư Liên Hệ Mới Nhất</h3>
@@ -276,6 +279,7 @@
             @endif
         </div>
     </div>
+    @endif
 
     <div class="card">
         <div class="card-header">
@@ -340,10 +344,12 @@
                 <i class="fa-solid fa-panorama" style="color:#d97706;"></i>
                 <span>Banner Trang Con</span>
             </a>
+            @if(admin_can('settings.view'))
             <a href="{{ route('admin.settings.index') }}" class="qa-btn">
                 <i class="fa-solid fa-sliders" style="color:#4f46e5;"></i>
                 <span>Cấu Hình Hệ Thống</span>
             </a>
+            @endif
         </div>
     </div>
 </div>

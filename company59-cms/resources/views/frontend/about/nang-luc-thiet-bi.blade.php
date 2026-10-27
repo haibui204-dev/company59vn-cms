@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', 'Năng Lực Cơ Giới & Thiết Bị Thi Công | CÔNG TY TNHH MTV 59')
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('nang_luc_thiet_bi') }}');">
     <div class="banner-overlay"></div>
@@ -28,7 +26,7 @@
                 @endphp
                 @if($eqDesc)
                     <div class="equip-card">
-                        <img src="{{ $eqImg }}" alt="{{ $eqDesc->name }}" class="equip-card-img" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-infrastructure.jpg') }}';">
+                        <img src="{{ $eqImg }}" alt="{{ $eqDesc->name }}" class="equip-card-img" loading="lazy" data-fallback-src="{{ asset('images/hero/hero-infrastructure.jpg') }}">
                         <div class="equip-card-body">
                             <span class="equip-card-tag">{{ $eq->category }}</span>
                             <h3 class="equip-card-name">{{ $eqDesc->name }}</h3>

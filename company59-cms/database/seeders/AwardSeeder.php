@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Award;
 use App\Models\AwardTranslation;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class AwardSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $awards = [
             [
                 'id' => 1,

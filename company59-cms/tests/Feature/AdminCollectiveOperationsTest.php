@@ -62,7 +62,7 @@ class AdminCollectiveOperationsTest extends TestCase
         EquipmentDescription::create(['equipment_id' => $eq->equipment_id, 'language_id' => 1, 'name' => 'Máy xúc Komatsu Export']);
 
         $cand = Formtuyendung::create(['fullname' => 'Nguyễn Văn Export', 'email' => 'export@gmail.com', 'phone' => '0901234567']);
-        $contact = Contact::create(['fullname' => 'Trần Thị Export', 'email' => 'export_b@gmail.com', 'phone' => '0912345678', 'title' => 'Chào hỏi Export', 'content' => 'Nội dung thư']);
+        $contact = Contact::create(['fullname' => 'Trần Thị Export', 'email' => 'export_b@gmail.com', 'phone' => '0912345678', 'subject' => 'Chào hỏi Export', 'message' => 'Nội dung thư']);
 
         $modules = ['projects', 'news', 'equipment', 'formtuyendung', 'contact', 'investments'];
 

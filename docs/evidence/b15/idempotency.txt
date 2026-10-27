@@ -1,0 +1,9 @@
+﻿Generating variants for 7 image(s)
+images/hero/hero-civil-landmark.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero-defense-hq.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero-infrastructure.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero_banner_civil_landmark.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero_banner_defense_hq.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero_banner_esg_safety.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+images/hero/hero_banner_infrastructure.jpg ΓåÆ 0 created, 0 updated, 9 skipped, 0 planned, 0 failed
+Done: 0 created, 0 updated, 63 skipped, 0 planned, 0 failed

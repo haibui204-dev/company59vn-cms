@@ -12,6 +12,8 @@ class UrlAliasController extends Controller
     use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
+        $this->authorizeSeoView();
+
         $search = $request->input('search');
         $query = UrlAliasDescription::query();
 
@@ -25,6 +27,9 @@ class UrlAliasController extends Controller
 
     public function store(Request $request)
     {
+        // SEO/settings surface: editor denied by default (OD-10).
+        $this->authorizeSeoWrite();
+
         $request->validate([
             'query' => 'required|string',
             'link_than_thien' => 'required|string|unique:url_alias_description,link_than_thien',
@@ -41,6 +46,8 @@ class UrlAliasController extends Controller
 
     public function destroy($id)
     {
+        $this->authorizeDestructive();
+
         UrlAliasDescription::where('url_alias_id', $id)->delete();
         return redirect()->back()->with('success', 'Đã xóa SEO Slug.');
     }

@@ -1,5 +1,11 @@
 # Target Normalized Relational Database Schema Specification
 
+> **Implementation note (2026-10-27):** this is the target model. The running CMS
+> still uses the legacy `oc_*` schema with added slug, auth-hardening,
+> data-integrity and consent/workflow columns (B-08/B-10/B-11/B-14). The MySQL
+> suite and the production migration are **NOT RUN**; OD-13 remains open. Current
+> state: [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
+
 **Target Platform:** MySQL 8.x  
 **Storage Engine:** InnoDB  
 **Default Character Set & Collation:** `utf8mb4` / `utf8mb4_unicode_ci`  

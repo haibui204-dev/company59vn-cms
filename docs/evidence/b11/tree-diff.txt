@@ -1,0 +1,37 @@
+﻿# B-11 tree comparison (declared source roots only)
+# original: D:\Web 59
+# copy:     C:\Users\roman\AppData\Local\Temp\opencode\c59-b11-20261027-181828
+# generated at: 2026-10-27T18:53:24.6013869+07:00
+
+CHANGED company59-cms\app\Console\Kernel.php
+CHANGED company59-cms\app\Console\Commands\PruneAuditLogsCommand.php
+CHANGED company59-cms\app\Http\Controllers\SearchController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\AuditLogController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\AuthController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\CongtrinhxaydungController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\ContactAdminController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\EquipmentController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\FormtuyendungController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\MfaController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\NewsController.php
+CHANGED company59-cms\app\Http\Controllers\Admin\SearchAdminController.php
+CHANGED company59-cms\app\Http\Controllers\Api\v1\SearchApiController.php
+CHANGED company59-cms\app\Services\DataExchangeService.php
+CHANGED company59-cms\app\Services\NewsService.php
+CHANGED company59-cms\app\Services\ProjectService.php
+CHANGED company59-cms\app\Services\SettingService.php
+CHANGED company59-cms\app\Services\SlugService.php
+ADDED   company59-cms\app\Console\Commands\CheckDataIntegrityCommand.php
+ADDED   company59-cms\app\Support\ContentSearch.php
+ADDED   company59-cms\app\Support\Csv.php
+CHANGED company59-cms\config\cms.php
+ADDED   company59-cms\config\audit.php
+ADDED   company59-cms\database\migrations\2026_10_27_000003_add_data_integrity_indexes.php
+CHANGED company59-cms\tests\Feature\AdminCollectiveOperationsTest.php
+CHANGED company59-cms\tests\Feature\AuditLogAndSwaggerTest.php
+ADDED   company59-cms\tests\Feature\DataIntegrityAndMySqlSearchTest.php
+ADDED   docs\data\DUAL-SCHEMA-PII-INVENTORY.md
+ADDED   docs\data\PII-INVENTORY.md
+ADDED   docs\deployment\database-least-privilege.md
+
+SUMMARY changed=21 added=9 missing=0

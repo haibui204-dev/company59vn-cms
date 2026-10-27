@@ -1,0 +1,15 @@
+  [PASS] critical is blocking
+  [PASS] high is blocking
+  [PASS] low passes with a valid allowlist entry
+  [PASS] medium passes with a valid allowlist entry
+  [PASS] low without an allowlist entry fails
+  [PASS] expired allowlist entry fails
+  [PASS] unknown severity fails closed
+  [PASS] stale allowlist severity fails
+  [PASS] duplicate advisory IDs are deduplicated
+  [PASS] cross-source records group by GHSA
+  [PASS] allowlist rejects critical entries
+  [PASS] allowlist rejects unlinked cards
+  [PASS] allowlist accepts a complete low entry
+
+Self-test: 13 passed, 0 failed.

@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG | An Toàn - Hiệu Quả - Phát Triển Vững Chắc')
-
 @section('content')
 
     {{-- 1. Hero Banner Slider & Floating KPI Widget --}}

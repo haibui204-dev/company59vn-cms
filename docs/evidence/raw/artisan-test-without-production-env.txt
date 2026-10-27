@@ -1,0 +1,23 @@
+
+  .................................................................................Γ¿»..................................
+  ....................................................................................................................
+  ...................................
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\ConfigCacheSmokeTest > production env template disables debug and legacy miΓÇª  ErrorException   
+  file_get_contents(C:\Users\roman\AppData\Local\Temp\opencode\c59-b01-20261027-100735\company59-cms\.env.production): Failed to open stream: No such file or directory
+
+  at tests\Feature\ConfigCacheSmokeTest.php:28
+     24Γûò     }
+     25Γûò 
+     26Γûò     public function test_production_env_template_disables_debug_and_legacy_migration(): void
+     27Γûò     {
+  Γ₧£  28Γûò         $contents = file_get_contents(base_path('.env.production'));
+     29Γûò 
+     30Γûò         $this->assertMatchesRegularExpression('/^APP_ENV=production$/m', $contents);
+     31Γûò         $this->assertMatchesRegularExpression('/^APP_DEBUG=false$/m', $contents);
+     32Γûò         $this->assertMatchesRegularExpression('/^LEGACY_HASH_MIGRATION=false$/m', $contents);
+
+
+  Tests:    1 failed, 266 passed (1132 assertions)
+  Duration: 24.97s
+

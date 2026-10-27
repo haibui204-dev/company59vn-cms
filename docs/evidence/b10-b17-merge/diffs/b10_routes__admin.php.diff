@@ -1,0 +1,67 @@
+--- current/routes/admin.php
++++ b10/routes/admin.php
+@@ -19,6 +19,7 @@
+ use App\Http\Controllers\Admin\LangController;
+ use App\Http\Controllers\Admin\LeadershipController;
+ use App\Http\Controllers\Admin\MenuController;
++use App\Http\Controllers\Admin\MfaController;
+ use App\Http\Controllers\Admin\NewsController;
+ use App\Http\Controllers\Admin\SearchAdminController;
+ use App\Http\Controllers\Admin\SettingController;
+@@ -46,15 +47,35 @@
+         Route::post('/reset-password', [\App\Http\Controllers\Admin\ResetPasswordController::class, 'reset'])->name('password.store');
+     });
+ 
+-    Route::middleware('admin.auth')->group(function () {
++    // MFA challenge: reached after a valid password but before the user is
++    // authenticated. Throttled per pending account/IP.
++    Route::prefix('mfa')->name('mfa.')->group(function () {
++        Route::get('/challenge', [MfaController::class, 'challenge'])->name('challenge');
++        Route::post('/challenge', [MfaController::class, 'verifyChallenge'])
++            ->middleware('throttle:mfa-challenge')
++            ->name('challenge.submit');
++
++        Route::middleware(['admin.auth', 'mfa', 'password.change'])->group(function () {
++            Route::get('/setup', [MfaController::class, 'showSetup'])->name('setup');
++            Route::post('/setup', [MfaController::class, 'beginSetup'])->name('setup.begin');
++            Route::post('/enable', [MfaController::class, 'enable'])->name('enable');
++            Route::get('/recovery-codes', [MfaController::class, 'showRecoveryCodes'])->name('recovery-codes');
++            Route::post('/recovery-codes', [MfaController::class, 'regenerateRecoveryCodes'])->name('recovery-codes.regenerate');
++            Route::post('/disable', [MfaController::class, 'disable'])->name('disable');
++        });
++    });
++
++    Route::middleware(['admin.auth', 'mfa', 'password.change'])->group(function () {
+         Route::get('/change-password', [AuthController::class, 'showChangePassword'])->name('change-password');
+         Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password.submit');
++        Route::post('/logout-other-sessions', [AuthController::class, 'logoutOtherSessions'])->name('logout-other-sessions');
+     });
+ 
+     // Protected Admin routes. AdminAbility enforces the config matrix from the
+     // route name before the controller runs; AdminDestructive is a second
+-    // method-level DELETE guard.
+-    Route::middleware(['admin.auth', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
++    // method-level DELETE guard. mfa/password.change enforce the B-10 session
++    // gates before the ability matrix.
++    Route::middleware(['admin.auth', 'mfa', 'password.change', 'admin.ability', 'admin.destructive', 'public.cache.flush'])->group(function () {
+         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+         Route::get('/dashboard', [DashboardController::class, 'index']);
+ 
+@@ -253,9 +274,16 @@
+         Route::post('/videos/bulk-delete', [VideoController::class, 'bulkDelete'])->name('videos.bulk-delete');
+         Route::post('/videos/bulk-status', [VideoController::class, 'bulkStatus'])->name('videos.bulk-status');
+ 
+-        // Admin Users
++        // Admin Users (B-10 lifecycle: edit, role, disable, force reset,
++        // revoke sessions and reset MFA; all gated by users.manage).
+         Route::get('/users', [UserController::class, 'index'])->name('users.index');
+         Route::post('/users', [UserController::class, 'store'])->name('users.store');
++        Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
++        Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
++        Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.status');
++        Route::post('/users/{id}/force-password-reset', [UserController::class, 'forcePasswordReset'])->name('users.force-password-reset');
++        Route::post('/users/{id}/logout-all', [UserController::class, 'logoutAllSessions'])->name('users.logout-all');
++        Route::post('/users/{id}/reset-mfa', [UserController::class, 'resetMfa'])->name('users.reset-mfa');
+         Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+ 
+         // Audit Logs (Compliance & Security)

@@ -113,10 +113,9 @@
     <!-- Manual fallback field -->
     <div class="manual-url-group" style="display: none; margin-top: 0.5rem;">
         <input type="text" 
-               class="form-control" 
+               class="form-control manual-url-input" 
                placeholder="images/hero_military_hq.png" 
-               value="{{ $currentValue }}"
-               onchange="this.closest('.cms-image-uploader-wrapper').querySelector('.target-path-input').value = this.value; if(this.value){ this.closest('.cms-image-uploader-wrapper').querySelector('.preview-image').src = this.value.startsWith('http')?this.value:'/'+this.value; this.closest('.cms-image-uploader-wrapper').querySelector('.preview-container').style.display='flex'; this.closest('.cms-image-uploader-wrapper').querySelector('.dropzone-content').style.display='none'; }">
+               value="{{ $currentValue }}">
     </div>
 </div>
 

@@ -303,7 +303,7 @@
                     </button>
 
                     @if(!empty($page['current_img']) || !empty($page['subtitle_vi']) || !empty($page['title_vi']) || !empty($page['sec_heading_vi']))
-                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="if(confirm('Khôi phục banner và nội dung trang này về mặc định?')) document.getElementById('reset-form-{{ $key }}').submit();" title="Khôi phục mặc định">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-csp-action="confirm-submit" data-confirm="Khôi phục banner và nội dung trang này về mặc định?" data-csp-target="reset-form-{{ $key }}" title="Khôi phục mặc định">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
                     @endif

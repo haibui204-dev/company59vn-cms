@@ -1,0 +1,15 @@
+=== config:cache ===
+
+   INFO  Configuration cached successfully.  
+
+EXIT:0
+=== route:cache ===
+
+   INFO  Routes cached successfully.  
+
+EXIT:0
+=== view:cache ===
+
+   INFO  Blade templates cached successfully.  
+
+EXIT:0

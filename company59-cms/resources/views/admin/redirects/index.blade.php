@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
         <h3 class="card-title"><i class="fa-solid fa-arrows-split-up-and-left"></i> Danh sách Quy tắc Chuyển hướng 301 (SEO Redirects)</h3>
-        <button type="button" class="btn btn-primary" onclick="document.getElementById('add-redirect-modal').style.display='flex'">
+        <button type="button" class="btn btn-primary" data-csp-action="modal-open" data-csp-target="add-redirect-modal">
             <i class="fa-solid fa-plus"></i> Thêm quy tắc mới
         </button>
     </div>
@@ -62,11 +62,13 @@
                             <td><span class="badge" style="background: #e0f2fe; color: #0369a1; font-weight: 700;">{{ $r->status_code }}</span></td>
                             <td><strong>{{ number_format($r->hit_count) }}</strong> lượt</td>
                             <td style="text-align: right;">
-                                <form action="{{ route('admin.redirects.destroy', $r->id) }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa quy tắc này?');">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.redirects.destroy', $r->id) }}" method="POST" data-confirm="Bạn có chắc chắn muốn xóa quy tắc này?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Xóa</button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -89,11 +91,11 @@
 </div>
 
 <!-- ADD REDIRECT MODAL -->
-<div id="add-redirect-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+<div id="add-redirect-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="add-redirect-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
     <div style="background: #fff; border-radius: 8px; max-width: 550px; width: 90%; padding: 1.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <h4 style="font-weight: 700; color: var(--blue-primary); margin: 0;"><i class="fa-solid fa-plus"></i> Thêm Quy tắc Chuyển hướng 301</h4>
-            <button type="button" onclick="document.getElementById('add-redirect-modal').style.display='none'" style="border: none; background: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
+            <h4 id="add-redirect-title" style="font-weight: 700; color: var(--blue-primary); margin: 0;"><i class="fa-solid fa-plus"></i> Thêm Quy tắc Chuyển hướng 301</h4>
+            <button type="button" data-csp-action="modal-close" data-csp-target="add-redirect-modal" aria-label="Đóng hộp thoại thêm chuyển hướng" style="border: none; background: none; font-size: 1.25rem; cursor: pointer;">&times;</button>
         </div>
         <form action="{{ route('admin.redirects.store') }}" method="POST">
             @csrf
@@ -115,7 +117,7 @@
                 </select>
             </div>
             <div style="text-align: right; margin-top: 1.5rem;">
-                <button type="button" class="btn btn-secondary" onclick="document.getElementById('add-redirect-modal').style.display='none'">Hủy</button>
+                <button type="button" class="btn btn-secondary" data-csp-action="modal-close" data-csp-target="add-redirect-modal">Hủy</button>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Tạo quy tắc</button>
             </div>
         </form>

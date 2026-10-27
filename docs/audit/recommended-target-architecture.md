@@ -1,5 +1,9 @@
 # Recommended Target Enterprise Architecture & Modernization Roadmap
 
+> **HISTORICAL BLUEPRINT (2026-08-18) — PARTLY IMPLEMENTED, NOT A CURRENT PLAN.**
+> Phases 2–5 below are not the current execution plan; B-01..B-18 superseded this
+> roadmap. Current state: [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
+
 **Project:** CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG  
 **Document:** Target Architecture Blueprint & Migration Strategy  
 **Audit Date:** August 18, 2026  
@@ -25,7 +29,7 @@ graph TD
         SSL[SSL / TLS 1.3 Termination]
     end
 
-    subgraph Application Tier - Laravel 10 / PHP 8.2+
+    subgraph Application Tier - Laravel 12.70.1 / PHP 8.2 (target 8.3)
         Router[HTTP & API Gateway]
         SecMW[Security & Audit Middleware]
         
@@ -85,14 +89,14 @@ graph TD
 
 ## 3. Phased Implementation Roadmap
 
-### Phase 1: Security Hardening & Defect Baseline (COMPLETED)
+### Phase 1: Security Hardening & Defect Baseline (historical baseline)
 - [x] CSRF Protection activation on all web routes.
 - [x] Private disk isolation for candidate CV documents.
 - [x] Rate limiting on public forms and admin login.
-- [x] Security headers injection (CSP, X-Frame-Options, HSTS).
+- [x] Security headers injection (CSP report-only from B-04b; enforcement pending).
 - [x] Bilingual form validation and defensive Elvis fallbacks.
 - [x] Multi-stage slug and numeric ID resolution on news and projects.
-- [x] 98 automated feature and unit tests (579 assertions) passing.
+- [x] 98 automated feature and unit tests (579 assertions) at the audit date; current baseline is 542 / 4,107.
 
 ### Phase 2: Code Quality & FormRequest Normalization (RECOMMENDED NEXT)
 - [ ] Extract dedicated `FormRequest` validation classes for all remaining admin modules (`InvestmentStoreRequest`, `RecruitmentStoreRequest`, `EquipmentStoreRequest`, `LeadershipStoreRequest`, etc.).

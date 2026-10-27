@@ -1,0 +1,12 @@
+--- current/resources/views/admin/partials/sidebar.blade.php
++++ b10/resources/views/admin/partials/sidebar.blade.php
+@@ -101,6 +101,9 @@
+ 
+         <!-- 4. SECURITY & ADMINISTRATION -->
+         <div class="nav-section-label">4. Quản trị & An Toàn</div>
++        <a href="{{ route('admin.change-password') }}" class="nav-link {{ request()->routeIs('admin.change-password*', 'admin.mfa.*') ? 'active' : '' }}">
++            <i class="fa-solid fa-user-shield"></i> Đổi mật khẩu & Bảo mật
++        </a>
+         @if(admin_can('users.manage'))
+         <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
+             <i class="fa-solid fa-users-gear"></i> Tài khoản Quản trị

@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', ($langId == 2 ? 'News & Events' : 'Tin Tức & Sự Kiện') . ' | ' . ($langId == 2 ? 'COMPANY 59 - MOD' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG'))
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}');">
     <div class="banner-overlay"></div>
@@ -22,15 +20,22 @@
                     @foreach($newsList as $n)
                         @php $nDesc = $n->description($langId); @endphp
                         @if($nDesc)
+                            @php $newsImg = image_display_url($n->image, 'images/hero/hero_banner_infrastructure.jpg'); @endphp
                             <div class="news-card">
                                 <div class="news-thumb-box">
-                                    <img src="{{ asset($n->image) }}" alt="{{ $nDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero_banner_infrastructure.jpg') }}';">
+                                    <x-responsive-image
+                                        :src="$newsImg"
+                                        :alt="$nDesc->name"
+                                        sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 30vw"
+                                        loading="lazy"
+                                        fallback="images/hero/hero_banner_infrastructure.jpg"
+                                        data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}" />
                                     <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ $n->created_at->format('d/m/Y') }}</span>
                                 </div>
                                 <div class="news-body">
-                                    <h3 class="news-title"><a href="{{ url('tin-tuc/' . $n->news_id) }}">{{ $nDesc->name }}</a></h3>
+                                    <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
                                     <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                                    <a href="{{ url('tin-tuc/' . $n->news_id) }}" class="news-link">
+                                    <a href="{{ detail_url($n, 'news.show') }}" class="news-link">
                                         {{ $langId == 2 ? 'Read More' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
                                     </a>
                                 </div>
@@ -54,7 +59,7 @@
                         @if($hnDesc)
                             <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
                                 <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
-                                    <a href="{{ url('tin-tuc/' . $hn->news_id) }}">{{ $hnDesc->name }}</a>
+                                    <a href="{{ detail_url($hn, 'news.show') }}">{{ $hnDesc->name }}</a>
                                 </h4>
                                 <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-regular fa-calendar"></i> {{ $hn->created_at->format('d/m/Y') }}</span>
                             </div>

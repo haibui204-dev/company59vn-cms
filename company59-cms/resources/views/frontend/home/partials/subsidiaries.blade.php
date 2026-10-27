@@ -13,7 +13,7 @@
                 @if($subDesc)
                     <div class="member-card">
                         <div class="member-icon"><i class="fa-solid fa-building-user"></i></div>
-                        <h3 class="member-title"><a href="{{ url('cong-ty-thanh-vien/' . $sub->congtythanhvien_id) }}">{{ $subDesc->name }}</a></h3>
+                        <h3 class="member-title"><a href="{{ detail_url($sub, 'subsidiaries.show') }}">{{ $subDesc->name }}</a></h3>
                         <p class="member-desc">{{ \Illuminate\Support\Str::limit($subDesc->short_intro, 100) }}</p>
                     </div>
                 @endif

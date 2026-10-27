@@ -25,7 +25,18 @@ class ConfigCacheSmokeTest extends TestCase
 
     public function test_production_env_template_disables_debug_and_legacy_migration(): void
     {
-        $contents = file_get_contents(base_path('.env.production'));
+        // B-02 hermeticity fix: the committed template replaces the gitignored
+        // .env.production that CI can never create. Normalise CRLF so the test
+        // is not line-ending dependent on Windows checkouts.
+        $template = base_path('.env.production.example');
+
+        $this->assertFileExists(
+            $template,
+            'The committed production environment template (.env.production.example) is missing. '
+            . 'It is a non-secret fixture and must be tracked in git.'
+        );
+
+        $contents = str_replace("\r\n", "\n", (string) file_get_contents($template));
 
         $this->assertMatchesRegularExpression('/^APP_ENV=production$/m', $contents);
         $this->assertMatchesRegularExpression('/^APP_DEBUG=false$/m', $contents);

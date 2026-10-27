@@ -1,0 +1,13 @@
+Company59 composer audit gate
+  audit file : build\audit-low-medium-only.json
+  allowlist  : C:\Users\roman\AppData\Local\Temp\opencode\c59-b01-20261027-100735\security\audit-allowlist.json
+  today      : 2026-10-27
+  records    : 2
+  advisories : 2 unique (deduplicated by advisory ID)
+  titles     : 2 distinct title strings
+  groups     : 2 distinct vulnerability groups (GHSA, title fallback)
+
+  [ALLOW] low      PKSA-d5tc-s1qs-h781  laravel/framework  expires 2026-12-31  card B-07
+  [ALLOW] medium   PKSA-m5cs-t1y6-qpcs  laravel/framework  expires 2026-12-31  card B-07
+
+PASS: 0 blocking advisories, 2 allowlisted with unexpired entries.

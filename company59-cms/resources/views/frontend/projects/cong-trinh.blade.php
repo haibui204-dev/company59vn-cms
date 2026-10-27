@@ -1,7 +1,5 @@
 @extends('frontend.layouts.main')
 
-@section('title', 'Danh Sách Công Trình Xây Dựng | CÔNG TY TNHH MTV 59')
-
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}');">
     <div class="banner-overlay"></div>
@@ -38,16 +36,22 @@
                 @if($pDesc)
                     <div class="project-card">
                         <div class="project-thumb-box">
-                            <img src="{{ $projImg }}" alt="{{ $pDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-civil-landmark.jpg') }}';">
+                            <x-responsive-image
+                                :src="$projImg"
+                                :alt="$pDesc->name"
+                                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                loading="lazy"
+                                fallback="images/hero/hero-civil-landmark.jpg"
+                                data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}" />
                             <span class="project-category-badge">{{ $p->category?->description($langId)?->name ?? 'Dân dụng' }}</span>
                             <div class="project-overlay-btn">
-                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" onclick="openProjectModalFromElement(this);">
+                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" data-csp-action="project-modal">
                                     <i class="fa-solid fa-magnifying-glass-plus"></i>
                                 </button>
                             </div>
                         </div>
                         <div class="project-details">
-                            <h3 class="project-name"><a href="{{ url('cong-trinh/' . $p->congtrinhxaydung_id) }}">{{ $pDesc->name }}</a></h3>
+                            <h3 class="project-name"><a href="{{ detail_url($p, 'projects.show') }}">{{ $pDesc->name }}</a></h3>
                             <p class="project-snippet">{{ \Illuminate\Support\Str::limit($pDesc->intro, 100) }}</p>
 
                             <div class="project-metrics-strip">
@@ -64,7 +68,7 @@
                                     <span class="p-metric-lbl">Tiến độ</span>
                                 </div>
                             </div>
-                            <a href="{{ url('cong-trinh/' . $p->congtrinhxaydung_id) }}" class="btn-detail-link">
+                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link">
                                 Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>

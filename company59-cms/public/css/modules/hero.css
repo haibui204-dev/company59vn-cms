@@ -25,6 +25,20 @@
   align-items: center;
 }
 
+/* Above-the-fold hero media now uses a real <img> so srcset/sizes can pick a
+   smaller file on mobile. The element is absolutely positioned, so the slide
+   layout is unchanged. */
+.hero-slide-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-slide.active {
   opacity: 1;
   visibility: visible;
@@ -33,6 +47,7 @@
 .hero-slide-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     90deg, 
     rgba(232, 244, 252, 0.95) 0%, 

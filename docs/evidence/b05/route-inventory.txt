@@ -1,0 +1,184 @@
+B-05 admin route inventory (generated from the running router)
+Generated: 2026-10-27 15:33:04 +07
+Rows: 171 (method+URI entries; every admin/API-admin route)
+
+METHOD   URI                                              NAME                                       ABILITY          SUPERADMIN ADMIN  EDITOR MIDDLEWARE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+POST     api/v1/admin/news                                api.admin.news.store                       content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      api/v1/admin/news/{id}                           api.admin.news.update                      content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   api/v1/admin/news/{id}                           api.admin.news.destroy                     content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     api/v1/admin/projects                            api.admin.projects.store                   content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      api/v1/admin/projects/{id}                       api.admin.projects.update                  content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   api/v1/admin/projects/{id}                       api.admin.projects.destroy                 content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+PUT      api/v1/admin/settings                            api.admin.settings.update                  settings.update  allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin                                      admin.dashboard                            admin.access     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/api/quick-search                     admin.api.quick-search                     admin.access     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/audit-logs                           admin.audit-logs.index                     audit.view       allow      deny   deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/audit-logs/export                    admin.audit-logs.export                    audit.export     allow      deny   deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/audit-logs/prune                     admin.audit-logs.prune                     audit.prune      allow      deny   deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/awards                               admin.awards.index                         content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/awards                               admin.awards.store                         content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/awards/bulk-delete                   admin.awards.bulk-delete                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/awards/create                        admin.awards.create                        content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/awards/{id}                          admin.awards.update                        content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/awards/{id}                          admin.awards.destroy                       content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/awards/{id}/edit                     admin.awards.edit                          content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/banners                              admin.banners.index                        content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/banners                              admin.banners.update                       content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/banners/{pageKey}/reset              admin.banners.reset                        content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/batch/clean-media-urls               admin.batch.clean-media-urls               content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/batch/regenerate-slugs               admin.batch.regenerate-slugs               content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/capacity-reports                     admin.capacity-reports.index               content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/capacity-reports                     admin.capacity-reports.store               content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/capacity-reports/bulk-delete         admin.capacity-reports.bulk-delete         content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/capacity-reports/create              admin.capacity-reports.create              content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/capacity-reports/{id}                admin.capacity-reports.update              content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/capacity-reports/{id}                admin.capacity-reports.destroy             content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/capacity-reports/{id}/edit           admin.capacity-reports.edit                content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/categories                           admin.categories.index                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/categories                           admin.categories.store                     content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/categories/bulk-delete               admin.categories.bulk-delete               content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/categories/create                    admin.categories.create                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/categories/{id}                      admin.categories.update                    content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/categories/{id}                      admin.categories.destroy                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/categories/{id}/edit                 admin.categories.edit                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/change-password                      admin.change-password                      (self-service)   n/a        n/a    n/a    admin.auth
+POST     cpanellogin/change-password                      admin.change-password.submit               (self-service)   n/a        n/a    n/a    admin.auth
+GET      cpanellogin/contact                              admin.contact.index                        pii.view         allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/contact/bulk-delete                  admin.contact.bulk-delete                  content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/contact/{id}                         admin.contact.destroy                      content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/copyright                            admin.copyright.index                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/copyright                            admin.copyright.update                     content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/dashboard                            admin.                                     admin.access     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/equipment                            admin.equipment.index                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/equipment                            admin.equipment.store                      content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/equipment/bulk-delete                admin.equipment.bulk-delete                content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/equipment/create                     admin.equipment.create                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/equipment/import-csv                 admin.equipment.import-csv                 content.import   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/equipment/{id}                       admin.equipment.update                     content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/equipment/{id}                       admin.equipment.destroy                    content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/equipment/{id}/edit                  admin.equipment.edit                       content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/export/{module}                      admin.export.csv                           exports.run      allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/forgot-password                      admin.password.request                     (self-service)   n/a        n/a    n/a    
+POST     cpanellogin/forgot-password                      admin.password.email                       (self-service)   n/a        n/a    n/a    
+GET      cpanellogin/formtuyendung                        admin.formtuyendung.index                  pii.view         allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/formtuyendung/bulk-delete            admin.formtuyendung.bulk-delete            content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/formtuyendung/bulk-download-zip      admin.formtuyendung.bulk-download-zip      pii.export       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/formtuyendung/download/{id}          admin.formtuyendung.download               pii.export       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/formtuyendung/{id}                   admin.formtuyendung.destroy                content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/gioithieu                            admin.gioithieu.index                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/gioithieu                            admin.gioithieu.update                     content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/hero-slides                          admin.hero-slides.index                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/hero-slides                          admin.hero-slides.store                    content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/hero-slides/bulk-delete              admin.hero-slides.bulk-delete              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/hero-slides/bulk-status              admin.hero-slides.bulk-status              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/hero-slides/create                   admin.hero-slides.create                   content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/hero-slides/{id}                     admin.hero-slides.update                   content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/hero-slides/{id}                     admin.hero-slides.destroy                  content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/hero-slides/{id}/edit                admin.hero-slides.edit                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/history                              admin.history.index                        content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/history                              admin.history.store                        content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/history/bulk-delete                  admin.history.bulk-delete                  content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/history/create                       admin.history.create                       content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/history/{id}                         admin.history.update                       content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/history/{id}                         admin.history.destroy                      content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/history/{id}/edit                    admin.history.edit                         content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/homepage-sections                    admin.homepage-sections.index              content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/homepage-sections                    admin.homepage-sections.update             content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/investments                          admin.investments.index                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/investments                          admin.investments.store                    content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/investments/bulk-delete              admin.investments.bulk-delete              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/investments/bulk-status              admin.investments.bulk-status              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/investments/create                   admin.investments.create                   content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/investments/{id}                     admin.investments.update                   content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/investments/{id}                     admin.investments.destroy                  content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/investments/{id}/edit                admin.investments.edit                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/lang                                 admin.lang.index                           content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/lang/{id}                            admin.lang.update                          content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/leadership                           admin.leadership.index                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/leadership                           admin.leadership.store                     content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/leadership/bulk-delete               admin.leadership.bulk-delete               content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/leadership/create                    admin.leadership.create                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/leadership/{id}                      admin.leadership.update                    content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/leadership/{id}                      admin.leadership.destroy                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/leadership/{id}/edit                 admin.leadership.edit                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/login                                admin.login                                (self-service)   n/a        n/a    n/a    
+POST     cpanellogin/login                                admin.login.submit                         (self-service)   n/a        n/a    n/a    
+POST     cpanellogin/logout                               admin.logout                               (self-service)   n/a        n/a    n/a    
+GET      cpanellogin/media                                admin.media.index                          content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/media/api                            admin.media.api                            content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/media/bulk-delete                    admin.media.bulk-delete                    content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/media/sync                           admin.media.sync                           content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/media/upload                         admin.media.upload                         content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/media/{id}                           admin.media.destroy                        content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/menu                                 admin.menu.index                           content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/menu                                 admin.menu.store                           content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/menu/create                          admin.menu.create                          content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/menu/{id}                            admin.menu.update                          content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/menu/{id}                            admin.menu.destroy                         content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/menu/{id}/edit                       admin.menu.edit                            content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/news                                 admin.news.index                           content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/news                                 admin.news.store                           content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/news/bulk-category                   admin.news.bulk-category                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/news/bulk-delete                     admin.news.bulk-delete                     content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/news/bulk-status                     admin.news.bulk-status                     content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/news/create                          admin.news.create                          content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/news/{id}                            admin.news.update                          content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/news/{id}                            admin.news.destroy                         content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/news/{id}/edit                       admin.news.edit                            content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/projects                             admin.projects.index                       content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/projects                             admin.projects.store                       content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/projects/bulk-category               admin.projects.bulk-category               content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/projects/bulk-delete                 admin.projects.bulk-delete                 content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/projects/bulk-status                 admin.projects.bulk-status                 content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/projects/create                      admin.projects.create                      content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/projects/{id}                        admin.projects.update                      content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/projects/{id}                        admin.projects.destroy                     content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/projects/{id}/edit                   admin.projects.edit                        content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/recruitment                          admin.recruitment.index                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/recruitment                          admin.recruitment.store                    content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/recruitment/bulk-delete              admin.recruitment.bulk-delete              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/recruitment/bulk-status              admin.recruitment.bulk-status              content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/recruitment/create                   admin.recruitment.create                   content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/recruitment/{id}                     admin.recruitment.update                   content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/recruitment/{id}                     admin.recruitment.destroy                  content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/recruitment/{id}/edit                admin.recruitment.edit                     content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/redirects                            admin.redirects.index                      seo.view         allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/redirects                            admin.redirects.store                      seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/redirects/bulk-delete                admin.redirects.bulk-delete                seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/redirects/{id}                       admin.redirects.destroy                    seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/reset-password                       admin.password.store                       (self-service)   n/a        n/a    n/a    
+GET      cpanellogin/reset-password/{token}               admin.password.reset                       (self-service)   n/a        n/a    n/a    
+GET      cpanellogin/settings                             admin.settings.index                       settings.view    allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/settings                             admin.settings.update                      settings.update  allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/subsidiaries                         admin.subsidiaries.index                   content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/subsidiaries                         admin.subsidiaries.store                   content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/subsidiaries/bulk-delete             admin.subsidiaries.bulk-delete             content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/subsidiaries/bulk-status             admin.subsidiaries.bulk-status             content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/subsidiaries/create                  admin.subsidiaries.create                  content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/subsidiaries/{id}                    admin.subsidiaries.update                  content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/subsidiaries/{id}                    admin.subsidiaries.destroy                 content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/subsidiaries/{id}/edit               admin.subsidiaries.edit                    content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/upload-image                         admin.image.upload                         content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/url-alias                            admin.url-alias.index                      seo.view         allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/url-alias                            admin.url-alias.store                      seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/url-alias/bulk-delete                admin.url-alias.bulk-delete                seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/url-alias/{id}                       admin.url-alias.destroy                    seo.manage       allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/users                                admin.users.index                          users.manage     allow      deny   deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/users                                admin.users.store                          users.manage     allow      deny   deny   admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/users/{id}                           admin.users.destroy                        users.manage     allow      deny   deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/videos                               admin.videos.index                         content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/videos                               admin.videos.store                         content.create   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/videos/bulk-delete                   admin.videos.bulk-delete                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+POST     cpanellogin/videos/bulk-status                   admin.videos.bulk-status                   content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/videos/create                        admin.videos.create                        content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+PUT      cpanellogin/videos/{id}                          admin.videos.update                        content.update   allow      allow  allow  admin.auth,admin.ability,admin.destructive
+DELETE   cpanellogin/videos/{id}                          admin.videos.destroy                       content.delete   allow      allow  deny   admin.auth,admin.ability,admin.destructive
+GET      cpanellogin/videos/{id}/edit                     admin.videos.edit                          content.view     allow      allow  allow  admin.auth,admin.ability,admin.destructive
+
+Summary:
+- total rows: 171
+- protected by admin.ability: 162
+- self-service (login/logout/password reset/change-password): 9
+- unmapped abilities: 0
+- unnamed protected routes: 0

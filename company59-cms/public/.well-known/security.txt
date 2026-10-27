@@ -1,0 +1,17 @@
+# Company 59 CMS security contact
+# Report vulnerabilities privately. Do not open a public issue with credentials,
+# personal data or exploitable details.
+Contact: mailto:info@company59.vn
+Expires: 2027-10-27T00:00:00.000Z
+Preferred-Languages: vi, en
+Canonical: https://company59.vn/.well-known/security.txt
+
+# The published info@ mailbox is the current contact. A dedicated, monitored
+# security mailbox and on-call rota are owner decisions (OD-21) and must replace
+# this address when assigned. No bug bounty or response SLA is promised.
+#
+# Include the affected URL/role, reproduction steps and impact. Never attach real
+# candidate CVs, contact records, passwords, tokens or .env values.
+#
+# This file is a static public resource. It contains no secret and no personal
+# data. See the repository SECURITY.md and docs/CURRENT-STATUS.md for policy.

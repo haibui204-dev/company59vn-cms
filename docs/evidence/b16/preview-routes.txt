@@ -1,0 +1,5 @@
+total routes: 235
+named routes: 220
+duplicate names: 0
+ROUTE admin.previews.news | cpanellogin/preview/news/{id} | web > App\Http\Middleware\AdminAuth > App\Http\Middleware\RequireMfa > App\Http\Middleware\ForcePasswordChange > App\Http\Middleware\AdminAbility > App\Http\Middleware\AdminDestructive > App\Http\Middleware\FlushPublicCacheOnWrite
+ROUTE admin.previews.projects | cpanellogin/preview/projects/{id} | web > App\Http\Middleware\AdminAuth > App\Http\Middleware\RequireMfa > App\Http\Middleware\ForcePasswordChange > App\Http\Middleware\AdminAbility > App\Http\Middleware\AdminDestructive > App\Http\Middleware\FlushPublicCacheOnWrite

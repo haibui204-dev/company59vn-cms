@@ -89,6 +89,8 @@ class BulkActionService
                 'deleted_ids' => $cleanIds,
             ]);
 
+            \App\Support\PublicCache::flushAll();
+
             return [
                 'success' => true,
                 'deleted' => $deletedCount,
@@ -156,6 +158,8 @@ class BulkActionService
                 'status'      => $status,
                 'status_text' => $statusText,
             ]);
+
+            \App\Support\PublicCache::flushAll();
 
             return [
                 'success' => true,
@@ -227,6 +231,8 @@ class BulkActionService
                 'updated_ids' => $cleanIds,
                 'category_id' => $categoryId,
             ]);
+
+            \App\Support\PublicCache::flushAll();
 
             return [
                 'success' => true,

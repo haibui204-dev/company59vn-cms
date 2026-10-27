@@ -40,7 +40,11 @@ class UrlRedirectMiddlewareTest extends TestCase
     {
         $response = $this->get('/?route=information/congtrinhxaydung&congtrinhxaydung_id=5');
         $response->assertStatus(301);
-        $response->assertRedirect('/cong-trinh/5');
+
+        $project = \App\Models\Congtrinhxaydung::where('congtrinhxaydung_id', 5)->first();
+        $this->assertNotNull($project);
+        $this->assertNotNull($project->slug);
+        $response->assertRedirect('/cong-trinh/'.$project->slug);
     }
 
     public function test_redirect_hit_counter_increments(): void

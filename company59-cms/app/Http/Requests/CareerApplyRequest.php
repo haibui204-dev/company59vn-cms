@@ -13,7 +13,7 @@ class CareerApplyRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        $rules = [
             'recruitment_id' => 'required|integer|exists:recruitment,recruitment_id',
             'fullname'       => 'required|string|max:150',
             'email'          => 'required|email|max:100',
@@ -21,6 +21,15 @@ class CareerApplyRequest extends FormRequest
             'cover_letter'   => 'nullable|string|max:2000',
             'cv_file'        => 'required|file|mimes:pdf|max:10240',
         ];
+
+        // B-14: consent is mandatory on the public form (privacy_notice=1);
+        // legacy API clients remain accepted until OD-13 approves the
+        // migration. consent_at/consent_version are recorded when present.
+        $rules['consent'] = $this->boolean('privacy_notice')
+            ? 'required|accepted'
+            : 'nullable';
+
+        return $rules;
     }
 
     public function messages(): array

@@ -24,7 +24,22 @@ class NewsStoreRequest extends FormRequest
             'vi_description' => 'nullable|string',
             'en_intro'       => 'nullable|string',
             'en_description' => 'nullable|string',
+            // B-13: owner-editable SEO fields.
+            'image_og'              => 'nullable|string|max:255',
+            'vi_meta_title'         => 'nullable|string|max:255',
+            'vi_meta_description'   => 'nullable|string|max:500',
+            'vi_meta_title_og'      => 'nullable|string|max:255',
+            'vi_meta_description_og' => 'nullable|string|max:500',
+            'en_meta_title'         => 'nullable|string|max:255',
+            'en_meta_description'   => 'nullable|string|max:500',
+            'en_meta_title_og'      => 'nullable|string|max:255',
+            'en_meta_description_og' => 'nullable|string|max:500',
             'sort_order'     => 'nullable|integer',
+            // B-16: workflow flags. `status` 1 = published, 0 = draft;
+            // `tinhot` 1 = hot. Both are optional so an API client that does
+            // not know about them keeps the safe draft default.
+            'status'         => 'nullable|boolean',
+            'tinhot'         => 'nullable|boolean',
         ];
     }
 

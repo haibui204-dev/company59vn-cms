@@ -73,9 +73,11 @@
         <a href="{{ route('admin.audit-logs.export', request()->query()) }}" class="btn btn-outline-secondary" title="Xuất dữ liệu ra file Excel / CSV">
             <i class="fa-solid fa-file-excel" style="color: #16a34a;"></i> Xuất CSV Lưu Trữ
         </a>
-        <button type="button" class="btn btn-danger" onclick="openPruneModal()" title="Dọn dẹp nhật ký cũ để giải phóng dung lượng">
+        @if(admin_can('audit.prune'))
+        <button type="button" class="btn btn-danger" data-csp-action="modal-open" data-csp-target="pruneModal" title="Dọn dẹp nhật ký cũ để giải phóng dung lượng">
             <i class="fa-solid fa-broom"></i> Dọn Dẹp / Xóa Nhật Ký
         </button>
+        @endif
     </div>
 </div>
 
@@ -228,15 +230,15 @@
 </div>
 
 {{-- MODAL PRUNE / CLEAR AUDIT LOGS --}}
-<div id="pruneModal" class="modal-backdrop" style="display: none;">
+<div id="pruneModal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="prune-modal-title" aria-hidden="true" style="display: none;">
     <div class="modal-dialog">
         <div class="modal-header">
-            <h4 style="margin: 0; color: #991b1b; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+            <h4 id="prune-modal-title" style="margin: 0; color: #991b1b; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
                 <i class="fa-solid fa-triangle-exclamation"></i> Dọn Dẹp & Giải Phóng Bộ Nhớ Nhật Ký
             </h4>
-            <button type="button" class="close-btn" onclick="closePruneModal()">&times;</button>
+            <button type="button" class="close-btn" data-csp-action="modal-close" data-csp-target="pruneModal" aria-label="Đóng hộp thoại dọn dẹp nhật ký">&times;</button>
         </div>
-        <form method="POST" action="{{ route('admin.audit-logs.prune') }}">
+        <form method="POST" action="{{ route('admin.audit-logs.prune') }}" data-confirm="Bạn có chắc chắn muốn thực hiện dọn dẹp các bản ghi nhật ký này? Thao tác không thể hoàn tác.">
             @csrf
             <div class="modal-body">
                 <p style="font-size: 0.875rem; color: #475569; margin-bottom: 1.25rem; line-height: 1.5;">
@@ -276,21 +278,12 @@
                 </label>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem;">
-                <button type="button" class="btn btn-outline-secondary" onclick="closePruneModal()">Hủy Bỏ</button>
-                <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn thực hiện dọn dẹp các bản ghi nhật ký này? Thao tác không thể hoàn tác.')">
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="modal-close" data-csp-target="pruneModal">Hủy Bỏ</button>
+                <button type="submit" class="btn btn-danger" >
                     <i class="fa-solid fa-trash-can"></i> Xác Nhận Dọn Dẹp
                 </button>
             </div>
         </form>
     </div>
 </div>
-
-<script>
-    function openPruneModal() {
-        document.getElementById('pruneModal').style.display = 'flex';
-    }
-    function closePruneModal() {
-        document.getElementById('pruneModal').style.display = 'none';
-    }
-</script>
 @endsection

@@ -1,13 +1,27 @@
+# ==============================================================================
+# COMPANY 59 CMS — PUBLIC WEB ROOT HARDENING (B-12)
+# ==============================================================================
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
+
+    # This application does not use CGI. Disabling it here is defence in depth
+    # for every directory below the web root.
+    Options -ExecCGI
 
     RewriteEngine On
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # B-12: deny every script-capable request except the front controller.
+    # The FilesMatch block below is the second layer and also covers hosts
+    # where mod_rewrite is unavailable.
+    RewriteCond %{REQUEST_URI} !/(?:public/)?index\.php$ [NC]
+    RewriteRule \.(?:php[0-9]?|phtml|phar|cgi|pl|py|pyc|sh|bash|asp|aspx|jsp|jspx|shtml)$ - [F,L,NC]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
@@ -21,11 +35,47 @@
 </IfModule>
 
 # ==============================================================================
+# SCRIPT EXECUTION DENY (B-12)
+# ------------------------------------------------------------------------------
+# Only public/index.php may execute. Every other script-capable extension is
+# denied here, which also applies to public/uploads, public/images,
+# public/pictures and public/storage. Those directories carry their own
+# .htaccess as a second layer.
+# ==============================================================================
+<FilesMatch "(?i)^(?!(?:index\.php)$).+\.(?:php[0-9]?|phtml|phar|cgi|pl|py|pyc|sh|bash|asp|aspx|jsp|jspx|shtml|shtm|htaccess|ini|inc|phps)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ==============================================================================
+# MEDIA MIME TYPES (B-15)
+# ------------------------------------------------------------------------------
+# Some Apache/cPanel mime.types files predate AVIF; without an explicit type the
+# response has no image Content-Type and a strict browser can refuse it. AddType
+# is safe in .htaccess (FileInfo) and does not affect the script deny rules.
+# ==============================================================================
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+</IfModule>
+
+# ==============================================================================
 # PERFORMANCE & ASSET CACHING HEADERS
+# ------------------------------------------------------------------------------
+# CSS/JS are immutable for a year, so every template must load them through
+# asset_versioned() (?v=filemtime). Image URLs are versioned where a file is
+# replaced (for example the hero); a stale image is harmless.
 # ==============================================================================
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 1 month"
+    # Dynamic HTML must not inherit a long cache. Static types below are explicit.
+    ExpiresDefault "access plus 0 seconds"
 
     # CSS & JavaScript
     ExpiresByType text/css "access plus 1 year"
@@ -36,6 +86,7 @@
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
     ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType image/x-icon "access plus 1 year"
@@ -47,13 +98,16 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|js|css|swf|woff|woff2|ttf)$">
+    <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|avif|js|css|swf|woff|woff2|ttf)$">
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>
 
-    # PDFs are user-supplied documents: never sniff or render inline from the site origin.
+    # PDFs are user-supplied documents: never sniff or render inline from the
+    # site origin. Media-library PDFs are also served through the attachment
+    # controller route (B-12).
     <FilesMatch "\.pdf$">
         Header set X-Content-Type-Options "nosniff"
         Header set Content-Disposition "attachment"
+        Header set Content-Security-Policy "default-src 'none'; sandbox"
     </FilesMatch>
 </IfModule>

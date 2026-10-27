@@ -1,0 +1,60 @@
+﻿# B-12 merge change manifest (B-05 base + B-12)
+Generated: 2026-10-27 15:57:36 +07:00
+Base: D:\Web 59 (B-05 applied, read-only)
+B-12 source: C:\Users\roman\AppData\Local\Temp\opencode\c59-b12-20261027-145743
+
+kind     path  base=sha256 or ABSENT  merged=sha256
+MERGED   company59-cms\.env.example  base=5ce2947dc576b58f7c4d1512c3d5076939634fd8c1bcdb6c3cb5995119e52189  merged=a52177db4fd96806fe94b053a0f76679474878d8d0c4b8824899fa5f23ed8bfd
+MERGED   company59-cms\.env.production.example  base=50303c3ce8eff1d8caa8d58c0b528d3cbdedfb6ea9880d393976310799fa0551  merged=3c16ee693df1e2e85afe86575afb38199e09d2e74092e6b20b7134e12328e07a
+ADDED    company59-cms\app\Contracts\VirusScannerDriver.php  base=ABSENT  merged=c03240ceb12d29abba6f3c36dd46efdc028433f5d423885c763f6dace4e7c925
+MERGED   company59-cms\app\Http\Controllers\Admin\MediaController.php  base=553dd2d8ec60df38ccc22e7e3bed3f2f93ff06f74caac6c2fb2a990877360514  merged=74e638845714b92885f4323fc9875ebb4b072f67029e62cebdc8ab3f10d5988d
+ADDED    company59-cms\app\Http\Controllers\MediaDownloadController.php  base=ABSENT  merged=736a1dd401f57e853474a1309c8de6886411c3dbd11e50e7b28325daa35fb2c7
+MERGED   company59-cms\app\Http\Middleware\SecurityHeaders.php  base=e4e66b9b60583a178269c140c0d9611757beda6d2527aefc6bf09ef973f7d5bf  merged=08c856548afcbf2ca1811dd02c7ec80611c9d26e7c5cdbd403ebde6afb6d2393
+MERGED   company59-cms\app\Providers\AppServiceProvider.php  base=ace5fef55ce04efc5e9ba0f54036396f321c6eb04d171156539c1c981822ef6a  merged=2d393ca6cdcb66d712c8898941bd2dfaeeb8000934f8e88d550dd063df079055
+MERGED   company59-cms\app\Providers\RouteServiceProvider.php  base=54f26ec0af46c24d345b5b60c55c04da0087dbe781d1557695e64dde54289eb9  merged=d240a3ec527b23c3006e2e81ddf8e4b2cef471e42bf9aac9cf05f5e8a121f867
+MERGED   company59-cms\app\Services\CareerService.php  base=81c0e2f98eee853a897d35b9846c99d91c99f87e9286f1c3f7bb27644eceb25b  merged=8c56e95835b6d9910a195e091c8969c238eab88d84a836865d0cb62eba449670
+ADDED    company59-cms\app\Services\Uploads\ClamAvCommandScanner.php  base=ABSENT  merged=79d999e07406ecf63de8792af54f0be579c0c55a54e42c9f1bbf7f88d96b5cd6
+ADDED    company59-cms\app\Services\Uploads\VirusScanner.php  base=ABSENT  merged=fa6f26d10533d05c36da5832cd379a3bc3c060cbb9b422a1b9d6ccc925f3a9b9
+ADDED    company59-cms\app\Services\Uploads\VirusScanResult.php  base=ABSENT  merged=8db93bd8b1a106be904f8c20c68837728a328ed5d0d2693d589a04233ad1c30b
+ADDED    company59-cms\app\Support\AssetVersion.php  base=ABSENT  merged=c4ec19efc041d6ef71bcc1905a4c5db376eac05d636e3c173d1fcbbbbed4c510
+MERGED   company59-cms\app\Support\helpers.php  base=9791a5417933c8e0d0b13cc6afac2387256ce8ac7c009d350be7e3eada05750b  merged=4e70bc474736541a8e1e9e89d1fa34d2af9c079426945d21a99ad9a14b85ce1c
+ADDED    company59-cms\config\uploads.php  base=ABSENT  merged=e75647b938d3dbc9094cb270cf057dc8883b16d9cc1c30113b441f0a2bdb7195
+MERGED   company59-cms\public\.htaccess  base=f5dc0ef89323a6df83fc8214a188778df3dcc583645b93a6ff30bc6d1d17b433  merged=67913909bc2cc0512e3e0514125846135f2a010fe9079d976f63179c4e788927
+ADDED    company59-cms\public\css\error.css  base=ABSENT  merged=c9e2947dc8335da3431d29bb92daa848c3c34101a368f569ead89025b6796685
+MERGED   company59-cms\public\css\modules\hero.css  base=1f1df12eed935bec7082b28a7c659ad9083a6542e4808be66d6d57fa5ad3b3ae  merged=8aeef2afedc30378d1824a73dcbd19cbe33b0dccd0237f18e08aa56b27d99b22
+ADDED    company59-cms\public\images\.htaccess  base=ABSENT  merged=c5b1f1c1c2ee902338616d7c725dfbb08f8c24ed8afdeed11c6ebf86ed5e23d7
+MERGED   company59-cms\public\images\hero\hero_banner_defense_hq.jpg  base=b91598a01a9b0580d60bdfdebfc615cf6ee4e42f7270deeb976f7ad55e347953  merged=2fba96ae955b9679915f2f14bf8721e27b9cf81b034cc1051880181a86cfc007
+ADDED    company59-cms\public\images\hero\hero_banner_defense_hq-1280.jpg  base=ABSENT  merged=440018f23cdf28f7056392936a354cb0536eb7293e078be44e69457608323a43
+ADDED    company59-cms\public\images\hero\hero_banner_defense_hq-640.jpg  base=ABSENT  merged=9825deca7ea54b74d4d7215c224be8e206d3202d0c4442873468df58b9464116
+ADDED    company59-cms\public\pictures\.htaccess  base=ABSENT  merged=b7bb9770b6024c25a6f96deb15459d311bcdce54fe81ab589968f03c980bb509
+ADDED    company59-cms\public\storage\.htaccess  base=ABSENT  merged=16a924d95d76fbeeebf70b404d0919958abc4de06946071beb85aa8b879001eb
+MERGED   company59-cms\resources\views\admin\contact\index.blade.php  base=378b6882fe65dd3dafe0255d44ca97ec4078155a1be7718d3df4fbaad97d047d  merged=aaa9d4d35d6e61e1875e005cb8c7107edbfdd583e949ad0432c9ed91cdd6eb38
+MERGED   company59-cms\resources\views\admin\formtuyendung\index.blade.php  base=179d1bd671291e4685fb4b706ebfbbf6431b53da043f410b508ed3a1a8d61aab  merged=58e427b6ae38e3e00a7acd0237bebe7159daebfecaeb9ea6f0c9f396a7f0067a
+MERGED   company59-cms\resources\views\admin\hero-slides\index.blade.php  base=92f7dd6a815e96d33b52a6059a86db50274ceda5154758071b417f37e8666ccf  merged=c16a430592b48714f78fd5965368347cce58891d0ffc0439661d57cb385dd136
+MERGED   company59-cms\resources\views\admin\layouts\admin.blade.php  base=6cd9102eb29ce644d7be1360cf4104a3dff5448640cd3a3bae2fc5c120977a9e  merged=6a961589a592fa76494ecdad68ffeaba3608d3ccc7892ef09cf5f30faf2b9ff1
+MERGED   company59-cms\resources\views\admin\login.blade.php  base=058e0f8d153a2f20fbe9757f6650936e9f602edccc52b9aa1409cf5df07216ff  merged=7ea9470bcc0a3b1c45fd090d0984e626f3f7daca1c326ea4dc821d92dcbac040
+MERGED   company59-cms\resources\views\admin\media\index.blade.php  base=4afdda241b5b10ec643cbc77a6bed915c3ee9edc60b03b4d1f55acf07e71d3b0  merged=ceb95ccf9a9a1496227c414ad3f2c0ee3b278a2d1380fdba1634bb2bf983f473
+MERGED   company59-cms\resources\views\api\docs.blade.php  base=0500b27b65f1897ccab22a7e7916d8f0871f9bb9156548f628f150340832a35b  merged=7a6c061787a3abe431701b9502904fb446fe49dd83b71dd79d721aeacc4330b8
+ADDED    company59-cms\resources\views\errors\403.blade.php  base=ABSENT  merged=3fdf356454037cba35fb0916b01f8645fd12c75b34fcaaae23ca866263acfa42
+MERGED   company59-cms\resources\views\errors\404.blade.php  base=9e9c52ff11ac9352a9dbebff2cdedd19c4f6ac7b521f71721e7240dc9c335c38  merged=300bcece4c00e637aba27e1b550d8cd60604dc1164dd4dd6e6aa51c69c7dae04
+ADDED    company59-cms\resources\views\errors\419.blade.php  base=ABSENT  merged=a6582e6966c6cc95ed464dd2cbfa0681a30634f255f4e781126791d6e2a8e92f
+MERGED   company59-cms\resources\views\errors\500.blade.php  base=2eb2085c4f466259017e50495a6deef2c60cc86dca3104fc08a0db1a0c55bf7e  merged=4097079061eb4f0660046c0c09d5a1c5867c81faef4991a184692994e4760903
+ADDED    company59-cms\resources\views\errors\503.blade.php  base=ABSENT  merged=7c02fd3521b2b46cabfec5fcffed69b202140a85d63215a5967fcea97058779d
+ADDED    company59-cms\resources\views\errors\layout.blade.php  base=ABSENT  merged=734912dc7d146d02a54f4ed8e027412e494090fa03e052e630cb14629a2b8d23
+MERGED   company59-cms\resources\views\frontend\about\gioi-thieu.blade.php  base=77984082f64a6add322b0d0325d9efdbd3c2ea482acd61de75c3b616d693d6c0  merged=0d807a01dd064ce21a797cc7317978897fc90a9992f9adacdd5be04fc9a5732e
+MERGED   company59-cms\resources\views\frontend\home\partials\hero.blade.php  base=b884aabcb82c04838ba8aa15c6f48fa89281481b44292b61069db1b1e2f0a909  merged=ad750a0e573dccabecce4a359e5d5e460497b08d91d2ba8060c4b1e212fb5b4c
+MERGED   company59-cms\resources\views\frontend\layouts\main.blade.php  base=24dbdee53ca329dbcdc5d325f7c5320321e13fa4e866381e1f8aefc3c7805d93  merged=27e465e59911ed2ab19632e7d0fd171ca28a3749123dca80a25dd20aaaa431e6
+MERGED   company59-cms\routes\admin.php  base=3c876666d3f069db739a626428078bf4ac4d3f16602aa76fd08e99fa3ae780f8  merged=7b530ea30171e4363ecac25a96a8d28704c29129845f2bd7990d18e2ca72cce0
+MERGED   company59-cms\routes\web.php  base=57a847bce017b20ea2e95358d0c6c33f161555687f58f3ed08980cce6ad618c2  merged=5156e2707d7a41ec89de7468ea2f72706ca799bbce10decedb9547c82ba6ced6
+ADDED    company59-cms\tests\Feature\AssetVersionTest.php  base=ABSENT  merged=92b9cd9a82223ed09885d17a6955e665e4c1f58f2f457bd1d6ac479b033b9a34
+ADDED    company59-cms\tests\Feature\ErrorPageRenderTest.php  base=ABSENT  merged=dd906a9c2af40aa78cb26c3bd0481c3dda8c916b2f2af6df7ed64e651bff4cbd
+ADDED    company59-cms\tests\Feature\MediaPdfDeliveryTest.php  base=ABSENT  merged=1aeb25705ca936e3c8568b632ca2070bdba13f31f53e2ae2340185ec6baa2a91
+ADDED    company59-cms\tests\Feature\UploadScanningTest.php  base=ABSENT  merged=e37b6c35a1f4d7ce8cfe97594391ce1b05cd630f8f18efc40dadc743c1d01069
+ADDED    company59-cms\tests\Feature\WebRootExecutionDenyTest.php  base=ABSENT  merged=17f0a875946f84ca2f814a9829b0b3f3a07d4d13a6a161c291259e709f6ae1ea
+ADDED    company59-cms\tests\Fixtures\av\clamav-clean.php  base=ABSENT  merged=59f23a6c414418d69d5edc99f77d776905e3655173877a397db7ffb3890b4a05
+ADDED    company59-cms\tests\Fixtures\av\clamav-error.php  base=ABSENT  merged=f67ed756b7dd4674cf90d1e84646eddf7502087fc24933970abefd8e7cdd80a1
+ADDED    company59-cms\tests\Fixtures\av\clamav-infected.php  base=ABSENT  merged=8a5b8491f8e530a2dc402cc76b3634f2156d3281a94381fa09f03ec8e1cc02a1
+ADDED    docs\deployment\web-server-hardening.md  base=ABSENT  merged=63aadc418bfc1d431468a10f656700dc4e7e3a1c5057c4f5251f46569c353ac8
+ADDED    docs\security\upload-scanning.md  base=ABSENT  merged=da70268afdc8bfd4312da3f3037f2ca8687a9b6fc35f49f6f2c47d37b0598135
+
+TOTAL=52

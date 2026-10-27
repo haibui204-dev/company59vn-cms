@@ -1,0 +1,3 @@
+﻿Files scanned: 104
+Relative links checked: 113
+BROKEN: 0

@@ -30,7 +30,7 @@ graph TD
 
     subgraph Layer3["Layer 3: Execution (Deterministic Code & Tooling)"]
         E1[execution/ Python Audit & QA Scripts]
-        E2[Laravel 10 PHP Artisan & PHPUnit Test Suites]
+        E2[Laravel 12.70.1 PHP Artisan & PHPUnit Test Suites]
         E3[Automated Browser QA & Diagnostic Tools]
     end
 

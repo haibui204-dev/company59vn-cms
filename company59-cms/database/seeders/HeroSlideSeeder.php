@@ -6,11 +6,16 @@ use App\Models\HeroSlide;
 use App\Models\HeroSlideDescription;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class HeroSlideSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $slides = [
             [
                 'id' => 1,

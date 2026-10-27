@@ -1,0 +1,32 @@
+--- current/app/Services/AuditLogService.php
++++ b10/app/Services/AuditLogService.php
+@@ -3,21 +3,27 @@
+ namespace App\Services;
+ 
+ use App\Models\AuditLog;
++use App\Models\User;
+ use Illuminate\Support\Facades\Log;
+ 
+ class AuditLogService
+ {
+     /**
+      * Record an administrative audit log event.
++     *
++     * Pass $actor for events where there is no authenticated user (for
++     * example a completed password reset); otherwise the current admin is
++     * used. The actor's password/MFA material is never recorded.
+      */
+     public static function log(
+         string $action,
+         string $module,
+         ?string $entityId = null,
+-        array $details = []
++        array $details = [],
++        ?User $actor = null
+     ): ?AuditLog {
+         try {
+-            $user = auth()->user();
++            $user = $actor ?? auth()->user();
+ 
+             return AuditLog::create([
+                 'user_id'    => $user?->user_id ?? $user?->id ?? null,

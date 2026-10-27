@@ -150,7 +150,8 @@ class NewsGalleryManagementTest extends TestCase
             'image_sort_order' => 2,
         ]);
 
-        $response = $this->get('/tin-tuc/' . $news->news_id);
+        $news->refresh();
+        $response = $this->get('/tin-tuc/' . $news->slug);
         $response->assertStatus(200);
         $response->assertSee('THƯ VIỆN HÌNH ẢNH SỰ KIỆN');
         $response->assertSee('glightbox');

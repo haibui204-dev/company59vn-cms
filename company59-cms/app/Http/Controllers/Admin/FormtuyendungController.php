@@ -5,16 +5,27 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Traits\AuthorizesDestructiveActions;
 use App\Models\Formtuyendung;
+use App\Services\AuditLogService;
 use App\Services\BulkActionService;
 use App\Services\PathContainment;
+use App\Support\PublicFormWorkflow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class FormtuyendungController extends Controller
 {
     use AuthorizesDestructiveActions;
     public function index()
     {
+        // PII gate must run before the query so no candidate data is loaded
+        // for an editor (route middleware also denies this route).
+        $this->authorizePiiAccess();
+
+        // B-11: candidate list access is an auditable PII event. No candidate
+        // field is written to the audit row.
+        AuditLogService::log('pii_view', 'formtuyendung', null, ['scope' => 'index']);
+
         $submissions = Formtuyendung::with('recruitment.descriptions')->orderBy('created_at', 'desc')->paginate(15);
         return view('admin.formtuyendung.index', compact('submissions'));
     }
@@ -50,22 +61,33 @@ class FormtuyendungController extends Controller
 
     public function destroy($id)
     {
+        $this->authorizePiiAccess();
+        $this->authorizeDestructive();
+
         $submission = Formtuyendung::where('formtuyendung_id', $id)->first();
+        $hadCv = false;
         if ($submission) {
             if ($submission->cv_file) {
                 $privatePath = PathContainment::storagePath('local', $submission->cv_file, ['private/cv', 'cv']);
                 if ($privatePath && is_file($privatePath)) {
+                    $hadCv = true;
                     Storage::disk('local')->delete($submission->cv_file);
                 }
             }
             $submission->delete();
         }
 
+        AuditLogService::log('delete', 'formtuyendung', (string) $id, [
+            'found' => $submission !== null,
+            'cv_file_deleted' => $hadCv,
+        ]);
+
         return redirect()->back()->with('success', 'Đã xóa hồ sơ ứng tuyển và tệp đính kèm.');
     }
 
     public function bulkDelete(Request $request, BulkActionService $bulkService)
     {
+        $this->authorizePiiAccess();
         $this->authorizeDestructive();
         $request->validate([
             'ids'   => 'required|array|min:1',
@@ -95,11 +117,58 @@ class FormtuyendungController extends Controller
     }
 
     /**
+     * B-14: candidate review workflow (new → reviewing → interviewed →
+     * rejected, with rejected → reviewing as the explicit reopen path).
+     *
+     * Route middleware enforces the B-05 `content.update` ability; the PII
+     * gate runs before the row is loaded. The note stays in the PII row; the
+     * audit event records only the transition and note presence.
+     */
+    public function updateWorkflow(Request $request, $id)
+    {
+        $this->authorizePiiAccess();
+
+        $validated = $request->validate([
+            'status' => ['required', 'integer', Rule::in(array_keys(PublicFormWorkflow::candidateStatuses()))],
+            'note'   => 'nullable|string|max:1000',
+        ]);
+
+        $submission = Formtuyendung::where('formtuyendung_id', $id)->firstOrFail();
+        $from = (int) $submission->status;
+        $to = (int) $validated['status'];
+
+        if (! PublicFormWorkflow::canTransitionCandidate($from, $to)) {
+            return back()->withErrors([
+                'status' => 'Không thể chuyển từ "' . $submission->statusLabel() . '" sang "'
+                    . PublicFormWorkflow::candidateLabel($to) . '".',
+            ]);
+        }
+
+        $note = trim((string) ($validated['note'] ?? ''));
+
+        $submission->forceFill([
+            'status'            => $to,
+            'admin_note'        => $note !== '' ? $note : null,
+            'status_changed_at' => now(),
+            'status_changed_by' => auth()->id(),
+        ])->save();
+
+        AuditLogService::log('workflow_status', 'formtuyendung', (string) $submission->formtuyendung_id, [
+            'from'         => $from,
+            'to'           => $to,
+            'note_present' => $note !== '',
+            'note_length'  => mb_strlen($note),
+        ]);
+
+        return back()->with('success', 'Đã cập nhật trạng thái hồ sơ ứng tuyển.');
+    }
+
+    /**
      * Download selected candidate CV files as a bundled .zip archive.
      */
     public function bulkDownloadCvZip(Request $request)
     {
-        $this->authorizePiiAccess();
+        $this->authorizePiiExport();
 
         $request->validate([
             'ids'   => 'required|array|min:1',

@@ -5,10 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Congtrinhxaydung;
 use App\Services\LanguageService;
+use App\Services\SeoPresenter;
+use App\Services\SlugService;
+use App\Services\ViewCounterService;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
+    public function __construct(
+        protected ViewCounterService $viewCounter,
+        protected SeoPresenter $seoPresenter
+    ) {}
+
     public function index(Request $request)
     {
         $langId = LanguageService::getLanguageId();
@@ -30,103 +38,77 @@ class ProjectController extends Controller
         }
 
         $projects = $query->orderBy('sort_order', 'asc')->paginate(9)->withQueryString();
+        $seo = $this->seoPresenter->forListing(
+            'projects.index',
+            $langId,
+            is_string($catSlug) ? $catSlug : null,
+            $projects->currentPage()
+        );
 
-        return view('frontend.projects.cong-trinh', compact('projects', 'categories', 'catSlug', 'langId'));
+        return view('frontend.projects.cong-trinh', compact('seo', 'projects', 'categories', 'catSlug', 'langId'));
     }
 
-    public function show($idOrSlug)
+    public function show(string $slug)
     {
+        // B-13: the route also carries {locale}, so Laravel's positional
+        // resolution can pass the locale first. Read the named route value.
+        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
-        $project = null;
 
-        // 1. Exact numeric ID match
-        if (is_numeric($idOrSlug)) {
+        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
+        $project = SlugService::findBySlug(
+            SlugService::PROJECT,
+            $slug,
+            ['descriptions', 'category.descriptions', 'images']
+        );
+
+        if ($project !== null) {
+            return $this->render($project, $langId);
+        }
+
+        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
+        $legacyId = SlugService::legacyId($slug);
+
+        if ($legacyId !== null) {
             $project = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])
                 ->where('status', 1)
-                ->where('congtrinhxaydung_id', (int)$idOrSlug)
-                ->first();
-        }
+                ->find($legacyId);
 
-        // 2. Trailing or leading ID suffix in slug (e.g. "slug-8" or "8-slug")
-        if (!$project && preg_match('/(?:^(\d+)-|-(\d+)$)/', $idOrSlug, $m)) {
-            $extractedId = !empty($m[1]) ? (int)$m[1] : (int)$m[2];
-            $project = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])
-                ->where('status', 1)
-                ->where('congtrinhxaydung_id', $extractedId)
-                ->first();
-        }
-
-        // 3. OpenCart SEO alias match in url_alias_description table
-        if (!$project && \Illuminate\Support\Facades\Schema::hasTable('url_alias_description')) {
-            $alias = \Illuminate\Support\Facades\DB::table('url_alias_description')->where('link_than_thien', $idOrSlug)->first();
-            if ($alias && preg_match('/congtrinhxaydung_id=(\d+)/', $alias->query, $match)) {
-                $project = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])
-                    ->where('status', 1)
-                    ->where('congtrinhxaydung_id', (int)$match[1])
-                    ->first();
+            if ($project !== null) {
+                return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
             }
         }
 
-        // 4. Match against target_path in redirects table
-        if (!$project && \Illuminate\Support\Facades\Schema::hasTable('redirects')) {
-            $redir = \Illuminate\Support\Facades\DB::table('redirects')
-                ->where(function ($q) use ($idOrSlug) {
-                    $q->where('target_path', '/cong-trinh/' . $idOrSlug)
-                      ->orWhere('target_path', $idOrSlug);
-                })
-                ->where('is_active', true)
-                ->first();
+        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
+        $project = SlugService::findByLegacyAlias(SlugService::PROJECT, $slug);
 
-            if ($redir && preg_match('/(?:congtrinhxaydung_id=|(?:\/cong-trinh-xay-dung\/)|(?:\/cong-trinh\/))(\d+)/', $redir->source_path, $match)) {
-                $project = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])
-                    ->where('status', 1)
-                    ->where('congtrinhxaydung_id', (int)$match[1])
-                    ->first();
-            }
+        if ($project !== null) {
+            return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
         }
 
-        // 5. Match against project name slugs (Vietnamese or English)
-        if (!$project) {
-            $allActive = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])->where('status', 1)->get();
-            foreach ($allActive as $candidate) {
-                foreach ($candidate->descriptions as $desc) {
-                    if (\Illuminate\Support\Str::slug($desc->name) === $idOrSlug || \Illuminate\Support\Str::slug($desc->name, '-') === $idOrSlug) {
-                        $project = $candidate;
-                        break 2;
-                    }
-                }
-            }
+        // 4. A direct hit on an old redirect row's target path -> 301.
+        $project = SlugService::findByRedirectTarget(SlugService::PROJECT, '/cong-trinh/'.$slug);
+
+        if ($project !== null) {
+            return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
         }
 
-        // 6. Check if idOrSlug is a Category slug/name
-        if (!$project) {
-            $category = Category::where('module_type', 'congtrinhxaydung')
-                ->where('status', 1)
-                ->where('slug', $idOrSlug)
-                ->first();
+        // 5. A category slug still lands on the filtered list.
+        $category = Category::where('module_type', 'congtrinhxaydung')
+            ->where('status', 1)
+            ->where('slug', $slug)
+            ->first();
 
-            if (!$category) {
-                $allCats = Category::where('module_type', 'congtrinhxaydung')->where('status', 1)->with('descriptions')->get();
-                foreach ($allCats as $c) {
-                    foreach ($c->descriptions as $cd) {
-                        if (\Illuminate\Support\Str::slug($cd->name) === $idOrSlug) {
-                            $category = $c;
-                            break 2;
-                        }
-                    }
-                }
-            }
-
-            if ($category) {
-                return redirect()->route('projects.index', ['cat' => $category->slug]);
-            }
+        if ($category !== null) {
+            return redirect()->route('projects.index', ['cat' => $category->slug]);
         }
 
-        if (!$project) {
-            abort(404);
-        }
+        abort(404);
+    }
 
-        $project->increment('viewed');
+    private function render(Congtrinhxaydung $project, int $langId)
+    {
+        $this->viewCounter->incrementViewed($project);
 
         $relatedProjects = Congtrinhxaydung::with(['descriptions', 'category.descriptions'])
             ->where('status', 1)
@@ -134,6 +116,8 @@ class ProjectController extends Controller
             ->where('congtrinhxaydung_id', '!=', $project->congtrinhxaydung_id)
             ->take(3)->get();
 
-        return view('frontend.projects.chi-tiet', compact('project', 'relatedProjects', 'langId'));
+        $seo = $this->seoPresenter->forEntity(SlugService::PROJECT, $project, $langId);
+
+        return view('frontend.projects.chi-tiet', compact('seo', 'project', 'relatedProjects', 'langId'));
     }
 }

@@ -36,3 +36,17 @@ permissions, or gates as a side effect of a task.
 
 Status vocabulary: `complete | needs_work | blocked` with `result`, `verification`,
 `remaining`, `next`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues (uses the `gh` CLI). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five canonical labels (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix), each equal to its role name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.

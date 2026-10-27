@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Video;
 use App\Models\VideoDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class VideoSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $videos = [
             [
                 'id' => 1,

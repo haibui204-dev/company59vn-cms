@@ -2,12 +2,34 @@
 
 namespace App\Services;
 
+use App\Services\Challenge\ChallengeManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 
 class PublicFormGuard
 {
+    /**
+     * B-14: one decision point for the public form's non-challenge bot checks.
+     *
+     * The honeypot is always authoritative. The three-second time trap is a
+     * heuristic that also drops fast humans, so it is only used while no
+     * server-verified challenge is enabled. When a challenge is active, the
+     * middleware decides and this method never rejects a fast human.
+     */
+    public static function looksAutomated(Request $request): bool
+    {
+        if ($request->filled('website_url')) {
+            return true;
+        }
+
+        if (ChallengeManager::enabled()) {
+            return false;
+        }
+
+        return static::submittedTooFast($request);
+    }
+
     /**
      * Reject bot-fast submissions when the form supplied a render timestamp.
      */

@@ -5,11 +5,16 @@ namespace Database\Seeders;
 use App\Models\Copyright;
 use App\Models\CopyrightDescription;
 use Illuminate\Database\Seeder;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class CopyrightSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $c = Copyright::updateOrCreate(
             ['copyright_id' => 1],
             ['sort_order' => 1, 'status' => 1]

@@ -38,10 +38,16 @@
                             @php 
                                 $projImg = $p->image && file_exists(public_path($p->image)) ? asset($p->image) : asset('images/hero/hero-civil-landmark.jpg'); 
                             @endphp
-                            <img src="{{ $projImg }}" alt="{{ $pDesc->name }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/hero/hero-civil-landmark.jpg') }}';">
+                            <x-responsive-image
+                                :src="$projImg"
+                                :alt="$pDesc->name"
+                                sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                                loading="lazy"
+                                fallback="images/hero/hero-civil-landmark.jpg"
+                                data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}" />
                             <span class="project-category-badge">{{ $p->category?->description($langId)?->name ?? 'Dân dụng' }}</span>
                             <div class="project-overlay-btn">
-                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" onclick="openProjectModalFromElement(this);">
+                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" data-csp-action="project-modal">
                                     <i class="fa-solid fa-magnifying-glass-plus"></i>
                                 </button>
                             </div>
@@ -64,7 +70,7 @@
                                     <span class="p-metric-lbl">Tiến độ</span>
                                 </div>
                             </div>
-                            <a href="{{ url('cong-trinh/' . $p->congtrinhxaydung_id) }}" class="btn-detail-link">
+                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link">
                                 Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>

@@ -14,6 +14,8 @@ class RedirectController extends Controller
     use AuthorizesDestructiveActions;
     public function index(Request $request)
     {
+        $this->authorizeSeoView();
+
         $query = DB::table('redirects')->orderBy('hit_count', 'desc')->orderBy('created_at', 'desc');
 
         if ($request->filled('q')) {
@@ -31,6 +33,9 @@ class RedirectController extends Controller
 
     public function store(Request $request)
     {
+        // SEO/settings surface: editor denied by default (OD-10).
+        $this->authorizeSeoWrite();
+
         $validated = $request->validate([
             'source_path' => 'required|string|max:255|unique:redirects,source_path',
             'target_path' => 'required|string|max:255',
@@ -61,6 +66,8 @@ class RedirectController extends Controller
 
     public function destroy(int $id)
     {
+        $this->authorizeDestructive();
+
         DB::table('redirects')->where('id', $id)->delete();
 
         Log::info('SEO 301 Redirect rule deleted', [

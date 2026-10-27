@@ -1,5 +1,10 @@
 # Security Remediation & Hardening Implementation
 
+> **HISTORICAL IMPLEMENTATION NOTE — NOT A CURRENT TEST RESULT.**
+> The test counts below are from the August 2026 build and are superseded by the
+> **542-test / 4,107-assertion** SQLite suite. Current status, open decisions and
+> evidence: [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
+
 This document details the exact technical remedies applied to resolve all vulnerabilities identified in `docs/security/security-audit.md`.
 
 ---
@@ -97,4 +102,6 @@ Ran `php artisan test`:
   Duration: 5.13s
 ```
 
-All 30 security and feature tests passed with a 100% success rate.
+All 30 security and feature tests passed in that August 2026 run. This is a
+historical test count, not the current baseline; the current suite is 542 tests /
+4,107 assertions on SQLite, with MySQL/CI/browser QA still **NOT RUN**.

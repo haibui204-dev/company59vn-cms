@@ -1,0 +1,8 @@
+B-17 health endpoint failure path (isolated copy, php artisan serve 127.0.0.1:8098)
+Induced failure: DB_CONNECTION=mysql, DB_HOST=127.0.0.1, DB_PORT=3399 (no listener),
+DB_DATABASE=company59_b17_probe for the serve process only. No file was edited.
+Command: Invoke-WebRequest http://127.0.0.1:8098/health
+HTTP_STATUS=503
+BODY={"status":"failed","checks":{"app":"ok","database":"failed","cache":"ok","queue":"ok","storage":"ok"},"checked_at":"2026-10-27T16:54:05+07:00"}
+The response contains no exception message, DSN, host, credential or path.
+Port closed after the probe.

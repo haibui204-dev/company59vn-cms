@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\LegacyMediaCleanerService;
 use App\Services\SeoSlugService;
+use App\Support\AdminPermissions;
 use Illuminate\Http\Request;
 
 class BatchOperationController extends Controller
@@ -19,7 +20,7 @@ class BatchOperationController extends Controller
      */
     public function regenerateSlugs(Request $request)
     {
-        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+        if (! AdminPermissions::allows(auth()->user(), 'content.delete')) {
             abort(403);
         }
 
@@ -37,7 +38,7 @@ class BatchOperationController extends Controller
      */
     public function cleanMediaUrls(Request $request)
     {
-        if (!in_array(auth()->user()?->role, ['superadmin', 'admin'], true)) {
+        if (! AdminPermissions::allows(auth()->user(), 'content.delete')) {
             abort(403);
         }
 

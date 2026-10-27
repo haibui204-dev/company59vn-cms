@@ -2,7 +2,13 @@
 **Đơn vị:** Công ty TNHH MTV 59 — Bộ Quốc Phòng  
 **Hệ thống:** Website & Cổng Thông tin Doanh nghiệp Quân đội (Company 59 CMS)  
 **Địa chỉ quản trị:** `https://company59.vn/cpanellogin`  
-**Phiên bản:** 2026.1  
+**Phiên bản:** 2026.1 (B-18: ghi chú trạng thái)
+
+> **Lưu ý:** đây là sổ tay vận hành nội dung, không phải xác nhận production.
+> Trạng thái card, các quyết định owner còn mở và bằng chứng mới nhất nằm tại
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md). Không dùng tài khoản mặc định
+> trong tài liệu này cho production; mật khẩu phải lấy từ secret manager và
+> được đổi trước khi bàn giao.  
 
 ---
 

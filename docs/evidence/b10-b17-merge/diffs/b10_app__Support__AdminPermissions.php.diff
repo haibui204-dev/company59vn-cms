@@ -1,0 +1,18 @@
+--- current/app/Support/AdminPermissions.php
++++ b10/app/Support/AdminPermissions.php
+@@ -104,6 +104,15 @@
+             'admin.password.store',
+             'admin.change-password',
+             'admin.change-password.submit',
++            'admin.logout-other-sessions',
++            'admin.mfa.challenge',
++            'admin.mfa.challenge.submit',
++            'admin.mfa.setup',
++            'admin.mfa.setup.begin',
++            'admin.mfa.enable',
++            'admin.mfa.recovery-codes',
++            'admin.mfa.recovery-codes.regenerate',
++            'admin.mfa.disable',
+         ];
+     }
+ }

@@ -1,0 +1,4 @@
+date: 2026-10-28T06:29:49+07:00
+php: 8.2.12
+laravel: Laravel Framework 12.70.1
+composer: Composer version 2.10.2 2026-07-01 11:24:45

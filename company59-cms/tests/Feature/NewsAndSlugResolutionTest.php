@@ -70,13 +70,15 @@ class NewsAndSlugResolutionTest extends TestCase
         }
         $this->assertNotNull($project);
 
-        $slug = Str::slug($project->description(1)->name);
+        $project->refresh();
+        $slug = $project->slug;
 
         $respSlug = $this->get('/cong-trinh/' . $slug);
         $respSlug->assertStatus(200);
 
         $respId = $this->get('/cong-trinh/' . $project->congtrinhxaydung_id);
-        $respId->assertStatus(200);
+        $respId->assertStatus(301);
+        $respId->assertRedirect('/cong-trinh/' . $slug);
     }
 
     public function test_investment_can_be_viewed_by_slug_and_id()
@@ -92,13 +94,15 @@ class NewsAndSlugResolutionTest extends TestCase
         }
         $this->assertNotNull($investment);
 
-        $slug = Str::slug($investment->description(1)->name);
+        $investment->refresh();
+        $slug = $investment->slug;
 
         $respSlug = $this->get('/du-an-dau-tu/' . $slug);
         $respSlug->assertStatus(200);
 
         $respId = $this->get('/du-an-dau-tu/' . $investment->duandautu_id);
-        $respId->assertStatus(200);
+        $respId->assertStatus(301);
+        $respId->assertRedirect('/du-an-dau-tu/' . $slug);
     }
 
 
@@ -126,7 +130,12 @@ class NewsAndSlugResolutionTest extends TestCase
         );
 
         $response = $this->get('/tin-tuc/tin-tuc-tong-cong-ty-59');
-        $response->assertStatus(200);
+        $response->assertStatus(301);
+
+        $target = $response->headers->get('Location');
+        $this->assertNotNull($target);
+
+        $this->get($target)->assertStatus(200);
     }
 
     public function test_news_category_slug_redirects_to_category_filter()

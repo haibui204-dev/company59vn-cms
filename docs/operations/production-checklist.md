@@ -1,35 +1,46 @@
-# Production Deployment & Operations Checklist
+# Production deployment and operations checklist
 
-**System:** Cổng Thông Tin & CMS Quản Trị - Tổng Công ty 59 (Bộ Quốc Phòng)  
-**Document Version:** 1.0.0-PROD  
-**Target OS / Server:** Linux (Ubuntu 22.04 LTS / RHEL 9) with Nginx / Apache 2.4, PHP 8.2+ FPM, MySQL 8.x  
+**System:** Cổng Thông Tin & CMS Quản Trị — Công ty TNHH MTV 59 (Bộ Quốc Phòng)
+**Document version:** 1.1.0 (B-18 truth pass)
+**Target:** Linux (Ubuntu 22.04 LTS / RHEL 9), Nginx or Apache 2.4, PHP **8.3**
+target (8.2 verified locally), MySQL 8.x
+
+> **This is a template, not evidence.** No production deployment has been
+> performed or verified from this repository. Every checkbox stays open until the
+> command/output is attached to the release record. Browser QA, MySQL, CI,
+> WAF/CDN, alerts, TLS probes and the production migration are **NOT RUN**. See
+> [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
 ---
 
-## 1. Pre-Deployment Configuration (`.env`)
+## 1. Pre-deployment configuration (`.env`)
+
+Use `company59-cms/.env.production.example` as the key list, not as a secret
+source. Set real values on the host/secret manager only.
 
 ```ini
 APP_NAME="Company 59 CMS"
 APP_ENV=production
 # Generate on the production server only: php artisan key:generate --force
-# Never copy a key from docs, examples, or another environment.
 APP_KEY=<set-via-key-generate-on-server>
 APP_DEBUG=false
 APP_URL=https://company59.vn
 
 LOG_CHANNEL=daily
 LOG_LEVEL=warning
+LOG_DAILY_DAYS=14
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=company59_db
-DB_USERNAME=company59_user
-DB_PASSWORD=<set-in-password-manager>
+DB_DATABASE=<owner-database>
+DB_USERNAME=<app-user>
+DB_PASSWORD=<from-secret-store>
 DB_PREFIX=oc_
 
-SESSION_DRIVER=database
+SESSION_DRIVER=file
 SESSION_LIFETIME=120
+SESSION_ENCRYPT=true
 SESSION_SECURE_COOKIE=true
 SESSION_HTTP_ONLY=true
 SESSION_SAME_SITE=lax
@@ -37,49 +48,54 @@ SESSION_SAME_SITE=lax
 CACHE_DRIVER=file
 FILESYSTEM_DISK=public
 QUEUE_CONNECTION=database
+
+CSP_REPORT_ONLY=true
+MFA_ENABLED=false
+OPS_ALERTS_ENABLED=false
+OPS_LOG_SHIPPING_ENABLED=false
 ```
 
----
+Do not turn on `CSP_REPORT_ONLY=false`, MFA, CAPTCHA, retention, AV or any
+`OPS_*` control until the corresponding owner decision and browser/provider test
+are recorded. See [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
-## 2. Step-by-Step Production Deployment Runbook
+## 2. Deployment steps
 
-### Step 1: Clone Repository & Install Dependencies
-```bash
-git clone https://github.com/company59/company59-portal.git /var/www/company59-cms
-cd /var/www/company59-cms
-composer install --no-dev --optimize-autoloader --no-interaction
-```
+1. **Freeze and back up.** Confirm a verified database backup and record the
+   current release SHA/lock hash.
+2. **Install from the lock.**
+   ```bash
+   cd /var/www/company59-cms
+   composer install --no-dev --optimize-autoloader --no-interaction
+   ```
+3. **Permissions.** `storage` and `bootstrap/cache` writable by the web user;
+   code read-only. `storage/app/private` must never be web-served.
+4. **Migrate additively.**
+   ```bash
+   php artisan migrate --force
+   ```
+   Never run `migrate:fresh` against an existing database. The B-08/B-10/B-11/B-14
+   migrations need OD-13 approval and a verified backup before production.
+5. **Seed only the approved baseline.**
+   ```bash
+   php artisan db:seed --class=ProductionSeeder --force
+   ```
+   Until OD-14 is approved, `ProductionSeeder` intentionally fails after
+   structural rows. Do not run demo seeders in production.
+6. **Storage link.** `php artisan storage:link`; verify CVs remain private.
+7. **Caches.** `php artisan config:cache && php artisan route:cache && php artisan view:cache`.
+8. **Health and config gates.**
+   ```bash
+   php artisan ops:check
+   php artisan ops:check --json
+   curl -sS -o /dev/null -w '%{http_code}\n' https://<host>/health
+   php artisan deploy:verify --full
+   ```
+   `deploy:verify --full --strict` must pass (or every residual is explicitly
+   accepted by the owner) before release. It currently fails on the local
+   configuration and does not prove production.
 
-### Step 2: Set Directory Permissions
-```bash
-chown -R www-data:www-data /var/www/company59-cms
-chmod -R 755 /var/www/company59-cms
-chmod -R 775 /var/www/company59-cms/storage
-chmod -R 775 /var/www/company59-cms/bootstrap/cache
-chmod -R 775 /var/www/company59-cms/public/uploads
-```
-
-### Step 3: Run Normalized Database Migrations
-```bash
-php artisan migrate --force
-```
-
-### Step 4: Execute Non-Destructive Data ETL
-```bash
-php artisan app:migrate-legacy-data
-```
-
-### Step 5: Optimize Framework & Caching
-```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-php artisan event:cache
-```
-
----
-
-## 3. Nginx Production VirtualHost Template
+## 3. Nginx template (review against the host)
 
 ```nginx
 server {
@@ -99,42 +115,30 @@ server {
     ssl_ciphers HIGH:!aNULL:!MD5;
 
     index index.php index.html;
-    charset utf-8;
 
-    # Security Headers
+    # Security headers. Do not set a second CSP here: the application emits the
+    # nonce-based CSP (report-only by default). A static edge CSP would break it.
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header X-Content-Type-Options "nosniff" always;
-    add_header X-XSS-Protection "1; mode=block" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com;" always;
 
-    # Gzip Compression
     gzip on;
     gzip_vary on;
     gzip_min_length 1024;
-    gzip_proxied expired no-cache no-store private auth;
-    gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/xml application/json;
-    gzip_disable "MSIE [1-6]\.";
+    gzip_types text/plain text/css application/javascript application/json application/xml image/svg+xml;
 
-    # Static Assets Long-term Caching
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|webp|svg|woff|woff2|ttf|eot)$ {
+    location ~* \.(jpg|jpeg|png|gif|ico|css|js|webp|svg|woff|woff2|ttf)$ {
         expires 365d;
         add_header Cache-Control "public, max-age=31536000, immutable";
         access_log off;
     }
 
-    # Deny Protected System Files
-    location ~ /\.(env|git|htaccess|sql|bak|log) {
-        deny all;
-        return 404;
-    }
+    location ~ /\.(env|git|htaccess|sql|bak|log) { deny all; return 404; }
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
+    location / { try_files $uri $uri/ /index.php?$query_string; }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
         include fastcgi_params;
         fastcgi_hide_header X-Powered-By;
@@ -142,32 +146,49 @@ server {
 }
 ```
 
----
+Nginx does not read `.htaccess`; copy the rules from
+[`../deployment/web-server-hardening.md`](../deployment/web-server-hardening.md) and verify script execution
+is denied in `uploads/`, `images/`, `pictures/` and `storage/`.
 
-## 4. Automated Backup & Cron Schedules
+## 4. Scheduler and backups
 
-### Crontab (`crontab -e -u www-data`):
+Use the application scheduler, not a hand-written `mysqldump` cron, so the B-06
+encryption/manifest/retention path is used:
+
 ```cron
-# Laravel Task Scheduler
 * * * * * cd /var/www/company59-cms && php artisan schedule:run >> /dev/null 2>&1
-
-# Daily Automated Database Backup (At 02:00 AM)
-0 2 * * * mysqldump --defaults-extra-file=/etc/company59/.my.cnf company59_db | gzip > /backups/db/company59_db_$(date +\%Y\%m\%d_\%H\%M\%S).sql.gz
-
-# Retain Backups for 30 Days
-0 3 * * * find /backups/db -type f -mtime +30 -name "*.sql.gz" -delete
 ```
 
----
+The schedule expects database backup 01:30 and full backup Sunday 02:30 (Asia/Ho_Chi_Minh).
+Verify with `php artisan schedule:list`; a schedule entry is not proof the cron
+runs. Offsite provider/key custody/RPO/RTO are **OD-11**; see
+[`../deployment/backup-restore.md`](../deployment/backup-restore.md).
 
-## 5. Production Health Check & Verification Matrix
+## 5. Verification matrix (all unchecked until evidenced)
 
-- [x] `APP_DEBUG=false` confirmed in production `.env`.
-- [x] Application key generated (`php artisan key:generate`).
-- [x] Storage link created (`php artisan storage:link`).
-- [x] SSL/TLS A+ rating on Qualys SSL Labs.
-- [x] Admin login brute-force rate limiter verified (`throttle:admin-login`).
-- [x] Private CV uploads quarantined in `storage/app/private/cv/`.
-- [x] Dynamic XML Sitemap verified at `/sitemap.xml`.
-- [x] Robots.txt verified at `/robots.txt`.
-- [x] 301 redirects active for all legacy URLs.
+- [ ] `APP_DEBUG=false`, `APP_ENV=production`, valid `APP_KEY`, HTTPS `APP_URL`.
+- [ ] `php artisan deploy:verify --full --strict` passes (or residuals accepted).
+- [ ] `php artisan ops:check` exits 0; `/health` returns 200 with all checks `ok`.
+- [ ] Controlled DB failure returns `/health` 503 without leaking DSN/exception.
+- [ ] MySQL 8 full suite passes (`test-mysql`); migration applied from a verified backup.
+- [ ] Browser QA: desktop + 320 px, no console/CSP violations, login/MFA/CV/contact/admin flows.
+- [ ] CSP reviewed and (only after clean QA) enforced; `style-src` residual resolved or accepted.
+- [ ] WAF/CDN, origin lockdown, edge rate limits and bot challenge verified (OD-21).
+- [ ] TLS 1.2/1.3, valid chain, HTTP→HTTPS 301, one HSTS header, expiry alert.
+- [ ] Separate DB app/backup accounts; `SHOW GRANTS` evidence; app cannot DDL.
+- [ ] Uptime monitor from two regions; 5xx/mail/queue/backup/login alerts tested.
+- [ ] Backup restore drill (MySQL) and offsite copy verified.
+- [ ] Audit retention approved (OD-13); log shipping/SIEM live or explicitly deferred.
+- [ ] Incident contact/escalation/status page filled; on-call knows the runbook.
+- [ ] Search Console/Bing/Rich Results/crawl checks complete (B-13 external validation).
+- [ ] Release authorization recorded (OD-15).
+
+## 6. Rollback
+
+1. Restore the previous release files and `composer.lock`; `composer install`.
+2. `php artisan optimize:clear`; rebuild config/route/view caches.
+3. Roll back migrations only after a verified backup; the B-14/B-10 schema is
+   additive but `down()` drops columns.
+4. Keep feature flags at their safe defaults (`CSP_REPORT_ONLY=true`,
+   `MFA_ENABLED=false`, `OPS_*` disabled) while investigating.
+5. Re-run `/health`, `ops:check`, login and a public detail page; record the result.

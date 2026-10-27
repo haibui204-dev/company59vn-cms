@@ -33,10 +33,12 @@
                         <td><span class="badge badge-success">Hiển thị</span></td>
                         <td style="display: flex; gap: 0.35rem;">
                             <a href="{{ route('admin.menu.edit', $m->menu_id) }}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-pen-to-square"></i> Sửa</a>
-                            <form action="{{ route('admin.menu.destroy', $m->menu_id) }}" method="POST" onsubmit="return confirm('Bạn chắc chắn muốn xóa menu này?');">
+                            @if(admin_can('content.delete'))
+                            <form action="{{ route('admin.menu.destroy', $m->menu_id) }}" method="POST" data-confirm="Bạn chắc chắn muốn xóa menu này?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Xóa</button>
                             </form>
+                            @endif
                         </td>
                     </tr>
                     @foreach($m->children as $child)
@@ -49,10 +51,12 @@
                             <td><span class="badge badge-success">Hiển thị</span></td>
                             <td style="display: flex; gap: 0.35rem;">
                                 <a href="{{ route('admin.menu.edit', $child->menu_id) }}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-pen-to-square"></i> Sửa</a>
-                                <form action="{{ route('admin.menu.destroy', $child->menu_id) }}" method="POST" onsubmit="return confirm('Xóa menu con này?');">
+                                @if(admin_can('content.delete'))
+                                <form action="{{ route('admin.menu.destroy', $child->menu_id) }}" method="POST" data-confirm="Xóa menu con này?">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Xóa</button>
                                 </form>
+                                @endif
                             </td>
                         </tr>
                     @endforeach

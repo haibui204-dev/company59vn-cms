@@ -11,7 +11,10 @@
 <div class="card">
     <div class="card-header">
         <h3 class="card-title"><i class="fa-solid fa-pencil"></i> Sửa Dự Án #{{ $investment->duandautu_id }}</h3>
-        <a href="{{ route('admin.investments.index') }}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            @include('admin.components.publish-state', ['status' => $investment->status])
+            <a href="{{ route('admin.investments.index') }}" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        </div>
     </div>
     <div class="card-body">
         <form action="{{ route('admin.investments.update', $investment->duandautu_id) }}" method="POST">
@@ -78,7 +81,11 @@
                     <div class="form-group"><label class="form-label">Full Description (EN)</label><textarea name="en_description" class="form-control" rows="5">{{ $en->description ?? '' }}</textarea></div>
                 </div>
             </div>
-            <label style="margin-top:1rem; display:block;"><input type="checkbox" name="status" value="1" {{ $investment->status ? 'checked' : '' }}> Hiển thị dự án này</label>
+            <label style="margin-top:1rem; display:block;">
+                <input type="hidden" name="status" value="0">
+                <input type="checkbox" name="status" value="1" {{ (int) old('status', $investment->status) === 1 ? 'checked' : '' }}>
+                Xuất bản dự án này (bỏ chọn để lưu bản nháp)
+            </label>
             <button type="submit" class="btn btn-success" style="margin-top: 1rem; padding: 0.75rem 2rem;"><i class="fa-solid fa-save"></i> Lưu Thay Đổi</button>
         </form>
     </div>

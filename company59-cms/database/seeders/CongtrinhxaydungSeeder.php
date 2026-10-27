@@ -8,11 +8,16 @@ use App\Models\CongtrinhxaydungDescription;
 use App\Models\CongtrinhxaydungImage;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
+use Database\Seeders\Concerns\GuardsDemoContent;
 
 class CongtrinhxaydungSeeder extends Seeder
 {
+    use GuardsDemoContent;
+
     public function run(): void
     {
+        $this->guardDemoContent();
+
         $catCivil = 1;
         $catInfra = 2;
         $catDefense = 3;

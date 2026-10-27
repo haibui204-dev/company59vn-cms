@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /cpanellogin/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /tim-kiem
+Disallow: /en/tim-kiem
+
+# B-13: the sitemap is HTTPS even when the host is probed over HTTP.
+Sitemap: https://company59.vn/sitemap.xml

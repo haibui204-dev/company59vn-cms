@@ -1,0 +1,36 @@
+﻿php -l (PHP 8.2.12) - B-05 changed PHP files (Blade files excluded; Blade is covered by view:cache)
+generated: 
+2026-10-27 15:40:00
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\AuditLogController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\BatchOperationController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\ContactAdminController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\DashboardController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\DataExchangeController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\FormtuyendungController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\RedirectController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\SearchAdminController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\SubpageBannerController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Admin\UrlAliasController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Api\v1\NewsApiController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Api\v1\ProjectApiController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Controllers\Api\v1\SettingApiController.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Kernel.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Middleware\AdminAbility.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Middleware\AdminDestructive.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Http\Requests\Admin\SettingUpdateRequest.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Policies\SettingPolicy.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Policies\UserPolicy.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Services\SettingService.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Support\AdminPermissions.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Support\helpers.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\app\Traits\AuthorizesDestructiveActions.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\config\admin_permissions.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\routes\admin.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\routes\api.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\routes\web.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\tests\Feature\AdminNavigationVisibilityTest.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\tests\Feature\AdminRouteInventoryTest.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\tests\Feature\AuthorizationMatrixTest.php
+No syntax errors detected in C:\Users\roman\AppData\Local\Temp\opencode\c59-b05-20261027-145737\company59-cms\tests\Feature\MediaPickerTest.php
+files=31
+failures=0

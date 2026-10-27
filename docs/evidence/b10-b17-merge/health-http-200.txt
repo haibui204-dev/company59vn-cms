@@ -1,0 +1,2 @@
+STATUS=200
+{"status":"ok","checks":{"app":"ok","database":"ok","cache":"ok","queue":"ok","storage":"ok"},"checked_at":"2026-10-27T18:07:07+07:00"}
