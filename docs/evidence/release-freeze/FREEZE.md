@@ -1,0 +1,133 @@
+# Release-candidate freeze — Company 59 CMS B-hardening
+
+**Date:** 2026-10-28 (Asia/Ho_Chi_Minh)
+**Branch:** `release/b-hardening-12.70.1`
+**Candidate commit:** `7ec4322` (`7ec432278d6be668fd766995d36936d3bd160f35`)
+**Tag:** `release-candidate-2026-10-28` (annotated)
+**Previous baseline tag:** `baseline-2026-10-20`
+**Status:** **frozen candidate, local verification only — NOT a release authorization.**
+
+---
+
+## 1. What this freeze means
+
+This pins the exact tree produced by cards **B-01..B-18** so later verification
+(browser QA, MySQL 8, CI, independent review) can be run against one immutable
+revision instead of a moving working tree.
+
+It does **not** mean the candidate is production-ready. CSP remains report-only,
+operational controls remain disabled, and every gate in
+[`../CURRENT-STATUS.md`](../../CURRENT-STATUS.md) still applies.
+
+---
+
+## 2. Environment used
+
+| Item | Value |
+|---|---|
+| OS / shell | Windows, Git Bash |
+| PHP | **8.2.12** (ZTS, XAMPP) |
+| Laravel | **12.70.1** |
+| Composer | 2.10.2 |
+| Database | SQLite (`database/testing.sqlite` for tests) |
+| MySQL 8 | **not available / NOT RUN** |
+| Git | 2.53.0.windows.3 |
+
+Evidence: [`environment.txt`](environment.txt).
+
+---
+
+## 3. Verification run on the frozen tree
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full PHPUnit suite | **PASS — 570 tests / 4,410 assertions**, exit 0 | [`full-suite.txt`](full-suite.txt) |
+| PHP syntax lint (changed/added PHP) | **PASS — 353 files, 0 failures** | [`php-lint.txt`](php-lint.txt) |
+| `php artisan config:cache` | PASS | [`cache-warm.txt`](cache-warm.txt) |
+| `php artisan route:cache` | PASS | [`cache-warm.txt`](cache-warm.txt) |
+| `php artisan view:cache` | PASS | [`cache-warm.txt`](cache-warm.txt) |
+| `composer audit` | **PASS — 0 advisories, 0 abandoned** | [`composer-audit.json`](composer-audit.json) |
+| `php artisan ops:check` | **PASS** — app/db/cache/queue/storage OK; provider controls disabled | [`deploy-verify-ops-check.txt`](deploy-verify-ops-check.txt) |
+| `php artisan deploy:verify --full` | **FAIL (expected locally)** — `APP_ENV=local`, `APP_DEBUG=true`, log mailer, `SESSION_ENCRYPT=false`, empty `TRUSTED_PROXIES`, HTTP URL, report-only CSP, demo-content markers | [`deploy-verify-ops-check.txt`](deploy-verify-ops-check.txt) |
+
+The `deploy:verify` failures are environment/owner gates, not code regressions.
+The command is expected to pass only on a correctly provisioned staging/production
+host with a real `.env.production`.
+
+---
+
+## 4. Commit contents and exclusions
+
+| Item | Value |
+|---|---|
+| Files changed in candidate commit | **874** (53,973 insertions, 3,465 deletions) |
+| Tracked files after commit | 3,000 |
+| Branch/tree state after commit | clean (`git status --porcelain` empty) |
+
+**Excluded from the commit** (verified with `git check-ignore` and a staged-path scan):
+
+- `company59-cms/.env.production` — owner-managed, ignored, never read or copied.
+- `company59-cms/.env` — ignored.
+- `*.sqlite` runtime/test databases — ignored.
+- `company59-cms/vendor/`, `node_modules/`, `composer.phar` — ignored.
+- `storage/logs/`, framework cache/sessions/views, `bootstrap/cache/` — ignored.
+- Backup keys (`storage/backup-keys/`, `*.key`) and archives (`*.zip`, `*.enc`) — ignored.
+
+**Additional hygiene action:** removed
+`docs/evidence/b10-b17-merge/diffs/b10_database__testing.sqlite.diff`
+(1.4 MB binary SQLite diff; no evidentiary value and unnecessary fixture exposure)
+before committing.
+
+**Scans before commit:**
+
+- `.env.example` and `.env.production.example` contain **placeholders only**
+  (`APP_KEY`, `DB_PASSWORD`, `MAIL_PASSWORD`).
+- Secret-pattern scan of changed/added text files: **0 live secrets**.
+- Email scan of `docs/evidence`: only `company59.vn` and `company59.test`.
+- Pre-existing tracked fixture `storage/migration/company59/test_migration.sqlite`
+  was checked read-only: `oc_contact`, `oc_contact_enquiries`, `oc_formtuyendung`,
+  `oc_user` all have **0 rows**.
+
+---
+
+## 5. Reproduce the verification
+
+```bash
+cd "D:/Web 59/company59-cms"
+C:/xampp/php/php.exe artisan test --compact
+C:/xampp/php/php.exe composer.phar audit --format=json
+C:/xampp/php/php.exe artisan config:cache && C:/xampp/php/php.exe artisan route:cache && C:/xampp/php/php.exe artisan view:cache
+C:/xampp/php/php.exe artisan config:clear && C:/xampp/php/php.exe artisan route:clear && C:/xampp/php/php.exe artisan view:clear
+C:/xampp/php/php.exe artisan ops:check
+C:/xampp/php/php.exe artisan deploy:verify --full
+```
+
+---
+
+## 6. Rollback
+
+| Scenario | Action |
+|---|---|
+| Revert only the freeze commit | `git revert 7ec4322` on a new branch |
+| Return to the pre-hardening baseline | `git checkout baseline-2026-10-20` (or branch from it) |
+| Keep the candidate but drop the tag | `git tag -d release-candidate-2026-10-28` |
+| File-level recovery | Backups remain under `C:\Users\roman\AppData\Local\Temp\opencode\c59-*-apply-backup-*` |
+
+Migrations added by the candidate (`2026_10_27_000002..000004`) are
+**not** applied to any owner/production database by this freeze. A production
+rollback must revert `composer.lock` and code together if the app is deployed.
+
+---
+
+## 7. Still NOT RUN (blocking release)
+
+1. Browser QA and Lighthouse (desktop/320 px, CSP report-only review).
+2. MySQL 8 suite, index behavior, B-06 dump/restore and B-11 runtime checks.
+3. GitHub Actions (workflow has never executed).
+4. DAST and load testing.
+5. `deploy:verify --full --strict` on a real production-like environment.
+6. Independent `c59-review` of commit `7ec4322`.
+7. Real `.env.production` provisioning (key, mail, session encryption, proxies, queue).
+8. PHP 8.3/8.4 runtime execution.
+9. Offsite backup, key custody, alert delivery, WAF/CDN/SIEM/TLS/DB grants (OD-11/OD-21).
+10. OD-08..OD-22 owner decisions, including OD-13 schema/data approval and OD-15 release authorization.

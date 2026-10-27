@@ -1,15 +1,17 @@
 # Current status — Company 59 CMS
 
-**As of:** 2026-10-27 (Asia/Ho_Chi_Minh)
-**Scope:** repository `D:\Web 59` as copied for the B-18 documentation pass.
-**Status:** **code/config for B-01..B-18 is applied; documentation corrected by B-18.** This is **not** a production-readiness statement and **not** a release authorization.
+**As of:** 2026-10-28 (Asia/Ho_Chi_Minh)
+**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, commit `7ec4322`, tag `release-candidate-2026-10-28`.
+**Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green on the local SQLite suite
 > (**570 tests / 4,410 assertions**) and the previously reported critical Laravel
-> advisory is cleared by Laravel **12.70.1**. Production deployment is still
-> blocked by unrun browser QA, an unrun MySQL suite, CI that has never executed
-> on GitHub, report-only CSP, disabled operational controls, and open owner
-> decisions. Do not deploy or announce a launch from this document.
+> advisory is cleared by Laravel **12.70.1**. The exact candidate is committed and
+> tagged; see [`evidence/release-freeze/FREEZE.md`](evidence/release-freeze/FREEZE.md).
+> Production deployment is still blocked by unrun browser QA, an unrun MySQL suite,
+> CI that has never executed on GitHub, report-only CSP, disabled operational
+> controls, and open owner decisions. Do not deploy or announce a launch from this
+> document.
 
 ---
 
@@ -17,7 +19,7 @@
 
 | Card | Status | Latest evidence in this repo | Still open |
 |---|---|---|---|
-| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI never run on GitHub; MySQL CI job never run; no independent G4 review; no commit/tag |
+| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI never run on GitHub; MySQL CI job never run; no independent G4 review (candidate is now committed/tagged) |
 | **B-02** | Code/config applied | [`evidence/B02-REPORT.md`](evidence/B02-REPORT.md) | Real `.env.production` still has invalid key/mail/session/proxy values; real reset delivery untested |
 | **B-03** | Seeder gate applied | [`evidence/B03-REPORT.md`](evidence/B03-REPORT.md) | **OD-14** truthful content baseline absent; `ProductionSeeder` intentionally fails after structural rows |
 | **B-04a / B-04b / B-04c** | Applied; CSP is **report-only** | [`evidence/B04A-REPORT.md`](evidence/B04A-REPORT.md), [`B04B`](evidence/B04B-REPORT.md), [`B04C`](evidence/B04C-REPORT.md) | Browser QA not run; CSP enforcement not flipped |
