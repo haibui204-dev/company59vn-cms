@@ -1,0 +1,10 @@
+PASS media rejects .php extension — status=200 new=0 (expected 0)
+PASS media rejects PHP bytes named .jpg — status=200 new=0 (expected 0)
+PASS media rejects SVG with script — status=200 new=0 (expected 0)
+PASS media neutralises GIF/PHP polyglot — status=200 new=0 (expected 0)
+PASS media accepts a real PNG — status=200 new=1 stored=uploads/2026/10/be1cd6d4-4c8f-4665-b73a-5b5563fb5d6a.png php=False
+PASS public CV rejects .php extension — status=200 new=0 (expected 0)
+PASS public CV rejects PHP bytes named .pdf — status=200 new=0 (expected 0)
+PASS public CV accepts a real PDF — status=200 new=1 path=private/cv/cv_32b0e883-b668-4452-990f-e39adcc483a8.pdf
+PASS no executable uploads in public/uploads — clean
+{"base": "http://127.0.0.1:8000", "total": 9, "failed": 0}

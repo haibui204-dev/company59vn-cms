@@ -50,5 +50,5 @@ failure and must be used on staging/production.
 
 `scripts/authenticated-smoke.py` adds **26 authenticated RBAC checks** using
 temporary superadmin/editor accounts on a disposable database. Combined with the
-54 anonymous checks: **80 checks, 0 failures**. See
+54 anonymous checks and 9 upload checks: **89 checks, 0 failures**. See
 [`AUTHENTICATED.md`](AUTHENTICATED.md).

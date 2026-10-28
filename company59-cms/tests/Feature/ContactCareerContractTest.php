@@ -11,6 +11,55 @@ use Tests\TestCase;
 
 class ContactCareerContractTest extends TestCase
 {
+    public function test_validation_errors_redirect_to_canonical_path_without_referer(): void
+    {
+        $this->get('/lien-he')->assertOk();
+
+        $this->post('/lien-he', [])->assertRedirect('/lien-he');
+    }
+
+    public function test_web_contact_redirect_uses_canonical_path_without_referer(): void
+    {
+        $email = 'redirect-contact-' . uniqid() . '@example.com';
+
+        $this->post('/lien-he', [
+            'fullname' => 'Redirect Contact',
+            'email'    => $email,
+            'phone'    => '0912345678',
+            'message'  => 'Redirect contract test',
+        ])->assertRedirect('/lien-he');
+
+        Contact::where('email', $email)->delete();
+    }
+
+    public function test_web_career_redirect_uses_canonical_path_without_referer(): void
+    {
+        Storage::fake('local');
+
+        $job = Recruitment::first();
+        if (! $job) {
+            $job = Recruitment::create([
+                'quantity'      => 1,
+                'salary_range'  => '20-30 triệu',
+                'work_location' => 'Hà Nội',
+                'status'        => 1,
+            ]);
+        }
+
+        $email = 'redirect-career-' . uniqid() . '@example.com';
+
+        $this->post('/tuyen-dung/nop-ho-so', [
+            'recruitment_id' => $job->recruitment_id,
+            'fullname'       => 'Redirect Candidate',
+            'email'          => $email,
+            'phone'          => '0901234567',
+            'cover_letter'   => 'Redirect contract test',
+            'cv_file'        => $this->fakePdfUpload('cv.pdf'),
+        ])->assertRedirect('/tuyen-dung');
+
+        Formtuyendung::where('email', $email)->delete();
+    }
+
     public function test_contact_round_trip_persists_message_and_ip_address(): void
     {
         $email = 'roundtrip-' . uniqid() . '@example.com';

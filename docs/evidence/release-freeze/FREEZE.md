@@ -402,3 +402,23 @@ Evidence: [`../security-smoke/AUTHENTICATED.md`](../security-smoke/AUTHENTICATED
 **Still NOT RUN:** upload abuse, MFA enrol/verify/recovery, password-reset
 session invalidation, destructive CRUD, business-logic abuse, TLS/WAF and a full
 DAST/penetration test on staging.
+
+
+---
+
+## 18. Upload-abuse smoke and locale-redirect fix (2026-10-28)
+
+Added `scripts/upload-smoke.py` and ran it on a disposable database:
+
+- **9 checks, 0 failures** — `.php`, PHP-bytes-as-jpg, SVG script, GIF/PHP
+  polyglot and public-CV PHP payloads rejected; valid PNG and PDF accepted;
+  no executable artefacts in `public/uploads`; CVs stored outside the webroot.
+- The probe found **locale-prefix accumulation** (`/vi/vi/...`) on public form
+  redirects when no Referer was present. Fixed by replacing `StartSession` with
+  `LocalizedStartSession`, which stores the public path as the previous URL.
+  Regression tests cover contact/career validation redirects.
+- Combined HTTP security smoke: **89 checks, 0 failures**.
+- Full suite after the fix: **592 tests / 4,500 assertions**.
+
+**Still NOT RUN:** near-limit uploads, PDF JavaScript/embedded files, live
+ClamAV, concurrent uploads, staging upload paths, MFA/password-reset abuse.

@@ -32,7 +32,7 @@ class CareerController extends Controller
             if ($request->wantsJson()) {
                 return ApiResponse::success(['application_id' => null], ['message' => 'Hồ sơ ứng tuyển của bạn đã được gửi thành công!'], 201);
             }
-            return redirect()->back()->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
+            return redirect(locale_prefix().'/tuyen-dung')->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
         }
 
         if (!PublicFormGuard::allowSubmission(
@@ -44,7 +44,7 @@ class CareerController extends Controller
         }
 
         if (PublicFormGuard::cvQuotaExceeded()) {
-            return redirect()->back()->with('error', 'Hệ thống tạm thời không nhận thêm hồ sơ. Vui lòng thử lại sau.');
+            return redirect(locale_prefix().'/tuyen-dung')->with('error', 'Hệ thống tạm thời không nhận thêm hồ sơ. Vui lòng thử lại sau.');
         }
 
         $app = $this->careerService->applyJob(
@@ -60,6 +60,6 @@ class CareerController extends Controller
             );
         }
 
-        return redirect()->back()->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
+        return redirect(locale_prefix().'/tuyen-dung')->with('success', 'Hồ sơ ứng tuyển của bạn đã được gửi thành công! Bộ phận Nhân sự Công ty 59 sẽ liên hệ lại với bạn.');
     }
 }

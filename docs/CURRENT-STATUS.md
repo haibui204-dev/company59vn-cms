@@ -4,8 +4,8 @@
 **Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `7c065c0`, tag `release-candidate-2026-10-28` (tag includes the QA/security/CI/a11y evidence commits).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
-> **Bottom line.** The application is green locally (**589 tests / 4,493
-> assertions**) and in CI (**589/4,488** SQLite; **588 passed + 1 skip / 4,481**
+> **Bottom line.** The application is green locally (**592 tests / 4,500
+> assertions**) and in CI (**592/4,495** SQLite; **591 passed + 1 skip / 4,488**
 > MySQL 8). The previously reported critical Laravel advisory is cleared by
 > Laravel **12.70.1**. Local browser QA, Lighthouse (14/14 pages at 100/100/100)
 > and GitHub Actions passed. Production deployment is still blocked by staging
@@ -45,16 +45,16 @@
 
 | Gate | Status | Evidence / reason |
 |---|---|---|
-| Full PHPUnit suite (SQLite) | **PASS** — 589 tests / 4,493 assertions locally; 589 / 4,488 on CI | `php artisan test --compact`; [`evidence/ci/README.md`](evidence/ci/README.md) |
+| Full PHPUnit suite (SQLite) | **PASS** — 592 tests / 4,500 assertions locally; 592 / 4,495 on CI | `php artisan test --compact`; [`evidence/release-freeze/full-suite-after-upload-smoke.txt`](evidence/release-freeze/full-suite-after-upload-smoke.txt) |
 | PHP 8.3 execution | **PASS in CI** — both test jobs | GitHub Actions run 40629300216 (PHP 8.3) |
-| MySQL 8 suite | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/ci/README.md`](evidence/ci/README.md); MySQL 8.0 service |
+| MySQL 8 suite | **PASS — 591 passed, 1 skipped, 0 failed / 4,488 assertions** | [`evidence/ci/README.md`](evidence/ci/README.md); MySQL 8.0 service |
 | GitHub Actions | **PASS** — audit, lint, SQLite, MySQL 8, static advisory | [run 40629300216](https://github.com/haibui204-dev/company59vn-cms/actions/runs/40629300216) |
 | PHP lint / Blade compile | **PASS** — 431 PHP files, 0 failures; caches warm | [`evidence/release-freeze/php-lint-all.txt`](evidence/release-freeze/php-lint-all.txt) |
 | Editor URL safety | **PASS** — 6 tests / 42 assertions | `javascript:`/`data:`/protocol-relative/backslash payloads rejected; [`evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json`](evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json) |
 | Production SQL baseline | **PASS** — 88 tables imported into MariaDB, 0 errors | [`evidence/mariadb-compat/sql-baseline-import.txt`](evidence/mariadb-compat/sql-baseline-import.txt) |
 | Browser QA (desktop + 320 px) | **PASS for tested pages** | Lighthouse 14/14 pages at **100/100/100** ([`evidence/lighthouse/README.md`](evidence/lighthouse/README.md)); 320 px screenshots show no horizontal overflow ([`evidence/browser-qa-2026-10-28/320/README.md`](evidence/browser-qa-2026-10-28/320/README.md)); real devices/screen readers **NOT RUN** |
 | Local load/stability smoke | **PASS** — 1,500 HTML requests, 0 failed/5xx; API 429s are the expected throttle | [`evidence/load/README.md`](evidence/load/README.md); staging capacity/soak **NOT RUN** |
-| DAST | **LOCAL HTTP + AUTHENTICATED SMOKE PASS — 80 checks, 0 failures** | [`evidence/security-smoke/README.md`](evidence/security-smoke/README.md) and [`AUTHENTICATED.md`](evidence/security-smoke/AUTHENTICATED.md); full DAST/upload/MFA abuse and staging **NOT RUN** |
+| DAST | **LOCAL HTTP + AUTHENTICATED SMOKE PASS — 89 checks, 0 failures** | [`evidence/security-smoke/README.md`](evidence/security-smoke/README.md), [`AUTHENTICATED.md`](evidence/security-smoke/AUTHENTICATED.md) and [`UPLOAD.md`](evidence/security-smoke/UPLOAD.md); full staging DAST/MFA abuse **NOT RUN** |
 | MySQL-family suite (MariaDB 10.4.32) | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 CI is the authoritative result |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
 | MySQL backup/restore drill | **PASS for MySQL-family scratch restore** — 92 tables, HMAC/checksums clean | [`evidence/b06-restore-drill/README.md`](evidence/b06-restore-drill/README.md); offsite/key custody **NOT RUN** (**OD-11**) |

@@ -44,7 +44,7 @@ class ContactFrontendController extends Controller
             if ($request->wantsJson()) {
                 return ApiResponse::success(['contact_id' => null], ['message' => 'Cảm ơn bạn đã gửi thông tin liên hệ!'], 201);
             }
-            return redirect()->back()->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+            return redirect(locale_prefix().'/lien-he')->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
         }
 
         if (!PublicFormGuard::allowSubmission(
@@ -68,6 +68,6 @@ class ContactFrontendController extends Controller
             );
         }
 
-        return redirect()->back()->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
+        return redirect(locale_prefix().'/lien-he')->with('success', 'Cảm ơn bạn đã gửi thông tin liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.');
     }
 }
