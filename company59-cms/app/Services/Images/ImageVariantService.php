@@ -193,34 +193,44 @@ class ImageVariantService
             ? $this->normalizeWidths($widths)
             : null;
 
+        // Absolute legacy URLs may point at a different host (for example the
+        // live company59.vn while running on staging). Variant files exist only
+        // on the host that generated/deployed them, so emitting <source> for a
+        // foreign origin can break <picture> (soft-404 HTML). Keep the absolute
+        // <img> fallback and only add variants for the current origin.
+        $emitSources = $resolved['origin'] === null
+            || $this->originMatchesCurrentHost($resolved['origin']);
+
         $sources = [];
-        foreach ($this->normalizeFormats($formats ?? $this->formats()) as $format) {
-            if (! $this->supports($format)) {
-                continue;
-            }
-
-            $extension = self::FORMAT_EXTENSIONS[$format];
-            $candidates = [];
-            foreach ($this->variantWidths($resolved['relative'], $extension) as $width) {
-                if ($allowed !== null && ! in_array($width, $allowed, true)) {
+        if ($emitSources) {
+            foreach ($this->normalizeFormats($formats ?? $this->formats()) as $format) {
+                if (! $this->supports($format)) {
                     continue;
                 }
 
-                $relative = $this->variantRelative($resolved['relative'], $width, $format);
-                $full = public_path($relative);
-                if (! is_file($full)) {
-                    continue;
+                $extension = self::FORMAT_EXTENSIONS[$format];
+                $candidates = [];
+                foreach ($this->variantWidths($resolved['relative'], $extension) as $width) {
+                    if ($allowed !== null && ! in_array($width, $allowed, true)) {
+                        continue;
+                    }
+
+                    $relative = $this->variantRelative($resolved['relative'], $width, $format);
+                    $full = public_path($relative);
+                    if (! is_file($full)) {
+                        continue;
+                    }
+
+                    $url = $this->variantUrl($resolved, $relative);
+                    $candidates[] = $url.' '.$width.'w';
                 }
 
-                $url = $this->variantUrl($resolved, $relative);
-                $candidates[] = $url.' '.$width.'w';
-            }
-
-            if ($candidates !== []) {
-                $sources[] = [
-                    'type' => self::MIME_TYPES[$format],
-                    'srcset' => implode(', ', $candidates),
-                ];
+                if ($candidates !== []) {
+                    $sources[] = [
+                        'type' => self::MIME_TYPES[$format],
+                        'srcset' => implode(', ', $candidates),
+                    ];
+                }
             }
         }
 
@@ -414,6 +424,39 @@ class ImageVariantService
         $prefix = $directory === '.' ? '' : $directory.'/';
 
         return $prefix.$base.'-'.$width.'.'.$extension;
+    }
+
+    /**
+     * True when an absolute legacy image origin is the host this application
+     * is currently serving from. Only then are its generated variants
+     * guaranteed to be deployed alongside the page.
+     */
+    private function originMatchesCurrentHost(string $origin): bool
+    {
+        $current = '';
+
+        try {
+            if (app()->bound('request')) {
+                $current = request()->getSchemeAndHttpHost();
+            }
+        } catch (\Throwable $e) {
+            $current = '';
+        }
+
+        if ($current === '') {
+            $current = (string) config('app.url');
+        }
+
+        $currentHost = strtolower((string) parse_url($current, PHP_URL_HOST));
+        $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
+
+        if ($currentHost === '' || $originHost === '') {
+            return false;
+        }
+
+        return $originHost === $currentHost
+            || $originHost === 'www.'.$currentHost
+            || 'www.'.$originHost === $currentHost;
     }
 
     /**

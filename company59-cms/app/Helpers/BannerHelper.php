@@ -195,12 +195,23 @@ class BannerHelper
     public static function getBannerUrl(string $pageKey, ?string $fallback = null): string
     {
         $custom = Setting::getByKey("banner_{$pageKey}_img");
-        
+
         if (!empty($custom)) {
             if (str_starts_with($custom, 'http://') || str_starts_with($custom, 'https://')) {
                 return $custom;
             }
-            return asset(ltrim($custom, '/'));
+
+            // A configured runtime upload can outlive its file (failed upload,
+            // restored DB, missing storage symlink). Fall back instead of
+            // emitting a 404 background. Static `images/...` paths remain
+            // trusted so admins can reference an asset deployed later.
+            $relative = ltrim($custom, '/');
+            $isRuntimeUpload = str_starts_with($relative, 'storage/')
+                || str_starts_with($relative, 'uploads/');
+
+            if (! $isRuntimeUpload || is_file(public_path($relative))) {
+                return asset($relative);
+            }
         }
 
         if ($fallback) {

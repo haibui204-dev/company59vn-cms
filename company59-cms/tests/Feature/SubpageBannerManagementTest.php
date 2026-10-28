@@ -148,4 +148,26 @@ class SubpageBannerManagementTest extends TestCase
 
         $response->assertSessionHasErrors('page_key');
     }
+
+    public function test_missing_local_banner_file_falls_back_to_the_default(): void
+    {
+        Setting::setKey('banner_cong_trinh_img', 'storage/uploads/banners/missing-qa-banner.webp', 'banners');
+
+        $url = BannerHelper::getBannerUrl('cong_trinh');
+
+        $this->assertStringNotContainsString('missing-qa-banner', $url);
+        $this->assertStringContainsString('images/hero/hero_banner_infrastructure.jpg', $url);
+
+        Setting::setKey('banner_cong_trinh_img', '', 'banners');
+    }
+
+    public function test_existing_local_banner_file_is_still_used(): void
+    {
+        $relative = 'images/hero/hero_banner_civil_landmark.jpg';
+        Setting::setKey('banner_cong_trinh_img', $relative, 'banners');
+
+        $this->assertStringContainsString($relative, BannerHelper::getBannerUrl('cong_trinh'));
+
+        Setting::setKey('banner_cong_trinh_img', '', 'banners');
+    }
 }

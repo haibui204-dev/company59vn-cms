@@ -47,8 +47,8 @@
                                 data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}" />
                             <span class="project-category-badge">{{ $p->category?->description($langId)?->name ?? 'Dân dụng' }}</span>
                             <div class="project-overlay-btn">
-                                <button class="zoom-btn" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" data-csp-action="project-modal">
-                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                <button class="zoom-btn" aria-label="Xem nhanh dự án: {{ $pDesc->name }}" data-title="{{ $pDesc->name }}" data-image="{{ $projImg }}" data-desc="{{ $pDesc->intro }}" data-csp-action="project-modal">
+                                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>

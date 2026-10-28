@@ -5,13 +5,14 @@
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green on the local SQLite suite
-> (**570 tests / 4,410 assertions**) and the previously reported critical Laravel
-> advisory is cleared by Laravel **12.70.1**. The exact candidate is committed and
-> tagged; see [`evidence/release-freeze/FREEZE.md`](evidence/release-freeze/FREEZE.md).
-> Production deployment is still blocked by unrun browser QA, an unrun MySQL suite,
-> CI that has never executed on GitHub, report-only CSP, disabled operational
-> controls, and open owner decisions. Do not deploy or announce a launch from this
-> document.
+> (**581 tests / 4,447 assertions**) and the previously reported critical Laravel
+> advisory is cleared by Laravel **12.70.1**. Local browser QA passed on the
+> core public/admin pages and CSP enforcement produced 0 violations there; see
+> [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md).
+> Production deployment is still blocked by an unrun MySQL suite,
+> CI that has never executed on GitHub, staging-only CSP/320 px checks, disabled
+> operational controls, and open owner decisions. Do not deploy or announce a
+> launch from this document.
 
 ---
 
@@ -22,17 +23,17 @@
 | **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI never run on GitHub; MySQL CI job never run; no independent G4 review (candidate is now committed/tagged) |
 | **B-02** | Code/config applied | [`evidence/B02-REPORT.md`](evidence/B02-REPORT.md) | Real `.env.production` still has invalid key/mail/session/proxy values; real reset delivery untested |
 | **B-03** | Seeder gate applied | [`evidence/B03-REPORT.md`](evidence/B03-REPORT.md) | **OD-14** truthful content baseline absent; `ProductionSeeder` intentionally fails after structural rows |
-| **B-04a / B-04b / B-04c** | Applied; CSP is **report-only** | [`evidence/B04A-REPORT.md`](evidence/B04A-REPORT.md), [`B04B`](evidence/B04B-REPORT.md), [`B04C`](evidence/B04C-REPORT.md) | Browser QA not run; CSP enforcement not flipped |
-| **B-05** | Applied (RBAC, PII/audit/settings guards) | [`evidence/B05-REPORT.md`](evidence/B05-REPORT.md) | **OD-10** matrix pending owner confirmation; browser QA/MySQL not run |
+| **B-04a / B-04b / B-04c** | Applied; CSP is **report-only** | [`evidence/B04A-REPORT.md`](evidence/B04A-REPORT.md), [`B04B`](evidence/B04B-REPORT.md), [`B04C`](evidence/B04C-REPORT.md) | Local browser QA passed; staging/CSP enforcement pending |
+| **B-05** | Applied (RBAC, PII/audit/settings guards) | [`evidence/B05-REPORT.md`](evidence/B05-REPORT.md) | **OD-10** matrix pending owner confirmation; 320 px/MySQL not run |
 | **B-06** | Code/config applied (encrypted backup, restore drill) | [`evidence/B06-REPORT.md`](evidence/B06-REPORT.md), [`deployment/backup-restore.md`](deployment/backup-restore.md) | MySQL dump/restore **NOT RUN**; **OD-11** offsite provider/key custody/alert receiver open |
 | **B-07** | Applied; status **`needs_work`** (report records the isolated verification; the upgrade is present in the current tree) | [`evidence/B07-REPORT.md`](evidence/B07-REPORT.md) | PHP 8.3/8.4, MySQL, load/DAST and staging smoke **NOT RUN**; **OD-08**, **OD-19** open |
 | **B-08** | Applied (indexed slugs, one-hop 301, collision handling) | [`evidence/B08-REPORT.md`](evidence/B08-REPORT.md) | MySQL/production migration **NOT RUN**; **OD-13** pending |
-| **B-09** | Applied (bounded queries, cached fragments) | [`evidence/B09-REPORT.md`](evidence/B09-REPORT.md) | Browser QA/MySQL not run; non-project homepage sections still query per request |
-| **B-10** | Applied (MFA/session/admin lifecycle) | [`evidence/B10-B17-MERGE-REPORT.md`](evidence/B10-B17-MERGE-REPORT.md) | MFA disabled by default; **OD-12** open; browser QA not run |
+| **B-09** | Applied (bounded queries, cached fragments) | [`evidence/B09-REPORT.md`](evidence/B09-REPORT.md) | MySQL and 320 px not run; non-project homepage sections still query per request |
+| **B-10** | Applied (MFA/session/admin lifecycle) | [`evidence/B10-B17-MERGE-REPORT.md`](evidence/B10-B17-MERGE-REPORT.md) | MFA disabled by default; **OD-12** open; 320 px/MySQL not run |
 | **B-11** | Applied (MySQL search, alias, CSV, integrity) | [`evidence/B11-REPORT.md`](evidence/B11-REPORT.md) | MySQL runtime **NOT RUN**; **OD-13** pending |
-| **B-12** | Applied (upload/PDF/asset/error-page hardening) | [`evidence/B12-MERGE-REPORT.md`](evidence/B12-MERGE-REPORT.md) | Browser QA, live ClamAV, MySQL and production vhost **NOT RUN** |
+| **B-12** | Applied (upload/PDF/asset/error-page hardening) | [`evidence/B12-MERGE-REPORT.md`](evidence/B12-MERGE-REPORT.md) | Live ClamAV, MySQL and production vhost **NOT RUN** |
 | **B-13** | Applied (SEO/locale) | [`evidence/B13-B14-MERGE-REPORT.md`](evidence/B13-B14-MERGE-REPORT.md), [`seo/locale-and-canonical-policy.md`](seo/locale-and-canonical-policy.md) | Rich Results/Search Console/Bing and staging crawl **NOT RUN** |
-| **B-14** | Applied (UX/privacy/workflow) | [`evidence/B13-B14-MERGE-REPORT.md`](evidence/B13-B14-MERGE-REPORT.md) | Browser QA/MySQL **NOT RUN**; **OD-13**, **OD-22** open; privacy text still draft |
+| **B-14** | Applied (UX/privacy/workflow) | [`evidence/B13-B14-MERGE-REPORT.md`](evidence/B13-B14-MERGE-REPORT.md) | 320 px/MySQL **NOT RUN**; **OD-13**, **OD-22** open; privacy text still draft |
 | **B-17** | Code/config/runbook applied | [`evidence/B10-B17-MERGE-REPORT.md`](evidence/B10-B17-MERGE-REPORT.md), [`deployment/production-runbook.md`](deployment/production-runbook.md) | **OD-21** open; WAF/CDN, real alerts, log shipping/SIEM, DB grants, TLS/HSTS probes all **NOT RUN** |
 | **B-18** | Documentation only (this pass) | this page, `incident-response.md`, `dependency-review.md`, `logging-retention-siem.md`, `public/.well-known/security.txt` | No application behavior change; no production authorization |
 | **B-15** | Applied (image variants, self-hosted fonts, picture/srcset, cache docs) | `B15-REPORT.md`, `performance/report.md` | Browser/Lighthouse and MySQL **NOT RUN**; only selected hero/news images have committed derivatives; Brotli/gzip/OPcache and CDN/WAF are documentation/B-17 (OD-21) |
@@ -45,12 +46,12 @@
 
 | Gate | Status | Evidence / reason |
 |---|---|---|
-| Full PHPUnit suite (SQLite) | **PASS** — 570 tests / 4,410 assertions | `php artisan test --compact` in the integrated tree; final combined count |
-| PHP lint / Blade compile | **PASS** at B-17 merge | See B-10/B-17 merge report |
-| Browser QA (desktop + 320 px, CSP console) | **NOT RUN** | No attached browser; still required for B-04/B-05/B-10/B-12/B-13/B-14 |
+| Full PHPUnit suite (SQLite) | **PASS** — 581 tests / 4,447 assertions | `php artisan test --compact` in the integrated tree after browser-QA fixes |
+| PHP lint / Blade compile | **PASS** | 353 changed files linted (0 failures) before the QA fixes; Blade/config/route caches re-validated |
+| Browser QA (desktop, CSP console) | **PASS for tested pages** | [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md); 320 px, screenshots and screen readers **NOT RUN** |
 | MySQL 8 suite | **NOT RUN** | No MySQL listener on this host; CI `test-mysql` has never run |
 | GitHub Actions | **NOT RUN** | Workflow exists; no GitHub execution evidence |
-| CSP enforcement | **NOT RUN** | `CSP_REPORT_ONLY=true`; style-src still needs `'unsafe-inline'` |
+| CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
 | MySQL backup/restore drill | **NOT RUN** | SQLite restore drill only; **OD-11** |
 | WAF/CDN, real alert delivery, log shipping/SIEM | **NOT RUN** | **OD-21**; controls ship disabled/placeholder |
 | TLS/HSTS/certificate and direct-origin probes | **NOT RUN** | Owner/provider action |

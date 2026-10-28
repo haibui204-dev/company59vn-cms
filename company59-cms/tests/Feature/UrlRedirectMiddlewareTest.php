@@ -56,4 +56,22 @@ class UrlRedirectMiddlewareTest extends TestCase
         $updatedHit = DB::table('redirects')->where('source_path', '/gioi-thieu.html')->value('hit_count');
         $this->assertGreaterThan($initialHit, $updatedHit);
     }
+
+    public function test_unmapped_legacy_opencart_route_redirects_home_instead_of_rendering_a_duplicate(): void
+    {
+        $this->get('/?route=product/product&product_id=1')
+            ->assertStatus(301)
+            ->assertRedirect('/');
+
+        $this->get('/index.php?route=product/product&product_id=1')
+            ->assertStatus(301)
+            ->assertRedirect('/');
+    }
+
+    public function test_legacy_static_opencart_routes_map_to_canonical_pages(): void
+    {
+        $this->get('/?route=information/contact')->assertStatus(301)->assertRedirect('/lien-he');
+        $this->get('/?route=product/search')->assertStatus(301)->assertRedirect('/tim-kiem');
+        $this->get('/?route=news/news')->assertStatus(301)->assertRedirect('/tin-tuc');
+    }
 }

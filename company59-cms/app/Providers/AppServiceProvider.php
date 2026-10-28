@@ -10,12 +10,14 @@ use App\Models\Duandautu;
 use App\Models\News;
 use App\Models\Setting;
 use App\Models\UrlAliasDescription;
+use App\Routing\LocaleAwareUrlGenerator;
 use App\Services\Uploads\ClamAvCommandScanner;
 use App\Services\SlugService;
 use App\Support\CspNonce;
 use App\Support\PublicCache;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // B-13 follow-up: strip the empty locale default from route() output
+        // (?locale=) at the URL generator, so internal links stay canonical.
+        $this->registerLocaleAwareUrlGenerator();
+
         // One CSP nonce object per request (Octane-safe: the CspNonce
         // middleware regenerates the value at the start of every request).
         $this->app->singleton(CspNonce::class, static fn () => new CspNonce());
@@ -51,6 +57,42 @@ class AppServiceProvider extends ServiceProvider
         if (is_file($helpers)) {
             require_once $helpers;
         }
+    }
+
+    /**
+     * Rebind the URL generator after the framework registered it, preserving
+     * the framework's request, route, session and key resolvers.
+     */
+    private function registerLocaleAwareUrlGenerator(): void
+    {
+        $this->app->singleton('url', function ($app) {
+            $routes = $app['router']->getRoutes();
+            $app->instance('routes', $routes);
+
+            $url = new LocaleAwareUrlGenerator(
+                $routes,
+                $app->rebinding('request', static function ($app, $request) {
+                    $app['url']->setRequest($request);
+                }),
+                $app['config']['app.asset_url']
+            );
+
+            $url->setSessionResolver(static fn () => $app['session'] ?? null);
+
+            $url->setKeyResolver(static function () use ($app) {
+                $config = $app->make('config');
+
+                return [$config->get('app.key'), ...($config->get('app.previous_keys') ?? [])];
+            });
+
+            $app->rebinding('routes', static function ($app, $routes) {
+                $app['url']->setRoutes($routes);
+            });
+
+            return $url;
+        });
+
+        Facade::clearResolvedInstance('url');
     }
 
     public function boot(): void

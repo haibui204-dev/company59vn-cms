@@ -191,7 +191,7 @@
             <!-- Selection Telemetry -->
             <div id="media-picker-selection-info" style="display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1;">
                 <div id="media-picker-selected-thumb-box" style="width: 42px; height: 42px; border-radius: 6px; border: 1px solid #cbd5e1; overflow: hidden; background: #f8fafc; flex-shrink: 0; display: none; align-items: center; justify-content: center;">
-                    <img id="media-picker-selected-thumb" src="" alt="Selected" style="width: 100%; height: 100%; object-fit: contain;">
+                    <img id="media-picker-selected-thumb" alt="Selected" style="width: 100%; height: 100%; object-fit: contain;">
                 </div>
                 <div style="min-width: 0;">
                     <div id="media-picker-selected-name" style="font-size: 0.85rem; font-weight: 700; color: #0b2545; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">

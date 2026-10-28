@@ -197,6 +197,22 @@ class B14UxAccessibilityTest extends TestCase
         }
     }
 
+    public function test_project_zoom_buttons_have_accessible_names(): void
+    {
+        foreach ([
+            'frontend/home/partials/featured-projects.blade.php',
+            'frontend/projects/cong-trinh.blade.php',
+        ] as $view) {
+            $html = (string) file_get_contents(resource_path('views/' . $view));
+
+            $this->assertMatchesRegularExpression(
+                '/<button class="zoom-btn" aria-label="Xem nhanh dự án: [^"]+"/',
+                $html,
+                $view . ' must expose an accessible name on the icon-only zoom button'
+            );
+        }
+    }
+
     public function test_contact_and_candidate_notification_hooks_are_queued_and_data_minimal(): void
     {
         config([

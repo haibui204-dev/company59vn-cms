@@ -1,10 +1,12 @@
 # Content Security Policy (B-04b, corrected by B-04c)
 
-State: **report-only**. The enforcing header is a one-line config flip that is
-gated on browser QA (see "Enforcing the policy" below). The `deploy:verify`
+State: **report-only**. The enforcing header is a one-line config flip. **Local
+browser QA on 2026-10-28 passed** (see below); staging with the real production
+origin is still required before enforcement. The `deploy:verify`
 strict gate now treats report-only as a **WARN** and cannot pass until the
 policy is enforced (B-04c). Current overall status:
-[`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) — CSP enforcement is **NOT RUN**.
+[`../CURRENT-STATUS.md`](../CURRENT-STATUS.md) — CSP enforcement is **local QA
+PASS, staging pending**.
 
 - Policy builder: `company59-cms/app/Http/Middleware/SecurityHeaders.php`
 - Nonce: `company59-cms/app/Support/CspNonce.php` +
@@ -102,6 +104,26 @@ The Blade templates carry roughly 1,600 inline `style=""` attributes and a few
 `<style>` blocks. Migrating them to classes is a separate card; until then
 `CSP_STYLE_UNSAFE_INLINE` must stay `true` or the layout breaks. Setting it to
 `false` is only safe after that migration and a browser QA pass.
+
+## Local browser QA evidence (2026-10-28)
+
+Rehearsal executed with `CSP_REPORT_ONLY=false` and `APP_URL` matching the
+serving origin, against a migrated copy of the owner database:
+
+- **0 CSP violations** on `/`, `/tin-tuc`, `/cong-trinh`, `/tuyen-dung`,
+  `/lien-he`, `/tim-kiem`, `/en`, `/cpanellogin/login`, `/cpanellogin`,
+  `/cpanellogin/contact`, `/cpanellogin/news/1/edit`, `/cpanellogin/users`,
+  `/cpanellogin/banners`, `/cpanellogin/settings` and `/cpanellogin/audit-logs`.
+- Enforced header present with a nonce-based `script-src` and no script
+  `'unsafe-inline'`/`'unsafe-eval'`.
+- A first run appeared to fail only because the enforced server ran on `:8001`
+  while `APP_URL` forced assets to `:8000`; every asset was cross-origin. With
+  matching `APP_URL` the policy is clean.
+
+Full report: [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](../evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md).
+
+**Not covered locally:** 320 px viewport, screenshots, screen readers, Firefox/
+Safari, real GA4 traffic, CDN/WAF, and production third-party tags.
 
 ## Enforcing the policy
 

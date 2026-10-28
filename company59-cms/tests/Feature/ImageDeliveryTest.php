@@ -161,7 +161,7 @@ class ImageDeliveryTest extends TestCase
         $this->assertStringContainsString('height="300"', $html);
     }
 
-    public function test_absolute_same_host_legacy_urls_keep_their_origin_and_get_variants(): void
+    public function test_absolute_foreign_host_legacy_urls_keep_the_fallback_without_variant_sources(): void
     {
         $this->makeFixture('photo.jpg', 900, 600);
         $this->generateFixtures('photo.jpg', '480,600', 'webp');
@@ -169,9 +169,21 @@ class ImageDeliveryTest extends TestCase
         $picture = image_picture('https://company59.vn/'.$this->fixtureDirectory.'/photo.jpg');
 
         $this->assertSame('https://company59.vn/'.$this->fixtureDirectory.'/photo.jpg', $picture['fallback']);
+        $this->assertSame([], $picture['sources']);
+    }
+
+    public function test_absolute_same_host_legacy_urls_keep_their_origin_and_get_variants(): void
+    {
+        $this->makeFixture('photo.jpg', 900, 600);
+        $this->generateFixtures('photo.jpg', '480,600', 'webp');
+
+        $origin = rtrim((string) config('app.url'), '/');
+        $picture = image_picture($origin.'/'.$this->fixtureDirectory.'/photo.jpg');
+
+        $this->assertSame($origin.'/'.$this->fixtureDirectory.'/photo.jpg', $picture['fallback']);
         $this->assertNotEmpty($picture['sources']);
         $this->assertStringStartsWith(
-            'https://company59.vn/'.$this->fixtureDirectory.'/photo-480.webp?v=',
+            $origin.'/'.$this->fixtureDirectory.'/photo-480.webp?v=',
             $picture['sources'][0]['srcset']
         );
     }
@@ -297,6 +309,28 @@ class ImageDeliveryTest extends TestCase
         $this->assertStringContainsString('webp|avif', $htaccess);
         $this->assertStringContainsString('woff2', $htaccess);
         $this->assertStringContainsString('max-age=31536000, public, immutable', $htaccess);
+    }
+
+    public function test_views_do_not_render_empty_image_src_attributes(): void
+    {
+        $offenders = [];
+        $views = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator(resource_path('views'), \FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($views as $file) {
+            if (! $file->isFile() || ! str_ends_with($file->getFilename(), '.blade.php')) {
+                continue;
+            }
+
+            $contents = (string) file_get_contents($file->getPathname());
+            if (preg_match('/<img\b[^>]*\bsrc\s*=\s*""/i', $contents)) {
+                $offenders[] = str_replace(base_path().DIRECTORY_SEPARATOR, '', $file->getPathname());
+            }
+        }
+
+        $this->assertSame([], $offenders, 'Empty img src triggers a request for the current page: '.implode(', ', $offenders));
+        $this->assertStringNotContainsString('src=""', $this->get('/')->assertOk()->getContent());
     }
 
     private function makeFixture(string $name, int $width, int $height): string

@@ -105,6 +105,23 @@ class UrlRedirectMiddleware
                 if ($route === 'common/home') {
                     return redirect('/', 301);
                 }
+
+                // B-13 follow-up: legacy OpenCart routes with no CMS entity
+                // equivalent must not fall through and render the homepage as a
+                // 200 duplicate. Map the known static pages, then 301 the rest
+                // to the canonical home page.
+                $staticMap = [
+                    'information/contact' => '/lien-he',
+                    'information/about' => '/gioi-thieu',
+                    'product/search' => '/tim-kiem',
+                    'news/news' => '/tin-tuc',
+                ];
+
+                if (isset($staticMap[$route])) {
+                    return redirect($staticMap[$route], 301);
+                }
+
+                return redirect('/', 301);
             }
 
             if (str_starts_with($rawPath, 'index.php/')) {

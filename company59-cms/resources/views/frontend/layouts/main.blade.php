@@ -143,7 +143,7 @@
     <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-box">
             <button class="modal-close-btn" data-csp-action="project-modal-close" aria-label="Đóng cửa sổ dự án"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            <img id="modal-img" src="" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">
+            <img id="modal-img" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">
             <h3 id="modal-title" style="font-family: var(--font-heading); color: var(--blue-primary); font-size: 1.4rem; margin-bottom: 0.5rem;"></h3>
             <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6;"></p>
         </div>
