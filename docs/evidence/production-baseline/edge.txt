@@ -1,0 +1,21 @@
+--- TLS ---
+subject=CN=*.company59.vn
+issuer=C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R6 AlphaSSL CA 2025
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+--- security.txt ---
+curl: (23) client returned ERROR on write of 1528 bytes
+200 text/html; charset=utf-8
+--- robots ---
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>The page you requested cannot be found</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+--- sitemap ---
+curl: (23) client returned ERROR on write of 1528 bytes
+200 text/html; charset=utf-8 0

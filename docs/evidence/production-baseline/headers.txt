@@ -1,0 +1,8 @@
+date: 2026-10-28T18:43:29+07:00
+--- https headers ---
+curl: (23) client returned ERROR on write of 14055 bytes
+HTTP/1.1 200 OK
+Server: Cloudrity
+--- http redirect ---
+curl: (23) client returned ERROR on write of 177 bytes
+HTTP/1.1 200 OK

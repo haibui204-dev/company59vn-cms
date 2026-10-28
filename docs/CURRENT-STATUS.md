@@ -61,6 +61,7 @@
 | WAF/CDN, real alert delivery, log shipping/SIEM | **NOT RUN** | **OD-21**; controls ship disabled/placeholder |
 | TLS/HSTS/certificate and direct-origin probes | **NOT RUN** | Owner/provider action |
 | Rich Results, Search Console, Bing, staging crawl | **NOT RUN** | External services |
+| Legacy production baseline (pre-cutover) | **OBSERVED** — PHP 5.6.40, no HSTS/HTTPS redirect/security headers, soft-404 robots/sitemap | [`evidence/production-baseline/README.md`](evidence/production-baseline/README.md); this is the old site, not the candidate |
 | Production migration, deploy, real `.env.production` | **NOT RUN** | Owner-managed; no release authorization (**OD-15**) |
 | Independent review (G2/G4) | **COMPLETED — `approve-with-gates`** | Final re-review of the security/portability revision; P0/P1 closed; remaining gates are DAST/load, real devices/screen readers, staging CSP and production |
 
