@@ -26,12 +26,9 @@ return new class extends Migration
 
     public function down(): void
     {
-        if (! Schema::hasTable('user') || ! Schema::hasColumn('user', 'mfa_secret')) {
-            return;
-        }
-
-        Schema::table('user', function (Blueprint $table) {
-            $table->string('mfa_secret', 255)->nullable()->change();
-        });
+        // Widening is irreversible without risking truncated ciphertext:
+        // encrypted TOTP secrets are ~300 chars and do not fit varchar(255).
+        // Intentionally keep TEXT on rollback; dropping the column would be
+        // handled by the original B-10 migration's down() if ever reverted.
     }
 };

@@ -1,0 +1,23 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ........
+
+  Tests:    588 passed (4486 assertions)
+  Duration: 118.99s
+

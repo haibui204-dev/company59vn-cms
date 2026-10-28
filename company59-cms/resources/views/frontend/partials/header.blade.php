@@ -8,7 +8,7 @@
 
     $logoKey = $currLang === 'en' ? 'config_logo_en' : 'config_logo';
     $logoVal = Setting::getByKey($logoKey, $currLang === 'en' ? 'images/logo-en.png' : 'images/logo-vi.png');
-    $logo = str_starts_with($logoVal, 'http') ? $logoVal : asset($logoVal);
+    $logo = safe_media_url($logoVal, asset('images/logo-vi.png'));
 
     $menus = Menu::with(['descriptions', 'children.descriptions'])->where('parent_id', 0)->where('status', 1)->orderBy('sort_order', 'asc')->get();
 @endphp

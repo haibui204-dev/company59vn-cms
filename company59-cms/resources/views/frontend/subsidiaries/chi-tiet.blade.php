@@ -3,9 +3,7 @@
 @php 
     $subDesc = $subsidiary->description($langId); 
     $subTitle = $subDesc ? $subDesc->name : ($langId == 2 ? 'Member Enterprise' : 'Chi tiết đơn vị');
-    $logoPath = ($subsidiary->logo && file_exists(public_path($subsidiary->logo))) 
-        ? asset($subsidiary->logo) 
-        : (str_starts_with($subsidiary->logo ?? '', 'http') ? $subsidiary->logo : asset('images/logo-vi.png'));
+    $logoPath = safe_media_url($subsidiary->logo, asset('images/logo-vi.png'));
 @endphp
 
 @section('content')
@@ -51,10 +49,13 @@
                         <span class="spec-label">Email</span>
                         <span class="spec-value">{{ $subsidiary->email }}</span>
                     </div>
-                    <div class="spec-row">
-                        <span class="spec-label">Website</span>
-                        <span class="spec-value"><a href="{{ $subsidiary->website }}" target="_blank" style="color: var(--blue-primary);">{{ $subsidiary->website }}</a></span>
-                    </div>
+                    @php $websiteUrl = safe_url($subsidiary->website, ''); @endphp
+                    @if($websiteUrl !== '')
+                        <div class="spec-row">
+                            <span class="spec-label">Website</span>
+                            <span class="spec-value"><a href="{{ $websiteUrl }}" target="_blank" rel="noopener" style="color: var(--blue-primary);">{{ $subsidiary->website }}</a></span>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

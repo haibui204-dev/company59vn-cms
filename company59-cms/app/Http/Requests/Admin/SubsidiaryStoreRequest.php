@@ -21,7 +21,7 @@ class SubsidiaryStoreRequest extends FormRequest
             'region'           => 'nullable|string|max:255',
             'phone'            => 'nullable|string|max:255',
             'email'            => 'nullable|string|max:255',
-            'website'          => 'nullable|string|max:255',
+            'website'          => ['nullable', 'string', 'max:255', 'regex:#^https?://#i'],
             'address'          => 'nullable|string|max:255',
             'established_year' => 'nullable|integer',
             'vi_intro'         => 'nullable|string',

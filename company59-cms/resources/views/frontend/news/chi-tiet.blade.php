@@ -3,9 +3,7 @@
 @php 
     $nDesc = $news->description($langId); 
     $newsTitle = $nDesc ? $nDesc->name : ($langId == 2 ? 'News Details' : 'Chi tiết tin tức');
-    $newsImg = ($news->image && file_exists(public_path($news->image))) 
-        ? asset($news->image) 
-        : (str_starts_with($news->image ?? '', 'http') ? $news->image : asset('images/hero/hero_banner_infrastructure.jpg'));
+    $newsImg = safe_media_url($news->image, asset('images/hero/hero_banner_infrastructure.jpg'));
 @endphp
 
 @section('content')
@@ -59,10 +57,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
                     @foreach($news->images as $idx => $gImg)
                         @php
-                            $rawImg = $gImg->image ?? '';
-                            $gPath = (!empty($rawImg) && (str_starts_with($rawImg, 'http://') || str_starts_with($rawImg, 'https://')))
-                                ? $rawImg
-                                : (!empty($rawImg) ? asset(ltrim($rawImg, '/')) : asset('images/hero/hero_banner_infrastructure.jpg'));
+                            $gPath = safe_media_url($gImg->image, asset('images/hero/hero_banner_infrastructure.jpg'));
                             $gCaption = $gImg->caption ?: ($newsTitle . ' - Ảnh ' . ($idx + 1));
                         @endphp
                         <a href="{{ $gPath }}" class="glightbox" data-gallery="news-gallery" data-title="{{ $gCaption }}" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; text-decoration: none;">

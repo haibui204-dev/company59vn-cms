@@ -8,14 +8,14 @@
 
     $logoKey = $currLang === 'en' ? 'config_logo_en' : 'config_logo';
     $logoVal = Setting::getByKey($logoKey, $currLang === 'en' ? 'images/logo-en.png' : 'images/logo-vi.png');
-    $logo = str_starts_with($logoVal, 'http') ? $logoVal : asset($logoVal);
+    $logo = safe_media_url($logoVal, asset('images/logo-vi.png'));
     $hotline = Setting::getByKey('config_hotline', '(024) 3845 5959');
     $fax = Setting::getByKey('config_fax', '(024) 3845 5960');
     $email = Setting::getByKey('config_email', 'info@company59.vn');
     $address = Setting::getByKey($currLang === 'en' ? 'config_address_en' : 'config_address', 'Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội');
-    $fb = Setting::getByKey('config_link_facebook', 'https://facebook.com/company59vn');
-    $yt = Setting::getByKey('config_link_youtube', 'https://youtube.com/@company59vn');
-    $in = Setting::getByKey('config_link_linkedin', 'https://linkedin.com/company/company59');
+    $fb = safe_url(Setting::getByKey('config_link_facebook', 'https://facebook.com/company59vn'));
+    $yt = safe_url(Setting::getByKey('config_link_youtube', 'https://youtube.com/@company59vn'));
+    $in = safe_url(Setting::getByKey('config_link_linkedin', 'https://linkedin.com/company/company59'));
 
     $copyrightObj = Copyright::with('descriptions')->first();
     $cDesc = $copyrightObj ? $copyrightObj->description($langId) : null;

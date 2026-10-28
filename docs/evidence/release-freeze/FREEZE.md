@@ -191,3 +191,34 @@ test-portability assumptions. Details:
 **Still NOT RUN:** MySQL 8.0 itself, GitHub Actions, MySQL/offsite backup restore,
 production migration and PHP 8.3/8.4. The CI `test-mysql` job must be the
 authoritative MySQL 8 evidence.
+
+---
+
+## 10. Independent-review re-freeze — URL safety (2026-10-28)
+
+The independent review of `e126cbf` found a P0 stored-XSS class: editor-controlled
+`href`/`src` values could emit `javascript:` URLs, and CSP is still report-only.
+A second finding was a destructive MFA rollback.
+
+**Fixed:**
+
+- Added `safe_url()`, `safe_media_url()` and `safe_youtube_embed()`.
+- Patched subsidiary websites, footer/social/webmail links, menu/hero links,
+  project/news/investment galleries, capacity PDFs, banner backgrounds, logos,
+  about images and the video embed.
+- Added `https://` validation to social/website settings and subsidiary forms.
+- Made the MFA widening migration's `down()` a no-op instead of truncating
+  ciphertext back to `varchar(255)`.
+- Added `UrlSafetyTest` (6 tests): helper payloads and rendered pages for
+  subsidiary, footer, news gallery, capacity PDF, banner and video embed.
+
+**Verification:**
+
+- SQLite: **588 tests / 4,486 assertions**.
+- MariaDB 10.4 seeded: **587 passed, 1 skipped, 0 failed / 4,474 assertions**.
+- Browser recheck: 10 pages, 0 console errors, 0 `javascript:` URLs, 0 broken
+  images, 0 empty-locale links.
+- PHP lint: **431 files, 0 failures**; secret scan 0 matches over 2,428 files.
+
+**Still NOT RUN:** MySQL 8.0, GitHub Actions, DAST/load, 320 px/screen readers,
+offsite restore, production migration and PHP 8.3. CSP remains report-only.

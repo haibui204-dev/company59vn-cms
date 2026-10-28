@@ -1,0 +1,42 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ................................................................................⨯...................................
+  ........
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SubpageBannerManagementTest > missing local banner file falls back to the default              
+  Expected: http://127.0.0.1:8000/storage/uploads/banners/missing-qa-banner.webp
+
+  Not to contain: missing-qa-banner
+
+  at tests\Feature\SubpageBannerManagementTest.php:158
+    154▕         Setting::setKey('banner_cong_trinh_img', 'storage/uploads/banners/missing-qa-banner.webp', 'banners');
+    155▕ 
+    156▕         $url = BannerHelper::getBannerUrl('cong_trinh');
+    157▕ 
+  ➜ 158▕         $this->assertStringNotContainsString('missing-qa-banner', $url);
+    159▕         $this->assertStringContainsString('images/hero/hero_banner_infrastructure.jpg', $url);
+    160▕ 
+    161▕         Setting::setKey('banner_cong_trinh_img', '', 'banners');
+    162▕     }
+
+  1   tests\Feature\SubpageBannerManagementTest.php:158
+
+
+  Tests:    1 failed, 587 passed (4485 assertions)
+  Duration: 585.55s
+

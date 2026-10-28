@@ -25,9 +25,7 @@
             @foreach($subsidiaries as $sub)
                 @php 
                     $subDesc = $sub->description($langId);
-                    $logoPath = ($sub->logo && file_exists(public_path($sub->logo))) 
-                        ? asset($sub->logo) 
-                        : (str_starts_with($sub->logo ?? '', 'http') ? $sub->logo : asset('images/logo-vi.png'));
+                    $logoPath = safe_media_url($sub->logo, asset('images/logo-vi.png'));
                 @endphp
                 @if($subDesc)
                     <div class="sub-card">

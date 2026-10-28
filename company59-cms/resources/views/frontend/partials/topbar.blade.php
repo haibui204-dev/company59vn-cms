@@ -5,7 +5,7 @@
     $currLang = LanguageService::getLanguageCode();
     $address = Setting::getByKey($currLang === 'en' ? 'config_address_en' : 'config_address', 'Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội');
     $hotline = Setting::getByKey('config_hotline', '(024) 3845 5959 - 0988 595 959');
-    $webmail = Setting::getByKey('config_link_webmail', 'http://mail.company59.vn/webmail/');
+    $webmail = safe_url(Setting::getByKey('config_link_webmail', 'http://mail.company59.vn/webmail/'));
 @endphp
 
 <!-- TOP BAR -->

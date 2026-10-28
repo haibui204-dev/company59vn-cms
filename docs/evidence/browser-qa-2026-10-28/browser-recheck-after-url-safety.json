@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-28",
+  "base": "http://127.0.0.1:8000",
+  "database": "clean seeded database/ci-fresh.sqlite",
+  "pages": [
+    { "path": "/", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/tin-tuc", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/cong-trinh", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/du-an-dau-tu", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/cong-ty-thanh-vien", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/tuyen-dung", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/lien-he", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/tim-kiem?q=an", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/en/tin-tuc", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false },
+    { "path": "/cpanellogin/login", "errors": 0, "h1": 1, "javascriptUrls": 0, "emptyLocale": 0, "broken": 0, "overflowX": false }
+  ]
+}

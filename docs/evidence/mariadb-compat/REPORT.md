@@ -27,9 +27,9 @@ substitute for the CI `mysql:8.0` job.
 |---|---|---|
 | Migrations + demo seeders | **PASS** | `migrate-fresh-seed.txt` |
 | `cms:data-integrity` on fresh seed | **0 errors / 0 flags** | `data-integrity-fresh.txt` |
-| Full suite (seeded MariaDB) | **581 passed, 1 skipped, 0 failed / 4,438 assertions** | `full-suite-mariadb-final.txt` |
-| Full suite (default SQLite) | **582 passed / 4,450 assertions** | `../clean-seed-suite/full-suite-final-sqlite.txt` |
-| Full suite (clean seeded SQLite) | **582 passed / 4,445 assertions** | `../clean-seed-suite/full-suite-clean-sqlite-final.txt` |
+| Full suite (seeded MariaDB) | **587 passed, 1 skipped, 0 failed / 4,474 assertions** | `full-suite-mariadb-after-url-safety.txt` |
+| Full suite (default SQLite) | **588 passed / 4,486 assertions** | `../release-freeze/full-suite-after-url-safety-fixed.txt` |
+| Full suite (clean seeded SQLite) | **582 passed / 4,445 assertions** (pre-URL-safety run) | `../clean-seed-suite/full-suite-clean-sqlite-final.txt` |
 
 The one skip is intentional: `test_restore_drill_restores_into_scratch_sqlite_only`
 is SQLite-only; MySQL/MariaDB use the `mysqldump` restore path.

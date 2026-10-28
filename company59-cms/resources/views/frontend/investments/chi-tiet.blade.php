@@ -44,10 +44,7 @@
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
                         @foreach($investment->images as $idx => $gImg)
                             @php
-                                $rawImg = $gImg->image ?? '';
-                                $gPath = (!empty($rawImg) && (str_starts_with($rawImg, 'http://') || str_starts_with($rawImg, 'https://')))
-                                    ? $rawImg
-                                    : (!empty($rawImg) ? asset(ltrim($rawImg, '/')) : asset('images/hero/hero_banner_civil_landmark.jpg'));
+                                $gPath = safe_media_url($gImg->image, asset('images/hero/hero_banner_civil_landmark.jpg'));
                                 $gCaption = $gImg->caption ?: ($invTitle . ' - Ảnh ' . ($idx + 1));
                             @endphp
                             <a href="{{ $gPath }}" class="glightbox" data-gallery="investment-gallery" data-title="{{ $gCaption }}" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid var(--border-light, #e2e8f0); text-decoration: none;">

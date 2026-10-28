@@ -194,10 +194,11 @@ class BannerHelper
      */
     public static function getBannerUrl(string $pageKey, ?string $fallback = null): string
     {
-        $custom = Setting::getByKey("banner_{$pageKey}_img");
+        $raw = trim((string) Setting::getByKey("banner_{$pageKey}_img"));
+        $custom = safe_media_url($raw, '');
 
-        if (!empty($custom)) {
-            if (str_starts_with($custom, 'http://') || str_starts_with($custom, 'https://')) {
+        if ($custom !== '') {
+            if (preg_match('#^https?://#i', $raw)) {
                 return $custom;
             }
 
@@ -205,17 +206,17 @@ class BannerHelper
             // restored DB, missing storage symlink). Fall back instead of
             // emitting a 404 background. Static `images/...` paths remain
             // trusted so admins can reference an asset deployed later.
-            $relative = ltrim($custom, '/');
+            $relative = ltrim($raw, '/');
             $isRuntimeUpload = str_starts_with($relative, 'storage/')
                 || str_starts_with($relative, 'uploads/');
 
             if (! $isRuntimeUpload || is_file(public_path($relative))) {
-                return asset($relative);
+                return $custom;
             }
         }
 
         if ($fallback) {
-            return asset(ltrim($fallback, '/'));
+            return safe_media_url($fallback, asset('images/hero/hero_banner_defense_hq.jpg'));
         }
 
         $pages = self::getPageList();

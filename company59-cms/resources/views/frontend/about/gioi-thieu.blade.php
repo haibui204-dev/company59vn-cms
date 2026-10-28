@@ -7,12 +7,12 @@
         ? 'Company 59 is a leading military enterprise under the Ministry of National Defence, specializing in defense, civil, industrial and infrastructure construction.'
         : 'Công ty TNHH MTV 59 - Bộ Quốc Phòng là doanh nghiệp quân đội uy tín hàng đầu trong lĩnh vực thi công xây lắp công trình quốc phòng, dân dụng, công nghiệp và phát triển hạ tầng kỹ thuật hiện đại.');
     
-    $heroImg = ($about && $about->image_home && !str_contains($about->image_home, 'hero_military_hq.png')) 
-        ? (str_starts_with($about->image_home, 'http') ? $about->image_home : asset($about->image_home))
+    $heroImg = ($about && $about->image_home && !str_contains($about->image_home, 'hero_military_hq.png'))
+        ? safe_media_url($about->image_home, asset_versioned('images/hero/hero_banner_defense_hq.jpg'))
         : asset_versioned('images/hero/hero_banner_defense_hq.jpg');
 
     $featureImg = ($about && $about->image_chutich && !str_starts_with($about->image_chutich, 'http://') && !str_contains($about->image_chutich, 'chairman.jpg'))
-        ? (str_starts_with($about->image_chutich, 'http') ? $about->image_chutich : asset($about->image_chutich))
+        ? safe_media_url($about->image_chutich, asset('images/hero/hero-defense-hq.jpg'))
         : asset('images/hero/hero-defense-hq.jpg');
 @endphp
 
