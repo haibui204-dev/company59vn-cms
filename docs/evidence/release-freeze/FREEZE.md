@@ -381,3 +381,24 @@ Evidence: [`../security-smoke/README.md`](../security-smoke/README.md).
 
 **Still NOT RUN:** authenticated admin CRUD/upload/MFA abuse, TLS/HSTS/WAF
 probes, rate-limit soak and a full DAST/penetration test on staging.
+
+---
+
+## 17. Authenticated RBAC/DAST smoke (2026-10-28)
+
+Added `scripts/authenticated-smoke.py` and ran it on a disposable copy of the
+test database with temporary superadmin/editor accounts:
+
+- **26 checks, 0 failures** — anonymous redirect; superadmin dashboard, users,
+  contact PII, audit logs, settings and news edit; admin `noindex`; MFA hidden;
+  editor allowed content edit; editor denied users/settings/audit/PII/contact
+  and candidate routes (403); editor cannot disable a superadmin (403); editor
+  cannot PUT the settings API (403); logout invalidates the session.
+- Admin login throttle (5/min/IP) was observed during repeated runs; expected.
+
+Combined HTTP security smoke: **80 checks, 0 failures**.
+Evidence: [`../security-smoke/AUTHENTICATED.md`](../security-smoke/AUTHENTICATED.md).
+
+**Still NOT RUN:** upload abuse, MFA enrol/verify/recovery, password-reset
+session invalidation, destructive CRUD, business-logic abuse, TLS/WAF and a full
+DAST/penetration test on staging.

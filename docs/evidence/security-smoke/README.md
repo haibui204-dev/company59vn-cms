@@ -45,3 +45,10 @@ failure and must be used on staging/production.
 - Authenticated admin CRUD, file upload abuse, MFA flows, business-logic abuse.
 - TLS/certificate/HSTS probing, WAF/CDN behaviour, rate-limit soak.
 - A full DAST/penetration test and staging run remain **NOT RUN**.
+
+## Authenticated extension
+
+`scripts/authenticated-smoke.py` adds **26 authenticated RBAC checks** using
+temporary superadmin/editor accounts on a disposable database. Combined with the
+54 anonymous checks: **80 checks, 0 failures**. See
+[`AUTHENTICATED.md`](AUTHENTICATED.md).

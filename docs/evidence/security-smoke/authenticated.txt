@@ -1,0 +1,27 @@
+PASS anonymous admin redirects to login — status=200 url=http://127.0.0.1:8000/cpanellogin/login
+PASS superadmin login — ok
+PASS superadmin GET /cpanellogin — status=200
+PASS admin /cpanellogin noindex — noindex present
+PASS superadmin GET /cpanellogin/users — status=200
+PASS admin /cpanellogin/users noindex — noindex present
+PASS superadmin GET /cpanellogin/contact — status=200
+PASS admin /cpanellogin/contact noindex — noindex present
+PASS superadmin GET /cpanellogin/audit-logs — status=200
+PASS admin /cpanellogin/audit-logs noindex — noindex present
+PASS superadmin GET /cpanellogin/settings — status=200
+PASS admin /cpanellogin/settings noindex — noindex present
+PASS superadmin GET /cpanellogin/news/1/edit — status=200
+PASS admin /cpanellogin/news/1/edit noindex — noindex present
+PASS MFA setup hidden while disabled — status=404
+PASS editor login — ok
+PASS editor dashboard — status=200
+PASS editor content edit — status=200
+PASS editor denied /cpanellogin/users — status=403 (expected 403)
+PASS editor denied /cpanellogin/settings — status=403 (expected 403)
+PASS editor denied /cpanellogin/audit-logs — status=403 (expected 403)
+PASS editor denied /cpanellogin/contact — status=403 (expected 403)
+PASS editor denied /cpanellogin/formtuyendung — status=403 (expected 403)
+PASS editor cannot disable a superadmin — status=403 (expected 403)
+PASS editor cannot use superadmin settings API — status=403 (expected 403)
+PASS logout invalidates admin session — status=200 url=http://127.0.0.1:8000/cpanellogin/login
+{"base": "http://127.0.0.1:8000", "total": 26, "failed": 0}
