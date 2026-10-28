@@ -422,3 +422,22 @@ Added `scripts/upload-smoke.py` and ran it on a disposable database:
 
 **Still NOT RUN:** near-limit uploads, PDF JavaScript/embedded files, live
 ClamAV, concurrent uploads, staging upload paths, MFA/password-reset abuse.
+
+
+---
+
+## 19. Live password-reset / session revocation (2026-10-28)
+
+Added `scripts/password-reset-smoke.py` and ran it with two independent
+sessions on a disposable database:
+
+- **8/8 core checks** — reset email delivered to the log, reset succeeds,
+  original and "stolen" sessions are invalidated, old password rejected, new
+  password accepted.
+- Token reuse, non-enumeration and 60-minute expiry are covered by
+  `PasswordResetSecurityTest` / `PasswordResetAndLegacySunsetTest` /
+  `AuthSessionHardeningTest`: **19 tests / 96 assertions**.
+- Combined security smoke is now **97 checks, 0 failures**.
+
+**Still NOT RUN:** real SMTP/rendered mailbox links, concurrent resets,
+MFA+reset interaction, staging/production mail transport.

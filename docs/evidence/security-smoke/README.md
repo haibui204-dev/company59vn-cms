@@ -50,5 +50,14 @@ failure and must be used on staging/production.
 
 `scripts/authenticated-smoke.py` adds **26 authenticated RBAC checks** using
 temporary superadmin/editor accounts on a disposable database. Combined with the
-54 anonymous checks and 9 upload checks: **89 checks, 0 failures**. See
+54 anonymous checks, 9 upload checks and 8 live password-reset checks:
+**97 checks, 0 failures**. See
 [`AUTHENTICATED.md`](AUTHENTICATED.md).
+
+
+## Password reset
+
+`scripts/password-reset-smoke.py` verifies two existing sessions are revoked
+after a reset, the old password is rejected and the new one works. See
+[`PASSWORD-RESET.md`](PASSWORD-RESET.md). Token reuse and non-enumeration are
+covered by `PasswordResetSecurityTest` (19 focused tests / 96 assertions).
