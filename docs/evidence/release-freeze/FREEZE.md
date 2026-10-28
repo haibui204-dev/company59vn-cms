@@ -136,7 +136,7 @@ rollback must revert `composer.lock` and code together if the app is deployed.
 
 ## 8. Post-browser-QA re-freeze (2026-10-28)
 
-Browser QA ran after the first freeze and found four code defects. They were
+Browser QA ran after the first freeze and found six code defects. They were
 fixed, covered by regression tests, and verified again:
 
 | Fix | Test |
