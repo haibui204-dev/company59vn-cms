@@ -234,8 +234,8 @@ class BackupHardeningTest extends TestCase
         $this->assertSame('30 1 * * *', $daily->expression);
         $this->assertSame('30 2 * * 0', $weekly->expression);
         $this->assertStringContainsString('app:backup', $daily->command);
-        $this->assertStringContainsString('--type="database"', $daily->command);
-        $this->assertStringContainsString('--type="full"', $weekly->command);
+        $this->assertMatchesRegularExpression('/--type=["\']database["\']/', $daily->command);
+        $this->assertMatchesRegularExpression('/--type=["\']full["\']/', $weekly->command);
     }
 
     public function test_mysql_native_dump_uses_consistent_transaction_and_schema_objects(): void

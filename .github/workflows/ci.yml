@@ -146,6 +146,7 @@ jobs:
           cp .env.example .env
           php artisan key:generate --force
           touch database/testing.sqlite
+          php artisan storage:link
 
       - name: Bootstrap a clean test database
         run: php artisan migrate:fresh --seed --force
@@ -216,6 +217,7 @@ jobs:
         run: |
           cp .env.example .env
           php artisan key:generate --force
+          php artisan storage:link
 
       - name: Wait for MySQL
         run: |
@@ -232,6 +234,14 @@ jobs:
 
       - name: Install MySQL client tools
         run: sudo apt-get update && sudo apt-get install -y mysql-client
+
+      - name: Build SQLite fixture for cross-database tests
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: database/testing.sqlite
+        run: |
+          touch database/testing.sqlite
+          php artisan migrate:fresh --seed --force
 
       - name: Bootstrap a clean MySQL test database
         run: php artisan migrate:fresh --seed --force

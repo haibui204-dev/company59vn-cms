@@ -31,6 +31,7 @@ company59-cms/storage/app/*
 !company59-cms/storage/app/public/
 company59-cms/storage/app/public/*
 !company59-cms/storage/app/public/.gitkeep
+!company59-cms/storage/app/public/.htaccess
 company59-cms/storage/logs/
 company59-cms/storage/framework/cache/
 company59-cms/storage/framework/sessions/

@@ -29,7 +29,7 @@ return [
     | After the window, legacy hashes must use the password-reset flow.
     */
     'legacy_hash_migration' => env('LEGACY_HASH_MIGRATION', false),
-    'legacy_hash_migration_until' => env('LEGACY_HASH_MIGRATION_UNTIL'),
+    'legacy_hash_migration_until' => env('LEGACY_HASH_MIGRATION_UNTIL') ?: null,
 
     'passwords' => [
         'users' => [
