@@ -56,7 +56,7 @@
 | Browser QA (desktop, CSP console) | **PASS for tested pages** | [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md); 320 px, screenshots and screen readers **NOT RUN** |
 | MySQL-family suite (MariaDB 10.4.32) | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 CI is the authoritative result |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
-| MySQL backup/restore drill | **PARTIAL** — MySQL dump/backup tests pass in CI; full restore drill **NOT RUN** | **OD-11** |
+| MySQL backup/restore drill | **PASS for MySQL-family scratch restore** — 92 tables, HMAC/checksums clean | [`evidence/b06-restore-drill/README.md`](evidence/b06-restore-drill/README.md); offsite/key custody **NOT RUN** (**OD-11**) |
 | WAF/CDN, real alert delivery, log shipping/SIEM | **NOT RUN** | **OD-21**; controls ship disabled/placeholder |
 | TLS/HSTS/certificate and direct-origin probes | **NOT RUN** | Owner/provider action |
 | Rich Results, Search Console, Bing, staging crawl | **NOT RUN** | External services |

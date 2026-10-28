@@ -105,7 +105,9 @@ MySQL 8 result; it passed in run 40629300216.
 1. **MySQL 8.0** on this host — not available; the authoritative MySQL 8.0 result
    is the CI `mysql:8.0` job (run 40629300216, green).
 2. GitHub Actions — the fixed workflow has not run.
-3. Offsite/MySQL backup restore drill with a real dump (SQLite drill was exercised).
+3. Offsite/MySQL backup restore drill — **MySQL-family scratch restore PASS**
+   (92 tables, HMAC/checksums clean); **offsite provider, object lock and key
+   custody remain NOT RUN**.
 4. Production DB migration and grants.
 5. PHP 8.3/8.4 runtime.
 

@@ -287,3 +287,28 @@ enforcement, MySQL/offsite restore drill, production migration, real
 CSP remains report-only.
 
 Evidence: [`../ci/README.md`](../ci/README.md).
+
+---
+
+## 13. MySQL-family restore drill (2026-10-28)
+
+B-06's missing MySQL restore proof was executed on a dedicated MariaDB scratch
+database using an encrypted database backup of the seeded test database:
+
+| Check | Result |
+|---|---|
+| Archive + SHA-256 sidecar | PASS |
+| Encrypted envelope + HMAC | PASS |
+| Extraction / path traversal | PASS |
+| Manifest / checksums / file groups | PASS |
+| No `.env` in archive | PASS |
+| Database restore | **PASS — 92 tables** |
+| Scratch DB isolation / cleanup | PASS |
+
+RPO 24 h / RTO 8 h. The scratch database and the temporary key/archive were
+deleted after the drill; the application database was not touched.
+
+Evidence: [`../b06-restore-drill/README.md`](../b06-restore-drill/README.md).
+
+**Still NOT RUN:** offsite provider upload, object lock, key custody/escrow and a
+production-size restore window (**OD-11**).

@@ -1,0 +1,21 @@
+Decrypting archive...
+Extracting archive...
+
++--------------------+--------+-----------------------------------------------------------------------------------------------------------------------------+
+| Check              | Status | Detail                                                                                                                      |
++--------------------+--------+-----------------------------------------------------------------------------------------------------------------------------+
+| Archive            | PASS   | C:/Users/roman/AppData/Local/Temp/opencode/c59-b06-drill/backups/company59_backup_database_2026-10-28_124010_si3z.zip.en... |
+| SHA-256 sidecar    | PASS   | Archive hash matches the sidecar.                                                                                           |
+| Authenticity       | PASS   | Encrypted envelope and HMAC verified.                                                                                       |
+| Extraction         | PASS   | Extracted without path traversal.                                                                                           |
+| Manifest           | PASS   | c59-backup/1 / database / 2026-10-28T12:40:13+07:00                                                                         |
+| No .env in archive | PASS   | No environment file entries found.                                                                                          |
+| Checksums          | PASS   | 2 entries verified; invalid=0, missing=0, mismatched=0, unlisted=0, manifest-total=2                                        |
+| File groups        | PASS   | Private CVs and public uploads match the manifest.                                                                          |
+| Database restore   | PASS   | 92 tables restored into MySQL scratch database company59_restore_drill.                                                     |
+| Scratch database   | PASS   | company59_restore_drill                                                                                                     |
+| Cleanup            | PASS   | Temporary files removed.                                                                                                    |
++--------------------+--------+-----------------------------------------------------------------------------------------------------------------------------+
+
+RPO 24 h / RTO 8 h. Scratch restore only; the application database was not modified.
+RESTORE DRILL PASSED
