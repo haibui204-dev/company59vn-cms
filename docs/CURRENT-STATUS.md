@@ -1,7 +1,7 @@
 # Current status — Company 59 CMS
 
 **As of:** 2026-10-28 (Asia/Ho_Chi_Minh)
-**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `607d8ac`, tag `release-candidate-2026-10-28` (tag includes the QA/security/CI evidence commits).
+**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `7c065c0`, tag `release-candidate-2026-10-28` (tag includes the QA/security/CI/a11y evidence commits).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green locally (**589 tests / 4,493
@@ -60,7 +60,7 @@
 | TLS/HSTS/certificate and direct-origin probes | **NOT RUN** | Owner/provider action |
 | Rich Results, Search Console, Bing, staging crawl | **NOT RUN** | External services |
 | Production migration, deploy, real `.env.production` | **NOT RUN** | Owner-managed; no release authorization (**OD-15**) |
-| Independent review (G2/G4) | **COMPLETED — `approve-with-gates`** | Final re-review of code commit `4866413`; P0/P1 closed; remaining gates are DAST/load, 320 px, staging CSP and production |
+| Independent review (G2/G4) | **COMPLETED — `approve-with-gates`** | Final re-review of the security/portability revision; P0/P1 closed; remaining gates are DAST/load, real devices/screen readers, staging CSP and production |
 
 ---
 
