@@ -163,7 +163,7 @@ screenshots, screen readers, Firefox/Safari, staging CSP and production-origin
 checks remain **NOT RUN**. MySQL 8, GitHub Actions, DAST/load, independent review
 and production deployment remain **NOT RUN**.
 
-**Candidate revision:** code commit `7c065c0`; the annotated tag
+**Candidate revision:** code commit `1f866c0`; the annotated tag
 `release-candidate-2026-10-28` points at the documentation commit that records
 this re-freeze and this report. Sections 8-14 describe the successive re-freezes.
 
