@@ -38,9 +38,9 @@
                 </div>
 
                 @if($project->images && $project->images->count() > 0)
-                    <h3 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">
+                    <h2 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem;">
                         <i class="fa-solid fa-images"></i> {{ $langId == 2 ? 'PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH CÔNG TRÌNH' }}
-                    </h3>
+                    </h2>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem;">
                         @foreach($project->images as $gImg)
                             @php

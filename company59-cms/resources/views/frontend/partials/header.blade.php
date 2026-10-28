@@ -18,7 +18,7 @@
     <div class="container header-inner">
         <!-- Brand Logo Redirects to Home -->
         <a href="{{ route('home') }}" class="brand-wrapper" title="Về trang chủ Công ty 59">
-            <img src="{{ $logo }}" alt="Company 59 Logo" class="brand-logo" width="195" height="48" fetchpriority="high">
+            <img src="{{ $logo }}" alt="Company 59 Logo" class="brand-logo" width="195" height="62" fetchpriority="high">
         </a>
 
         <!-- Desktop Navigation Menu -->

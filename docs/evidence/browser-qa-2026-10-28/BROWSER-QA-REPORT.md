@@ -164,3 +164,18 @@ CSP header: [`csp-headers.txt`](csp-headers.txt).
   substitute for staging QA with the production origin.
 - No production deployment, migration, mail send or release authorization was
   performed.
+
+---
+
+## 8. Lighthouse and 320 px addendum (2026-10-28)
+
+- **Lighthouse:** 14/14 page families at **100/100/100** (Accessibility, Best
+  Practices, SEO). See `docs/evidence/lighthouse/`.
+- **320 px:** headless Chrome CDP at 320×900 shows no horizontal overflow on
+  `/`, `/lien-he`, `/tin-tuc`, `/cpanellogin/login`; screenshots and metrics in
+  `docs/evidence/browser-qa-2026-10-28/320/`.
+- Fixed: contrast tokens, footer 44 px targets, heading order, logo aspect ratio,
+  descriptive news link text, responsive news grid, banner padding and the admin
+  login meta description.
+- Still **NOT RUN:** real iOS/Android devices, screen readers, Firefox/Safari,
+  mobile Lighthouse scores, staging CSP with production tags, DAST/load.

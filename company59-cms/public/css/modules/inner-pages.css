@@ -194,7 +194,7 @@
 }
 
 .footer-capacity li a i {
-  color: var(--orange-accent);
+  color: var(--orange-text);
   font-size: 0.875rem;
   margin-top: 0.15rem;
   flex-shrink: 0;
@@ -220,7 +220,7 @@
 }
 
 .footer-contact p i {
-  color: var(--orange-accent);
+  color: var(--orange-text);
   font-size: 0.875rem;
   margin-top: 0.2rem;
   flex-shrink: 0;

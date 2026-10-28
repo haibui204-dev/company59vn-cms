@@ -67,7 +67,7 @@
 .compliance-tag {
   font-size: 0.725rem;
   font-weight: 800;
-  color: var(--orange-accent);
+  color: var(--orange-text);
   text-transform: uppercase;
   margin-bottom: 0.8rem;
   display: inline-block;
@@ -286,7 +286,7 @@
 }
 
 .news-link:hover {
-  color: var(--orange-accent);
+  color: var(--orange-text);
   transform: translateX(3px);
 }
 
@@ -337,7 +337,7 @@
 }
 
 .career-item i {
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .careers-download-box {
@@ -360,3 +360,25 @@
   margin-bottom: 1.2rem;
 }
 
+
+/* B-14: responsive news layout (replaces inline 3fr/1fr + 2-column grid). */
+.news-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2.5rem;
+}
+
+.news-section .news-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .news-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .news-section .news-grid {
+    grid-template-columns: 1fr;
+  }
+}

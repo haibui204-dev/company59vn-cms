@@ -51,7 +51,7 @@
                             </div>
                         </div>
                         <div class="project-details">
-                            <h3 class="project-name"><a href="{{ detail_url($p, 'projects.show') }}">{{ $pDesc->name }}</a></h3>
+                            <h2 class="project-name"><a href="{{ detail_url($p, 'projects.show') }}">{{ $pDesc->name }}</a></h2>
                             <p class="project-snippet">{{ \Illuminate\Support\Str::limit($pDesc->intro, 100) }}</p>
 
                             <div class="project-metrics-strip">
@@ -68,7 +68,7 @@
                                     <span class="p-metric-lbl">Tiến độ</span>
                                 </div>
                             </div>
-                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link">
+                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link" aria-label="{{ ($langId == 2 ? 'View details: ' : 'Xem chi tiết: ').$pDesc->name }}">
                                 Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>

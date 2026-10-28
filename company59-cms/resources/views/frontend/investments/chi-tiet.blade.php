@@ -38,9 +38,9 @@
                 </div>
 
                 @if($investment->images && $investment->images->count() > 0)
-                    <h3 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <h2 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i class="fa-solid fa-images" style="color: #f59e0b;"></i> {{ $langId == 2 ? 'INVESTMENT PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ' }}
-                    </h3>
+                    </h2>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
                         @foreach($investment->images as $idx => $gImg)
                             @php
@@ -72,7 +72,7 @@
 
                     <div class="spec-row">
                         <span class="spec-label">{{ $langId == 2 ? 'Total Capital' : 'Tổng vốn đầu tư' }}</span>
-                        <span class="spec-value" style="color: var(--orange-accent);">{{ $investment->total_capital }}</span>
+                        <span class="spec-value" style="color: var(--orange-text);">{{ $investment->total_capital }}</span>
                     </div>
                     <div class="spec-row">
                         <span class="spec-label">{{ $langId == 2 ? 'Location' : 'Địa điểm' }}</span>

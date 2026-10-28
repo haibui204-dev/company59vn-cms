@@ -312,3 +312,31 @@ Evidence: [`../b06-restore-drill/README.md`](../b06-restore-drill/README.md).
 
 **Still NOT RUN:** offsite provider upload, object lock, key custody/escrow and a
 production-size restore window (**OD-11**).
+
+---
+
+## 14. Accessibility/SEO and 320 px re-freeze (2026-10-28)
+
+**Lighthouse (desktop form factor, clean seeded DB):** **14/14 page families at
+100/100/100** for Accessibility, Best Practices and SEO. Evidence:
+[`../lighthouse/README.md`](../lighthouse/README.md).
+
+**320 px (CDP device metrics, 320×900):** `/`, `/lien-he`, `/tin-tuc` and
+`/cpanellogin/login` show **no horizontal overflow** (`scrollWidth` 305–320);
+screenshots and raw metrics in
+[`../browser-qa-2026-10-28/320/`](../browser-qa-2026-10-28/320/README.md).
+
+Fixes in this pass:
+
+- darker `--orange-text` token (4.5:1+), privacy link darkened;
+- 44 px footer social touch targets;
+- sequential heading levels in widgets, footer, news/project cards, gallery;
+- correct 195×62 logo dimensions with `width:auto`;
+- descriptive “Read more: {title}” link text;
+- responsive news layout (inline `3fr 1fr` removed) and banner horizontal padding;
+- admin-login meta description.
+
+Full suite after the changes: **589 tests / 4,493 assertions**.
+
+**Still NOT RUN:** real iOS/Android devices, screen-reader output, Firefox/
+Safari, mobile Lighthouse scoring, staging CSP with production assets, DAST/load.

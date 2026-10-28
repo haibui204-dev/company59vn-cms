@@ -28,7 +28,7 @@
                         <div class="news-body">
                             <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
                             <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                            <a href="{{ detail_url($n, 'news.show') }}" class="news-link">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="{{ detail_url($n, 'news.show') }}" class="news-link" aria-label="Xem chi tiết: {{ $nDesc->name }}">Xem thêm: {{ \Illuminate\Support\Str::limit($nDesc->name, 50) }} <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                 @endif

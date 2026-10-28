@@ -14,7 +14,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div class="info-text">
-                        <h5>Trụ Sở Chính</h5>
+                        <h4>Trụ Sở Chính</h4>
                         <p>{{ $contactSection['address'] ?? 'Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội' }}</p>
                     </div>
                 </div>
@@ -22,7 +22,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="info-text">
-                        <h5>Điện Thoại Contact</h5>
+                        <h4>Điện Thoại Contact</h4>
                         <p>{{ $contactSection['phone'] ?? '(024) 3845 5959 - Fax: (024) 3845 5960' }}</p>
                     </div>
                 </div>
@@ -30,7 +30,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div class="info-text">
-                        <h5>Hòm Thư Điện Tử</h5>
+                        <h4>Hòm Thư Điện Tử</h4>
                         <p>{{ $contactSection['email'] ?? 'info@company59.vn' }}</p>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
                 <div class="info-item">
                     <div class="info-icon"><i class="fa-solid fa-globe"></i></div>
                     <div class="info-text">
-                        <h5>Trang Web</h5>
+                        <h4>Trang Web</h4>
                         <p>{{ $contactSection['url'] ?? 'https://company59.vn' }}</p>
                     </div>
                 </div>

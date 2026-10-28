@@ -50,7 +50,7 @@
 
                     <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 1.25rem;">
                         <strong>{{ $langId == 2 ? 'Openings:' : 'Số lượng:' }}</strong> {{ $j->quantity }} {{ $langId == 2 ? 'positions' : 'người' }} &bull; 
-                        <strong>{{ $langId == 2 ? 'Salary:' : 'Mức lương:' }}</strong> <span style="color: #ea580c; font-weight: 700;">{{ $j->salary_range ?? ($langId == 2 ? 'Negotiable' : 'Thỏa thuận') }}</span> &bull; 
+                        <strong>{{ $langId == 2 ? 'Salary:' : 'Mức lương:' }}</strong> <span style="color: #c2410c; font-weight: 700;">{{ $j->salary_range ?? ($langId == 2 ? 'Negotiable' : 'Thỏa thuận') }}</span> &bull; 
                         <strong>{{ $langId == 2 ? 'Deadline:' : 'Hạn nộp:' }}</strong> {{ $j->deadline ? \Carbon\Carbon::parse($j->deadline)->format('d/m/Y') : ($langId == 2 ? 'Continuous recruitment' : 'Tuyển liên tục') }}
                     </p>
 

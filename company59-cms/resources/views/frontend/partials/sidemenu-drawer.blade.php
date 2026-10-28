@@ -20,7 +20,7 @@
 <aside class="sidemenu-drawer" id="sidemenu-drawer" role="dialog" aria-modal="true" aria-label="{{ $currLang === 'en' ? 'Navigation menu' : 'Menu điều hướng' }}" aria-hidden="true">
     <div class="drawer-header">
         <a href="{{ route('home') }}">
-            <img src="{{ $logo }}" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">
+            <img src="{{ $logo }}" alt="Company 59 Logo" class="drawer-logo" width="195" height="62">
         </a>
         <button class="drawer-close-btn" id="drawer-close-btn" aria-label="{{ $currLang === 'en' ? 'Close menu' : 'Đóng menu' }}">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>

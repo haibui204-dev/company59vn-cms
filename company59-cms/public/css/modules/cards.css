@@ -73,7 +73,7 @@
 .person-card-role {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--orange-accent);
+  color: var(--orange-text);
   margin-bottom: 0.75rem;
 }
 .person-metrics-strip {
@@ -223,7 +223,7 @@
   transition: color 0.2s;
 }
 .sub-card-name a:hover {
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 .sub-card-intro {
   font-size: 0.9rem;
@@ -280,7 +280,7 @@
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 900;
-  color: var(--orange-accent);
+  color: var(--orange-text);
   display: inline-block;
   margin-bottom: 0.35rem;
 }

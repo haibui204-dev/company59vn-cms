@@ -25,6 +25,8 @@
 
   /* Accent Orange & Gold */
   --orange-accent: #f37021;
+  /* B-14: darker orange for text on white/light surfaces (4.5:1+). */
+  --orange-text: #c2410c;
   --orange-bright: #ff7700;
   --gold-primary: #d4af37;
   

@@ -98,7 +98,7 @@
                         <img src="{{ $fnImg }}" alt="News" class="widget-thumb" width="75" height="52" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
                         <div class="widget-info">
                             <span class="widget-tag"><i class="fa-solid fa-newspaper"></i> TIN MỚI NHẤT</span>
-                            <h4 class="widget-title"><a href="{{ detail_url($featuredNews[0], 'news.show') }}">{{ $fnDesc->name }}</a></h4>
+                            <h2 class="widget-title"><a href="{{ detail_url($featuredNews[0], 'news.show') }}">{{ $fnDesc->name }}</a></h2>
                         </div>
                     </div>
                 @endif
@@ -108,8 +108,8 @@
                     <div class="widget-content-item">
                         <img src="{{ $fpImg }}" alt="Project" class="widget-thumb" width="75" height="52" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}">
                         <div class="widget-info">
-                            <span class="widget-tag" style="background: #fff3ed; color: var(--orange-accent);"><i class="fa-solid fa-fire"></i> DỰ ÁN TRỌNG ĐIỂM</span>
-                            <h4 class="widget-title"><a href="{{ detail_url($featuredProjects[0], 'projects.show') }}">{{ $fpDesc->name }}</a></h4>
+                            <span class="widget-tag" style="background: #fff3ed; color: var(--orange-text);"><i class="fa-solid fa-fire"></i> DỰ ÁN TRỌNG ĐIỂM</span>
+                            <h2 class="widget-title"><a href="{{ detail_url($featuredProjects[0], 'projects.show') }}">{{ $fpDesc->name }}</a></h2>
                         </div>
                     </div>
                 @endif

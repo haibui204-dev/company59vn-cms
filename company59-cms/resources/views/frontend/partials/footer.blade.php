@@ -32,7 +32,7 @@
                 <a href="{{ route('home') }}" class="footer-logo">
                     <img src="{{ $logo }}" alt="Company 59 Logo">
                 </a>
-                <h3 class="footer-company-name">{{ $footerTitle }}</h3>
+                <h2 class="footer-company-name">{{ $footerTitle }}</h2>
                 <p class="footer-desc">{!! \App\Services\HtmlSanitizerService::clean(strip_tags($footerDesc, '<br><br/><span><b><strong><i><em>')) !!}</p>
                 <div class="footer-social font-icons">
                     <a href="{{ $fb }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -43,7 +43,7 @@
 
             <!-- Col 2: Navigation Links -->
             <div class="footer-col footer-links">
-                <h4 class="footer-heading">{{ $currLang === 'en' ? 'QUICK LINKS' : 'LIÊN KẾT NHANH' }}</h4>
+                <h3 class="footer-heading">{{ $currLang === 'en' ? 'QUICK LINKS' : 'LIÊN KẾT NHANH' }}</h3>
                 <ul>
                     <li><a href="{{ route('home') }}"><i class="fa-solid fa-chevron-right"></i> {{ $currLang === 'en' ? 'Home' : 'Trang chủ' }}</a></li>
                     <li><a href="{{ route('about') }}"><i class="fa-solid fa-chevron-right"></i> {{ $currLang === 'en' ? 'About Company' : 'Giới thiệu Công ty' }}</a></li>
@@ -56,7 +56,7 @@
 
             <!-- Col 3: General Information -->
             <div class="footer-col footer-capacity">
-                <h4 class="footer-heading">{{ $currLang === 'en' ? 'GENERAL INFORMATION' : 'THÔNG TIN CHUNG' }}</h4>
+                <h3 class="footer-heading">{{ $currLang === 'en' ? 'GENERAL INFORMATION' : 'THÔNG TIN CHUNG' }}</h3>
                 <ul>
                     <li><a href="{{ route('about.history') }}"><i class="fa-solid fa-shield-halved"></i> {{ $currLang === 'en' ? 'Historical Timeline (1977 - 2026)' : 'Lịch sử truyền thống (1977 - 2026)' }}</a></li>
                     <li><a href="{{ route('about.capacity') }}"><i class="fa-solid fa-file-pdf"></i> {{ $currLang === 'en' ? 'Capacity Report 2026' : 'Báo cáo số liệu năng lực 2026' }}</a></li>
@@ -67,7 +67,7 @@
 
             <!-- Col 4: Contact Info -->
             <div class="footer-col footer-contact">
-                <h4 class="footer-heading">{{ $currLang === 'en' ? 'CONTACT INFORMATION' : 'THÔNG TIN LIÊN HỆ' }}</h4>
+                <h3 class="footer-heading">{{ $currLang === 'en' ? 'CONTACT INFORMATION' : 'THÔNG TIN LIÊN HỆ' }}</h3>
                 <p><i class="fa-solid fa-location-dot"></i> {{ $address }}</p>
                 <p><i class="fa-solid fa-phone"></i> Hotline: {{ $hotline }}</p>
                 <p><i class="fa-solid fa-fax"></i> Fax: {{ $fax }}</p>

@@ -14,9 +14,9 @@
 
 <section class="section news-section">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 2.5rem;">
+        <div class="news-layout">
             <div>
-                <div class="news-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div class="news-grid">
                     @foreach($newsList as $n)
                         @php $nDesc = $n->description($langId); @endphp
                         @if($nDesc)
@@ -33,10 +33,10 @@
                                     <span class="news-date"><i class="fa-regular fa-calendar"></i> {{ $n->created_at->format('d/m/Y') }}</span>
                                 </div>
                                 <div class="news-body">
-                                    <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
+                                    <h2 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h2>
                                     <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                                    <a href="{{ detail_url($n, 'news.show') }}" class="news-link">
-                                        {{ $langId == 2 ? 'Read More' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
+                                    <a href="{{ detail_url($n, 'news.show') }}" class="news-link" aria-label="{{ ($langId == 2 ? 'Read more: ' : 'Xem chi tiết: ').$nDesc->name }}">
+                                        {{ $langId == 2 ? 'Read more' : 'Xem thêm' }}: {{ \Illuminate\Support\Str::limit($nDesc->name, 50) }} <i class="fa-solid fa-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -51,16 +51,16 @@
 
             <div>
                 <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-blue); box-shadow: var(--shadow-sm);">
-                    <h3 style="color: var(--blue-primary); font-size: 1.1rem; font-weight: 800; font-family: var(--font-heading); border-bottom: 2px solid var(--orange-accent); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                    <h2 style="color: var(--blue-primary); font-size: 1.1rem; font-weight: 800; font-family: var(--font-heading); border-bottom: 2px solid var(--orange-accent); padding-bottom: 0.5rem; margin-bottom: 1rem;">
                         🔥 {{ $langId == 2 ? 'FEATURED NEWS' : 'TIN NỔI BẬT' }}
-                    </h3>
+                    </h2>
                     @foreach($hotNews as $hn)
                         @php $hnDesc = $hn->description($langId); @endphp
                         @if($hnDesc)
                             <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
-                                <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+                                <h3 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
                                     <a href="{{ detail_url($hn, 'news.show') }}">{{ $hnDesc->name }}</a>
-                                </h4>
+                                </h3>
                                 <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-regular fa-calendar"></i> {{ $hn->created_at->format('d/m/Y') }}</span>
                             </div>
                         @endif

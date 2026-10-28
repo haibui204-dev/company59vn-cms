@@ -43,7 +43,7 @@
                             <h3 class="project-name"><a href="{{ detail_url($inv, 'investments.show') }}">{{ $iDesc->name }}</a></h3>
                             <p class="project-snippet"><i class="fa-solid fa-location-dot" style="color: var(--orange-accent);"></i> {{ $inv->location }} &bull; <i class="fa-solid fa-ruler" style="color: var(--blue-primary);"></i> {{ $inv->land_area }}</p>
                             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">{{ \Illuminate\Support\Str::limit($iDesc->intro, 110) }}</p>
-                            <a href="{{ detail_url($inv, 'investments.show') }}" class="btn-detail-link">
+                            <a href="{{ detail_url($inv, 'investments.show') }}" class="btn-detail-link" aria-label="{{ ($langId == 2 ? 'View details: ' : 'Xem chi tiết: ').$iDesc->name }}">
                                 {{ $langId == 2 ? 'View Details' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>

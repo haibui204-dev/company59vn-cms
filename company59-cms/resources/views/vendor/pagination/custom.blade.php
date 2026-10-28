@@ -3,11 +3,11 @@
         {{-- Previous Page Link --}}
         @if ($paginator->onFirstPage())
             <span class="project-dot" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: rgba(0, 75, 147, 0.4); cursor: not-allowed; height: 34px;">
-                <i class="fa-solid fa-chevron-left"></i>
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
             </span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" class="project-dot" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--blue-primary); height: 34px; text-decoration: none;">
-                <i class="fa-solid fa-chevron-left"></i>
+            <a href="{{ $paginator->previousPageUrl() }}" class="project-dot" aria-label="Trang trước" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--blue-primary); height: 34px; text-decoration: none;">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
             </a>
         @endif
 
@@ -32,12 +32,12 @@
 
         {{-- Next Page Link --}}
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" class="project-dot" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--blue-primary); height: 34px; text-decoration: none;">
-                <i class="fa-solid fa-chevron-right"></i>
+            <a href="{{ $paginator->nextPageUrl() }}" class="project-dot" aria-label="Trang sau" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--blue-primary); height: 34px; text-decoration: none;">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
             </a>
         @else
             <span class="project-dot" style="background: rgba(0, 75, 147, 0.1); width: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: rgba(0, 75, 147, 0.4); cursor: not-allowed; height: 34px;">
-                <i class="fa-solid fa-chevron-right"></i>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
             </span>
         @endif
     </div>

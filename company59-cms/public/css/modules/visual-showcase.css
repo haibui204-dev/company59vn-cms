@@ -14,7 +14,7 @@
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 800;
-  color: var(--orange-accent);
+  color: var(--orange-text);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 0.4rem;
@@ -32,7 +32,7 @@
 }
 
 .section-title span {
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .section-divider {
@@ -154,7 +154,7 @@
 .play-pulse-btn:hover {
   transform: translate(-50%, -50%) scale(1.1);
   background: #ffffff;
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .timelapse-progress-bar {
@@ -204,7 +204,7 @@
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 800;
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .progress-bar-bg {

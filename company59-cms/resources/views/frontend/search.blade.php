@@ -73,8 +73,8 @@
                             <div class="news-body">
                                 <h3 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h3>
                                 <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                                <a href="{{ detail_url($n, 'news.show') }}" class="news-link">
-                                    {{ $langId == 2 ? 'Read More' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right"></i>
+                                <a href="{{ detail_url($n, 'news.show') }}" class="news-link" aria-label="{{ ($langId == 2 ? 'Read more: ' : 'Xem chi tiết: ').$nDesc->name }}">
+                                    {{ $langId == 2 ? 'Read more' : 'Xem thêm' }}: {{ \Illuminate\Support\Str::limit($nDesc->name, 50) }} <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
                         </div>

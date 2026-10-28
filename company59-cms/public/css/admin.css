@@ -6,6 +6,7 @@
     --blue-sky: #0284c7;
     --blue-sky-light: #e0f2fe;
     --orange-accent: #e65100;
+    --orange-text: #c2410c;
     --orange-light: #ffedd5;
     --bg-body: #f8fafc;
     --bg-card: #ffffff;
@@ -92,7 +93,7 @@ body { background: var(--bg-body); color: var(--text-dark); display: flex; min-h
 .sidebar-brand-subtitle {
     font-size: 0.68rem;
     font-weight: 800;
-    color: var(--orange-accent);
+    color: var(--orange-text);
     letter-spacing: 1px;
     text-transform: uppercase;
 }

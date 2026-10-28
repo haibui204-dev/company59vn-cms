@@ -4,15 +4,14 @@
 **Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `607d8ac`, tag `release-candidate-2026-10-28` (tag includes the QA/security/CI evidence commits).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
-> **Bottom line.** The application is green on the local SQLite suite
-> (**589 tests / 4,493 assertions** locally; **589/4,488** on CI SQLite and
-> **588 passed + 1 skip / 4,481** on CI MySQL 8, all green) and the previously
-> reported critical Laravel advisory is cleared by Laravel **12.70.1**. Local
-> browser QA and the GitHub Actions CI run passed on the core public/admin pages
-> and both supported databases. Production deployment is still blocked by
-> staging-only CSP/320 px checks, DAST/load, offsite restore, the owner-managed
-> `.env.production`, and open owner decisions. Do not deploy or announce a
-> launch from this document.
+> **Bottom line.** The application is green locally (**589 tests / 4,493
+> assertions**) and in CI (**589/4,488** SQLite; **588 passed + 1 skip / 4,481**
+> MySQL 8). The previously reported critical Laravel advisory is cleared by
+> Laravel **12.70.1**. Local browser QA, Lighthouse (14/14 pages at 100/100/100)
+> and GitHub Actions passed. Production deployment is still blocked by staging
+> CSP, real-device/screen-reader checks, DAST/load, offsite restore, the
+> owner-managed `.env.production`, and open owner decisions. Do not deploy or
+> announce a launch from this document.
 
 ---
 
@@ -53,7 +52,7 @@
 | PHP lint / Blade compile | **PASS** — 431 PHP files, 0 failures; caches warm | [`evidence/release-freeze/php-lint-all.txt`](evidence/release-freeze/php-lint-all.txt) |
 | Editor URL safety | **PASS** — 6 tests / 42 assertions | `javascript:`/`data:`/protocol-relative/backslash payloads rejected; [`evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json`](evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json) |
 | Production SQL baseline | **PASS** — 88 tables imported into MariaDB, 0 errors | [`evidence/mariadb-compat/sql-baseline-import.txt`](evidence/mariadb-compat/sql-baseline-import.txt) |
-| Browser QA (desktop, CSP console) | **PASS for tested pages** | [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md); 320 px, screenshots and screen readers **NOT RUN** |
+| Browser QA (desktop + 320 px) | **PASS for tested pages** | Lighthouse 14/14 pages at **100/100/100** ([`evidence/lighthouse/README.md`](evidence/lighthouse/README.md)); 320 px screenshots show no horizontal overflow ([`evidence/browser-qa-2026-10-28/320/README.md`](evidence/browser-qa-2026-10-28/320/README.md)); real devices/screen readers **NOT RUN** |
 | MySQL-family suite (MariaDB 10.4.32) | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 CI is the authoritative result |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
 | MySQL backup/restore drill | **PASS for MySQL-family scratch restore** — 92 tables, HMAC/checksums clean | [`evidence/b06-restore-drill/README.md`](evidence/b06-restore-drill/README.md); offsite/key custody **NOT RUN** (**OD-11**) |

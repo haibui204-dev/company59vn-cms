@@ -52,6 +52,7 @@
 
 .drawer-logo {
   height: 42px;
+  width: auto;
 }
 
 .drawer-close-btn {
@@ -99,7 +100,7 @@
 }
 
 .drawer-nav-link:hover {
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .drawer-sub-menu {
@@ -139,7 +140,7 @@
 }
 
 .drawer-contact-item i {
-  color: var(--orange-accent);
+  color: var(--orange-text);
 }
 
 .download-profile-btn {

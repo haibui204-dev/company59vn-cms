@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Đăng nhập hệ thống quản trị CMS Công ty TNHH MTV 59 - Bộ Quốc Phòng.">
     <title>Đăng Nhập CMS | CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG</title>
     <link rel="shortcut icon" href="{{ asset_versioned('uploads/migration_company59/0073_logo-vi.png') }}" type="image/png">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/fontawesome/css/all.min.css') }}">

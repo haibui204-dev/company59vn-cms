@@ -1,0 +1,425 @@
+[
+  {
+    "name": "home",
+    "url": "http://127.0.0.1:8000/",
+    "innerWidth": 320,
+    "scrollWidth": 305,
+    "bodyScrollWidth": 305,
+    "h1": {
+      "text": "AN TOÀN — HIỆU QUẢ\nPHÁT TRIỂN VỮNG CHẮC",
+      "width": 273,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "lineHeight": "31.2px"
+    },
+    "offenders": [
+      {
+        "tag": "BUTTON",
+        "cls": "filter-btn",
+        "right": 546,
+        "width": 309
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "filter-btn",
+        "right": 763,
+        "width": 208
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "filter-btn",
+        "right": 1070,
+        "width": 299
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "filter-btn",
+        "right": 1377,
+        "width": 299
+      },
+      {
+        "tag": "ASIDE",
+        "cls": "sidemenu-drawer",
+        "right": 593,
+        "width": 288
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-header",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "IMG",
+        "cls": "drawer-logo",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "drawer-close-btn",
+        "right": 569,
+        "width": 36
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-xmark",
+        "right": 558,
+        "width": 13
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-body",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "UL",
+        "cls": "drawer-nav-list",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      }
+    ]
+  },
+  {
+    "name": "contact",
+    "url": "http://127.0.0.1:8000/lien-he",
+    "innerWidth": 320,
+    "scrollWidth": 305,
+    "bodyScrollWidth": 305,
+    "h1": {
+      "text": "THÔNG TIN LIÊN HỆ & TƯ VẤN",
+      "width": 273,
+      "whiteSpace": "normal",
+      "fontSize": "22.4px",
+      "lineHeight": "28px"
+    },
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "sidemenu-drawer",
+        "right": 593,
+        "width": 288
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-header",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "IMG",
+        "cls": "drawer-logo",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "drawer-close-btn",
+        "right": 569,
+        "width": 36
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-xmark",
+        "right": 558,
+        "width": 13
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-body",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "UL",
+        "cls": "drawer-nav-list",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      }
+    ]
+  },
+  {
+    "name": "news",
+    "url": "http://127.0.0.1:8000/tin-tuc",
+    "innerWidth": 320,
+    "scrollWidth": 305,
+    "bodyScrollWidth": 305,
+    "h1": {
+      "text": "TIN TỨC & SỰ KIỆN CÔNG TY 59",
+      "width": 273,
+      "whiteSpace": "normal",
+      "fontSize": "22.4px",
+      "lineHeight": "28px"
+    },
+    "offenders": [
+      {
+        "tag": "ASIDE",
+        "cls": "sidemenu-drawer",
+        "right": 593,
+        "width": 288
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-header",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "A",
+        "cls": "",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "IMG",
+        "cls": "drawer-logo",
+        "right": 463,
+        "width": 132
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "drawer-close-btn",
+        "right": 569,
+        "width": 36
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-xmark",
+        "right": 558,
+        "width": 13
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-body",
+        "right": 593,
+        "width": 286
+      },
+      {
+        "tag": "UL",
+        "cls": "drawer-nav-list",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "DIV",
+        "cls": "drawer-nav-link drawer-toggle",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "I",
+        "cls": "fa-solid fa-chevron-down",
+        "right": 569,
+        "width": 14
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "LI",
+        "cls": "drawer-nav-item",
+        "right": 569,
+        "width": 238
+      },
+      {
+        "tag": "A",
+        "cls": "drawer-nav-link",
+        "right": 569,
+        "width": 238
+      }
+    ]
+  },
+  {
+    "name": "login",
+    "url": "http://127.0.0.1:8000/cpanellogin/login",
+    "innerWidth": 320,
+    "scrollWidth": 320,
+    "bodyScrollWidth": 320,
+    "h1": {
+      "text": "HỆ THỐNG QUẢN TRỊ CMS 59",
+      "width": 267,
+      "whiteSpace": "normal",
+      "fontSize": "16px",
+      "lineHeight": "22.4px"
+    },
+    "offenders": []
+  }
+]

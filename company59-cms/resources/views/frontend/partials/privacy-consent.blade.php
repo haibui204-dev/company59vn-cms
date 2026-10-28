@@ -16,11 +16,11 @@
         <span>
             @if($consentIsEn)
                 I agree that Company 59 may process my personal data to respond to this request, in
-                accordance with the <a href="{{ route('privacy') }}" target="_blank" rel="noopener" style="color:#0284c7; text-decoration:underline;">Privacy Policy</a>.
+                accordance with the <a href="{{ route('privacy') }}" target="_blank" rel="noopener" style="color:#0369a1; text-decoration:underline;">Privacy Policy</a>.
                 I may withdraw consent at any time.
             @else
                 Tôi đồng ý để Công ty 59 xử lý dữ liệu cá nhân của tôi cho mục đích phản hồi yêu cầu này,
-                theo <a href="{{ route('privacy') }}" target="_blank" rel="noopener" style="color:#0284c7; text-decoration:underline;">Chính sách bảo mật</a>.
+                theo <a href="{{ route('privacy') }}" target="_blank" rel="noopener" style="color:#0369a1; text-decoration:underline;">Chính sách bảo mật</a>.
                 Tôi có thể rút lại sự đồng ý bất cứ lúc nào.
             @endif
         </span>
