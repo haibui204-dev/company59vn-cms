@@ -1,7 +1,7 @@
 # Current status — Company 59 CMS
 
 **As of:** 2026-10-28 (Asia/Ho_Chi_Minh)
-**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `6e16686`, tag `release-candidate-2026-10-28` (tag includes the QA evidence commit).
+**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `323843b`, tag `release-candidate-2026-10-28` (tag includes the QA/security evidence commits).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green on the local SQLite suite
