@@ -53,6 +53,8 @@
 | Editor URL safety | **PASS** — 6 tests / 42 assertions | `javascript:`/`data:`/protocol-relative/backslash payloads rejected; [`evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json`](evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json) |
 | Production SQL baseline | **PASS** — 88 tables imported into MariaDB, 0 errors | [`evidence/mariadb-compat/sql-baseline-import.txt`](evidence/mariadb-compat/sql-baseline-import.txt) |
 | Browser QA (desktop + 320 px) | **PASS for tested pages** | Lighthouse 14/14 pages at **100/100/100** ([`evidence/lighthouse/README.md`](evidence/lighthouse/README.md)); 320 px screenshots show no horizontal overflow ([`evidence/browser-qa-2026-10-28/320/README.md`](evidence/browser-qa-2026-10-28/320/README.md)); real devices/screen readers **NOT RUN** |
+| Local load/stability smoke | **PASS** — 1,500 HTML requests, 0 failed/5xx; API 429s are the expected throttle | [`evidence/load/README.md`](evidence/load/README.md); staging capacity/soak **NOT RUN** |
+| DAST | **NOT RUN** | No DAST tooling or staging target; local smoke only |
 | MySQL-family suite (MariaDB 10.4.32) | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 CI is the authoritative result |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
 | MySQL backup/restore drill | **PASS for MySQL-family scratch restore** — 92 tables, HMAC/checksums clean | [`evidence/b06-restore-drill/README.md`](evidence/b06-restore-drill/README.md); offsite/key custody **NOT RUN** (**OD-11**) |

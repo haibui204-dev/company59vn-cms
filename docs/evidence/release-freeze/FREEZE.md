@@ -340,3 +340,23 @@ Full suite after the changes: **589 tests / 4,493 assertions**.
 
 **Still NOT RUN:** real iOS/Android devices, screen-reader output, Firefox/
 Safari, mobile Lighthouse scoring, staging CSP with production assets, DAST/load.
+
+---
+
+## 15. Local load/stability smoke (2026-10-28)
+
+Five public pages (300 requests each, concurrency 10) and the news API (100
+requests, concurrency 5) were exercised against the PHP development server with
+4 workers and SQLite.
+
+| Result | Value |
+|---|---|
+| HTML requests | 1,500; **0 failed, 0 non-2xx, 0 5xx** |
+| Throughput | 2.49–2.99 req/s (dev-server bound) |
+| API | 52× 200, **48× 429** (expected `throttle:60,1`) |
+| Errors / DB locks | none |
+
+Evidence: [`../load/README.md`](../load/README.md).
+
+**This is not a capacity test.** Staging load, soak, PHP-FPM/OPcache, MySQL 8,
+CDN/WAF and authenticated/POST traffic remain **NOT RUN**.

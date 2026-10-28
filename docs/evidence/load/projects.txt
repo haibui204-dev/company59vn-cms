@@ -1,0 +1,47 @@
+This is ApacheBench, Version 2.3 <$Revision: 1903618 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Finished 300 requests
+
+
+Server Software:        
+Server Hostname:        127.0.0.1
+Server Port:            8000
+
+Document Path:          /cong-trinh
+Document Length:        66326 bytes
+
+Concurrency Level:      10
+Time taken for tests:   101.897 seconds
+Complete requests:      300
+Failed requests:        0
+Keep-Alive requests:    0
+Total transferred:      20480100 bytes
+HTML transferred:       19897800 bytes
+Requests per second:    2.94 [#/sec] (mean)
+Time per request:       3396.552 [ms] (mean)
+Time per request:       339.655 [ms] (mean, across all concurrent requests)
+Transfer rate:          196.28 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   1.8      0      16
+Processing:   344 3335 383.1   3384    3710
+Waiting:      344 3333 383.2   3383    3710
+Total:        344 3336 383.1   3384    3710
+
+Percentage of the requests served within a certain time (ms)
+  50%   3384
+  66%   3423
+  75%   3454
+  80%   3481
+  90%   3517
+  95%   3554
+  98%   3595
+  99%   3611
+ 100%   3710 (longest request)
