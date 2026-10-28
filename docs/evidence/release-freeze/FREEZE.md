@@ -346,8 +346,9 @@ Safari, mobile Lighthouse scoring, staging CSP with production assets, DAST/load
 ## 15. Local load/stability smoke (2026-10-28)
 
 Five public pages (300 requests each, concurrency 10) and the news API (100
-requests, concurrency 5) were exercised against the PHP development server with
-4 workers and SQLite.
+requests, concurrency 5) were exercised against the **single-worker** PHP
+development server (the workers env var was ignored without `--no-reload`) and
+SQLite.
 
 | Result | Value |
 |---|---|
@@ -360,3 +361,23 @@ Evidence: [`../load/README.md`](../load/README.md).
 
 **This is not a capacity test.** Staging load, soak, PHP-FPM/OPcache, MySQL 8,
 CDN/WAF and authenticated/POST traffic remain **NOT RUN**.
+
+---
+
+## 16. HTTP security smoke / DAST-lite (2026-10-28)
+
+Added `scripts/security-smoke.py` (dependency-free) and ran it against the local
+candidate:
+
+- **54 checks, 0 failures** — headers, CSP nonce rotation, admin/API auth
+  boundaries, `.env`/log/traversal exposure, XSS escaping, SQL-error leakage,
+  TRACE/PUT/DELETE/PATCH rejection, CSRF 419, cookie flags, `security.txt` and
+  canonical-only sitemap.
+- The forged-Host probe is a documented **local skip** because Laravel
+  `TrustHosts` skips `local`/`testing`; staging must run
+  `python scripts/security-smoke.py https://staging… --strict-host`.
+
+Evidence: [`../security-smoke/README.md`](../security-smoke/README.md).
+
+**Still NOT RUN:** authenticated admin CRUD/upload/MFA abuse, TLS/HSTS/WAF
+probes, rate-limit soak and a full DAST/penetration test on staging.

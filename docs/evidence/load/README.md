@@ -1,13 +1,15 @@
 # Local load/stability smoke — 2026-10-28
 
 **This is a bounded local smoke, not a capacity/load test.** The target was the
-PHP built-in development server (4 workers) on SQLite. It cannot predict
+PHP built-in development server in **single-worker** mode on SQLite. `artisan
+serve` warned that `PHP_CLI_SERVER_WORKERS` is ignored without `--no-reload`, so
+these numbers reflect one worker, not four. It cannot predict
 production throughput; its purpose was to catch concurrency errors, 5xx
 responses and SQLite lock failures before staging.
 
 ## Results
 
-| Endpoint | Requests | Concurrency | Failed | Non-2xx | Req/s | Mean across workers |
+| Endpoint | Requests | Concurrency | Failed | Non-2xx | Req/s | Mean per request |
 |---|---|---|---|---|---|---|
 | `/` | 300 | 10 | 0 | 0 | 2.49 | 402 ms |
 | `/tin-tuc` | 300 | 10 | 0 | 0 | 2.91 | 343 ms |

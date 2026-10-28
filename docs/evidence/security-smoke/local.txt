@@ -1,0 +1,55 @@
+PASS GET / status — status=200
+PASS GET / nosniff — nosniff
+PASS GET / frame options — SAMEORIGIN
+PASS GET / referrer policy — strict-origin-when-cross-origin
+PASS GET / permissions policy — camera=(), microphone=(), geolocation=()
+PASS GET / CSP present — default-src 'self'; script-src 'self' 'nonce-RDlpOx12FG3dql7
+PASS GET / CSP nonce — RDlpOx12FG3d...
+PASS GET /tin-tuc status — status=200
+PASS GET /tin-tuc nosniff — nosniff
+PASS GET /tin-tuc frame options — SAMEORIGIN
+PASS GET /tin-tuc referrer policy — strict-origin-when-cross-origin
+PASS GET /tin-tuc permissions policy — camera=(), microphone=(), geolocation=()
+PASS GET /tin-tuc CSP present — default-src 'self'; script-src 'self' 'nonce-93-wwulUWbY3tz-
+PASS GET /tin-tuc CSP nonce — 93-wwulUWbY3...
+PASS GET /lien-he status — status=200
+PASS GET /lien-he nosniff — nosniff
+PASS GET /lien-he frame options — SAMEORIGIN
+PASS GET /lien-he referrer policy — strict-origin-when-cross-origin
+PASS GET /lien-he permissions policy — camera=(), microphone=(), geolocation=()
+PASS GET /lien-he CSP present — default-src 'self'; script-src 'self' 'nonce-y76epvaj-sKdQG7
+PASS GET /lien-he CSP nonce — y76epvaj-sKd...
+PASS GET /cpanellogin/login status — status=200
+PASS GET /cpanellogin/login nosniff — nosniff
+PASS GET /cpanellogin/login frame options — SAMEORIGIN
+PASS GET /cpanellogin/login referrer policy — strict-origin-when-cross-origin
+PASS GET /cpanellogin/login permissions policy — camera=(), microphone=(), geolocation=()
+PASS GET /cpanellogin/login CSP present — default-src 'self'; script-src 'self' 'nonce-vZW4I3OW2xefikW
+PASS GET /cpanellogin/login CSP nonce — vZW4I3OW2xef...
+PASS GET /health status — status=200
+PASS GET /health nosniff — nosniff
+PASS GET /health frame options — SAMEORIGIN
+PASS GET /health referrer policy — strict-origin-when-cross-origin
+PASS GET /health permissions policy — camera=(), microphone=(), geolocation=()
+PASS GET /health no secret values — {"status":"ok","checks":{"app":"ok","database":"ok","cache":"ok","queue":"ok","s
+PASS admin users requires auth — status=302 location=http://127.0.0.1:8000/cpanellogin/login
+PASS admin API rejects anonymous POST — status=419
+PASS blocked /.env — status=404
+PASS blocked /.git/config — status=404
+PASS blocked /storage/logs/laravel.log — status=404
+PASS blocked /../../.env — status=404
+PASS blocked /storage/../../.env — status=404
+PASS forged Host rejected (local skip) — status=200; Laravel skips TrustHosts in local/testing — rerun with --strict-host on staging
+PASS search XSS escaped — status=200
+PASS search SQL error hidden — status=200
+PASS TRACE / not allowed — status=405
+PASS PUT / not allowed — status=405
+PASS DELETE / not allowed — status=405
+PASS PATCH / not allowed — status=405
+PASS contact POST without CSRF rejected — status=419
+PASS CSP nonce rotates — True/True
+PASS session cookie HttpOnly — XSRF-TOKEN=eyJpdiI6ImErellabHV1Y2NwRkw5SFliRDg3bUE9PSIsInZhbHVlIjoiQVRDczl1VVRoV
+PASS session cookie SameSite — XSRF-TOKEN=eyJpdiI6ImErellabHV1Y2NwRkw5SFliRDg3bUE9PSIsInZhbHVlIjoiQVRDczl1VVRoV
+PASS security.txt served — status=200 text/plain; charset=UTF-8
+PASS sitemap no numeric detail URLs — status=200
+{"base": "http://127.0.0.1:8000", "total": 54, "failed": 0}
