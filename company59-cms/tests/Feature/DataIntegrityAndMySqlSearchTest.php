@@ -562,6 +562,17 @@ class DataIntegrityAndMySqlSearchTest extends TestCase
         $description->save();
     }
 
+    public function test_production_sql_baseline_uses_valid_varchar_lengths(): void
+    {
+        $sql = (string) file_get_contents(database_path('company59_production_clean.sql'));
+
+        $this->assertDoesNotMatchRegularExpression(
+            '/\bVARCHAR\b(?!\s*\()/i',
+            $sql,
+            'The production baseline must not contain VARCHAR without a length; MySQL 8/MariaDB reject it.'
+        );
+    }
+
     public function test_data_integrity_command_reports_planted_orphans_and_flags(): void
     {
         $orphanId = 999999;

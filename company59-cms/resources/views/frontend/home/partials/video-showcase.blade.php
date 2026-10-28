@@ -32,7 +32,7 @@
                                     <iframe src="{{ $youtubeEmbed }}" title="Company 59 Video Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border-radius: var(--radius-sm);"></iframe>
                                 @endif
                             @else
-                                <img src="{{ safe_media_url($vid->image_poster ?? 'images/drone_construction_site.png', asset('images/drone_construction_site.png')) }}" alt="Drone Timelapse thi công" class="video-poster-img" loading="lazy" decoding="async">
+                                <img src="{{ safe_image_url($vid->image_poster ?? 'images/drone_construction_site.png', asset('images/drone_construction_site.png')) }}" alt="Drone Timelapse thi công" class="video-poster-img" loading="lazy" decoding="async">
                                 <div class="video-overlay-badge">
                                     <i class="fa-solid fa-drone"></i> TIMELAPSE 4K - {{ $vid->descriptions->first()?->name ?? 'SỞ CHỈ HUY BQP' }}
                                 </div>

@@ -1,0 +1,12 @@
+date: 2026-10-28T10:39:59+07:00
+engine: MariaDB 10.4.32
+file: company59-cms/database/company59_production_clean.sql
+varchar_without_length: 0
+import: 88 tables, 0 errors
+oc_congtrinhxaydung=19
+oc_news=15
+oc_duandautu=13
+oc_congtythanhvien=6
+oc_user=0
+oc_audit_logs=0
+oc_contact=0

@@ -1,0 +1,1094 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  ....................................................................................................................
+  ....................................................................................................................
+  ............................................................................................................⨯.......
+  ............................................⨯.......................................................................
+  ....................................................................................................................
+  .........
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\InvestmentGalleryManagementTest > frontend investment detail page renders gallery with glig…   
+  Expected: <!DOCTYPE html>\n
+<html lang="vi">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n
+    <meta name="csrf-token" content="K6AAY3NiYqPn3A4IrhhkwXgV9mNBzmsmi8GuKByy">\n
+\n
+    <!-- PRIMARY SEO (B-13 presenter: one title, one description, one canonical) -->\n
+    <title>Khu Công Nghiệp &amp; Logistics 59 | Công ty 59</title>\n
+    <meta name="description" content="Quy mô dự án KCN 59 Khu Công Nghiệp &amp; Logistics 59 - Dự án đầu tư">\n
+    <meta name="robots" content="index, follow">\n
+\n
+    <!-- CANONICAL & HREFLANG: real /en URLs, valid query context, no tracking -->\n
+    <link rel="canonical" href="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58">\n
+            <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58">\n
+            <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58">\n
+    \n
+    <!-- OPEN GRAPH / FACEBOOK / ZALO -->\n
+    <meta property="og:locale" content="vi_VN">\n
+    <meta property="og:locale:alternate" content="en_US">\n
+    <meta property="og:type" content="website">\n
+    <meta property="og:title" content="Khu Công Nghiệp &amp; Logistics 59 | Công ty 59">\n
+    <meta property="og:description" content="Quy mô dự án KCN 59 Khu Công Nghiệp &amp; Logistics 59 - Dự án đầu tư">\n
+    <meta property="og:url" content="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58">\n
+    <meta property="og:site_name" content="Tổng Công ty 59 - Bộ Quốc Phòng">\n
+    <meta property="og:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+    <meta property="og:image:type" content="image/jpeg">\n
+    <meta property="og:image:width" content="1200">\n
+    <meta property="og:image:height" content="630">\n
+            <meta property="article:published_time" content="2026-10-28T10:27:47+07:00">\n
+                <meta property="article:modified_time" content="2026-10-28T10:27:47+07:00">\n
+    \n
+    <!-- TWITTER CARDS -->\n
+    <meta name="twitter:card" content="summary_large_image">\n
+    <meta name="twitter:title" content="Khu Công Nghiệp &amp; Logistics 59 | Công ty 59">\n
+    <meta name="twitter:description" content="Quy mô dự án KCN 59 Khu Công Nghiệp &amp; Logistics 59 - Dự án đầu tư">\n
+    <meta name="twitter:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+\n
+    <!-- FAVICON -->\n
+    <link rel="shortcut icon" href="http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678" type="image/png">\n
+\n
+    <!-- PERFORMANCE: self-hosted fonts (B-15) and above-the-fold hero.\n
+         The hero <img> is first-slide/eager with fetchpriority="high" and is\n
+         discovered by the preload scanner; a separate image preload is omitted\n
+         so the browser is not forced to download the JPEG when <picture> picks AVIF. -->\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/fonts/fonts.css?v=1793110785">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/fontawesome/css/all.min.css?v=1792496089" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/style.css?v=1787295124">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/aos/aos.css?v=1792496078" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.css?v=1792496088" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous">\n
+\n
+    <!-- SCHEMA.ORG STRUCTURED DATA (JSON-LD, B-13 presenter/NAP from settings) -->\n
+    <script type="application/ld+json" nonce="WLCi0slG5Yj_92odce_0q9c5">\n
+    {"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","@id":"http://127.0.0.1:8000#organization","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","alternateName":"Company 59 - Ministry of National Defence","url":"http://127.0.0.1:8000","logo":"http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678","image":"http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052","description":"Tổng Công ty 59 - Bộ Quốc Phòng là doanh nghiệp quân đội chuyên thi công công trình quốc phòng, dân dụng, công nghiệp và hạ tầng kỹ thuật.","telephone":"(024) 3845 5959","email":"info@company59.vn","address":{"@type":"PostalAddress","streetAddress":"Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội","addressCountry":"VN"},"contactPoint":{"@type":"ContactPoint","telephone":"(024) 3845 5959","email":"info@company59.vn","contactType":"customer service","areaServed":"VN","availableLanguage":["Vietnamese","English"]}},{"@type":"WebSite","@id":"http://127.0.0.1:8000#website","url":"http://127.0.0.1:8000","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","inLanguage":"vi-VN","publisher":{"@id":"http://127.0.0.1:8000#organization"},"potentialAction":{"@type":"SearchAction","target":"http://127.0.0.1:8000/tim-kiem?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"ItemPage","@id":"http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58#webpage","url":"http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58","name":"Khu Công Nghiệp \u0026 Logistics 59 | Công ty 59","description":"Quy mô dự án KCN 59 Khu Công Nghiệp \u0026 Logistics 59 - Dự án đầu tư","inLanguage":"vi-VN","isPartOf":{"@id":"http://127.0.0.1:8000#website"}},{"@type":"BreadcrumbList","@id":"http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"http://127.0.0.1:8000/"},{"@type":"ListItem","position":2,"name":"Dự án đầu tư","item":"http://127.0.0.1:8000/du-an-dau-tu"},{"@type":"ListItem","position":3,"name":"Khu Công Nghiệp \u0026 Logistics 59","item":"http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58"}]}]}\n
+    </script>\n
+\n
+    \n
+            <!-- Google tag (gtag.js) -->\n
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-COMPANY59"></script>\n
+        <script nonce="WLCi0slG5Yj_92odce_0q9c5">\n
+            window.dataLayer = window.dataLayer || [];\n
+            function gtag(){dataLayer.push(arguments);}\n
+            gtag('js', new Date());\n
+            gtag('config', 'G-COMPANY59');\n
+        </script>\n
+    </head>\n
+<body>\n
+\n
+    <a href="#site-main" class="skip-link">Bỏ qua điều hướng, tới nội dung chính</a>\n
+\n
+    \n
+    \n
+    <!-- PRELOADER (B-14: CSS/no-JS failsafe + JS timeout; never a permanent overlay) -->\n
+    <div id="preloader" aria-hidden="true">\n
+        <div class="loader">\n
+            <div class="loader-circle"></div>\n
+            <div class="loader-text">59</div>\n
+        </div>\n
+    </div>\n
+    <noscript>\n
+        <style nonce="WLCi0slG5Yj_92odce_0q9c5">#preloader{display:none!important}</style>\n
+    </noscript>\n
+\n
+    <!-- TOPBAR -->\n
+    <!-- TOP BAR -->\n
+<div class="top-bar">\n
+    <div class="container top-bar-inner">\n
+        <div class="top-bar-left">\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-location-dot"></i>\n
+                <span>Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</span>\n
+            </div>\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-phone"></i>\n
+                <span>Hotline: (024) 3845 5959 - 0988 595 959</span>\n
+            </div>\n
+        </div>\n
+        <div class="top-bar-right">\n
+            <a href="http://mail.company59.vn/webmail/" target="_blank" rel="noopener" class="webmail-link">\n
+                <i class="fa-solid fa-envelope"></i> WEBMAIL\n
+            </a>\n
+            <div class="lang-switch" role="group" aria-label="Ngôn ngữ">\n
+                <span class="lang-label" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>\n
+                <a href="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58?lang=vi" class="lang-btn active" id="lang-vi" hreflang="vi" lang="vi"  aria-current="true" >TIẾNG VIỆT</a>\n
+                <a href="http://127.0.0.1:8000/en/du-an-dau-tu/khu-cong-nghiep-logistics-59-58?lang=en" class="lang-btn " id="lang-en" hreflang="en" lang="en" >ENGLISH</a>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- HEADER & MAIN NAV -->\n
+    <!-- SITE HEADER & NAVIGATION -->\n
+<header class="site-header" id="site-header">\n
+    <div class="container header-inner">\n
+        <!-- Brand Logo Redirects to Home -->\n
+        <a href="http://127.0.0.1:8000" class="brand-wrapper" title="Về trang chủ Công ty 59">\n
+            <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo" class="brand-logo" width="195" height="48" fetchpriority="high">\n
+        </a>\n
+\n
+        <!-- Desktop Navigation Menu -->\n
+        <nav class="main-nav">\n
+            <ul class="nav-list">\n
+                                                                                <li class="nav-item has-dropdown">\n
+                            <a href="http://127.0.0.1:8000/gioi-thieu" class="nav-link">\n
+                                GIỚI THIỆU\n
+                                                                    <i class="fa-solid fa-chevron-down"></i>\n
+                                                            </a>\n
+\n
+                                                            <ul class="dropdown-menu">\n
+                                                                                                                                                                <li>\n
+                                                <a href="http://127.0.0.1:8000/lich-su-truyen-thong" class="dropdown-link">\n
+                                                    Lịch sử truyền thống (1977 - 2026)\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/bao-cao-nang-luc" class="dropdown-link">\n
+                                                    Báo cáo số liệu năng lực\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/ban-lanh-dao" class="dropdown-link">\n
+                                                    Ban lãnh đạo\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/nang-luc-thiet-bi" class="dropdown-link">\n
+                                                    Năng lực cơ giới &amp; Thiết bị\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                            </ul>\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/cong-ty-thanh-vien" class="nav-link">\n
+                                ĐƠN VỊ THÀNH VIÊN\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item has-dropdown">\n
+                            <a href="http://127.0.0.1:8000/cong-trinh" class="nav-link">\n
+                                CÔNG TRÌNH XÂY DỰNG\n
+                                                                    <i class="fa-solid fa-chevron-down"></i>\n
+                                                            </a>\n
+\n
+                                                            <ul class="dropdown-menu">\n
+                                                                                                                                                                <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=dan-dung" class="dropdown-link">\n
+                                                    Sở chỉ huy &amp; Công trình Dân dụng\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=ha-tang" class="dropdown-link">\n
+                                                    Hạ tầng Kỹ thuật KCN\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=cong-nghiep" class="dropdown-link">\n
+                                                    Công trình Công nghiệp Hiện đại\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=quoc-phong" class="dropdown-link">\n
+                                                    Công trình Quốc phòng Đặc biệt\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                            </ul>\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/du-an-dau-tu" class="nav-link">\n
+                                DỰ ÁN ĐẦU TƯ\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/tin-tuc" class="nav-link">\n
+                                TIN TỨC\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/tuyen-dung" class="nav-link">\n
+                                TUYỂN DỤNG\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/lien-he" class="nav-link">\n
+                                LIÊN HỆ\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                </ul>\n
+        </nav>\n
+\n
+        <!-- Header Actions -->\n
+        <div class="header-actions">\n
+            <button class="search-toggle-btn" id="search-toggle-btn" title="Tìm kiếm" aria-label="Mở tìm kiếm nhanh" aria-expanded="false" aria-controls="search-popover">\n
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>\n
+            </button>\n
+            <button class="sidemenu-trigger" id="sidemenu-trigger" title="Menu hông" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidemenu-drawer">\n
+                <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>\n
+            </button>\n
+        </div>\n
+\n
+        <!-- Popover Quick Search Bar -->\n
+        <div class="search-popover" id="search-popover" role="search">\n
+            <form action="http://127.0.0.1:8000/tim-kiem" method="GET" class="search-form-inner">\n
+                <label class="sr-only" for="search-input">Tìm kiếm công trình, tin tức hoặc báo cáo năng lực</label>\n
+                <input type="text" name="q" placeholder="Tìm nhanh công trình, báo cáo năng lực..." id="search-input" autocomplete="off">\n
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>\n
+            </form>\n
+        </div>\n
+    </div>\n
+</header>\n
+\n
+    <!-- TRUST BAR -->\n
+    <!-- TRUST & COMPLIANCE BAR -->\n
+<div class="trust-bar" id="trust-bar">\n
+    <div class="container">\n
+        <!-- Slogan -->\n
+        <div class="trust-slogan" data-aos="fade-up">\n
+            B-11 settings audit B11audit4be942\n
+        </div>\n
+\n
+        <!-- 4 Equal Strength Columns Grid -->\n
+        <div class="trust-flex" data-aos="fade-up" data-aos-delay="200">\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-certificate"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">ISO 9001 &amp; ISO 45001</span>\n
+                    <span class="trust-desc">Chất lượng &amp; HSE</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">An Toàn HSE Quân Đội</span>\n
+                    <span class="trust-desc">0 Sự cố an toàn mọi dự án</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-leaf"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Chính Sách ESG Bền Vững</span>\n
+                    <span class="trust-desc">Giảm 25% phát thải nhà kính</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-award"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Huân Chương Lao Động</span>\n
+                    <span class="trust-desc">Đơn vị Thi đua Xuất sắc BQP</span>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- MAIN SSR CONTENT -->\n
+    <main class="site-main" id="site-main" tabindex="-1">\n
+        <div class="page-banner" style="background-image: url('http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg');">\n
+    <div class="banner-overlay"></div>\n
+    <div class="container banner-content">\n
+        <h1>Khu Công Nghiệp &amp; Logistics 59</h1>\n
+        <p class="breadcrumbs">\n
+            <a href="http://127.0.0.1:8000">Trang chủ</a> / \n
+            <a href="http://127.0.0.1:8000/du-an-dau-tu">Dự án đầu tư</a> / \n
+            <span>Khu Công Nghiệp &amp; Logistics 59</span>\n
+        </p>\n
+    </div>\n
+</div>\n
+\n
+<section class="section-padding">\n
+    <div class="container">\n
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">\n
+            <div>\n
+                <!-- Main Image -->\n
+                <div style="margin-bottom: 2rem;">\n
+                    <picture class="media-picture">\n
+                    <source type="image/avif" srcset="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-480.avif?v=1793111255 480w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-768.avif?v=1793111257 768w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-1280.avif?v=1793111259 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                    <source type="image/webp" srcset="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-480.webp?v=1793111255 480w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-768.webp?v=1793111257 768w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-1280.webp?v=1793111259 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                    <source type="image/jpeg" srcset="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-480.jpg?v=1793111255 480w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-768.jpg?v=1793111257 768w, http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark-1280.jpg?v=1793111259 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                <img src="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg" alt="Khu Công Nghiệp &amp; Logistics 59" loading="eager" decoding="async" width="1376" height="768" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);" data-fallback-src="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg" fetchpriority="high">\n
+    </picture>\n
+                </div>\n
+\n
+                                    <h3 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">\n
+                        <i class="fa-solid fa-images" style="color: #f59e0b;"></i> THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ\n
+                    </h3>\n
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">\n
+                                                                                <a href="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg" class="glightbox" data-gallery="investment-gallery" data-title="Khu Công Nghiệp &amp; Logistics 59 - Ảnh 1" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid var(--border-light, #e2e8f0); text-decoration: none;">\n
+                                <img src="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg" alt="Khu Công Nghiệp &amp; Logistics 59 - Ảnh 1" data-fallback-src="http://127.0.0.1:8000/images/hero/hero_banner_civil_landmark.jpg" style="width: 100%; height: 140px; object-fit: cover; transition: transform 0.3s ease; display: block;" class="gallery-zoom-img">\n
+                                <div style="position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%); padding: 0.4rem 0.6rem; color: #fff; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between;">\n
+                                    <span><i class="fa-solid fa-camera"></i> Ảnh #1</span>\n
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>\n
+                                </div>\n
+                            </a>\n
+                                            </div>\n
+                \n
+                <h2 class="inner-section-heading text-left">\n
+                    NỘI DUNG CHI TIẾT DỰ ÁN\n
+                </h2>\n
+                <div class="article-body" style="margin-top: 1.5rem; line-height: 1.8;">\n
+                    <p>Hạ tầng kỹ thuật đồng bộ</p>\n
+                </div>\n
+            </div>\n
+\n
+            <div>\n
+                <div class="spec-panel">\n
+                    <h3 class="spec-panel-title">THÔNG SỐ ĐẦU TƯ</h3>\n
+\n
+                    <div class="spec-row">\n
+                        <span class="spec-label">Tổng vốn đầu tư</span>\n
+                        <span class="spec-value" style="color: var(--orange-accent);">3,000 Tỷ VNĐ</span>\n
+                    </div>\n
+                    <div class="spec-row">\n
+                        <span class="spec-label">Địa điểm</span>\n
+                        <span class="spec-value">Hải Phòng</span>\n
+                    </div>\n
+                    <div class="spec-row">\n
+                        <span class="spec-label">Diện tích quỹ đất</span>\n
+                        <span class="spec-value">50 Ha</span>\n
+                    </div>\n
+                    <div class="spec-row">\n
+                        <span class="spec-label">Trạng thái tiến độ</span>\n
+                        <span class="spec-value">Đang triển khai</span>\n
+                    </div>\n
+\n
+                    <a href="http://127.0.0.1:8000/lien-he" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">\n
+                        <i class="fa-solid fa-envelope"></i> Liên hệ tư vấn đầu tư\n
+                    </a>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</section>\n
+    </main>\n
+\n
+    <!-- FOOTER -->\n
+    <!-- FOOTER COMPONENT -->\n
+<footer class="site-footer" id="site-footer">\n
+    <div class="footer-top">\n
+        <div class="container footer-grid">\n
+            <!-- Col 1: Brand & Introduction -->\n
+            <div class="footer-col footer-brand">\n
+                <a href="http://127.0.0.1:8000" class="footer-logo">\n
+                    <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo">\n
+                </a>\n
+                <h3 class="footer-company-name">BẢN QUYỀN CÔNG TY 59</h3>\n
+                <p class="footer-desc">Mô tả bản quyền tiếng Việt.</p>\n
+                <div class="footer-social font-icons">\n
+                    <a href="https://facebook.com/company59vn" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>\n
+                    <a href="https://youtube.com/@company59vn" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>\n
+                    <a href="https://linkedin.com/company/company59" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>\n
+                </div>\n
+            </div>\n
+\n
+            <!-- Col 2: Navigation Links -->\n
+            <div class="footer-col footer-links">\n
+                <h4 class="footer-heading">LIÊN KẾT NHANH</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000"><i class="fa-solid fa-chevron-right"></i> Trang chủ</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/gioi-thieu"><i class="fa-solid fa-chevron-right"></i> Giới thiệu Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-trinh"><i class="fa-solid fa-chevron-right"></i> Công trình Xây dựng</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/du-an-dau-tu"><i class="fa-solid fa-chevron-right"></i> Dự án Đầu tư</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-ty-thanh-vien"><i class="fa-solid fa-chevron-right"></i> Đơn vị Thành viên</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/tin-tuc"><i class="fa-solid fa-chevron-right"></i> Tin tức &amp; Sự kiện</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 3: General Information -->\n
+            <div class="footer-col footer-capacity">\n
+                <h4 class="footer-heading">THÔNG TIN CHUNG</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000/lich-su-truyen-thong"><i class="fa-solid fa-shield-halved"></i> Lịch sử truyền thống (1977 - 2026)</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/bao-cao-nang-luc"><i class="fa-solid fa-file-pdf"></i> Báo cáo số liệu năng lực 2026</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/ban-lanh-dao"><i class="fa-solid fa-user-tie"></i> Ban Lãnh đạo Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/nang-luc-thiet-bi"><i class="fa-solid fa-truck-monster"></i> Năng lực Cơ giới &amp; Thiết bị</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 4: Contact Info -->\n
+            <div class="footer-col footer-contact">\n
+                <h4 class="footer-heading">THÔNG TIN LIÊN HỆ</h4>\n
+                <p><i class="fa-solid fa-location-dot"></i> Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</p>\n
+                <p><i class="fa-solid fa-phone"></i> Hotline: (024) 3845 5959 - 0988 595 959</p>\n
+                <p><i class="fa-solid fa-fax"></i> Fax: (024) 3845 5960</p>\n
+                <p><i class="fa-solid fa-envelope"></i> Email: info@company59.vn</p>\n
+            </div>\n
+        </div>\n
+    </div>\n
+\n
+    <div class="footer-bottom">\n
+        <div class="container footer-bottom-container">\n
+            <p>&copy; 2026 CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG. All Rights Reserved.</p>\n
+            <p>\n
+                <a href="http://127.0.0.1:8000/chinh-sach-bao-mat" style="color:inherit; text-decoration:underline;">Chính sách bảo mật</a>\n
+                · Thiết kế &amp; Phát triển theo tiêu chuẩn BQP &amp; ISO 9001:2015.\n
+            </p>\n
+        </div>\n
+    </div>\n
+</footer>\n
+\n
+    <!-- OFFCANVAS DRAWER PANEL -->\n
+    <!-- INTERACTIVE SIDEMENU DRAWER PANEL -->\n
+<div class="sidemenu-overlay" id="sidemenu-overlay"></div>\n
+<aside class="sidemenu-drawer" id="sidemenu-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" aria-hidden="true">\n
+    <div class="drawer-header">\n
+        <a href="http://127.0.0.1:8000">\n
+            <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">\n
+        </a>\n
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Đóng menu">\n
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>\n
+        </button>\n
+    </div>\n
+\n
+    <div class="drawer-body">\n
+        <ul class="drawer-nav-list">\n
+                                                                <li class="drawer-nav-item">\n
+                                                    <div class="drawer-nav-link drawer-toggle">\n
+                                GIỚI THIỆU <i class="fa-solid fa-chevron-down"></i>\n
+                            </div>\n
+                            <div class="drawer-sub-menu">\n
+                                                                                                                                                <a href="http://127.0.0.1:8000/lich-su-truyen-thong" class="drawer-sub-link">• Lịch sử truyền thống (1977 - 2026)</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/bao-cao-nang-luc" class="drawer-sub-link">• Báo cáo số liệu năng lực</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/ban-lanh-dao" class="drawer-sub-link">• Ban lãnh đạo</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/nang-luc-thiet-bi" class="drawer-sub-link">• Năng lực cơ giới &amp; Thiết bị</a>\n
+                                                                                                </div>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/cong-ty-thanh-vien" class="drawer-nav-link">ĐƠN VỊ THÀNH VIÊN</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <div class="drawer-nav-link drawer-toggle">\n
+                                CÔNG TRÌNH XÂY DỰNG <i class="fa-solid fa-chevron-down"></i>\n
+                            </div>\n
+                            <div class="drawer-sub-menu">\n
+                                                                                                                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=dan-dung" class="drawer-sub-link">• Sở chỉ huy &amp; Công trình Dân dụng</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=ha-tang" class="drawer-sub-link">• Hạ tầng Kỹ thuật KCN</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=cong-nghiep" class="drawer-sub-link">• Công trình Công nghiệp Hiện đại</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=quoc-phong" class="drawer-sub-link">• Công trình Quốc phòng Đặc biệt</a>\n
+                                                                                                </div>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/du-an-dau-tu" class="drawer-nav-link">DỰ ÁN ĐẦU TƯ</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/tin-tuc" class="drawer-nav-link">TIN TỨC</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/tuyen-dung" class="drawer-nav-link">TUYỂN DỤNG</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/lien-he" class="drawer-nav-link">LIÊN HỆ</a>\n
+                                            </li>\n
+                                    </ul>\n
+    </div>\n
+\n
+    <div class="drawer-footer">\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-headset"></i>\n
+            <span>Hotline: (024) 3845 5959 - 0988 595 959</span>\n
+        </div>\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-envelope"></i>\n
+            <span>Email: info@company59.vn</span>\n
+        </div>\n
+        <div class="drawer-lang-switch" role="group" aria-label="Ngôn ngữ" style="display:flex; gap:0.5rem; margin:0.75rem 0;">\n
+            <a href="http://127.0.0.1:8000/du-an-dau-tu/khu-cong-nghiep-logistics-59-58?lang=vi" class="lang-btn active" hreflang="vi"  aria-current="true"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>\n
+            <a href="http://127.0.0.1:8000/en/du-an-dau-tu/khu-cong-nghiep-logistics-59-58?lang=en" class="lang-btn " hreflang="en"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>\n
+        </div>\n
+        <a href="http://127.0.0.1:8000/bao-cao-nang-luc.html" class="download-profile-btn">\n
+            <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026\n
+        </a>\n
+    </div>\n
+</aside>\n
+\n
+\n
+    <!-- BACK TO TOP BUTTON -->\n
+    <button class="back-to-top" id="back-to-top" title="Về đầu trang" aria-label="Về đầu trang">\n
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>\n
+    </button>\n
+\n
+    <!-- INTERACTIVE MODAL POPUP -->\n
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">\n
+        <div class="modal-box">\n
+            <button class="modal-close-btn" data-csp-action="project-modal-close" aria-label="Đóng cửa sổ dự án"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>\n
+            <img id="modal-img" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">\n
+            <h3 id="modal-title" style="font-family: var(--font-heading); color: var(--blue-primary); font-size: 1.4rem; margin-bottom: 0.5rem;"></h3>\n
+            <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6;"></p>\n
+        </div>\n
+    </div>\n
+\n
+    <!-- SCRIPTS -->\n
+    <script src="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.js?v=1792496088" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/main.js?v=1793102973" defer></script>\n
+    <script src="http://127.0.0.1:8000/vendor/aos/aos.js?v=1792496078" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/frontend-init.js?v=1793102915" defer></script>\n
+    </body>\n
+</html>\n
+
+
+  To contain: gallery_view_1.jpg
+
+  at tests\Feature\InvestmentGalleryManagementTest.php:143
+    139▕         $response->assertStatus(200);
+    140▕         $response->assertSee('THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ');
+    141▕         $response->assertSee('glightbox');
+    142▕         $response->assertSee('data-gallery="investment-gallery"', false);
+  ➜ 143▕         $response->assertSee('gallery_view_1.jpg');
+    144▕     }
+    145▕ 
+    146▕     public function test_investment_deletion_cascades_gallery_images(): void
+    147▕     {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NewsGalleryManagementTest > frontend news detail page renders gallery with glightbox           
+  Expected: <!DOCTYPE html>\n
+<html lang="vi">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n
+    <meta name="csrf-token" content="46Ldj0TXozziV7e2SPyS6qDMS0ykOJzLjWVtRa7w">\n
+\n
+    <!-- PRIMARY SEO (B-13 presenter: one title, one description, one canonical) -->\n
+    <title>Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ | Công ty 59</title>\n
+    <meta name="description" content="Giới thiệu về lễ khánh thành Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ - Tin tức">\n
+    <meta name="robots" content="index, follow, max-image-preview:large">\n
+\n
+    <!-- CANONICAL & HREFLANG: real /en URLs, valid query context, no tracking -->\n
+    <link rel="canonical" href="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58">\n
+            <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58">\n
+            <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58">\n
+    \n
+    <!-- OPEN GRAPH / FACEBOOK / ZALO -->\n
+    <meta property="og:locale" content="vi_VN">\n
+    <meta property="og:locale:alternate" content="en_US">\n
+    <meta property="og:type" content="article">\n
+    <meta property="og:title" content="Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ | Công ty 59">\n
+    <meta property="og:description" content="Giới thiệu về lễ khánh thành Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ - Tin tức">\n
+    <meta property="og:url" content="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58">\n
+    <meta property="og:site_name" content="Tổng Công ty 59 - Bộ Quốc Phòng">\n
+    <meta property="og:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+    <meta property="og:image:type" content="image/jpeg">\n
+    <meta property="og:image:width" content="1200">\n
+    <meta property="og:image:height" content="630">\n
+            <meta property="article:published_time" content="2026-10-28T10:28:01+07:00">\n
+                <meta property="article:modified_time" content="2026-10-28T10:28:01+07:00">\n
+    \n
+    <!-- TWITTER CARDS -->\n
+    <meta name="twitter:card" content="summary_large_image">\n
+    <meta name="twitter:title" content="Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ | Công ty 59">\n
+    <meta name="twitter:description" content="Giới thiệu về lễ khánh thành Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ - Tin tức">\n
+    <meta name="twitter:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+\n
+    <!-- FAVICON -->\n
+    <link rel="shortcut icon" href="http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678" type="image/png">\n
+\n
+    <!-- PERFORMANCE: self-hosted fonts (B-15) and above-the-fold hero.\n
+         The hero <img> is first-slide/eager with fetchpriority="high" and is\n
+         discovered by the preload scanner; a separate image preload is omitted\n
+         so the browser is not forced to download the JPEG when <picture> picks AVIF. -->\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/fonts/fonts.css?v=1793110785">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/fontawesome/css/all.min.css?v=1792496089" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/style.css?v=1787295124">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/aos/aos.css?v=1792496078" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.css?v=1792496088" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous">\n
+\n
+    <!-- SCHEMA.ORG STRUCTURED DATA (JSON-LD, B-13 presenter/NAP from settings) -->\n
+    <script type="application/ld+json" nonce="JEeiGmufsKslFfOx7UlTKrMs">\n
+    {"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","@id":"http://127.0.0.1:8000#organization","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","alternateName":"Company 59 - Ministry of National Defence","url":"http://127.0.0.1:8000","logo":"http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678","image":"http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052","description":"Tổng Công ty 59 - Bộ Quốc Phòng là doanh nghiệp quân đội chuyên thi công công trình quốc phòng, dân dụng, công nghiệp và hạ tầng kỹ thuật.","telephone":"(024) 3845 5959","email":"info@company59.vn","address":{"@type":"PostalAddress","streetAddress":"Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội","addressCountry":"VN"},"contactPoint":{"@type":"ContactPoint","telephone":"(024) 3845 5959","email":"info@company59.vn","contactType":"customer service","areaServed":"VN","availableLanguage":["Vietnamese","English"]}},{"@type":"WebSite","@id":"http://127.0.0.1:8000#website","url":"http://127.0.0.1:8000","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","inLanguage":"vi-VN","publisher":{"@id":"http://127.0.0.1:8000#organization"},"potentialAction":{"@type":"SearchAction","target":"http://127.0.0.1:8000/tim-kiem?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"ItemPage","@id":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58#webpage","url":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58","name":"Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ | Công ty 59","description":"Giới thiệu về lễ khánh thành Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ - Tin tức","inLanguage":"vi-VN","isPartOf":{"@id":"http://127.0.0.1:8000#website"}},{"@type":"BreadcrumbList","@id":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"http://127.0.0.1:8000/"},{"@type":"ListItem","position":2,"name":"Tin tức","item":"http://127.0.0.1:8000/tin-tuc"},{"@type":"ListItem","position":3,"name":"Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ","item":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58"}]},{"@type":"Article","@id":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58#article","headline":"Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ","description":"Giới thiệu về lễ khánh thành Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ - Tin tức","image":["http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052"],"datePublished":"2026-10-28T10:28:01+07:00","dateModified":"2026-10-28T10:28:01+07:00","inLanguage":"vi-VN","author":{"@id":"http://127.0.0.1:8000#organization"},"publisher":{"@id":"http://127.0.0.1:8000#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58"}}]}\n
+    </script>\n
+\n
+    \n
+            <!-- Google tag (gtag.js) -->\n
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-COMPANY59"></script>\n
+        <script nonce="JEeiGmufsKslFfOx7UlTKrMs">\n
+            window.dataLayer = window.dataLayer || [];\n
+            function gtag(){dataLayer.push(arguments);}\n
+            gtag('js', new Date());\n
+            gtag('config', 'G-COMPANY59');\n
+        </script>\n
+    </head>\n
+<body>\n
+\n
+    <a href="#site-main" class="skip-link">Bỏ qua điều hướng, tới nội dung chính</a>\n
+\n
+    \n
+    \n
+    <!-- PRELOADER (B-14: CSS/no-JS failsafe + JS timeout; never a permanent overlay) -->\n
+    <div id="preloader" aria-hidden="true">\n
+        <div class="loader">\n
+            <div class="loader-circle"></div>\n
+            <div class="loader-text">59</div>\n
+        </div>\n
+    </div>\n
+    <noscript>\n
+        <style nonce="JEeiGmufsKslFfOx7UlTKrMs">#preloader{display:none!important}</style>\n
+    </noscript>\n
+\n
+    <!-- TOPBAR -->\n
+    <!-- TOP BAR -->\n
+<div class="top-bar">\n
+    <div class="container top-bar-inner">\n
+        <div class="top-bar-left">\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-location-dot"></i>\n
+                <span>Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</span>\n
+            </div>\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-phone"></i>\n
+                <span>Hotline: (024) 3845 5959 - 0988 595 959</span>\n
+            </div>\n
+        </div>\n
+        <div class="top-bar-right">\n
+            <a href="http://mail.company59.vn/webmail/" target="_blank" rel="noopener" class="webmail-link">\n
+                <i class="fa-solid fa-envelope"></i> WEBMAIL\n
+            </a>\n
+            <div class="lang-switch" role="group" aria-label="Ngôn ngữ">\n
+                <span class="lang-label" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>\n
+                <a href="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58?lang=vi" class="lang-btn active" id="lang-vi" hreflang="vi" lang="vi"  aria-current="true" >TIẾNG VIỆT</a>\n
+                <a href="http://127.0.0.1:8000/en/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58?lang=en" class="lang-btn " id="lang-en" hreflang="en" lang="en" >ENGLISH</a>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- HEADER & MAIN NAV -->\n
+    <!-- SITE HEADER & NAVIGATION -->\n
+<header class="site-header" id="site-header">\n
+    <div class="container header-inner">\n
+        <!-- Brand Logo Redirects to Home -->\n
+        <a href="http://127.0.0.1:8000" class="brand-wrapper" title="Về trang chủ Công ty 59">\n
+            <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo" class="brand-logo" width="195" height="48" fetchpriority="high">\n
+        </a>\n
+\n
+        <!-- Desktop Navigation Menu -->\n
+        <nav class="main-nav">\n
+            <ul class="nav-list">\n
+                                                                                <li class="nav-item has-dropdown">\n
+                            <a href="http://127.0.0.1:8000/gioi-thieu" class="nav-link">\n
+                                GIỚI THIỆU\n
+                                                                    <i class="fa-solid fa-chevron-down"></i>\n
+                                                            </a>\n
+\n
+                                                            <ul class="dropdown-menu">\n
+                                                                                                                                                                <li>\n
+                                                <a href="http://127.0.0.1:8000/lich-su-truyen-thong" class="dropdown-link">\n
+                                                    Lịch sử truyền thống (1977 - 2026)\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/bao-cao-nang-luc" class="dropdown-link">\n
+                                                    Báo cáo số liệu năng lực\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/ban-lanh-dao" class="dropdown-link">\n
+                                                    Ban lãnh đạo\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/nang-luc-thiet-bi" class="dropdown-link">\n
+                                                    Năng lực cơ giới &amp; Thiết bị\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                            </ul>\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/cong-ty-thanh-vien" class="nav-link">\n
+                                ĐƠN VỊ THÀNH VIÊN\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item has-dropdown">\n
+                            <a href="http://127.0.0.1:8000/cong-trinh" class="nav-link">\n
+                                CÔNG TRÌNH XÂY DỰNG\n
+                                                                    <i class="fa-solid fa-chevron-down"></i>\n
+                                                            </a>\n
+\n
+                                                            <ul class="dropdown-menu">\n
+                                                                                                                                                                <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=dan-dung" class="dropdown-link">\n
+                                                    Sở chỉ huy &amp; Công trình Dân dụng\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=ha-tang" class="dropdown-link">\n
+                                                    Hạ tầng Kỹ thuật KCN\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=cong-nghiep" class="dropdown-link">\n
+                                                    Công trình Công nghiệp Hiện đại\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                                                                                                                        <li>\n
+                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=quoc-phong" class="dropdown-link">\n
+                                                    Công trình Quốc phòng Đặc biệt\n
+                                                </a>\n
+                                            </li>\n
+                                                                                                            </ul>\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/du-an-dau-tu" class="nav-link">\n
+                                DỰ ÁN ĐẦU TƯ\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/tin-tuc" class="nav-link">\n
+                                TIN TỨC\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/tuyen-dung" class="nav-link">\n
+                                TUYỂN DỤNG\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                                                                    <li class="nav-item ">\n
+                            <a href="http://127.0.0.1:8000/lien-he" class="nav-link">\n
+                                LIÊN HỆ\n
+                                                            </a>\n
+\n
+                                                    </li>\n
+                                                </ul>\n
+        </nav>\n
+\n
+        <!-- Header Actions -->\n
+        <div class="header-actions">\n
+            <button class="search-toggle-btn" id="search-toggle-btn" title="Tìm kiếm" aria-label="Mở tìm kiếm nhanh" aria-expanded="false" aria-controls="search-popover">\n
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>\n
+            </button>\n
+            <button class="sidemenu-trigger" id="sidemenu-trigger" title="Menu hông" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidemenu-drawer">\n
+                <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>\n
+            </button>\n
+        </div>\n
+\n
+        <!-- Popover Quick Search Bar -->\n
+        <div class="search-popover" id="search-popover" role="search">\n
+            <form action="http://127.0.0.1:8000/tim-kiem" method="GET" class="search-form-inner">\n
+                <label class="sr-only" for="search-input">Tìm kiếm công trình, tin tức hoặc báo cáo năng lực</label>\n
+                <input type="text" name="q" placeholder="Tìm nhanh công trình, báo cáo năng lực..." id="search-input" autocomplete="off">\n
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>\n
+            </form>\n
+        </div>\n
+    </div>\n
+</header>\n
+\n
+    <!-- TRUST BAR -->\n
+    <!-- TRUST & COMPLIANCE BAR -->\n
+<div class="trust-bar" id="trust-bar">\n
+    <div class="container">\n
+        <!-- Slogan -->\n
+        <div class="trust-slogan" data-aos="fade-up">\n
+            AN TOÀN - HIỆU QUẢ - TỪNG BƯỚC PHÁT TRIỂN VỮNG CHẮC\n
+        </div>\n
+\n
+        <!-- 4 Equal Strength Columns Grid -->\n
+        <div class="trust-flex" data-aos="fade-up" data-aos-delay="200">\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-certificate"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">ISO 9001 &amp; ISO 45001</span>\n
+                    <span class="trust-desc">Chất lượng &amp; HSE</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">An Toàn HSE Quân Đội</span>\n
+                    <span class="trust-desc">0 Sự cố an toàn mọi dự án</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-leaf"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Chính Sách ESG Bền Vững</span>\n
+                    <span class="trust-desc">Giảm 25% phát thải nhà kính</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-award"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Huân Chương Lao Động</span>\n
+                    <span class="trust-desc">Đơn vị Thi đua Xuất sắc BQP</span>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- MAIN SSR CONTENT -->\n
+    <main class="site-main" id="site-main" tabindex="-1">\n
+        <div class="page-banner" style="background-image: url('http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg');">\n
+    <div class="banner-overlay"></div>\n
+    <div class="container banner-content">\n
+        <h2 class="banner-title">CHI TIẾT TIN TỨC &amp; SỰ KIỆN</h2>\n
+        <p class="breadcrumbs">\n
+            <a href="http://127.0.0.1:8000">Trang chủ</a> / \n
+            <a href="http://127.0.0.1:8000/tin-tuc">Tin tức</a> / \n
+            <span>Lễ Khánh Thành Công Trình Với Album...</span>\n
+        </p>\n
+    </div>\n
+</div>\n
+\n
+<section class="section-padding">\n
+    <div class="container" style="max-width: 900px;">\n
+        <div class="article-meta">\n
+            <i class="fa-regular fa-calendar-days"></i> 28/10/2026 10:28\n
+        </div>\n
+        <h1 class="article-heading">Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ</h1>\n
+\n
+                    <div class="article-lead">\n
+                Giới thiệu về lễ khánh thành\n
+            </div>\n
+        \n
+        <div style="margin-bottom: 2rem;">\n
+            <picture class="media-picture">\n
+                    <source type="image/avif" srcset="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-480.avif?v=1793111270 480w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-768.avif?v=1793111271 768w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-1280.avif?v=1793111273 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                    <source type="image/webp" srcset="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-480.webp?v=1793111270 480w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-768.webp?v=1793111271 768w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-1280.webp?v=1793111274 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                    <source type="image/jpeg" srcset="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-480.jpg?v=1793111270 480w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-768.jpg?v=1793111271 768w, http://127.0.0.1:8000/images/hero/hero_banner_infrastructure-1280.jpg?v=1793111274 1280w" sizes="(max-width: 900px) 100vw, 900px">\n
+                <img src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" alt="Lễ Khánh Thành Công Trình Với Album Ảnh Đầy Đủ" loading="eager" decoding="async" width="1376" height="768" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);" data-fallback-src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" fetchpriority="high">\n
+    </picture>\n
+        </div>\n
+\n
+        <div class="article-body">\n
+            <p>Chi tiết bài viết</p>\n
+        </div>\n
+\n
+                    <div class="news-gallery-section" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light, #e2e8f0);">\n
+                <h3 style="color: var(--blue-primary, #061934); font-family: var(--font-heading, 'Inter', sans-serif); font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">\n
+                    <i class="fa-solid fa-images" style="color: #f59e0b;"></i> THƯ VIỆN HÌNH ẢNH SỰ KIỆN\n
+                </h3>\n
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">\n
+                                                                    <a href="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" class="glightbox" data-gallery="news-gallery" data-title="Lễ cắt băng khánh thành" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; text-decoration: none;">\n
+                            <img src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" alt="Lễ cắt băng khánh thành" data-fallback-src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" style="width: 100%; height: 160px; object-fit: cover; transition: transform 0.3s ease; display: block;" class="gallery-zoom-img">\n
+                            <div style="position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%); padding: 0.5rem 0.75rem; color: #fff; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between;">\n
+                                <span><i class="fa-solid fa-camera"></i> Ảnh #1</span>\n
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>\n
+                            </div>\n
+                        </a>\n
+                                                                    <a href="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" class="glightbox" data-gallery="news-gallery" data-title="Đại biểu tham quan dự án" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; text-decoration: none;">\n
+                            <img src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" alt="Đại biểu tham quan dự án" data-fallback-src="http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg" style="width: 100%; height: 160px; object-fit: cover; transition: transform 0.3s ease; display: block;" class="gallery-zoom-img">\n
+                            <div style="position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%); padding: 0.5rem 0.75rem; color: #fff; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between;">\n
+                                <span><i class="fa-solid fa-camera"></i> Ảnh #2</span>\n
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>\n
+                            </div>\n
+                        </a>\n
+                                    </div>\n
+            </div>\n
+            </div>\n
+</section>\n
+    </main>\n
+\n
+    <!-- FOOTER -->\n
+    <!-- FOOTER COMPONENT -->\n
+<footer class="site-footer" id="site-footer">\n
+    <div class="footer-top">\n
+        <div class="container footer-grid">\n
+            <!-- Col 1: Brand & Introduction -->\n
+            <div class="footer-col footer-brand">\n
+                <a href="http://127.0.0.1:8000" class="footer-logo">\n
+                    <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo">\n
+                </a>\n
+                <h3 class="footer-company-name">BẢN QUYỀN CÔNG TY 59</h3>\n
+                <p class="footer-desc">Mô tả bản quyền tiếng Việt.</p>\n
+                <div class="footer-social font-icons">\n
+                    <a href="https://facebook.com/company59vn" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>\n
+                    <a href="https://youtube.com/@company59vn" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>\n
+                    <a href="https://linkedin.com/company/company59" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>\n
+                </div>\n
+            </div>\n
+\n
+            <!-- Col 2: Navigation Links -->\n
+            <div class="footer-col footer-links">\n
+                <h4 class="footer-heading">LIÊN KẾT NHANH</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000"><i class="fa-solid fa-chevron-right"></i> Trang chủ</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/gioi-thieu"><i class="fa-solid fa-chevron-right"></i> Giới thiệu Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-trinh"><i class="fa-solid fa-chevron-right"></i> Công trình Xây dựng</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/du-an-dau-tu"><i class="fa-solid fa-chevron-right"></i> Dự án Đầu tư</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-ty-thanh-vien"><i class="fa-solid fa-chevron-right"></i> Đơn vị Thành viên</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/tin-tuc"><i class="fa-solid fa-chevron-right"></i> Tin tức &amp; Sự kiện</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 3: General Information -->\n
+            <div class="footer-col footer-capacity">\n
+                <h4 class="footer-heading">THÔNG TIN CHUNG</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000/lich-su-truyen-thong"><i class="fa-solid fa-shield-halved"></i> Lịch sử truyền thống (1977 - 2026)</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/bao-cao-nang-luc"><i class="fa-solid fa-file-pdf"></i> Báo cáo số liệu năng lực 2026</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/ban-lanh-dao"><i class="fa-solid fa-user-tie"></i> Ban Lãnh đạo Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/nang-luc-thiet-bi"><i class="fa-solid fa-truck-monster"></i> Năng lực Cơ giới &amp; Thiết bị</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 4: Contact Info -->\n
+            <div class="footer-col footer-contact">\n
+                <h4 class="footer-heading">THÔNG TIN LIÊN HỆ</h4>\n
+                <p><i class="fa-solid fa-location-dot"></i> Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</p>\n
+                <p><i class="fa-solid fa-phone"></i> Hotline: (024) 3845 5959 - 0988 595 959</p>\n
+                <p><i class="fa-solid fa-fax"></i> Fax: (024) 3845 5960</p>\n
+                <p><i class="fa-solid fa-envelope"></i> Email: info@company59.vn</p>\n
+            </div>\n
+        </div>\n
+    </div>\n
+\n
+    <div class="footer-bottom">\n
+        <div class="container footer-bottom-container">\n
+            <p>&copy; 2026 CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG. All Rights Reserved.</p>\n
+            <p>\n
+                <a href="http://127.0.0.1:8000/chinh-sach-bao-mat" style="color:inherit; text-decoration:underline;">Chính sách bảo mật</a>\n
+                · Thiết kế &amp; Phát triển theo tiêu chuẩn BQP &amp; ISO 9001:2015.\n
+            </p>\n
+        </div>\n
+    </div>\n
+</footer>\n
+\n
+    <!-- OFFCANVAS DRAWER PANEL -->\n
+    <!-- INTERACTIVE SIDEMENU DRAWER PANEL -->\n
+<div class="sidemenu-overlay" id="sidemenu-overlay"></div>\n
+<aside class="sidemenu-drawer" id="sidemenu-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" aria-hidden="true">\n
+    <div class="drawer-header">\n
+        <a href="http://127.0.0.1:8000">\n
+            <img src="https://company59.vn/pictures/logo/logo-vi.png" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">\n
+        </a>\n
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Đóng menu">\n
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>\n
+        </button>\n
+    </div>\n
+\n
+    <div class="drawer-body">\n
+        <ul class="drawer-nav-list">\n
+                                                                <li class="drawer-nav-item">\n
+                                                    <div class="drawer-nav-link drawer-toggle">\n
+                                GIỚI THIỆU <i class="fa-solid fa-chevron-down"></i>\n
+                            </div>\n
+                            <div class="drawer-sub-menu">\n
+                                                                                                                                                <a href="http://127.0.0.1:8000/lich-su-truyen-thong" class="drawer-sub-link">• Lịch sử truyền thống (1977 - 2026)</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/bao-cao-nang-luc" class="drawer-sub-link">• Báo cáo số liệu năng lực</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/ban-lanh-dao" class="drawer-sub-link">• Ban lãnh đạo</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/nang-luc-thiet-bi" class="drawer-sub-link">• Năng lực cơ giới &amp; Thiết bị</a>\n
+                                                                                                </div>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/cong-ty-thanh-vien" class="drawer-nav-link">ĐƠN VỊ THÀNH VIÊN</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <div class="drawer-nav-link drawer-toggle">\n
+                                CÔNG TRÌNH XÂY DỰNG <i class="fa-solid fa-chevron-down"></i>\n
+                            </div>\n
+                            <div class="drawer-sub-menu">\n
+                                                                                                                                                <a href="http://127.0.0.1:8000/cong-trinh?cat=dan-dung" class="drawer-sub-link">• Sở chỉ huy &amp; Công trình Dân dụng</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=ha-tang" class="drawer-sub-link">• Hạ tầng Kỹ thuật KCN</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=cong-nghiep" class="drawer-sub-link">• Công trình Công nghiệp Hiện đại</a>\n
+                                                                                                                                                                                    <a href="http://127.0.0.1:8000/cong-trinh?cat=quoc-phong" class="drawer-sub-link">• Công trình Quốc phòng Đặc biệt</a>\n
+                                                                                                </div>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/du-an-dau-tu" class="drawer-nav-link">DỰ ÁN ĐẦU TƯ</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/tin-tuc" class="drawer-nav-link">TIN TỨC</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/tuyen-dung" class="drawer-nav-link">TUYỂN DỤNG</a>\n
+                                            </li>\n
+                                                                                <li class="drawer-nav-item">\n
+                                                    <a href="http://127.0.0.1:8000/lien-he" class="drawer-nav-link">LIÊN HỆ</a>\n
+                                            </li>\n
+                                    </ul>\n
+    </div>\n
+\n
+    <div class="drawer-footer">\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-headset"></i>\n
+            <span>Hotline: (024) 3845 5959 - 0988 595 959</span>\n
+        </div>\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-envelope"></i>\n
+            <span>Email: info@company59.vn</span>\n
+        </div>\n
+        <div class="drawer-lang-switch" role="group" aria-label="Ngôn ngữ" style="display:flex; gap:0.5rem; margin:0.75rem 0;">\n
+            <a href="http://127.0.0.1:8000/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58?lang=vi" class="lang-btn active" hreflang="vi"  aria-current="true"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>\n
+            <a href="http://127.0.0.1:8000/en/tin-tuc/le-khanh-thanh-cong-trinh-voi-album-anh-day-du-58?lang=en" class="lang-btn " hreflang="en"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>\n
+        </div>\n
+        <a href="http://127.0.0.1:8000/bao-cao-nang-luc.html" class="download-profile-btn">\n
+            <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026\n
+        </a>\n
+    </div>\n
+</aside>\n
+\n
+\n
+    <!-- BACK TO TOP BUTTON -->\n
+    <button class="back-to-top" id="back-to-top" title="Về đầu trang" aria-label="Về đầu trang">\n
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>\n
+    </button>\n
+\n
+    <!-- INTERACTIVE MODAL POPUP -->\n
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">\n
+        <div class="modal-box">\n
+            <button class="modal-close-btn" data-csp-action="project-modal-close" aria-label="Đóng cửa sổ dự án"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>\n
+            <img id="modal-img" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">\n
+            <h3 id="modal-title" style="font-family: var(--font-heading); color: var(--blue-primary); font-size: 1.4rem; margin-bottom: 0.5rem;"></h3>\n
+            <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6;"></p>\n
+        </div>\n
+    </div>\n
+\n
+    <!-- SCRIPTS -->\n
+    <script src="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.js?v=1792496088" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/main.js?v=1793102973" defer></script>\n
+    <script src="http://127.0.0.1:8000/vendor/aos/aos.js?v=1792496078" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/frontend-init.js?v=1793102915" defer></script>\n
+    </body>\n
+</html>\n
+
+
+  To contain: ribbon_cutting.jpg
+
+  at tests\Feature\NewsGalleryManagementTest.php:159
+    155▕         $response->assertStatus(200);
+    156▕         $response->assertSee('THƯ VIỆN HÌNH ẢNH SỰ KIỆN');
+    157▕         $response->assertSee('glightbox');
+    158▕         $response->assertSee('data-gallery="news-gallery"', false);
+  ➜ 159▕         $response->assertSee('ribbon_cutting.jpg');
+    160▕         $response->assertSee('delegates_tour.jpg');
+    161▕     }
+    162▕ 
+    163▕     public function test_news_deletion_cascades_and_removes_all_gallery_images(): void
+
+
+  Tests:    2 failed, 587 passed (4492 assertions)
+  Duration: 233.83s
+

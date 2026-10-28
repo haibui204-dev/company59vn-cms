@@ -3,7 +3,7 @@
 @php 
     $pDesc = $project->description($langId); 
     $pTitle = $pDesc ? $pDesc->name : ($langId == 2 ? 'Project Details' : 'Chi tiết công trình');
-    $pImg = safe_media_url($project->image, asset('images/hero/hero_banner_infrastructure.jpg'));
+    $pImg = safe_image_url($project->image, asset('images/hero/hero_banner_infrastructure.jpg'));
 @endphp
 
 @section('content')
@@ -44,7 +44,7 @@
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem;">
                         @foreach($project->images as $gImg)
                             @php
-                                $gPath = safe_media_url($gImg->image, asset('images/hero/hero_banner_infrastructure.jpg'));
+                                $gPath = safe_image_url($gImg->image, asset('images/hero/hero_banner_infrastructure.jpg'));
                             @endphp
                             <a href="{{ $gPath }}" class="glightbox" data-gallery="project-gallery">
                                 <img src="{{ $gPath }}" alt="Gallery Image" data-fallback-src="{{ asset('images/hero/hero_banner_infrastructure.jpg') }}" style="width: 100%; height: 130px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-light); transition: transform 0.2s; cursor: zoom-in;" class="gallery-zoom-img">

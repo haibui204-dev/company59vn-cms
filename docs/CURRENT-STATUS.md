@@ -5,7 +5,7 @@
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green on the local SQLite suite
-> (**588 tests / 4,486 assertions**) and the previously reported critical Laravel
+> (**589 tests / 4,493 assertions**) and the previously reported critical Laravel
 > advisory is cleared by Laravel **12.70.1**. Local browser QA passed on the
 > core public/admin pages and CSP enforcement produced 0 violations there; see
 > [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md).
@@ -46,11 +46,12 @@
 
 | Gate | Status | Evidence / reason |
 |---|---|---|
-| Full PHPUnit suite (SQLite) | **PASS** — 588 tests / 4,486 assertions | `php artisan test --compact` in the integrated tree after URL-safety fixes |
+| Full PHPUnit suite (SQLite) | **PASS** — 589 tests / 4,493 assertions | `php artisan test --compact` in the integrated tree after URL-safety fixes |
 | PHP lint / Blade compile | **PASS** — 431 PHP files, 0 failures; caches warm | [`evidence/release-freeze/php-lint-all.txt`](evidence/release-freeze/php-lint-all.txt) |
-| Editor URL safety | **PASS** — 6 tests / 36 assertions | `javascript:`/`data:`/protocol-relative payloads rejected at output; [`evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json`](evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json) |
+| Editor URL safety | **PASS** — 6 tests / 42 assertions | `javascript:`/`data:`/protocol-relative/backslash payloads rejected at output; [`evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json`](evidence/browser-qa-2026-10-28/browser-recheck-after-url-safety.json) |
+| Production SQL baseline | **PASS** — 88 tables imported into MariaDB, 0 errors | [`evidence/mariadb-compat/sql-baseline-import.txt`](evidence/mariadb-compat/sql-baseline-import.txt) |
 | Browser QA (desktop, CSP console) | **PASS for tested pages** | [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md); 320 px, screenshots and screen readers **NOT RUN** |
-| MySQL-family suite (MariaDB 10.4.32) | **PASS — 587 passed, 1 skipped, 0 failed / 4,474 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 itself is still NOT RUN |
+| MySQL-family suite (MariaDB 10.4.32) | **PASS — 588 passed, 1 skipped, 0 failed / 4,481 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 itself is still NOT RUN |
 | MySQL 8 suite | **NOT RUN** | No MySQL 8 binary/Docker on this host; the fixed CI `test-mysql` job has never executed |
 | GitHub Actions | **NOT RUN** | Workflow exists; no GitHub execution evidence |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
@@ -59,7 +60,7 @@
 | TLS/HSTS/certificate and direct-origin probes | **NOT RUN** | Owner/provider action |
 | Rich Results, Search Console, Bing, staging crawl | **NOT RUN** | External services |
 | Production migration, deploy, real `.env.production` | **NOT RUN** | Owner-managed; no release authorization (**OD-15**) |
-| Independent review (G2/G4) | **NOT RUN** | No `c59-review` sign-off recorded |
+| Independent review (G2/G4) | **COMPLETED — `approve-with-gates`** | Independent reviewer + re-review; P0/P1 closed, final commit re-check pending |
 
 ---
 

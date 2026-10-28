@@ -142,7 +142,7 @@ if (! function_exists('safe_url')) {
         }
 
         if (str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
-            return $value;
+            return str_contains($value, '\\') ? $fallback : $value;
         }
 
         if (preg_match('#^(https?://|mailto:|tel:)#i', $value)) {
@@ -161,7 +161,7 @@ if (! function_exists('safe_media_url')) {
      * `javascript:` through unchanged, so every DB-sourced src/href must go
      * through this helper instead of calling asset() directly.
      */
-    function safe_media_url(?string $value, string $fallback = ''): string
+    function safe_media_url(?string $value, string $fallback = '', bool $checkLocal = false): string
     {
         $value = trim((string) $value);
 
@@ -170,7 +170,15 @@ if (! function_exists('safe_media_url')) {
         }
 
         if (str_starts_with($value, '/') && ! str_starts_with($value, '//')) {
-            return asset(ltrim($value, '/'));
+            if (str_contains($value, '\\')) {
+                return $fallback;
+            }
+
+            $relative = ltrim($value, '/');
+
+            return ! $checkLocal || is_file(public_path($relative))
+                ? asset($relative)
+                : $fallback;
         }
 
         if (preg_match('#^https?://#i', $value)) {
@@ -181,7 +189,22 @@ if (! function_exists('safe_media_url')) {
             return $fallback;
         }
 
-        return asset(ltrim($value, '/'));
+        $relative = ltrim($value, '/');
+
+        return ! $checkLocal || is_file(public_path($relative))
+            ? asset($relative)
+            : $fallback;
+    }
+}
+
+if (! function_exists('safe_image_url')) {
+    /**
+     * Image/PDF variant of safe_media_url that also verifies the local file
+     * exists, restoring the pre-B-04 fallback for missing CMS uploads.
+     */
+    function safe_image_url(?string $value, string $fallback = ''): string
+    {
+        return safe_media_url($value, $fallback, true);
     }
 }
 
@@ -237,7 +260,7 @@ if (! function_exists('locale_url')) {
 
         // Any other scheme (javascript:, data:, vbscript:, file:, ...) or a
         // protocol-relative URL is not a safe menu target.
-        if (str_starts_with($path, '//') || preg_match('#^[a-z][a-z0-9+.-]*:#i', $path)) {
+        if (str_starts_with($path, '//') || preg_match('#^[a-z][a-z0-9+.-]*:#i', $path) || str_contains($path, '\\')) {
             return '#';
         }
 

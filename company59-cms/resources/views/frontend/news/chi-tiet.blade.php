@@ -3,7 +3,7 @@
 @php 
     $nDesc = $news->description($langId); 
     $newsTitle = $nDesc ? $nDesc->name : ($langId == 2 ? 'News Details' : 'Chi tiết tin tức');
-    $newsImg = safe_media_url($news->image, asset('images/hero/hero_banner_infrastructure.jpg'));
+    $newsImg = safe_image_url($news->image, asset('images/hero/hero_banner_infrastructure.jpg'));
 @endphp
 
 @section('content')

@@ -36,7 +36,7 @@
                             </p>
                         </div>
                     </div>
-                    <a href="{{ safe_media_url($r->file_pdf, '#') }}" target="_blank" rel="noopener" download class="btn-primary">
+                    <a href="{{ safe_image_url($r->file_pdf, '#') }}" target="_blank" rel="noopener" download class="btn-primary">
                         <i class="fa-solid fa-download"></i> {{ $langId == 2 ? 'Download PDF' : 'Tải Báo Cáo PDF' }}
                     </a>
                 </div>

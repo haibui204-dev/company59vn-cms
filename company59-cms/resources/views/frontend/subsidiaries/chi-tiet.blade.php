@@ -3,7 +3,7 @@
 @php 
     $subDesc = $subsidiary->description($langId); 
     $subTitle = $subDesc ? $subDesc->name : ($langId == 2 ? 'Member Enterprise' : 'Chi tiết đơn vị');
-    $logoPath = safe_media_url($subsidiary->logo, asset('images/logo-vi.png'));
+    $logoPath = safe_image_url($subsidiary->logo, asset('images/logo-vi.png'));
 @endphp
 
 @section('content')

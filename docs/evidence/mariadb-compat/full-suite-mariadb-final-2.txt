@@ -1,0 +1,42 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  ..⨯.................................................................................................................
+  ......................s.............................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  ....................................................................................................................
+  .........
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AdminBulkActionsTest > admin can bulk delete recruitment submissions and unlinks cv            
+  Unable to find a file or directory at path [private/cv/cv_candidate_1.pdf].
+Failed asserting that false is true.
+
+  at vendor\laravel\framework\src\Illuminate\Filesystem\FilesystemAdapter.php:135
+    131▕ 
+    132▕         $paths = Arr::wrap($path);
+    133▕ 
+    134▕         foreach ($paths as $path) {
+  ➜ 135▕             PHPUnit::assertTrue(
+    136▕                 $this->exists($path), "Unable to find a file or directory at path [{$path}]."
+    137▕             );
+    138▕ 
+    139▕             if (! is_null($content)) {
+
+  1   vendor\laravel\framework\src\Illuminate\Filesystem\FilesystemAdapter.php:135
+  2   tests\Feature\AdminBulkActionsTest.php:126
+
+
+  Tests:    1 failed, 1 skipped, 587 passed (4473 assertions)
+  Duration: 257.72s
+

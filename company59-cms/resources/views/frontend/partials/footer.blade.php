@@ -8,7 +8,7 @@
 
     $logoKey = $currLang === 'en' ? 'config_logo_en' : 'config_logo';
     $logoVal = Setting::getByKey($logoKey, $currLang === 'en' ? 'images/logo-en.png' : 'images/logo-vi.png');
-    $logo = safe_media_url($logoVal, asset('images/logo-vi.png'));
+    $logo = safe_image_url($logoVal, asset('images/logo-vi.png'));
     $hotline = Setting::getByKey('config_hotline', '(024) 3845 5959');
     $fax = Setting::getByKey('config_fax', '(024) 3845 5960');
     $email = Setting::getByKey('config_email', 'info@company59.vn');

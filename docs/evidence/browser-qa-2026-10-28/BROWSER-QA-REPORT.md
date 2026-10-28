@@ -159,7 +159,7 @@ CSP header: [`csp-headers.txt`](csp-headers.txt).
 
 - Six code defects were fixed after the first freeze; the candidate was
   re-committed and re-tagged after the full suite.
-- Full suite after fixes: **588 tests / 4,486 assertions** (release-freeze evidence).
+- Full suite after fixes: **589 tests / 4,493 assertions** (release-freeze evidence).
 - Browser QA is no longer "NOT RUN" for the tested pages. It is still not a
   substitute for staging QA with the production origin.
 - No production deployment, migration, mail send or release authorization was

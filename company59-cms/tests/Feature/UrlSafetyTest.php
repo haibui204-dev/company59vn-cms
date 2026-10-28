@@ -19,6 +19,8 @@ class UrlSafetyTest extends TestCase
             'data:text/html,<script>alert(1)</script>',
             'vbscript:msgbox(1)',
             '//evil.example/x',
+            '/\\evil.example/x',
+            '\\\\evil.example/x',
             'file:///etc/passwd',
         ];
 
@@ -32,6 +34,8 @@ class UrlSafetyTest extends TestCase
         $this->assertSame('mailto:a@b.test', safe_url('mailto:a@b.test'));
         $this->assertSame('#', safe_media_url('javascript:alert(1)', '#'));
         $this->assertStringContainsString('images/logo-vi.png', safe_media_url('images/logo-vi.png'));
+        $this->assertSame('#', safe_image_url('images/definitely-missing-qa.jpg', '#'));
+        $this->assertStringContainsString('images/logo-vi.png', safe_image_url('images/logo-vi.png'));
 
         $this->assertSame('', safe_youtube_embed('javascript:alert(1)'));
         $this->assertSame('', safe_youtube_embed('https://evil.example/embed/x'));

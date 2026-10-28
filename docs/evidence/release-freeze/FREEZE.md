@@ -222,3 +222,37 @@ A second finding was a destructive MFA rollback.
 
 **Still NOT RUN:** MySQL 8.0, GitHub Actions, DAST/load, 320 px/screen readers,
 offsite restore, production migration and PHP 8.3. CSP remains report-only.
+
+---
+
+## 11. Final review re-freeze (2026-10-28)
+
+The independent reviewer re-reviewed `31eecbe` and returned **`approve-with-gates`**:
+P0 URL XSS, P1 MFA rollback, settings links and tag/status mismatch were closed.
+Three follow-ups were then fixed:
+
+1. **Missing-image fallback** — `safe_image_url()` restores the local
+   `file_exists()` fallback for main images/logos/PDFs; galleries keep their
+   historical no-existence behavior so admin-created rows still render.
+2. **Production SQL baseline** — `database/company59_production_clean.sql` had
+   **254 `VARCHAR` columns without a length**, which MySQL 8/MariaDB reject.
+   Added `VARCHAR(255)` to the length-less declarations; imported into MariaDB:
+   **88 tables, 0 errors**, expected row counts. A guard test prevents regression.
+3. **Backslash open-redirect** — `safe_url()`/`safe_media_url()` now reject
+   backslashes and the `/\host` browser-normalisation bypass.
+
+CI now also triggers on `release/**` branches; the MySQL job still has never run.
+
+**Final local results:**
+
+| Run | Result |
+|---|---|
+| SQLite | **589 passed / 4,493 assertions** |
+| MariaDB 10.4 seeded | **588 passed, 1 skipped, 0 failed / 4,481 assertions** |
+| PHP lint | **431 files, 0 failures** |
+| Production SQL import | **88 tables, 0 errors** |
+| Secret scan | 0 matches / 2,428 tracked source files |
+| Browser recheck | 10 pages, 0 console errors, 0 `javascript:` URLs, 0 broken images |
+
+**Not run:** MySQL 8.0, GitHub Actions, DAST/load, 320 px/screen readers,
+offsite restore, production migration, PHP 8.3/8.4. CSP remains report-only.
