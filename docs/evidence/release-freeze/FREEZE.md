@@ -131,3 +131,38 @@ rollback must revert `composer.lock` and code together if the app is deployed.
 8. PHP 8.3/8.4 runtime execution.
 9. Offsite backup, key custody, alert delivery, WAF/CDN/SIEM/TLS/DB grants (OD-11/OD-21).
 10. OD-08..OD-22 owner decisions, including OD-13 schema/data approval and OD-15 release authorization.
+
+---
+
+## 8. Post-browser-QA re-freeze (2026-10-28)
+
+Browser QA ran after the first freeze and found four code defects. They were
+fixed, covered by regression tests, and verified again:
+
+| Fix | Test |
+|---|---|
+| Empty `img src` on the project modal and admin media thumb | Static view test |
+| Nine icon-only project zoom buttons had no accessible name | B-14 accessibility test |
+| Every `route()` leaked `?locale=` into internal links | 4 locale URL tests |
+| Foreign-origin `<picture>` variants broke English news images | 2 image-delivery tests |
+| Unmapped legacy OpenCart routes rendered the homepage with 200 | 2 redirect tests |
+| Missing runtime banner upload produced a 404 background | 2 banner tests |
+
+**Verification after fixes:**
+
+- Full suite: **581 tests / 4,447 assertions**, exit 0.
+- PHP lint: 14/14 changed files clean.
+- Config, route and view caches warm; `composer audit` 0.
+- Browser QA: core public/admin pages clean; **0 CSP violations** on 15 tested
+  pages with `CSP_REPORT_ONLY=false` and a matching `APP_URL`.
+- QA database was a migrated **copy**; it was deleted after the run. The owner
+  database was not migrated or modified.
+
+**Updated gates:** browser QA is now **PASS for tested pages**; 320 px,
+screenshots, screen readers, Firefox/Safari, staging CSP and production-origin
+checks remain **NOT RUN**. MySQL 8, GitHub Actions, DAST/load, independent review
+and production deployment remain **NOT RUN**.
+
+**Candidate revision:** code commit `6e16686`; the annotated tag
+`release-candidate-2026-10-28` points at the documentation commit that records
+this re-freeze and this report.
