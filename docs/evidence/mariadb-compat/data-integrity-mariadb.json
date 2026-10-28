@@ -1,0 +1,370 @@
+{
+    "driver": "mysql",
+    "generated_at": "2026-10-28T08:48:28+07:00",
+    "summary": {
+        "checks": 36,
+        "errors": 5,
+        "flags": 2
+    },
+    "checks": [
+        {
+            "id": "contact.empty_message",
+            "severity": "flag",
+            "count": 0,
+            "message": "Historical contact rows without a message body; the legacy payload was not stored and cannot be reconstructed.",
+            "details": {
+                "total": 2,
+                "null": 0,
+                "sample_ids": []
+            }
+        },
+        {
+            "id": "cv.file_presence",
+            "severity": "flag",
+            "count": 3,
+            "message": "CV records whose stored file is absent from both private storage and the guarded legacy path.",
+            "details": {
+                "sample_ids": [
+                    7,
+                    23,
+                    24
+                ],
+                "total_with_path": 3
+            }
+        },
+        {
+            "id": "cv.unsafe_path",
+            "severity": "error",
+            "count": 0,
+            "message": "CV paths rejected by PathContainment.",
+            "details": {
+                "sample_ids": []
+            }
+        },
+        {
+            "id": "orphan.congtrinhxaydung_description.congtrinhxaydung_id",
+            "severity": "error",
+            "count": 2,
+            "message": "Rows in congtrinhxaydung_description whose congtrinhxaydung_id has no parent in congtrinhxaydung.",
+            "details": {
+                "child": "congtrinhxaydung_description",
+                "parent": "congtrinhxaydung"
+            }
+        },
+        {
+            "id": "orphan.congtrinhxaydung_image.congtrinhxaydung_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in congtrinhxaydung_image whose congtrinhxaydung_id has no parent in congtrinhxaydung.",
+            "details": {
+                "child": "congtrinhxaydung_image",
+                "parent": "congtrinhxaydung"
+            }
+        },
+        {
+            "id": "orphan.news_description.news_id",
+            "severity": "error",
+            "count": 2,
+            "message": "Rows in news_description whose news_id has no parent in news.",
+            "details": {
+                "child": "news_description",
+                "parent": "news"
+            }
+        },
+        {
+            "id": "orphan.news_image.news_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in news_image whose news_id has no parent in news.",
+            "details": {
+                "child": "news_image",
+                "parent": "news"
+            }
+        },
+        {
+            "id": "orphan.duandautu_description.duandautu_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in duandautu_description whose duandautu_id has no parent in duandautu.",
+            "details": {
+                "child": "duandautu_description",
+                "parent": "duandautu"
+            }
+        },
+        {
+            "id": "orphan.duandautu_image.duandautu_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in duandautu_image whose duandautu_id has no parent in duandautu.",
+            "details": {
+                "child": "duandautu_image",
+                "parent": "duandautu"
+            }
+        },
+        {
+            "id": "orphan.congtythanhvien_description.congtythanhvien_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in congtythanhvien_description whose congtythanhvien_id has no parent in congtythanhvien.",
+            "details": {
+                "child": "congtythanhvien_description",
+                "parent": "congtythanhvien"
+            }
+        },
+        {
+            "id": "orphan.category_description.category_id",
+            "severity": "error",
+            "count": 1,
+            "message": "Rows in category_description whose category_id has no parent in category.",
+            "details": {
+                "child": "category_description",
+                "parent": "category"
+            }
+        },
+        {
+            "id": "orphan.equipment_description.equipment_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in equipment_description whose equipment_id has no parent in equipment.",
+            "details": {
+                "child": "equipment_description",
+                "parent": "equipment"
+            }
+        },
+        {
+            "id": "orphan.recruitment_description.recruitment_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in recruitment_description whose recruitment_id has no parent in recruitment.",
+            "details": {
+                "child": "recruitment_description",
+                "parent": "recruitment"
+            }
+        },
+        {
+            "id": "orphan.recruitment_form.recruitment_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in recruitment_form whose recruitment_id has no parent in recruitment.",
+            "details": {
+                "child": "recruitment_form",
+                "parent": "recruitment"
+            }
+        },
+        {
+            "id": "orphan.formtuyendung.recruitment_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in formtuyendung whose recruitment_id has no parent in recruitment.",
+            "details": {
+                "child": "formtuyendung",
+                "parent": "recruitment"
+            }
+        },
+        {
+            "id": "orphan.menu_description.menu_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in menu_description whose menu_id has no parent in menu.",
+            "details": {
+                "child": "menu_description",
+                "parent": "menu"
+            }
+        },
+        {
+            "id": "orphan.hero_slide_description.hero_slide_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in hero_slide_description whose hero_slide_id has no parent in hero_slide.",
+            "details": {
+                "child": "hero_slide_description",
+                "parent": "hero_slide"
+            }
+        },
+        {
+            "id": "orphan.history_timeline_description.timeline_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in history_timeline_description whose timeline_id has no parent in history_timeline.",
+            "details": {
+                "child": "history_timeline_description",
+                "parent": "history_timeline"
+            }
+        },
+        {
+            "id": "orphan.leadership_description.leadership_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in leadership_description whose leadership_id has no parent in leadership.",
+            "details": {
+                "child": "leadership_description",
+                "parent": "leadership"
+            }
+        },
+        {
+            "id": "orphan.video_description.video_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in video_description whose video_id has no parent in video.",
+            "details": {
+                "child": "video_description",
+                "parent": "video"
+            }
+        },
+        {
+            "id": "orphan.gioithieu_description.gioithieu_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in gioithieu_description whose gioithieu_id has no parent in gioithieu.",
+            "details": {
+                "child": "gioithieu_description",
+                "parent": "gioithieu"
+            }
+        },
+        {
+            "id": "orphan.copyright_description.copyright_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in copyright_description whose copyright_id has no parent in copyright.",
+            "details": {
+                "child": "copyright_description",
+                "parent": "copyright"
+            }
+        },
+        {
+            "id": "orphan.capacity_report_description.report_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in capacity_report_description whose report_id has no parent in capacity_report.",
+            "details": {
+                "child": "capacity_report_description",
+                "parent": "capacity_report"
+            }
+        },
+        {
+            "id": "orphan.user_roles.user_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in user_roles whose user_id has no parent in user.",
+            "details": {
+                "child": "user_roles",
+                "parent": "user"
+            }
+        },
+        {
+            "id": "orphan.user_roles.role_id",
+            "severity": "error",
+            "count": 0,
+            "message": "Rows in user_roles whose role_id has no parent in roles.",
+            "details": {
+                "child": "user_roles",
+                "parent": "roles"
+            }
+        },
+        {
+            "id": "orphan.audit_logs.user_id",
+            "severity": "error",
+            "count": 20,
+            "message": "Rows in audit_logs whose user_id has no parent in user.",
+            "details": {
+                "child": "audit_logs",
+                "parent": "user"
+            }
+        },
+        {
+            "id": "duplicate_slug.congtrinhxaydung",
+            "severity": "error",
+            "count": 0,
+            "message": "Duplicate non-empty slug values in congtrinhxaydung.",
+            "details": {
+                "sample_slugs": []
+            }
+        },
+        {
+            "id": "duplicate_slug.news",
+            "severity": "error",
+            "count": 0,
+            "message": "Duplicate non-empty slug values in news.",
+            "details": {
+                "sample_slugs": []
+            }
+        },
+        {
+            "id": "duplicate_slug.duandautu",
+            "severity": "error",
+            "count": 0,
+            "message": "Duplicate non-empty slug values in duandautu.",
+            "details": {
+                "sample_slugs": []
+            }
+        },
+        {
+            "id": "duplicate_slug.congtythanhvien",
+            "severity": "error",
+            "count": 0,
+            "message": "Duplicate non-empty slug values in congtythanhvien.",
+            "details": {
+                "sample_slugs": []
+            }
+        },
+        {
+            "id": "duplicate_slug.category",
+            "severity": "error",
+            "count": 0,
+            "message": "Duplicate non-empty slug values in category.",
+            "details": {
+                "sample_slugs": []
+            }
+        },
+        {
+            "id": "alias.empty_link",
+            "severity": "error",
+            "count": 0,
+            "message": "url_alias rows with an empty friendly URL.",
+            "details": []
+        },
+        {
+            "id": "alias.orphan_entity",
+            "severity": "error",
+            "count": 1,
+            "message": "Alias rows whose query id has no entity, or whose query cannot be parsed.",
+            "details": {
+                "sample_alias_ids": [
+                    17
+                ]
+            }
+        },
+        {
+            "id": "legacy_pii.unused_store",
+            "severity": "flag",
+            "count": 3,
+            "message": "Unused target-schema tables that can hold PII outside the admin UI. Disposition requires OD-13; see docs\/data\/DUAL-SCHEMA-PII-INVENTORY.md.",
+            "details": {
+                "contact_enquiries": 3,
+                "job_applications": 0,
+                "contact_locations": 1
+            }
+        },
+        {
+            "id": "audit.coverage",
+            "severity": "info",
+            "count": 1,
+            "message": "Required audit action classes not yet observed in this database.",
+            "details": {
+                "missing_actions": [
+                    "user_role_changed"
+                ],
+                "observed_actions": 28
+            }
+        },
+        {
+            "id": "audit.retention",
+            "severity": "info",
+            "count": 0,
+            "message": "Configured audit retention in days (0 = no policy, automatic pruning disabled).",
+            "details": {
+                "prune_enabled": false
+            }
+        }
+    ]
+}

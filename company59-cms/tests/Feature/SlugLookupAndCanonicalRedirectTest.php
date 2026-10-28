@@ -79,9 +79,15 @@ class SlugLookupAndCanonicalRedirectTest extends TestCase
                 continue;
             }
 
+            $probe = DB::selectOne(
+                'SELECT slug FROM `'.$prefixed.'` WHERE status = 1 AND slug IS NOT NULL LIMIT 1'
+            );
+
+            $this->assertNotNull($probe, $table.' must have at least one active slug to probe the index');
+
             $plan = DB::select(
                 'EXPLAIN SELECT * FROM `'.$prefixed.'` WHERE slug = ? AND status = 1 LIMIT 1',
-                ['b08-missing-slug']
+                [$probe->slug]
             );
 
             $this->assertSame($index, $plan[0]->key ?? null, $table.' lookup must use '.$index);

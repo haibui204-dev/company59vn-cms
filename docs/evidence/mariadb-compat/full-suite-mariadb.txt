@@ -1,0 +1,1756 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  .................⨯..........................⨯................⨯...................⨯...⨯⨯⨯............................
+  ...................⨯⨯.⨯.⨯...........................................................................⨯.........⨯.....
+  ..................⨯....⨯.⨯.....................................................................................⨯..⨯.
+  .................⨯⨯.⨯⨯⨯........⨯⨯⨯..⨯...............................................................................
+  ......................⨯............⨯........⨯⨯.⨯....⨯..⨯...........................................⨯................
+  .
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AdminCollectiveOperationsTest > quick search api returns expected results                      
+  Failed asserting that an array is not empty.
+
+  at tests\Feature\AdminCollectiveOperationsTest.php:199
+    195▕             ->getJson(route('admin.api.quick-search') . '?q=audit');
+    196▕ 
+    197▕         $responseNav->assertStatus(200);
+    198▕         $jsonNav = $responseNav->json();
+  ➜ 199▕         $this->assertNotEmpty($jsonNav['results']);
+    200▕ 
+    201▕         $p->delete();
+    202▕         CongtrinhxaydungDescription::where('congtrinhxaydung_id', $p->congtrinhxaydung_id)->delete();
+    203▕     }
+
+  1   tests\Feature\AdminCollectiveOperationsTest.php:199
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AdminNavigationVisibilityTest > editor does not see destructive or export actions              
+  Expected: <!DOCTYPE html>\n
+<html lang="vi">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <meta name="csrf-token" content="hZEqJF3RthBNsVJui1QrRcCxJTg5sdQxJj5Y1koW">\n
+    \n
+    <meta name="robots" content="noindex, nofollow">\n
+    <title>Quản Lý Tin Tức &amp; Sự Kiện | CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG</title>\n
+    <link rel="shortcut icon" href="http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678" type="image/png">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/fontawesome/css/all.min.css?v=1792496089">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/admin.css?v=1793103068">\n
+            \n
+    <script src="http://127.0.0.1:8000/js/csp-actions.js?v=1793103011"></script>\n
+</head>\n
+<body>\n
+    <a href="#admin-main" class="skip-link">Bỏ qua điều hướng, tới nội dung chính</a>\n
+\n
+    <!-- SIDEBAR -->\n
+<aside class="sidebar" aria-label="Điều hướng quản trị">\n
+    <a href="http://127.0.0.1:8000/cpanellogin" class="sidebar-brand" style="text-decoration: none;">\n
+        <div class="sidebar-logo-badge">\n
+            <img src="http://127.0.0.1:8000/images/logo-vi-m.png" alt="Emblem Company 59">\n
+        </div>\n
+        <div class="sidebar-brand-info">\n
+            <div class="sidebar-brand-title">CÔNG TY 59</div>\n
+            <div class="sidebar-brand-subtitle">BỘ QUỐC PHÒNG</div>\n
+        </div>\n
+    </a>\n
+\n
+    <nav class="sidebar-nav" aria-label="Chức năng quản trị">\n
+        <a href="http://127.0.0.1:8000/cpanellogin" class="nav-link " >\n
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Bảng điều khiển\n
+        </a>\n
+\n
+        <!-- 1. OPERATIONS & CONTENT -->\n
+        <div class="nav-section-label">1. Nghiệp vụ & Nội dung</div>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/categories" class="nav-link ">\n
+            <i class="fa-solid fa-layer-group"></i> Quản lý Danh mục\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/projects" class="nav-link ">\n
+            <i class="fa-solid fa-building-circle-check"></i> Công trình & Dự án\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/investments" class="nav-link ">\n
+            <i class="fa-solid fa-chart-pie"></i> Dự Án Đầu Tư\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/news" class="nav-link active">\n
+            <i class="fa-solid fa-newspaper"></i> Tin tức & Truyền thông\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/recruitment" class="nav-link ">\n
+            <i class="fa-solid fa-briefcase"></i> Vị trí Tuyển dụng\n
+        </a>\n
+                <a href="http://127.0.0.1:8000/cpanellogin/formtuyendung" class="nav-link ">\n
+            <i class="fa-solid fa-user-graduate"></i> Hồ sơ Ứng tuyển (CV Vault)\n
+        </a>\n
+        \n
+        <!-- 2. CORPORATE & MILITARY IDENTITY -->\n
+        <div class="nav-section-label">2. Nhận diện & Tổng Công ty</div>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/gioithieu" class="nav-link ">\n
+            <i class="fa-solid fa-landmark"></i> Giới thiệu Tổng quan\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/leadership" class="nav-link ">\n
+            <i class="fa-solid fa-user-tie"></i> Ban Lãnh đạo\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/history" class="nav-link ">\n
+            <i class="fa-solid fa-timeline"></i> Lịch sử hình thành\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/awards" class="nav-link ">\n
+            <i class="fa-solid fa-medal"></i> Huân chương & Giải thưởng\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/capacity-reports" class="nav-link ">\n
+            <i class="fa-solid fa-file-shield"></i> Hồ sơ Năng lực (PDF)\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/equipment" class="nav-link ">\n
+            <i class="fa-solid fa-truck-monster"></i> Năng lực Thiết bị\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/subsidiaries" class="nav-link ">\n
+            <i class="fa-solid fa-sitemap"></i> Đơn vị thành viên\n
+        </a>\n
+\n
+        <!-- 3. ENGAGEMENT & MARKETING -->\n
+        <div class="nav-section-label">3. Tương tác & Tiếp thị</div>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/homepage-sections" class="nav-link ">\n
+            <i class="fa-solid fa-cubes"></i> Khối Trang Chủ\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/hero-slides" class="nav-link ">\n
+            <i class="fa-solid fa-images"></i> Hero Banners Trang Chủ\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/banners" class="nav-link ">\n
+            <i class="fa-solid fa-panorama"></i> Banner Trang Con\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/videos" class="nav-link ">\n
+            <i class="fa-solid fa-video"></i> Video & Drone 4K\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/media" class="nav-link ">\n
+            <i class="fa-solid fa-photo-film"></i> Thư viện Media & Tệp\n
+        </a>\n
+                <a href="http://127.0.0.1:8000/cpanellogin/contact" class="nav-link ">\n
+            <i class="fa-solid fa-envelope-open-text"></i> Hộp thư Liên hệ\n
+        </a>\n
+                        <a href="http://127.0.0.1:8000/cpanellogin/redirects" class="nav-link ">\n
+            <i class="fa-solid fa-route"></i> SEO & Chuyển hướng 301\n
+        </a>\n
+                <a href="http://127.0.0.1:8000/cpanellogin/lang" class="nav-link ">\n
+            <i class="fa-solid fa-language"></i> Trình dịch Từ khóa\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/menu" class="nav-link ">\n
+            <i class="fa-solid fa-bars"></i> Quản lý Menu\n
+        </a>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/copyright" class="nav-link ">\n
+            <i class="fa-solid fa-copyright"></i> Chân trang (Footer)\n
+        </a>\n
+\n
+        <!-- 4. SECURITY & ADMINISTRATION -->\n
+        <div class="nav-section-label">4. Quản trị & An Toàn</div>\n
+        <a href="http://127.0.0.1:8000/cpanellogin/change-password" class="nav-link ">\n
+            <i class="fa-solid fa-user-shield"></i> Đổi mật khẩu & Bảo mật\n
+        </a>\n
+                                <a href="http://127.0.0.1:8000/cpanellogin/settings" class="nav-link ">\n
+            <i class="fa-solid fa-sliders"></i> Cấu hình Hệ thống\n
+        </a>\n
+                    </nav>\n
+</aside>\n
+\n
+    <!-- MAIN WRAPPER -->\n
+    <div class="main-wrapper">\n
+        <!-- TOPBAR -->\n
+<header class="topbar">\n
+    <div style="display:flex; align-items:center; gap:1rem;">\n
+        <div class="topbar-title">Quản Lý Tin Tức, Sự Kiện &amp; Hoạt Động Đoàn Thể</div>\n
+        <button type="button" class="quick-search-trigger" data-csp-action="palette-open" aria-label="Mở tìm kiếm nhanh (Ctrl K)" aria-haspopup="dialog" style="display:flex; align-items:center; gap:0.5rem; background:#f1f5f9; border:1px solid #cbd5e1; padding:0.35rem 0.75rem; border-radius:6px; font-size:0.825rem; color:#64748b; cursor:pointer; transition:all 0.2s;" title="Nhấn Ctrl + K để tìm kiếm nhanh">\n
+            <i class="fa-solid fa-magnifying-glass" style="color:#0284c7;" aria-hidden="true"></i>\n
+            <span>Tìm nhanh dữ liệu...</span>\n
+            <kbd style="background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; padding:0.1rem 0.35rem; font-size:0.75rem; font-family:monospace; color:#475569; font-weight:700;">Ctrl + K</kbd>\n
+        </button>\n
+    </div>\n
+    <div class="topbar-user">\n
+        <button type="button" data-csp-action="shortcuts-open" aria-label="Xem phím tắt" aria-haspopup="dialog" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.4rem 0.75rem; border-radius:4px; font-size:0.8rem; font-weight:600; background:#f8fafc; color:#475569; border:1px solid #cbd5e1; cursor:pointer; transition:all 0.2s;" title="Xem danh sách phím tắt hữu ích (Nhấn ?)">\n
+            <i class="fa-solid fa-keyboard" style="color:#64748b;" aria-hidden="true"></i> Phím tắt\n
+        </button>\n
+        <a href="/" target="_blank" rel="noopener" aria-label="Mở website trong tab mới" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.4rem 0.85rem; border-radius:4px; font-size:0.8rem; font-weight:600; text-decoration:none; background:#e0f2fe; color:#0284c7; border:1px solid #bae6fd; transition:all 0.2s;" title="Xem website trực tiếp">\n
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Xem Trang Web\n
+        </a>\n
+        <div class="user-info">\n
+            <div class="user-name">B05 Nav admin</div>\n
+            <div class="user-role">ADMIN</div>\n
+        </div>\n
+        <form action="http://127.0.0.1:8000/cpanellogin/logout" method="POST" style="margin:0;">\n
+            <input type="hidden" name="_token" value="hZEqJF3RthBNsVJui1QrRcCxJTg5sdQxJj5Y1koW" autocomplete="off">            <button type="submit" class="logout-btn" aria-label="Đăng xuất khỏi CMS"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất</button>\n
+        </form>\n
+    </div>\n
+</header>\n
+\n
+        <main class="content-body" id="admin-main" tabindex="-1">\n
+            <!-- FLASH MESSAGES & VALIDATION ERRORS -->\n
+\n
+            <!-- SUMMARY STATS -->\n
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">\n
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">\n
+        <div style="width:44px; height:44px; border-radius:8px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">\n
+            <i class="fa-solid fa-newspaper"></i>\n
+        </div>\n
+        <div>\n
+            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Tổng bài viết</div>\n
+            <div style="font-size:1.4rem; font-weight:800; color:#0b2545;">0</div>\n
+        </div>\n
+    </div>\n
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">\n
+        <div style="width:44px; height:44px; border-radius:8px; background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">\n
+            <i class="fa-solid fa-fire"></i>\n
+        </div>\n
+        <div>\n
+            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Tin Hot / Tiêu biểu</div>\n
+            <div style="font-size:1.4rem; font-weight:800; color:#b91c1c;">0</div>\n
+        </div>\n
+    </div>\n
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">\n
+        <div style="width:44px; height:44px; border-radius:8px; background:#dcfce7; color:#16a34a; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">\n
+            <i class="fa-solid fa-folder-open"></i>\n
+        </div>\n
+        <div>\n
+            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Chuyên mục tin</div>\n
+            <div style="font-size:1.4rem; font-weight:800; color:#16a34a;">1</div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+<div class="card">\n
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">\n
+        <h3 class="card-title"><i class="fa-solid fa-newspaper"></i> Danh Sách Bài Viết Tin Tức</h3>\n
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">\n
+            <!-- Live In-Table Filter -->\n
+            <div style="position:relative; min-width:240px;">\n
+                <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>\n
+                <input type="text" id="news-live-filter" placeholder="Lọc nhanh tiêu đề, chuyên mục..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#news-table tbody tr.news-row" data-filter-empty="#no-news-results" data-filter-clear="#news-filter-clear">\n
+                <button type="button" id="news-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>\n
+            </div>\n
+                        <a href="http://127.0.0.1:8000/cpanellogin/export/news" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất danh sách tin tức ra file CSV/Excel">\n
+                <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV\n
+            </a>\n
+                        <form method="GET" action="http://127.0.0.1:8000/cpanellogin/news" style="display:flex; gap:0.5rem; margin:0;">\n
+                <select name="category_id" class="form-control" data-auto-submit style="height:36px; font-size:0.85rem;">\n
+                    <option value="">-- Tất cả danh mục --</option>\n
+                                            <option value="5" >Tin tức Công ty</option>\n
+                                    </select>\n
+            </form>\n
+            <a href="http://127.0.0.1:8000/cpanellogin/news/create" class="btn btn-primary" style="height:36px;"><i class="fa-solid fa-plus"></i> Viết Bài Mới</a>\n
+        </div>\n
+    </div>\n
+    <div class="card-body">\n
+        <div id="bulk-toolbar-news" class="bulk-actions-toolbar" style="display: none;" data-module="news" data-url="http://127.0.0.1:8000/cpanellogin/news/bulk-delete" data-status-url="http://127.0.0.1:8000/cpanellogin/news/bulk-status" data-category-url="http://127.0.0.1:8000/cpanellogin/news/bulk-category" data-entity-name="bài viết tin tức">\n
+    <div class="bulk-actions-content">\n
+        <div class="bulk-counter-badge">\n
+            <i class="fa-solid fa-check-double"></i>\n
+            <span>Đã chọn <strong class="bulk-count">0</strong> bài viết tin tức trên trang này</span>\n
+        </div>\n
+        <div class="bulk-btn-group" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">\n
+                            <button type="button" class="btn btn-primary btn-sm bulk-action-category" style="background:#0284c7; border-color:#0284c7;" data-csp-action="bulk-open-category" data-module="news">\n
+                    <i class="fa-solid fa-folder-tree"></i> Đổi danh mục\n
+                </button>\n
+                                                    <button type="button" class="btn btn-success btn-sm bulk-action-publish" data-csp-action="bulk-status" data-module="news" data-status="1">\n
+                    <i class="fa-solid fa-eye"></i> Hiện / Bật\n
+                </button>\n
+                <button type="button" class="btn btn-warning btn-sm bulk-action-hide" style="color: #fff; background-color: #f59e0b; border-color: #f59e0b;" data-csp-action="bulk-status" data-module="news" data-status="0">\n
+                    <i class="fa-solid fa-eye-slash"></i> Ẩn / Tắt\n
+                </button>\n
+                                    <button type="button" class="btn btn-danger btn-sm bulk-action-delete" data-csp-action="bulk-confirm-delete" data-module="news">\n
+                <i class="fa-solid fa-trash-can"></i> Xóa các mục đã chọn\n
+            </button>\n
+                        <button type="button" class="btn btn-outline-secondary btn-sm bulk-action-clear" data-csp-action="bulk-clear" data-module="news">\n
+                <i class="fa-solid fa-xmark"></i> Bỏ chọn\n
+            </button>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+        <div class="table-responsive">\n
+            <table class="table" id="news-table">\n
+                <thead>\n
+                    <tr>\n
+                        <th style="width: 40px; text-align: center;">\n
+                            <input type="checkbox" class="bulk-select-all" data-module="news" title="Chọn tất cả trên trang này">\n
+                        </th>\n
+                        <th style="width: 60px;">STT</th>\n
+                        <th style="width: 90px;">Hình ảnh</th>\n
+                        <th>Tiêu đề bài viết (VI)</th>\n
+                        <th>Danh mục</th>\n
+                        <th>Trạng thái</th>\n
+                        <th>Tin Hot</th>\n
+                        <th>Lượt xem</th>\n
+                        <th style="text-align: center; width: 170px;">Thao tác</th>\n
+                    </tr>\n
+                </thead>\n
+                <tbody>\n
+                                            <tr>\n
+                            <td colspan="9" style="text-align: center; color: #94a3b8; padding: 2.5rem;">\n
+                                <i class="fa-regular fa-newspaper" style="font-size:2rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>\n
+                                Chưa có bài viết tin tức nào.\n
+                            </td>\n
+                        </tr>\n
+                                    </tbody>\n
+            </table>\n
+        </div>\n
+\n
+        <div id="no-news-results" style="display:none; text-align:center; padding:2rem; color:#94a3b8;">\n
+            <i class="fa-solid fa-filter-circle-xmark" style="font-size:1.8rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>\n
+            Không tìm thấy bài viết nào khớp với từ khóa tìm kiếm.\n
+        </div>\n
+\n
+        <div style="margin-top: 1rem;">\n
+            \n
+        </div>\n
+    </div>\n
+</div>\n
+<template id="bulk-category-options">\n
+            <option value="">-- Chọn danh mục đích --</option>\n
+                            <option value="5">Tin tức Công ty</option>\n
+            </template>\n
+        </main>\n
+    </div>\n
+\n
+    <!-- GLOBAL BULK ACTION CONFIRMATION MODAL -->\n
+<div id="bulk-confirm-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="bulk-confirm-title" aria-hidden="true" style="display: none;">\n
+    <div class="modal-dialog">\n
+        <div class="modal-content">\n
+            <div class="modal-header">\n
+                <h4 id="bulk-confirm-title" class="modal-title" style="color: #dc2626; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">\n
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Xác nhận xóa hàng loạt\n
+                </h4>\n
+                <button type="button" class="close-btn" data-csp-action="bulk-close-modal" aria-label="Đóng hộp thoại">&times;</button>\n
+            </div>\n
+            <div class="modal-body">\n
+                <p id="bulk-confirm-message" style="font-size: 0.95rem; color: #334155; margin-bottom: 0.75rem;"></p>\n
+                <div class="alert alert-danger" style="font-size: 0.85rem; margin-bottom: 0;">\n
+                    <i class="fa-solid fa-circle-exclamation"></i> <strong>Cảnh báo:</strong> Thao tác này sẽ xóa vĩnh viễn các bản ghi được chọn cùng các tệp đính kèm liên quan khỏi hệ thống và không thể hoàn tác.\n
+                </div>\n
+            </div>\n
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem;">\n
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="bulk-close-modal">Hủy bỏ</button>\n
+                <button type="button" id="bulk-confirm-btn" class="btn btn-danger" data-csp-action="bulk-execute-delete">\n
+                    <i class="fa-solid fa-trash-can"></i> <span id="bulk-confirm-btn-text">Xác nhận xóa</span>\n
+                </button>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+<!-- GLOBAL BULK CATEGORY TRANSFER MODAL -->\n
+<div id="bulk-category-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="bulk-category-title" aria-hidden="true" style="display: none;">\n
+    <div class="modal-dialog" style="max-width: 480px;">\n
+        <div class="modal-content">\n
+            <div class="modal-header">\n
+                <h4 id="bulk-category-title" class="modal-title" style="color: var(--blue-primary); display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin: 0;">\n
+                    <i class="fa-solid fa-folder-tree" style="color: #0284c7;" aria-hidden="true"></i> Chuyển danh mục hàng loạt\n
+                </h4>\n
+                <button type="button" class="close-btn" data-csp-action="bulk-close-category" aria-label="Đóng hộp thoại">&times;</button>\n
+            </div>\n
+            <div class="modal-body">\n
+                <p id="bulk-category-message" style="font-size: 0.95rem; color: #334155; margin-bottom: 1rem;"></p>\n
+                <div class="form-group">\n
+                    <label class="form-label">Chọn danh mục đích mới:</label>\n
+                    <select id="bulk-category-select" class="form-control" style="font-size: 0.95rem; padding: 0.6rem;">\n
+                        <!-- Populated dynamically -->\n
+                    </select>\n
+                </div>\n
+            </div>\n
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 0.75rem;">\n
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="bulk-close-category">Hủy bỏ</button>\n
+                <button type="button" id="bulk-category-submit-btn" class="btn btn-primary" data-csp-action="bulk-execute-category">\n
+                    <i class="fa-solid fa-check"></i> <span id="bulk-category-btn-text">Xác nhận chuyển</span>\n
+                </button>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+<!-- GLOBAL COMMAND PALETTE MODAL (Ctrl + K) -->\n
+<div id="command-palette-modal" data-modal role="dialog" aria-modal="true" aria-label="Tìm kiếm nhanh toàn hệ thống" aria-hidden="true" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: flex-start; justify-content: center; padding-top: 10vh;">\n
+    <div style="background: #ffffff; width: 100%; max-width: 650px; border-radius: 10px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1; overflow: hidden; display: flex; flex-direction: column; max-height: 75vh;">\n
+        <!-- Header Search Bar -->\n
+        <div style="display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc;">\n
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 1.15rem; color: #0284c7;"></i>\n
+            <input type="text" id="command-palette-input" placeholder="Tìm kiếm công trình, bài viết, thiết bị, ứng viên, hoặc lệnh CMS..." style="flex-grow: 1; border: none; outline: none; background: transparent; font-size: 1.05rem; font-weight: 500; color: #1e293b;" autocomplete="off">\n
+            <button type="button" data-csp-action="palette-close" aria-label="Đóng tìm kiếm nhanh" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">&times;</button>\n
+        </div>\n
+        <!-- Results Container -->\n
+        <div id="command-palette-results" style="overflow-y: auto; padding: 0.75rem; max-height: calc(75vh - 110px); min-height: 120px;">\n
+            <div style="text-align: center; padding: 2rem 1rem; color: #94a3b8; font-size: 0.9rem;">\n
+                <i class="fa-solid fa-keyboard" style="font-size: 2rem; margin-bottom: 0.5rem; display: block; color: #cbd5e1;"></i>\n
+                Nhập từ khóa để tìm kiếm nhanh các bản ghi hoặc trang chức năng...\n
+            </div>\n
+        </div>\n
+        <!-- Footer Hints -->\n
+        <div style="padding: 0.6rem 1.25rem; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 0.75rem; color: #64748b; display: flex; justify-content: space-between; align-items: center;">\n
+            <div>\n
+                <span><kbd style="background: #fff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 3px; font-family: monospace;">↑</kbd> <kbd style="background: #fff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 3px; font-family: monospace;">↓</kbd> để di chuyển</span>\n
+                <span style="margin-left: 0.75rem;"><kbd style="background: #fff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 3px; font-family: monospace;">Enter</kbd> để chọn</span>\n
+                <span style="margin-left: 0.75rem;"><kbd style="background: #fff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 3px; font-family: monospace;">ESC</kbd> để đóng</span>\n
+            </div>\n
+            <span style="font-weight: 700; color: var(--blue-primary);">CMS Tổng Công ty 59</span>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+<!-- KEYBOARD SHORTCUTS HELPER MODAL (?) -->\n
+<div id="shortcuts-helper-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem;">\n
+    <div style="background: #ffffff; max-width: 540px; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1;">\n
+        <div style="background: #0b2545; color: #ffffff; padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e65100;">\n
+            <h4 id="shortcuts-title" style="margin: 0; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">\n
+                <i class="fa-solid fa-keyboard" style="color: #38bdf8;" aria-hidden="true"></i> Bảng Phím Tắt Tiện Ích CMS\n
+            </h4>\n
+            <button type="button" data-csp-action="shortcuts-close" aria-label="Đóng bảng phím tắt" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer;">&times;</button>\n
+        </div>\n
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">\n
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">\n
+                <span style="font-size: 0.9rem; color: #334155; font-weight: 500;">Tìm kiếm nhanh toàn hệ thống</span>\n
+                <div style="display: flex; gap: 0.35rem;">\n
+                    <kbd style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #0b2545;">Ctrl + K</kbd>\n
+                </div>\n
+            </div>\n
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">\n
+                <span style="font-size: 0.9rem; color: #334155; font-weight: 500;">Lưu nhanh biểu mẫu (Trang thêm / sửa)</span>\n
+                <kbd style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #0b2545;">Ctrl + S</kbd>\n
+            </div>\n
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">\n
+                <span style="font-size: 0.9rem; color: #334155; font-weight: 500;">Tập trung vào ô lọc nhanh trên bảng dữ liệu</span>\n
+                <kbd style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #0b2545;">F</kbd>\n
+            </div>\n
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9;">\n
+                <span style="font-size: 0.9rem; color: #334155; font-weight: 500;">Bật / tắt bảng trợ giúp phím tắt</span>\n
+                <kbd style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #0b2545;">?</kbd>\n
+            </div>\n
+            <div style="display: flex; align-items: center; justify-content: space-between;">\n
+                <span style="font-size: 0.9rem; color: #334155; font-weight: 500;">Đóng mọi cửa sổ popup / modal</span>\n
+                <kbd style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-size: 0.85rem; font-weight: 700; color: #0b2545;">ESC</kbd>\n
+            </div>\n
+        </div>\n
+        <div style="background: #f8fafc; padding: 1rem 1.5rem; border-top: 1px solid #e2e8f0; text-align: right;">\n
+            <button type="button" data-csp-action="shortcuts-close" class="btn btn-primary" style="padding: 0.4rem 1.25rem;">Đã Hiểu</button>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+<!-- GLOBAL MEDIA PICKER MODAL -->\n
+<div id="global-media-picker-modal" class="modal-backdrop" data-modal role="dialog" aria-modal="true" aria-labelledby="media-picker-title" aria-hidden="true" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.75); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1.5rem;">\n
+    <div style="background: #ffffff; width: 100%; max-width: 980px; height: 85vh; border-radius: 12px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #cbd5e1; display: flex; flex-direction: column;">\n
+        \n
+        <!-- Header -->\n
+        <div style="background: linear-gradient(135deg, #0b2545 0%, #134074 100%); color: #ffffff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #f37021; flex-shrink: 0;">\n
+            <div style="display: flex; align-items: center; gap: 0.75rem;">\n
+                <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: #38bdf8;">\n
+                    <i class="fa-solid fa-photo-film"></i>\n
+                </div>\n
+                <div>\n
+                    <h4 id="media-picker-title" style="margin: 0; font-size: 1.1rem; font-weight: 700; color: #ffffff;">Thư Viện Media Hệ Thống</h4>\n
+                    <span style="font-size: 0.75rem; color: #94a3b8;">Chọn hình ảnh có sẵn từ máy chủ hoặc tải ảnh mới trực tiếp</span>\n
+                </div>\n
+            </div>\n
+            <div style="display: flex; align-items: center; gap: 0.75rem;">\n
+                <label for="media-picker-direct-upload" class="btn btn-sm btn-success" style="cursor: pointer; margin: 0; font-size: 0.8rem; padding: 0.35rem 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">\n
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh mới lên\n
+                </label>\n
+                <input type="file" id="media-picker-direct-upload" accept="image/*" style="display: none;">\n
+                <button type="button" data-csp-action="media-picker-close" aria-label="Đóng thư viện media" style="background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>\n
+            </div>\n
+        </div>\n
+\n
+        <!-- Filter & Search Toolbar -->\n
+        <div style="background: #f8fafc; padding: 0.75rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; flex-shrink: 0;">\n
+            <!-- Live Search -->\n
+            <div style="position: relative; flex: 1; min-width: 240px; max-width: 360px;">\n
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.85rem;"></i>\n
+                <input type="text" id="media-picker-search-input" placeholder="Tìm tên ảnh, đường dẫn..." style="width: 100%; padding: 0.45rem 2rem 0.45rem 2.2rem; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.85rem; outline: none;">\n
+                <button type="button" id="media-picker-clear-search" style="display: none; position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 0.85rem;">&times;</button>\n
+            </div>\n
+\n
+            <!-- Folder Tabs -->\n
+            <div id="media-picker-folder-tabs" style="display: flex; gap: 0.35rem; flex-wrap: wrap;">\n
+                <button type="button" class="btn btn-sm folder-tab active" data-folder="all" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Tất cả</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="projects" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Dự án / Công trình</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="news" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Tin tức</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="hero" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Hero / Banner</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="leadership" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Lãnh đạo</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="subsidiaries" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Đơn vị TV</button>\n
+                <button type="button" class="btn btn-sm folder-tab" data-folder="uploads" style="padding: 0.3rem 0.65rem; font-size: 0.78rem; border-radius: 20px;">Uploads chung</button>\n
+            </div>\n
+        </div>\n
+\n
+        <!-- Media Grid Container -->\n
+        <div id="media-picker-grid-wrapper" style="flex: 1; overflow-y: auto; padding: 1.25rem; background: #f1f5f9;">\n
+            <!-- Loading Indicator -->\n
+            <div id="media-picker-loading" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #64748b; gap: 0.75rem;">\n
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: #0284c7;"></i>\n
+                <span style="font-size: 0.9rem; font-weight: 500;">Đang tải danh sách hình ảnh từ Media Library...</span>\n
+            </div>\n
+\n
+            <!-- Grid Items -->\n
+            <div id="media-picker-grid" style="display: none; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 1rem;">\n
+                <!-- Populated via Javascript -->\n
+            </div>\n
+\n
+            <!-- Empty State -->\n
+            <div id="media-picker-empty" style="display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #94a3b8; gap: 0.5rem; text-align: center;">\n
+                <i class="fa-solid fa-images" style="font-size: 3rem; color: #cbd5e1;"></i>\n
+                <h5 style="margin: 0; color: #64748b;">Không tìm thấy hình ảnh phù hợp</h5>\n
+                <p style="font-size: 0.85rem; margin: 0;">Thử tìm kiếm với từ khóa khác hoặc bấm nút "Tải ảnh mới lên".</p>\n
+            </div>\n
+        </div>\n
+\n
+        <!-- Footer Info & Action Bar -->\n
+        <div style="background: #ffffff; padding: 0.75rem 1.5rem; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;">\n
+            <!-- Selection Telemetry -->\n
+            <div id="media-picker-selection-info" style="display: flex; align-items: center; gap: 0.75rem; min-width: 0; flex: 1;">\n
+                <div id="media-picker-selected-thumb-box" style="width: 42px; height: 42px; border-radius: 6px; border: 1px solid #cbd5e1; overflow: hidden; background: #f8fafc; flex-shrink: 0; display: none; align-items: center; justify-content: center;">\n
+                    <img id="media-picker-selected-thumb" alt="Selected" style="width: 100%; height: 100%; object-fit: contain;">\n
+                </div>\n
+                <div style="min-width: 0;">\n
+                    <div id="media-picker-selected-name" style="font-size: 0.85rem; font-weight: 700; color: #0b2545; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">\n
+                        Chưa chọn ảnh nào\n
+                    </div>\n
+                    <div id="media-picker-selected-meta" style="font-size: 0.75rem; color: #64748b;">\n
+                        Nhấp đúp vào ảnh hoặc chọn và bấm "Sử Dụng Ảnh Này"\n
+                    </div>\n
+                </div>\n
+            </div>\n
+\n
+            <!-- Action Buttons -->\n
+            <div style="display: flex; gap: 0.5rem; flex-shrink: 0;">\n
+                <button type="button" class="btn btn-outline-secondary" data-csp-action="media-picker-close" style="font-size: 0.85rem; padding: 0.45rem 1rem;">\n
+                    Hủy bỏ\n
+                </button>\n
+                <button type="button" id="media-picker-confirm-btn" class="btn btn-primary" data-csp-action="media-picker-confirm" disabled style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 700;">\n
+                    <i class="fa-solid fa-check"></i> <span id="media-picker-confirm-btn-text">Sử Dụng Ảnh Này</span>\n
+                </button>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+    <script src="http://127.0.0.1:8000/js/image-uploader.js?v=1793086689"></script>\n
+    <script src="http://127.0.0.1:8000/js/media-picker.js?v=1793081750"></script>\n
+    <script src="http://127.0.0.1:8000/js/admin-command-palette.js?v=1793081732"></script>\n
+    <script src="http://127.0.0.1:8000/js/admin-table-filter.js?v=1793084641"></script>\n
+    <script src="http://127.0.0.1:8000/js/admin.js?v=1793084704"></script>\n
+    <script src="http://127.0.0.1:8000/js/admin-seo-preview.js?v=1793103017"></script>\n
+        </body>\n
+</html>\n
+
+
+  To contain: name="_method" value="DELETE"
+
+  at tests\Feature\AdminNavigationVisibilityTest.php:153
+    149▕             $adminPage->assertSee('bulk-action-delete', false);
+    150▕             $adminPage->assertSee('Xóa các mục đã chọn');
+    151▕             $adminPage->assertSee(route('admin.news.bulk-delete'), false);
+    152▕             $adminPage->assertSee(route('admin.export.csv', 'news'), false);
+  ➜ 153▕             $adminPage->assertSee('name="_method" value="DELETE"', false);
+    154▕         } finally {
+    155▕             $editor->update(['status' => 0]);
+    156▕             $admin->update(['status' => 0]);
+    157▕         }
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AdminUserLifecycleTest > logout all and reset mfa revoke access and audit     QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6ImtKZ0ZSUXZLK0pnYUxkWDEyWEhhQ3c9PSIsInZhbHVlIjoiYXZZcURjYUNRUzFGVjZpVVNqc2Z6M1lSZFVBY05XWFdYM1cvRVJIRGZpZWdBWmx6Sng0b1l0cUVLMnd4QXY0SSIsIm1hYyI6IjhjZTgzZTY4M2M5MzkyYTc3MmM2OWQyNDNlMmJlM2VjMWVkNGRjNGQzNWNiZWNjNThhYzg5NWE0NTVkYWNkZWYiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:12:09, `mfa_recovery_codes` = ["e3b118b8c41f5b953b7658061fcd77ad552d3a2bd002242d22de3b0546d5e959","678530740d9e80c330e37dab65110a798b6e5b79430771b1bbeb403bc14783d2","bde81f1ced00dbe5f622c9e034c0885eeaefefc2d23da9d767879d0bd362fd05","8101ac1509f71da251d0d7d0e75ad39b9dfaccb23d713b309f9098dd38725819","72e286172e6dbdfb9b3558fa3d13d6d1a03e99536d87e6167fc2899deed94003","302b55dbefd328865a2ce2a125a5f3c32054339514486d2efc2110d135925508","5f64ff570c247c1180ea3512336983db6685da19c0f99f782bf6918be2720f4f","ed0d4e987aef758a6a1be74644ae2209bb3788894532b07d04cf2454fa47f636","459f612d74e07cbbd73a5f29fce7427b88d59ecf364a39335e148695637724f6","7d4e734e71f6d04ca02434ba0e4dcdd0edbd61977b0ea433a4d61adca656bfbc"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:12:09 where `user_id` = 36)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AuditLogAndSwaggerTest > admin can access audit logs page                                      
+  Expected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.
+
+  at tests\Feature\AuditLogAndSwaggerTest.php:64
+     60▕         $guestResp->assertRedirect('/cpanellogin/login');
+     61▕ 
+     62▕         // Admin can view
+     63▕         $adminResp = $this->actingAs($admin)->get('/cpanellogin/audit-logs');
+  ➜  64▕         $adminResp->assertStatus(200);
+     65▕         $adminResp->assertSee('NHẬT KÝ HỆ THỐNG');
+     66▕     }
+     67▕ 
+     68▕     /**
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AuditLogAndSwaggerTest > admin can export audit logs as csv                                    
+  Expected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.
+
+  at tests\Feature\AuditLogAndSwaggerTest.php:128
+    124▕ 
+    125▕         AuditLogService::log('create', 'projects', '999', ['name' => 'Project Export Test']);
+    126▕ 
+    127▕         $response = $this->get('/cpanellogin/audit-logs/export');
+  ➜ 128▕         $response->assertStatus(200);
+    129▕         $response->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+    130▕         $this->assertTrue(str_contains($response->headers->get('Content-Disposition'), 'company59_audit_logs_'));
+    131▕     }
+    132▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AuditLogAndSwaggerTest > admin can prune audit logs older than days                            
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 403.
+Failed asserting that false is true.
+
+  at tests\Feature\AuditLogAndSwaggerTest.php:156
+    152▕         $response = $this->post('/cpanellogin/audit-logs/prune', [
+    153▕             'retention' => '60',
+    154▕         ]);
+    155▕ 
+  ➜ 156▕         $response->assertRedirect('/cpanellogin/audit-logs');
+    157▕         $response->assertSessionHas('success');
+    158▕ 
+    159▕         $this->assertDatabaseMissing('audit_logs', ['id' => $oldLog->id]);
+    160▕     }
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AuditLogAndSwaggerTest > admin can prune all audit logs                                        
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 403.
+Failed asserting that false is true.
+
+  at tests\Feature\AuditLogAndSwaggerTest.php:174
+    170▕         $response = $this->post('/cpanellogin/audit-logs/prune', [
+    171▕             'retention' => 'all',
+    172▕         ]);
+    173▕ 
+  ➜ 174▕         $response->assertRedirect('/cpanellogin/audit-logs');
+    175▕         $response->assertSessionHas('success');
+    176▕         
+    177▕         // Only the prune_all log should exist now
+    178▕         $this->assertDatabaseHas('audit_logs', ['action' => 'prune_all']);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupCommandTest > backup command runs successfully                                           
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupCommandTest.php:54
+     50▕     public function test_backup_command_runs_successfully()
+     51▕     {
+     52▕         $this->artisan('app:backup', ['--type' => 'database'])
+     53▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜  54▕             ->assertExitCode(0);
+     55▕ 
+     56▕         $this->assertDatabaseHas('audit_logs', [
+     57▕             'action' => 'backup_created',
+     58▕             'module' => 'system',
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > full archive includes private cvs public uploads and never includes e…   
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:63
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > restore drill restores into scratch sqlite only                          
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:155
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > offsite hook uploads encrypted archive and sidecar when enabled          
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:211
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\DataIntegrityAndMySqlSearchTest > contact quick search uses subject and never queries title    
+  Expected: select * from `oc_contact` where `fullname` like ? or `email` like ? or `phone` like ? or `subject` like ? limit 4
+
+  To contain: "subject"
+
+  at tests\Feature\DataIntegrityAndMySqlSearchTest.php:98
+     94▕ 
+     95▕             foreach ($queries as $sql) {
+     96▕                 if (str_contains($sql, 'oc_contact')) {
+     97▕                     $this->assertStringNotContainsString('"title"', $sql);
+  ➜  98▕                     $this->assertStringContainsString('"subject"', $sql);
+     99▕                 }
+    100▕             }
+    101▕         } finally {
+    102▕             $contact->delete();
+
+  1   tests\Feature\DataIntegrityAndMySqlSearchTest.php:98
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\DataIntegrityAndMySqlSearchTest > b11 indexes exist and fulltext is provide…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'company59_ci_mariadb.sqlite_master' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: select 1 from sqlite_master where type = 'index' and name = idx_congtrinhxaydung_status_sort limit 1)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:420
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[42S02]: Base table or view not found: 1146 Table 'company59_ci_mariadb.sqlite_master' doesn't exist")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\FrontendPagesTest > projects page loads successfully                                           
+  Expected: <!DOCTYPE html>\n
+<html lang="vi">\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n
+    <meta name="csrf-token" content="VUkPi5InZQdmfDhIry3HoQbioEc4g4ACcOxUgjz2">\n
+\n
+    <!-- PRIMARY SEO (B-13 presenter: one title, one description, one canonical) -->\n
+    <title>CÔNG TRÌNH XÂY DỰNG | Công ty 59</title>\n
+    <meta name="description" content="Tổng hợp các công trình Sở chỉ huy BQP, hạ tầng KCN, công trình quốc phòng và công nghiệp.">\n
+    <meta name="robots" content="index, follow">\n
+\n
+    <!-- CANONICAL & HREFLANG: real /en URLs, valid query context, no tracking -->\n
+    <link rel="canonical" href="http://127.0.0.1:8000/cong-trinh">\n
+            <link rel="alternate" hreflang="vi" href="http://127.0.0.1:8000/cong-trinh">\n
+            <link rel="alternate" hreflang="en" href="http://127.0.0.1:8000/en/cong-trinh">\n
+            <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8000/cong-trinh">\n
+    \n
+    <!-- OPEN GRAPH / FACEBOOK / ZALO -->\n
+    <meta property="og:locale" content="vi_VN">\n
+    <meta property="og:locale:alternate" content="en_US">\n
+    <meta property="og:type" content="website">\n
+    <meta property="og:title" content="CÔNG TRÌNH XÂY DỰNG | Công ty 59">\n
+    <meta property="og:description" content="Tổng hợp các công trình Sở chỉ huy BQP, hạ tầng KCN, công trình quốc phòng và công nghiệp.">\n
+    <meta property="og:url" content="http://127.0.0.1:8000/cong-trinh">\n
+    <meta property="og:site_name" content="Tổng Công ty 59 - Bộ Quốc Phòng">\n
+    <meta property="og:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+    <meta property="og:image:type" content="image/jpeg">\n
+    <meta property="og:image:width" content="1200">\n
+    <meta property="og:image:height" content="630">\n
+        \n
+    <!-- TWITTER CARDS -->\n
+    <meta name="twitter:card" content="summary_large_image">\n
+    <meta name="twitter:title" content="CÔNG TRÌNH XÂY DỰNG | Công ty 59">\n
+    <meta name="twitter:description" content="Tổng hợp các công trình Sở chỉ huy BQP, hạ tầng KCN, công trình quốc phòng và công nghiệp.">\n
+    <meta name="twitter:image" content="http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052">\n
+\n
+    <!-- FAVICON -->\n
+    <link rel="shortcut icon" href="http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678" type="image/png">\n
+\n
+    <!-- PERFORMANCE: self-hosted fonts (B-15) and above-the-fold hero.\n
+         The hero <img> is first-slide/eager with fetchpriority="high" and is\n
+         discovered by the preload scanner; a separate image preload is omitted\n
+         so the browser is not forced to download the JPEG when <picture> picks AVIF. -->\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="preload" href="http://127.0.0.1:8000/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/fonts/fonts.css?v=1793110785">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/fontawesome/css/all.min.css?v=1792496089" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/style.css?v=1787295124">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/aos/aos.css?v=1792496078" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">\n
+    <link rel="stylesheet" href="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.css?v=1792496088" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous">\n
+\n
+    <!-- SCHEMA.ORG STRUCTURED DATA (JSON-LD, B-13 presenter/NAP from settings) -->\n
+    <script type="application/ld+json" nonce="iPOCrnWn8KRLsV710k5iHuM2">\n
+    {"@context":"https://schema.org","@graph":[{"@type":"GovernmentOrganization","@id":"http://127.0.0.1:8000#organization","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","alternateName":"Company 59 - Ministry of National Defence","url":"http://127.0.0.1:8000","logo":"http://127.0.0.1:8000/uploads/migration_company59/0073_logo-vi.png?v=1786700678","image":"http://127.0.0.1:8000/images/og/company59-og-1200x630.jpg?v=1793103052","description":"Tổng Công ty 59 - Bộ Quốc Phòng là doanh nghiệp quân đội chuyên thi công công trình quốc phòng, dân dụng, công nghiệp và hạ tầng kỹ thuật.","telephone":"(024) 3845 5959","email":"info@company59.vn","address":{"@type":"PostalAddress","streetAddress":"Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội","addressCountry":"VN"},"contactPoint":{"@type":"ContactPoint","telephone":"(024) 3845 5959","email":"info@company59.vn","contactType":"customer service","areaServed":"VN","availableLanguage":["Vietnamese","English"]}},{"@type":"WebSite","@id":"http://127.0.0.1:8000#website","url":"http://127.0.0.1:8000","name":"Công ty TNHH MTV 59 - Bộ Quốc Phòng","inLanguage":"vi-VN","publisher":{"@id":"http://127.0.0.1:8000#organization"},"potentialAction":{"@type":"SearchAction","target":"http://127.0.0.1:8000/tim-kiem?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"http://127.0.0.1:8000/cong-trinh#webpage","url":"http://127.0.0.1:8000/cong-trinh","name":"CÔNG TRÌNH XÂY DỰNG | Công ty 59","description":"Tổng hợp các công trình Sở chỉ huy BQP, hạ tầng KCN, công trình quốc phòng và công nghiệp.","inLanguage":"vi-VN","isPartOf":{"@id":"http://127.0.0.1:8000#website"}},{"@type":"BreadcrumbList","@id":"http://127.0.0.1:8000/cong-trinh#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"http://127.0.0.1:8000/"},{"@type":"ListItem","position":2,"name":"CÔNG TRÌNH XÂY DỰNG","item":"http://127.0.0.1:8000/cong-trinh"}]}]}\n
+    </script>\n
+\n
+    \n
+    </head>\n
+<body>\n
+\n
+    <a href="#site-main" class="skip-link">Bỏ qua điều hướng, tới nội dung chính</a>\n
+\n
+    \n
+    \n
+    <!-- PRELOADER (B-14: CSS/no-JS failsafe + JS timeout; never a permanent overlay) -->\n
+    <div id="preloader" aria-hidden="true">\n
+        <div class="loader">\n
+            <div class="loader-circle"></div>\n
+            <div class="loader-text">59</div>\n
+        </div>\n
+    </div>\n
+    <noscript>\n
+        <style nonce="iPOCrnWn8KRLsV710k5iHuM2">#preloader{display:none!important}</style>\n
+    </noscript>\n
+\n
+    <!-- TOPBAR -->\n
+    <!-- TOP BAR -->\n
+<div class="top-bar">\n
+    <div class="container top-bar-inner">\n
+        <div class="top-bar-left">\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-location-dot"></i>\n
+                <span>Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</span>\n
+            </div>\n
+            <div class="top-bar-item">\n
+                <i class="fa-solid fa-phone"></i>\n
+                <span>Hotline: (024) 3845 5959</span>\n
+            </div>\n
+        </div>\n
+        <div class="top-bar-right">\n
+            <a href="http://mail.company59.vn/webmail/" target="_blank" rel="noopener" class="webmail-link">\n
+                <i class="fa-solid fa-envelope"></i> WEBMAIL\n
+            </a>\n
+            <div class="lang-switch" role="group" aria-label="Ngôn ngữ">\n
+                <span class="lang-label" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>\n
+                <a href="http://127.0.0.1:8000/cong-trinh?lang=vi" class="lang-btn active" id="lang-vi" hreflang="vi" lang="vi"  aria-current="true" >TIẾNG VIỆT</a>\n
+                <a href="http://127.0.0.1:8000/en/cong-trinh?lang=en" class="lang-btn " id="lang-en" hreflang="en" lang="en" >ENGLISH</a>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- HEADER & MAIN NAV -->\n
+    <!-- SITE HEADER & NAVIGATION -->\n
+<header class="site-header" id="site-header">\n
+    <div class="container header-inner">\n
+        <!-- Brand Logo Redirects to Home -->\n
+        <a href="http://127.0.0.1:8000" class="brand-wrapper" title="Về trang chủ Công ty 59">\n
+            <img src="http://127.0.0.1:8000/images/logo-vi.png" alt="Company 59 Logo" class="brand-logo" width="195" height="48" fetchpriority="high">\n
+        </a>\n
+\n
+        <!-- Desktop Navigation Menu -->\n
+        <nav class="main-nav">\n
+            <ul class="nav-list">\n
+                            </ul>\n
+        </nav>\n
+\n
+        <!-- Header Actions -->\n
+        <div class="header-actions">\n
+            <button class="search-toggle-btn" id="search-toggle-btn" title="Tìm kiếm" aria-label="Mở tìm kiếm nhanh" aria-expanded="false" aria-controls="search-popover">\n
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>\n
+            </button>\n
+            <button class="sidemenu-trigger" id="sidemenu-trigger" title="Menu hông" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidemenu-drawer">\n
+                <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>\n
+            </button>\n
+        </div>\n
+\n
+        <!-- Popover Quick Search Bar -->\n
+        <div class="search-popover" id="search-popover" role="search">\n
+            <form action="http://127.0.0.1:8000/tim-kiem" method="GET" class="search-form-inner">\n
+                <label class="sr-only" for="search-input">Tìm kiếm công trình, tin tức hoặc báo cáo năng lực</label>\n
+                <input type="text" name="q" placeholder="Tìm nhanh công trình, báo cáo năng lực..." id="search-input" autocomplete="off">\n
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>\n
+            </form>\n
+        </div>\n
+    </div>\n
+</header>\n
+\n
+    <!-- TRUST BAR -->\n
+    <!-- TRUST & COMPLIANCE BAR -->\n
+<div class="trust-bar" id="trust-bar">\n
+    <div class="container">\n
+        <!-- Slogan -->\n
+        <div class="trust-slogan" data-aos="fade-up">\n
+            B-11 settings audit B11auditf80e63\n
+        </div>\n
+\n
+        <!-- 4 Equal Strength Columns Grid -->\n
+        <div class="trust-flex" data-aos="fade-up" data-aos-delay="200">\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-certificate"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">ISO 9001 &amp; ISO 45001</span>\n
+                    <span class="trust-desc">Chất lượng &amp; HSE</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">An Toàn HSE Quân Đội</span>\n
+                    <span class="trust-desc">0 Sự cố an toàn mọi dự án</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-leaf"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Chính Sách ESG Bền Vững</span>\n
+                    <span class="trust-desc">Giảm 25% phát thải nhà kính</span>\n
+                </div>\n
+            </div>\n
+\n
+            <div class="trust-item">\n
+                <div class="trust-icon"><i class="fa-solid fa-award"></i></div>\n
+                <div class="trust-text">\n
+                    <span class="trust-title">Huân Chương Lao Động</span>\n
+                    <span class="trust-desc">Đơn vị Thi đua Xuất sắc BQP</span>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</div>\n
+\n
+\n
+    <!-- MAIN SSR CONTENT -->\n
+    <main class="site-main" id="site-main" tabindex="-1">\n
+        <div class="page-banner" style="background-image: url('http://127.0.0.1:8000/images/hero/hero_banner_infrastructure.jpg');">\n
+    <div class="banner-overlay"></div>\n
+    <div class="container banner-content">\n
+        <h1>CÔNG TRÌNH XÂY DỰNG TIÊU BIỂU</h1>\n
+        <p class="breadcrumbs"><a href="http://127.0.0.1:8000">Trang chủ</a> / <span>Công trình xây dựng</span></p>\n
+    </div>\n
+</div>\n
+\n
+<section class="section projects-section">\n
+    <div class="container">\n
+        <!-- Category Filter Tabs -->\n
+        <div class="project-filter-tabs" style="margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">\n
+            <a href="http://127.0.0.1:8000/cong-trinh" class="filter-btn active">\n
+                Tất Cả Công Trình\n
+            </a>\n
+                                                                </div>\n
+\n
+        <!-- Projects Grid -->\n
+        <div class="projects-grid">\n
+                                                                <div class="project-card">\n
+                        <div class="project-thumb-box">\n
+                            <picture class="media-picture">\n
+                    <source type="image/avif" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.avif?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.avif?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.avif?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                    <source type="image/webp" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.webp?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.webp?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.webp?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                    <source type="image/jpeg" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.jpg?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.jpg?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.jpg?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                <img src="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg" alt="Cong Trinh Test Update 2026" loading="lazy" decoding="async" width="1376" height="768" data-fallback-src="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg">\n
+    </picture>\n
+                            <span class="project-category-badge">Dân dụng</span>\n
+                            <div class="project-overlay-btn">\n
+                                <button class="zoom-btn" aria-label="Xem nhanh dự án: Cong Trinh Test Update 2026" data-title="Cong Trinh Test Update 2026" data-image="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg" data-desc="Intro test cong trinh cap nhat" data-csp-action="project-modal">\n
+                                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>\n
+                                </button>\n
+                            </div>\n
+                        </div>\n
+                        <div class="project-details">\n
+                            <h3 class="project-name"><a href="http://127.0.0.1:8000/cong-trinh/cong-trinh-test-update-2026">Cong Trinh Test Update 2026</a></h3>\n
+                            <p class="project-snippet">Intro test cong trinh cap nhat</p>\n
+\n
+                            <div class="project-metrics-strip">\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">22,000 m²</span>\n
+                                    <span class="p-metric-lbl">Quy mô</span>\n
+                                </div>\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">Hà Nội</span>\n
+                                    <span class="p-metric-lbl">Địa điểm</span>\n
+                                </div>\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">100% Đúng Hạn</span>\n
+                                    <span class="p-metric-lbl">Tiến độ</span>\n
+                                </div>\n
+                            </div>\n
+                            <a href="http://127.0.0.1:8000/cong-trinh/cong-trinh-test-update-2026" class="btn-detail-link">\n
+                                Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>\n
+                            </a>\n
+                        </div>\n
+                    </div>\n
+                                                                                <div class="project-card">\n
+                        <div class="project-thumb-box">\n
+                            <picture class="media-picture">\n
+                    <source type="image/avif" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.avif?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.avif?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.avif?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                    <source type="image/webp" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.webp?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.webp?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.webp?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                    <source type="image/jpeg" srcset="http://127.0.0.1:8000/images/hero/hero-civil-landmark-480.jpg?v=1793111241 480w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-768.jpg?v=1793111243 768w, http://127.0.0.1:8000/images/hero/hero-civil-landmark-1280.jpg?v=1793111245 1280w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw">\n
+                <img src="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg" alt="Cảng Hàng Không Quốc Tế 6ae14bd01c9c6" loading="lazy" decoding="async" width="1376" height="768" data-fallback-src="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg">\n
+    </picture>\n
+                            <span class="project-category-badge">Dân dụng</span>\n
+                            <div class="project-overlay-btn">\n
+                                <button class="zoom-btn" aria-label="Xem nhanh dự án: Cảng Hàng Không Quốc Tế 6ae14bd01c9c6" data-title="Cảng Hàng Không Quốc Tế 6ae14bd01c9c6" data-image="http://127.0.0.1:8000/images/hero/hero-civil-landmark.jpg" data-desc="" data-csp-action="project-modal">\n
+                                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>\n
+                                </button>\n
+                            </div>\n
+                        </div>\n
+                        <div class="project-details">\n
+                            <h3 class="project-name"><a href="http://127.0.0.1:8000/cong-trinh/cang-hang-khong-quoc-te-6ae14bd01c9c6">Cảng Hàng Không Quốc Tế 6ae14bd01c9c6</a></h3>\n
+                            <p class="project-snippet"></p>\n
+\n
+                            <div class="project-metrics-strip">\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">22,000 m²</span>\n
+                                    <span class="p-metric-lbl">Quy mô</span>\n
+                                </div>\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">Đà Nẵng</span>\n
+                                    <span class="p-metric-lbl">Địa điểm</span>\n
+                                </div>\n
+                                <div class="p-metric-item">\n
+                                    <span class="p-metric-val">100% Đúng Hạn</span>\n
+                                    <span class="p-metric-lbl">Tiến độ</span>\n
+                                </div>\n
+                            </div>\n
+                            <a href="http://127.0.0.1:8000/cong-trinh/cang-hang-khong-quoc-te-6ae14bd01c9c6" class="btn-detail-link">\n
+                                Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>\n
+                            </a>\n
+                        </div>\n
+                    </div>\n
+                                    </div>\n
+\n
+        <div style="margin-top: 2rem;">\n
+            \n
+        </div>\n
+    </div>\n
+</section>\n
+    </main>\n
+\n
+    <!-- FOOTER -->\n
+    <!-- FOOTER COMPONENT -->\n
+<footer class="site-footer" id="site-footer">\n
+    <div class="footer-top">\n
+        <div class="container footer-grid">\n
+            <!-- Col 1: Brand & Introduction -->\n
+            <div class="footer-col footer-brand">\n
+                <a href="http://127.0.0.1:8000" class="footer-logo">\n
+                    <img src="http://127.0.0.1:8000/images/logo-vi.png" alt="Company 59 Logo">\n
+                </a>\n
+                <h3 class="footer-company-name">BẢN QUYỀN CÔNG TY 59</h3>\n
+                <p class="footer-desc">Mô tả bản quyền tiếng Việt.</p>\n
+                <div class="footer-social font-icons">\n
+                    <a href="https://facebook.com/company59vn" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>\n
+                    <a href="https://youtube.com/@company59vn" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>\n
+                    <a href="https://linkedin.com/company/company59" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>\n
+                </div>\n
+            </div>\n
+\n
+            <!-- Col 2: Navigation Links -->\n
+            <div class="footer-col footer-links">\n
+                <h4 class="footer-heading">LIÊN KẾT NHANH</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000"><i class="fa-solid fa-chevron-right"></i> Trang chủ</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/gioi-thieu"><i class="fa-solid fa-chevron-right"></i> Giới thiệu Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-trinh"><i class="fa-solid fa-chevron-right"></i> Công trình Xây dựng</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/du-an-dau-tu"><i class="fa-solid fa-chevron-right"></i> Dự án Đầu tư</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/cong-ty-thanh-vien"><i class="fa-solid fa-chevron-right"></i> Đơn vị Thành viên</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/tin-tuc"><i class="fa-solid fa-chevron-right"></i> Tin tức &amp; Sự kiện</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 3: General Information -->\n
+            <div class="footer-col footer-capacity">\n
+                <h4 class="footer-heading">THÔNG TIN CHUNG</h4>\n
+                <ul>\n
+                    <li><a href="http://127.0.0.1:8000/lich-su-truyen-thong"><i class="fa-solid fa-shield-halved"></i> Lịch sử truyền thống (1977 - 2026)</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/bao-cao-nang-luc"><i class="fa-solid fa-file-pdf"></i> Báo cáo số liệu năng lực 2026</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/ban-lanh-dao"><i class="fa-solid fa-user-tie"></i> Ban Lãnh đạo Công ty</a></li>\n
+                    <li><a href="http://127.0.0.1:8000/nang-luc-thiet-bi"><i class="fa-solid fa-truck-monster"></i> Năng lực Cơ giới &amp; Thiết bị</a></li>\n
+                </ul>\n
+            </div>\n
+\n
+            <!-- Col 4: Contact Info -->\n
+            <div class="footer-col footer-contact">\n
+                <h4 class="footer-heading">THÔNG TIN LIÊN HỆ</h4>\n
+                <p><i class="fa-solid fa-location-dot"></i> Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội</p>\n
+                <p><i class="fa-solid fa-phone"></i> Hotline: (024) 3845 5959</p>\n
+                <p><i class="fa-solid fa-fax"></i> Fax: (024) 3845 5960</p>\n
+                <p><i class="fa-solid fa-envelope"></i> Email: info@company59.vn</p>\n
+            </div>\n
+        </div>\n
+    </div>\n
+\n
+    <div class="footer-bottom">\n
+        <div class="container footer-bottom-container">\n
+            <p>&copy; 2026 CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG. All Rights Reserved.</p>\n
+            <p>\n
+                <a href="http://127.0.0.1:8000/chinh-sach-bao-mat" style="color:inherit; text-decoration:underline;">Chính sách bảo mật</a>\n
+                · Thiết kế &amp; Phát triển theo tiêu chuẩn BQP &amp; ISO 9001:2015.\n
+            </p>\n
+        </div>\n
+    </div>\n
+</footer>\n
+\n
+    <!-- OFFCANVAS DRAWER PANEL -->\n
+    <!-- INTERACTIVE SIDEMENU DRAWER PANEL -->\n
+<div class="sidemenu-overlay" id="sidemenu-overlay"></div>\n
+<aside class="sidemenu-drawer" id="sidemenu-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" aria-hidden="true">\n
+    <div class="drawer-header">\n
+        <a href="http://127.0.0.1:8000">\n
+            <img src="http://127.0.0.1:8000/images/logo-vi.png" alt="Company 59 Logo" class="drawer-logo" width="160" height="42">\n
+        </a>\n
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Đóng menu">\n
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>\n
+        </button>\n
+    </div>\n
+\n
+    <div class="drawer-body">\n
+        <ul class="drawer-nav-list">\n
+                    </ul>\n
+    </div>\n
+\n
+    <div class="drawer-footer">\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-headset"></i>\n
+            <span>Hotline: (024) 3845 5959</span>\n
+        </div>\n
+        <div class="drawer-contact-item">\n
+            <i class="fa-solid fa-envelope"></i>\n
+            <span>Email: info@company59.vn</span>\n
+        </div>\n
+        <div class="drawer-lang-switch" role="group" aria-label="Ngôn ngữ" style="display:flex; gap:0.5rem; margin:0.75rem 0;">\n
+            <a href="http://127.0.0.1:8000/cong-trinh?lang=vi" class="lang-btn active" hreflang="vi"  aria-current="true"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>\n
+            <a href="http://127.0.0.1:8000/en/cong-trinh?lang=en" class="lang-btn " hreflang="en"  style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>\n
+        </div>\n
+        <a href="http://127.0.0.1:8000/bao-cao-nang-luc.html" class="download-profile-btn">\n
+            <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026\n
+        </a>\n
+    </div>\n
+</aside>\n
+\n
+\n
+    <!-- BACK TO TOP BUTTON -->\n
+    <button class="back-to-top" id="back-to-top" title="Về đầu trang" aria-label="Về đầu trang">\n
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>\n
+    </button>\n
+\n
+    <!-- INTERACTIVE MODAL POPUP -->\n
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">\n
+        <div class="modal-box">\n
+            <button class="modal-close-btn" data-csp-action="project-modal-close" aria-label="Đóng cửa sổ dự án"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>\n
+            <img id="modal-img" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">\n
+            <h3 id="modal-title" style="font-family: var(--font-heading); color: var(--blue-primary); font-size: 1.4rem; margin-bottom: 0.5rem;"></h3>\n
+            <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6;"></p>\n
+        </div>\n
+    </div>\n
+\n
+    <!-- SCRIPTS -->\n
+    <script src="http://127.0.0.1:8000/vendor/glightbox/glightbox.min.js?v=1792496088" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/main.js?v=1793102973" defer></script>\n
+    <script src="http://127.0.0.1:8000/vendor/aos/aos.js?v=1792496078" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous" defer></script>\n
+    <script src="http://127.0.0.1:8000/js/frontend-init.js?v=1793102915" defer></script>\n
+    </body>\n
+</html>\n
+
+
+  To contain: Công trình Dân dụng
+
+  at tests\Feature\FrontendPagesTest.php:33
+     29▕     {
+     30▕         $response = $this->get('/cong-trinh');
+     31▕         $response->assertStatus(200);
+     32▕         $response->assertSee('Tất Cả Công Trình', false);
+  ➜  33▕         $response->assertSee('Công trình Dân dụng', false);
+     34▕         $response->assertSee('Hạ tầng Kỹ thuật', false);
+     35▕         $response->assertSee('Công trình Quốc phòng', false);
+     36▕         $response->assertSee('Công trình Công nghiệp', false);
+     37▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\FullSystemQATest > all public frontend routes render cleanly                                   
+  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+  at tests\Feature\FullSystemQATest.php:60
+     56▕         ];
+     57▕ 
+     58▕         foreach ($publicRoutes as $route) {
+     59▕             $response = $this->get($route);
+  ➜  60▕             $response->assertStatus(200);
+     61▕         }
+     62▕     }
+     63▕ 
+     64▕     /**
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\FullSystemQATest > all admin cms routes accessible to admin                   QueryException   
+  SQLSTATE[HY000]: General error: 1364 Field 'file_pdf' doesn't have a default value (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: insert into `oc_capacity_report` (`file_size`, `updated_at`, `created_at`) values (1MB, 2026-10-28 08:12:57, 2026-10-28 08:12:57))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:53
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[HY000]: General error: 1364 Field 'file_pdf' doesn't have a default value")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\LeadershipDivisionTest > admin can create leader in board or department heads group            
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 403.
+Failed asserting that false is true.
+
+  at tests\Feature\LeadershipDivisionTest.php:45
+     41▕             'status'           => 1,
+     42▕         ];
+     43▕ 
+     44▕         $response = $this->actingAs($this->admin)->post(route('admin.leadership.store'), $payloadBoard);
+  ➜  45▕         $response->assertRedirect(route('admin.leadership.index'));
+     46▕ 
+     47▕         $leaderBoard = Leadership::whereHas('descriptions', function ($q) {
+     48▕             $q->where('name', 'Nguyễn Văn A');
+     49▕         })->first();
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\LegacyMigrationTest > target schema tables are populated after migration                       
+  Failed asserting that 0 is greater than 0.
+
+  at tests\Feature\LegacyMigrationTest.php:52
+     48▕         $this->assertGreaterThan(0, DB::table('project_translations')->count());
+     49▕ 
+     50▕         // Assert news and translations
+     51▕         $this->assertGreaterThan(0, DB::table('news_articles')->count());
+  ➜  52▕         $this->assertGreaterThan(0, DB::table('news_article_translations')->count());
+     53▕ 
+     54▕         // Assert RBAC roles
+     55▕         $this->assertDatabaseHas('roles', ['name' => 'superadmin']);
+     56▕         $this->assertDatabaseHas('roles', ['name' => 'admin']);
+
+  1   tests\Feature\LegacyMigrationTest.php:52
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > mfa is disabled by default and enrolment routes are hidden          QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6InhOYlJmY1dkYldyUXRzY2xOUWx5UkE9PSIsInZhbHVlIjoiV3djT0MwK3RLVGs2cWpTMWtVWnQ4QXZRMi9vZTVTNjl2T05qckxFODcrVUYrV1luU0xnd0ZMMS81WEJpOWxjUiIsIm1hYyI6IjA5M2ZlMGY2OGViOTgzNDYwYzQ5YTM5YmJiNTU1ZDViNWEyNGQ3YzliYTljMzhmZGU4NGI2M2UwMTQ2MDgyOGMiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:32, `mfa_recovery_codes` = ["28ca329d6436871a08b3ea4521b990d5a2039bb1cdbec1c57812979dd09044d6","4b27cadd15ddeb11369dcd1d3458863fd58737674fb6ec5dd24c49bba872a72f","4872dcc98e4cd0027587d30f8930d5ef1775c25b19cd96bb58a3c203d2d5d411","365c7f441888fb153bcdadce01d576a4c6d7b3f6bc082ef55800b2e1e4a49ac8","590be0e84307f12a4f7ae81c5b0c9357e4df8f4b62e0061e5281014c356dbfff","018d2f0e1fa5676e23fa436fdc4502f55eb6943a3ad20ac2e2c5d1637394fb3b","f8d0e22ee21f1075b0b5759907413233925a4946dcb30dd270c7173284846f23","5ced73b1f699bba6be99d6d812d7ec94c16c1f729fe260b76a73934a69f966f7","af25f8de5dae07f440859dee6e01f56fff41cd26026b1bfdcfc112d923b42014","f62dd632708bbddcc9a862269eb286c1d1df1fed072da552b6e6062f6800c5d9"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:32 where `user_id` = 90)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > enrol verify with totp and recovery code                                             
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 500.
+Failed asserting that false is true.
+
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 in D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+Stack trace:
+#0 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(609): PDOStatement->execute()
+#1 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(827): Illuminate\Database\Connection->Illuminate\Database\{closure}('update `oc_user...', Array)
+#2 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('update `oc_user...', Array, Object(Closure))
+#3 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(597): Illuminate\Database\Connection->run('update `oc_user...', Array, Object(Closure))
+#4 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(549): Illuminate\Database\Connection->affectingStatement('update `oc_user...', Array)
+#5 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4238): Illuminate\Database\Connection->update('update `oc_user...', Array)
+#6 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1266): Illuminate\Database\Query\Builder->update(Object(Illuminate\Support\Collection))
+#7 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1316): Illuminate\Database\Eloquent\Builder->update(Array)
+#8 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1233): Illuminate\Database\Eloquent\Model->performUpdate(Object(Illuminate\Database\Eloquent\Builder))
+#9 D:\Web 59\company59-cms\app\Services\MfaService.php(39): Illuminate\Database\Eloquent\Model->save()
+#10 D:\Web 59\company59-cms\app\Http\Controllers\Admin\MfaController.php(181): App\Services\MfaService->enable(Object(App\Models\User), 'IYBP4EVLSWLR67L...')
+#11 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Controller.php(54): App\Http\Controllers\Admin\MfaController->enable(Object(Illuminate\Http\Request))
+#12 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(43): Illuminate\Routing\Controller->callAction('enable', Array)
+#13 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Admin\MfaController), 'enable')
+#14 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#15 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#16 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#17 D:\Web 59\company59-cms\app\Http\Middleware\ForcePasswordChange.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\ForcePasswordChange->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\Web 59\company59-cms\app\Http\Middleware\RequireMfa.php(25): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\RequireMfa->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Web 59\company59-cms\app\Http\Middleware\AdminAuth.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AdminAuth->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Web 59\company59-cms\app\Http\Middleware\UrlRedirectMiddleware.php(138): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlRedirectMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Web 59\company59-cms\app\Http\Middleware\UrlAliasMiddleware.php(67): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlAliasMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Web 59\company59-cms\app\Http\Middleware\SetLanguage.php(66): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SetLanguage->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken->handle(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\AuthenticateSession.php(70): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\Web 59\company59-cms\app\Http\Middleware\AuthenticateSession.php(44): Illuminate\Session\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#40 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#47 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#48 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#49 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#50 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#51 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#52 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#53 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#59 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#60 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#61 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#62 D:\Web 59\company59-cms\app\Http\Middleware\SecurityHeaders.php(18): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#63 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SecurityHeaders->handle(Object(Illuminate\Http\Request), Object(Closure))
+#64 D:\Web 59\company59-cms\app\Http\Middleware\CspNonce.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#65 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\CspNonce->handle(Object(Illuminate\Http\Request), Object(Closure))
+#66 D:\Web 59\company59-cms\app\Http\Middleware\AssignRequestId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#67 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AssignRequestId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#68 D:\Web 59\company59-cms\app\Http\Middleware\LocalizeRoutes.php(49): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#69 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\LocalizeRoutes->handle(Object(Illuminate\Http\Request), Object(Closure))
+#70 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#71 D:\Web 59\company59-cms\app\Http\Middleware\TrustProxies.php(33): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#72 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#73 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(78): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#74 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustHosts->handle(Object(Illuminate\Http\Request), Object(Closure))
+#75 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#76 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#77 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#78 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#79 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', 'http://127.0.0....', Array, Array, Array, Array)
+#80 D:\Web 59\company59-cms\tests\Feature\MfaTest.php(72): Illuminate\Foundation\Testing\TestCase->post('http://127.0.0....', Array)
+#81 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\MfaTest->test_enrol_verify_with_totp_and_recovery_code()
+#82 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#83 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#84 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\MfaTest))
+#85 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#86 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#87 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#88 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#89 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#90 D:\Web 59\company59-cms\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#91 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IjI4ZGdXQXlXaEtrOE5udkxLaExEV3c9PSIsInZhbHVlIjoiZVZqS1U2MVhhS0hRRCtHd3VWaC91QXpOaWdkbm5JamtGWERIQm92cE85dFFRNXE1eUJYWlpYZ05yODJDY3B5OCIsIm1hYyI6IjJmYzgzZDU3ZThhYjE5NDYyNDI2OTg1NTJiNjBiMDgwZjJhYWY4Y2YwNDg5MWVjYTJhMGYzMDIzYzk3ZWQxMDkiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:32, `mfa_recovery_codes` = ["3920570f2963a0ad5d426f0ad62aba1af1366c83f05a4465997737cc2c341ff2","00a015b34e411576485586c2dfb02f6cf7fb697404297e58e38cce9509bdd302","b7b245c5f3bf0486a2fb7d39eebd4f17b39131fee8a1c14eadc89a627bc79cf7","3cf70f9b061ec5d4d1074d865e44299c84f0a6bd2e4e36fd9b286026d65306c4","3af3810d0ff9146f578c9c36fa4f36a0edd2e197278eac1ff547bee27025f0c9","a3d8dec2b09d5922aae648251eddedd873886dad964d47ebc0e28706e732d4cc","8feb221ca964ad27a6733d663bb0e00987a1a9571379fb643bf19afa076b28b2","93af95552492d21d961b93279d78367a385509a34ba1b23f0597554ca86da24e","76bdaf537bae584e25c6f2cb18312fedb65ea131ebf4703ce0a8c2e97c003c2e","a4a0776eef5e4b893208e0462f2e4245e440cff171200c6177ba3a5b73cfbb31"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:32 where `user_id` = 91) in D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+Stack trace:
+#0 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('update `oc_user...', Array, Object(Closure))
+#1 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(597): Illuminate\Database\Connection->run('update `oc_user...', Array, Object(Closure))
+#2 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(549): Illuminate\Database\Connection->affectingStatement('update `oc_user...', Array)
+#3 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4238): Illuminate\Database\Connection->update('update `oc_user...', Array)
+#4 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1266): Illuminate\Database\Query\Builder->update(Object(Illuminate\Support\Collection))
+#5 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1316): Illuminate\Database\Eloquent\Builder->update(Array)
+#6 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1233): Illuminate\Database\Eloquent\Model->performUpdate(Object(Illuminate\Database\Eloquent\Builder))
+#7 D:\Web 59\company59-cms\app\Services\MfaService.php(39): Illuminate\Database\Eloquent\Model->save()
+#8 D:\Web 59\company59-cms\app\Http\Controllers\Admin\MfaController.php(181): App\Services\MfaService->enable(Object(App\Models\User), 'IYBP4EVLSWLR67L...')
+#9 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Controller.php(54): App\Http\Controllers\Admin\MfaController->enable(Object(Illuminate\Http\Request))
+#10 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(43): Illuminate\Routing\Controller->callAction('enable', Array)
+#11 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Admin\MfaController), 'enable')
+#12 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#13 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#14 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#15 D:\Web 59\company59-cms\app\Http\Middleware\ForcePasswordChange.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#16 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\ForcePasswordChange->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 D:\Web 59\company59-cms\app\Http\Middleware\RequireMfa.php(25): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\RequireMfa->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\Web 59\company59-cms\app\Http\Middleware\AdminAuth.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AdminAuth->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Web 59\company59-cms\app\Http\Middleware\UrlRedirectMiddleware.php(138): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlRedirectMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Web 59\company59-cms\app\Http\Middleware\UrlAliasMiddleware.php(67): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlAliasMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Web 59\company59-cms\app\Http\Middleware\SetLanguage.php(66): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SetLanguage->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\AuthenticateSession.php(70): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\Web 59\company59-cms\app\Http\Middleware\AuthenticateSession.php(44): Illuminate\Session\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#38 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#45 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#46 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#47 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#48 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#49 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#50 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#51 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#56 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#57 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#59 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#60 D:\Web 59\company59-cms\app\Http\Middleware\SecurityHeaders.php(18): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#61 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SecurityHeaders->handle(Object(Illuminate\Http\Request), Object(Closure))
+#62 D:\Web 59\company59-cms\app\Http\Middleware\CspNonce.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#63 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\CspNonce->handle(Object(Illuminate\Http\Request), Object(Closure))
+#64 D:\Web 59\company59-cms\app\Http\Middleware\AssignRequestId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#65 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AssignRequestId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#66 D:\Web 59\company59-cms\app\Http\Middleware\LocalizeRoutes.php(49): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#67 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\LocalizeRoutes->handle(Object(Illuminate\Http\Request), Object(Closure))
+#68 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#69 D:\Web 59\company59-cms\app\Http\Middleware\TrustProxies.php(33): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#70 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#71 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(78): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#72 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustHosts->handle(Object(Illuminate\Http\Request), Object(Closure))
+#73 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#74 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#75 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#76 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#77 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', 'http://127.0.0....', Array, Array, Array, Array)
+#78 D:\Web 59\company59-cms\tests\Feature\MfaTest.php(72): Illuminate\Foundation\Testing\TestCase->post('http://127.0.0....', Array)
+#79 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\MfaTest->test_enrol_verify_with_totp_and_recovery_code()
+#80 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#81 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#82 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\MfaTest))
+#83 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#84 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#85 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#86 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#87 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#88 D:\Web 59\company59-cms\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#89 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IjI4ZGdXQXlXaEtrOE5udkxLaExEV3c9PSIsInZhbHVlIjoiZVZqS1U2MVhhS0hRRCtHd3VWaC91QXpOaWdkbm5JamtGWERIQm92cE85dFFRNXE1eUJYWlpYZ05yODJDY3B5OCIsIm1hYyI6IjJmYzgzZDU3ZThhYjE5NDYyNDI2OTg1NTJiNjBiMDgwZjJhYWY4Y2YwNDg5MWVjYTJhMGYzMDIzYzk3ZWQxMDkiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:32, `mfa_recovery_codes` = ["3920570f2963a0ad5d426f0ad62aba1af1366c83f05a4465997737cc2c341ff2","00a015b34e411576485586c2dfb02f6cf7fb697404297e58e38cce9509bdd302","b7b245c5f3bf0486a2fb7d39eebd4f17b39131fee8a1c14eadc89a627bc79cf7","3cf70f9b061ec5d4d1074d865e44299c84f0a6bd2e4e36fd9b286026d65306c4","3af3810d0ff9146f578c9c36fa4f36a0edd2e197278eac1ff547bee27025f0c9","a3d8dec2b09d5922aae648251eddedd873886dad964d47ebc0e28706e732d4cc","8feb221ca964ad27a6733d663bb0e00987a1a9571379fb643bf19afa076b28b2","93af95552492d21d961b93279d78367a385509a34ba1b23f0597554ca86da24e","76bdaf537bae584e25c6f2cb18312fedb65ea131ebf4703ce0a8c2e97c003c2e","a4a0776eef5e4b893208e0462f2e4245e440cff171200c6177ba3a5b73cfbb31"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:32 where `user_id` = 91)
+
+  at tests\Feature\MfaTest.php:74
+     70▕             ->assertSee((new MfaService($totp))->formatSecret($secret), false);
+     71▕ 
+     72▕         $this->post(route('admin.mfa.enable'), [
+     73▕             'code' => $totp->codeForTimestamp($secret, time()),
+  ➜  74▕         ])->assertRedirect(route('admin.mfa.recovery-codes'));
+     75▕ 
+     76▕         $codes = session(AuthSession::RECOVERY_CODES_FLASH);
+     77▕         $this->assertIsArray($codes);
+     78▕         $this->assertCount(10, $codes);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > disable requires password and a valid code                          QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlozaXovWmFrcU5NTEdhZFpjME5naXc9PSIsInZhbHVlIjoiRkpHVnJxa05hcUlCQ2IrT1F4cCtVTjZMaXMyeEhUdUJJUWN3VGhmZ1JJZy9XOWtqMkdyTlBQUVVKWGgxL2dMRSIsIm1hYyI6IjBmNjhiODg1OTFhZTZmNGQwZTYyMDcxNTM5OGI4MzhjYWZhOGNlZmFiNTg3OWVjMDAzMTBjNzEwNjViMGEyZjEiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:32, `mfa_recovery_codes` = ["a178d1df9e32100b6e41c1bbf2adc47bacc9f9d9acf073d412666e1f83774461","74d3135f3d3029a5611e79560ff7aa94d753adcb5949b9e70550ca660d3a83c0","fa2b9e4554619ea89360b106b499620fafaa90abc5ddc4662462ef6fa6264218","9fcc682af7fb233126b975705ae6e03a6d0acd0bf60c259b2fc0166380df9c4e","eca607e7349f218c0bb5b7b5d8fe40e96dbb87ebd128b07e621672f23cc85dc7","e7e45fab4de677e61a043b3ae88a48ce719cc5cd22859561efe5fa3c86ecdef1","2c819495611544df75b42311da6e5bfcf2af36297c8edc3ec3d5c3f955144f0f","5888b01735f40f3b1271ca8d06ad449ae3cf320493b5f8a6b5166a5ac42e6312","1f8cd2e62748ca00516e8541660936582345b91769b374401a4b177cd8847466","2f3733d34e6d22b5602c8e722a2ac8ea22b4bbf257aa24c360c1a2d0c5152b76"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:32 where `user_id` = 93)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > recovery codes can be regenerated and old codes stop working        QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlJFSEEvVUFWN3VMREFiVmI4NEtKNGc9PSIsInZhbHVlIjoiOWVFRG5xbjYzZ1V3b1lRYnpJVEx0SFl4TDE5L1R4OHYrUjZOMG15Nm80SWVOZVJ4bW52bStoZUQ3bUJva2x2UyIsIm1hYyI6IjM1MjMzZjM5YjNkMWM4ZDYwZGIyMWY3ZGI1NDBlMTE2ZjA5NzA0ZmU2MTIzMjhmYWYyZGRjNWIzOGExMDBkMjMiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:32, `mfa_recovery_codes` = ["6926477119e569ba2d52cbd90955a1c382cdcd5a1d8c60b632a075058a1cafd6","82d57e9e420339604ec142c87ba6ede6556c125139a888710a2cb2966365b4a4","6f2e156cfa1f23d911f67f4ce5fb5726d9292c29a48d02ac4e3f3694b58ac25d","ff905f54576474dc796a90a692dfecb28e68389627923a90561616418a813ac1","890a978b05bbb5b75ec37193a11e0783aac007d32d34eb43ab28627e2ea653f6","75a568c180a1a6aa9339be90aab3000b3388f48688671749f48224e82d0d6894","128fea7bda41ff5a61d293b78ea91543fccc36214eb68fcbe499e5c1aef73f3e","4bc13e34f6311d70d1e0128d9cf4e5a3cdf7cdaf357d5da839053c20a5de1cc5","17c0d8367cc051fe082c9fa47dccf041105ee31a7b4985f5286b0b7c1813b713","574dfe362e92428ea80bd72c07243fa8fd6302c1d795b1bbdee2536ed0417387"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:32 where `user_id` = 94)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > challenge is rate limited                                           QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6ImNITHhXY2g1K08vM1F6L0Q0eExibkE9PSIsInZhbHVlIjoiK000Y2VKSy8zMXJLZzZlWGU2MmVxQng3SzB2SzZRTW9BZ3JjbUhTNEtNejZTajh1d0l3RVlaVEZraFhBV3RIcyIsIm1hYyI6IjZmMzA3N2I2MTQ5ZDg4OTAyNThjM2RlZTAyYzEyOWEwZGY2MDM1YTQ5ZmUzMWFlMWFmYWVmNGM4Y2YzYjNmZjEiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:13:33, `mfa_recovery_codes` = ["7d2f1f1b0d5166aaae53104ef3e2b842b7944a86738be5de9e5bebe9a5e77f05","39c74c44cad5716a996f66bb49a4fbbabb869dd56da2fcdee362ce5ee49706f0","ee86ff54031f0c59870a53da5cda115f4b74337d96ab475196f8de26264a4a84","7b2650ebf59a37af2bda0f02cdc5643bf02c4b6ceb79c04b82eeb2895c9e1f93","208d25942967d7f613a267c885a7541e344005b4fbdb2df212237947e7e65793","c13f7bd09e10791121673cdc3f73b8e32e7f66e56c6267e0ba451d27fa405665","11d2d2d402016ad02041ad78de52aa4c86375d7386cbd0e380f4e256e9505564","c8b20eb4fc55e9908978de9259a92e531018d69b38a456a5bca7e9790c4fbcfa","53a3bbdd284ee41fcf3939048766de79c339c47304f7453ebd5775172abc2562","f66ff4cbcb9598f43462882452189b2f5beff278020a0e46c2bdfd4965247d18"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:13:33 where `user_id` = 95)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NewsAndSlugResolutionTest > news can be viewed by exact title slug            ErrorException   
+  Attempt to read property "name" on null
+
+  at tests\Feature\NewsAndSlugResolutionTest.php:18
+     14▕     {
+     15▕         $news = News::with('descriptions')->where('status', 1)->first();
+     16▕         $this->assertNotNull($news);
+     17▕ 
+  ➜  18▕         $viName = $news->description(1)->name;
+     19▕         $slug = Str::slug($viName);
+     20▕ 
+     21▕         $response = $this->get('/tin-tuc/' . $slug);
+     22▕         $response->assertStatus(200);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NewsAndSlugResolutionTest > news can be viewed by numeric id                  ErrorException   
+  Attempt to read property "name" on null
+
+  at tests\Feature\NewsAndSlugResolutionTest.php:36
+     32▕         if ($response->getStatusCode() === 301) {
+     33▕             $response = $this->followRedirects($response);
+     34▕         }
+     35▕         $response->assertStatus(200);
+  ➜  36▕         $response->assertSee($news->description(1)->name);
+     37▕     }
+     38▕ 
+     39▕     public function test_user_reported_specific_news_slug_renders_successfully()
+     40▕     {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NewsAndSlugResolutionTest > user reported specific news slug renders successfully              
+  Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+  at tests\Feature\NewsAndSlugResolutionTest.php:57
+     53▕             ['query' => 'news_id=8', 'language_id' => 1]
+     54▕         );
+     55▕ 
+     56▕         $response = $this->get('/tin-tuc/' . $slug);
+  ➜  57▕         $response->assertStatus(200);
+     58▕     }
+     59▕ 
+     60▕     public function test_project_can_be_viewed_by_slug_and_id()
+     61▕     {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\NewsAndSlugResolutionTest > news redirect target slug resolves cleanly                         
+  Expected response status code [301] but received 404.
+Failed asserting that 404 is identical to 301.
+
+  at tests\Feature\NewsAndSlugResolutionTest.php:133
+    129▕             ]
+    130▕         );
+    131▕ 
+    132▕         $response = $this->get('/tin-tuc/tin-tuc-tong-cong-ty-59');
+  ➜ 133▕         $response->assertStatus(301);
+    134▕ 
+    135▕         $target = $response->headers->get('Location');
+    136▕         $this->assertNotNull($target);
+    137▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SeoRemediationTest > every indexable page has one canonical unique…   ModelNotFoundException   
+  No query results for model [App\Models\Congtythanhvien].
+
+  at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:780
+    776▕         if (! is_null($model = $this->first($columns))) {
+    777▕             return $model;
+    778▕         }
+    779▕ 
+  ➜ 780▕         throw (new ModelNotFoundException)->setModel(get_class($this->model));
+    781▕     }
+    782▕ 
+    783▕     /**
+    784▕      * Execute the query and get the first result or call a callback.
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:780
+  2   tests\Feature\SeoRemediationTest.php:35
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SeoRemediationTest > careers page emits jobposting structured data                             
+  Careers must emit at least one JobPosting when jobs exist.
+Failed asserting that null is not null.
+
+  at tests\Feature\SeoRemediationTest.php:255
+    251▕     {
+    252▕         $graph = $this->jsonLdGraph($this->get('/tuyen-dung')->assertOk());
+    253▕         $job = $this->findNode($graph, 'JobPosting');
+    254▕ 
+  ➜ 255▕         $this->assertNotNull($job, 'Careers must emit at least one JobPosting when jobs exist.');
+    256▕         $this->assertArrayHasKey('hiringOrganization', $job);
+    257▕         $this->assertArrayHasKey('jobLocation', $job);
+    258▕         $this->assertArrayHasKey('datePosted', $job);
+    259▕     }
+
+  1   tests\Feature\SeoRemediationTest.php:255
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > every active entity has a backfilled slug                 
+  news has active rows without a slug
+Failed asserting that 3 is identical to 0.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:54
+     50▕                     $query->whereNull('slug')->orWhere('slug', '');
+     51▕                 })
+     52▕                 ->count();
+     53▕ 
+  ➜  54▕             $this->assertSame(0, $missing, $type.' has active rows without a slug');
+     55▕         }
+     56▕     }
+     57▕ 
+     58▕     public function test_slug_lookup_uses_the_unique_index(): void
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:54
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > slug lookup uses the unique index                         
+  congtrinhxaydung lookup must use uk_congtrinhxaydung_slug
+Failed asserting that null is identical to 'uk_congtrinhxaydung_slug'.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:87
+     83▕                 'EXPLAIN SELECT * FROM `'.$prefixed.'` WHERE slug = ? AND status = 1 LIMIT 1',
+     84▕                 ['b08-missing-slug']
+     85▕             );
+     86▕ 
+  ➜  87▕             $this->assertSame($index, $plan[0]->key ?? null, $table.' lookup must use '.$index);
+     88▕         }
+     89▕     }
+     90▕ 
+     91▕     public function test_unknown_slug_returns_404_with_bounded_queries_and_memory(): void
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:87
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > legacy numeric urls 301 to canonical for every type       
+  fixture missing for subsidiary
+Failed asserting that null is not null.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:152
+    148▕                 ->where('slug', '!=', '')
+    149▕                 ->orderBy($config['key'])
+    150▕                 ->first();
+    151▕ 
+  ➜ 152▕             $this->assertNotNull($entity, 'fixture missing for '.$type);
+    153▕ 
+    154▕             $canonical = '/'.$config['prefix'].'/'.$entity->slug;
+    155▕             $response = $this->get('/'.$config['prefix'].'/'.$entity->{$config['key']});
+    156▕
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:152
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > sitemap lists canonical slugs only                        
+  Failed asserting that null is not null.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:336
+    332▕                 ->where('slug', '!=', '')
+    333▕                 ->orderBy($config['key'])
+    334▕                 ->first();
+    335▕ 
+  ➜ 336▕             $this->assertNotNull($entity);
+    337▕ 
+    338▕             $canonical = url('/'.$config['prefix'].'/'.$entity->slug);
+    339▕             $numeric = url('/'.$config['prefix'].'/'.$entity->{$config['key']});
+    340▕
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:336
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > valid detail routes stay bounded                          
+  Failed asserting that null is not null.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:407
+    403▕                 ->where('slug', '!=', '')
+    404▕                 ->orderBy($config['key'])
+    405▕                 ->first();
+    406▕ 
+  ➜ 407▕             $this->assertNotNull($entity);
+    408▕ 
+    409▕             DB::enableQueryLog();
+    410▕             DB::flushQueryLog();
+    411▕             $this->get('/'.$config['prefix'].'/'.$entity->slug)->assertStatus(200);
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:407
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\UrlRedirectMiddlewareTest > legacy opencart query string redirects with 301                    
+  Failed asserting that null is not null.
+
+  at tests\Feature\UrlRedirectMiddlewareTest.php:45
+     41▕         $response = $this->get('/?route=information/congtrinhxaydung&congtrinhxaydung_id=5');
+     42▕         $response->assertStatus(301);
+     43▕ 
+     44▕         $project = \App\Models\Congtrinhxaydung::where('congtrinhxaydung_id', 5)->first();
+  ➜  45▕         $this->assertNotNull($project);
+     46▕         $this->assertNotNull($project->slug);
+     47▕         $response->assertRedirect('/cong-trinh/'.$project->slug);
+     48▕     }
+     49▕
+
+  1   tests\Feature\UrlRedirectMiddlewareTest.php:45
+
+
+  Tests:    35 failed, 546 passed (3944 assertions)
+  Duration: 205.22s
+

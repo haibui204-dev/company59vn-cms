@@ -230,8 +230,11 @@ jobs:
           echo "MySQL did not become ready in time." >&2
           exit 1
 
+      - name: Install MySQL client tools
+        run: sudo apt-get update && sudo apt-get install -y mysql-client
+
       - name: Bootstrap a clean MySQL test database
-        run: php artisan migrate:fresh --force
+        run: php artisan migrate:fresh --seed --force
 
       - name: Run tests on MySQL
         run: php artisan test --compact

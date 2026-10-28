@@ -94,8 +94,10 @@ class DataIntegrityAndMySqlSearchTest extends TestCase
 
             foreach ($queries as $sql) {
                 if (str_contains($sql, 'oc_contact')) {
-                    $this->assertStringNotContainsString('"title"', $sql);
-                    $this->assertStringContainsString('"subject"', $sql);
+                    $normalized = str_replace(['"', '`'], '', $sql);
+
+                    $this->assertStringNotContainsString('title', $normalized);
+                    $this->assertStringContainsString('subject', $normalized);
                 }
             }
         } finally {
@@ -507,17 +509,57 @@ class DataIntegrityAndMySqlSearchTest extends TestCase
         ];
 
         foreach ($required as $index) {
-            $exists = DB::selectOne(
-                "select 1 from sqlite_master where type = 'index' and name = ? limit 1",
-                [$index]
-            );
+            if (DB::connection()->getDriverName() === 'sqlite') {
+                $exists = DB::selectOne(
+                    "select 1 from sqlite_master where type = 'index' and name = ? limit 1",
+                    [$index]
+                );
+            } else {
+                $exists = DB::selectOne(
+                    'select 1 from information_schema.statistics where table_schema = database() and index_name = ? limit 1',
+                    [$index]
+                );
+            }
 
             $this->assertNotNull($exists, "Missing index {$index}");
         }
 
-        // SQLite has no FULLTEXT engine: the migration must not have failed and
-        // ContentSearch must fall back to LIKE.
-        $this->assertFalse(\App\Support\ContentSearch::canUseFullText('searchterm'));
+        // SQLite has no FULLTEXT engine: ContentSearch falls back to LIKE.
+        // MySQL/MariaDB use MATCH ... AGAINST only for terms of >= 3 chars.
+        if (DB::connection()->getDriverName() === 'sqlite') {
+            $this->assertFalse(\App\Support\ContentSearch::canUseFullText('searchterm'));
+        } else {
+            $this->assertTrue(\App\Support\ContentSearch::canUseFullText('searchterm'));
+            $this->assertFalse(\App\Support\ContentSearch::canUseFullText('ab'));
+        }
+    }
+
+    public function test_composite_key_description_updates_persist_without_an_id_column(): void
+    {
+        $news = News::query()->where('status', 1)->first();
+        $this->assertNotNull($news, 'seed data must contain an active news row');
+
+        $description = NewsDescription::query()
+            ->where('news_id', $news->news_id)
+            ->where('language_id', 2)
+            ->first();
+
+        $this->assertNotNull($description, 'seed data must contain an English news description');
+
+        $original = $description->name;
+        $description->name = 'Composite key regression check';
+        $description->save();
+
+        $this->assertSame(
+            'Composite key regression check',
+            NewsDescription::query()
+                ->where('news_id', $news->news_id)
+                ->where('language_id', 2)
+                ->value('name')
+        );
+
+        $description->name = $original;
+        $description->save();
     }
 
     public function test_data_integrity_command_reports_planted_orphans_and_flags(): void

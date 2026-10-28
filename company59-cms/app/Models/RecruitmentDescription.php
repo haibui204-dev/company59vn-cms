@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCompositeKey;
 use Illuminate\Database\Eloquent\Model;
 
 class RecruitmentDescription extends Model
 {
+    use HasCompositeKey;
+
+    protected $compositeKey = ['recruitment_id', 'language_id'];
     protected $table = 'recruitment_description';
     public $incrementing = false;
     protected $fillable = [

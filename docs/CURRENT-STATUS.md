@@ -5,7 +5,7 @@
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green on the local SQLite suite
-> (**581 tests / 4,447 assertions**) and the previously reported critical Laravel
+> (**582 tests / 4,450 assertions**) and the previously reported critical Laravel
 > advisory is cleared by Laravel **12.70.1**. Local browser QA passed on the
 > core public/admin pages and CSP enforcement produced 0 violations there; see
 > [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md).
@@ -46,10 +46,11 @@
 
 | Gate | Status | Evidence / reason |
 |---|---|---|
-| Full PHPUnit suite (SQLite) | **PASS** — 581 tests / 4,447 assertions | `php artisan test --compact` in the integrated tree after browser-QA fixes |
+| Full PHPUnit suite (SQLite) | **PASS** — 582 tests / 4,450 assertions | `php artisan test --compact` in the integrated tree after portability fixes |
 | PHP lint / Blade compile | **PASS** | 353 changed files linted (0 failures) before the QA fixes; Blade/config/route caches re-validated |
 | Browser QA (desktop, CSP console) | **PASS for tested pages** | [`evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md`](evidence/browser-qa-2026-10-28/BROWSER-QA-REPORT.md); 320 px, screenshots and screen readers **NOT RUN** |
-| MySQL 8 suite | **NOT RUN** | No MySQL listener on this host; CI `test-mysql` has never run |
+| MySQL-family suite (MariaDB 10.4.32) | **PASS — 581 passed, 1 skipped, 0 failed / 4,438 assertions** | [`evidence/mariadb-compat/REPORT.md`](evidence/mariadb-compat/REPORT.md); MySQL 8 itself is still NOT RUN |
+| MySQL 8 suite | **NOT RUN** | No MySQL 8 binary/Docker on this host; the fixed CI `test-mysql` job has never executed |
 | GitHub Actions | **NOT RUN** | Workflow exists; no GitHub execution evidence |
 | CSP enforcement | **LOCAL QA PASS; staging pending** | 0 violations on 15 tested pages with matching `APP_URL`; template stays report-only |
 | MySQL backup/restore drill | **NOT RUN** | SQLite restore drill only; **OD-11** |

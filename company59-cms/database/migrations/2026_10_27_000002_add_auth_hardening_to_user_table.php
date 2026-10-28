@@ -25,7 +25,10 @@ return new class extends Migration
 
         Schema::table('user', function (Blueprint $table) {
             if (! Schema::hasColumn('user', 'mfa_secret')) {
-                $table->string('mfa_secret', 255)->nullable();
+                // Encrypted TOTP secret (Laravel encrypter JSON + base64) is
+                // longer than 255 chars; SQLite ignores varchar length but
+                // MySQL/MariaDB reject it. TEXT keeps the ciphertext intact.
+                $table->text('mfa_secret')->nullable();
             }
             if (! Schema::hasColumn('user', 'mfa_enabled_at')) {
                 $table->timestamp('mfa_enabled_at')->nullable();

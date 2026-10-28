@@ -1,0 +1,129 @@
+
+  Dropping all tables ................................................................................... 15 giây DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table ............................................................................. 118.17ms DONE
+
+   INFO  Running migrations.  
+
+  2026_08_07_000001_create_oc_language_table ........................................................... 179.13ms DONE
+  2026_08_07_000002_create_oc_setting_table ............................................................ 259.45ms DONE
+  2026_08_07_000003_create_oc_url_alias_description_table .............................................. 362.76ms DONE
+  2026_08_07_000004_create_oc_menu_tables .............................................................. 263.32ms DONE
+  2026_08_07_000005_create_oc_lang_tables .............................................................. 280.11ms DONE
+  2026_08_07_000006_create_oc_user_table ............................................................... 251.54ms DONE
+  2026_08_07_000007_create_oc_hero_slide_tables ........................................................ 587.86ms DONE
+  2026_08_07_000008_create_oc_video_tables ............................................................. 455.14ms DONE
+  2026_08_07_000009_create_oc_copyright_tables ......................................................... 269.78ms DONE
+  2026_08_07_000010_create_oc_category_tables ............................................................ 1 giây DONE
+  2026_08_07_000011_create_oc_congtrinhxaydung_tables .................................................. 824.90ms DONE
+  2026_08_07_000012_create_oc_duandautu_tables ......................................................... 338.70ms DONE
+  2026_08_07_000013_create_oc_congtythanhvien_tables ................................................... 429.53ms DONE
+  2026_08_07_000014_create_oc_gioithieu_tables ......................................................... 283.23ms DONE
+  2026_08_07_000015_create_oc_leadership_tables ........................................................ 304.69ms DONE
+  2026_08_07_000016_create_oc_equipment_tables ......................................................... 571.36ms DONE
+  2026_08_07_000017_create_oc_history_timeline_tables .................................................. 345.64ms DONE
+  2026_08_07_000018_create_oc_capacity_report_tables ................................................... 404.11ms DONE
+  2026_08_07_000019_create_oc_news_tables .............................................................. 465.32ms DONE
+  2026_08_07_000020_create_oc_recruitment_tables ......................................................... 1 giây DONE
+  2026_08_07_000021_create_oc_contact_table ............................................................ 941.00ms DONE
+  2026_08_07_000022_create_oc_module_table ............................................................. 519.95ms DONE
+  2026_08_14_000001_create_target_media_table ............................................................ 1 giây DONE
+  2026_08_14_000002_create_target_project_tables ......................................................... 7 giây DONE
+  2026_08_14_000003_create_target_investment_tables ...................................................... 2 giây DONE
+  2026_08_14_000004_create_target_news_tables ............................................................ 7 giây DONE
+  2026_08_14_000005_create_target_career_tables .......................................................... 5 giây DONE
+  2026_08_14_000006_create_target_contact_tables ......................................................... 2 giây DONE
+  2026_08_14_000007_create_target_company_profile_tables ................................................ 19 giây DONE
+  2026_08_14_000008_create_target_rbac_tables ............................................................ 3 giây DONE
+  2026_08_14_000009_create_target_redirects_and_seo_tables ............................................... 3 giây DONE
+  2026_08_14_000010_create_target_awards_tables .......................................................... 1 giây DONE
+  2026_08_18_000001_create_audit_logs_table .............................................................. 1 giây DONE
+  2026_08_21_000002_create_oc_news_image_table ......................................................... 899.68ms DONE
+  2026_08_21_000003_add_leadership_group_to_leadership_table ........................................... 186.80ms DONE
+  2026_10_20_000001_create_password_reset_tokens_table ................................................. 174.48ms DONE
+  2026_10_20_000002_disable_legacy_fixture_accounts ..................................................... 50.68ms DONE
+  2026_10_27_000001_create_queue_tables .................................................................. 1 giây DONE
+  2026_10_27_000002_add_auth_hardening_to_user_table ..................................................... 1 giây DONE
+  2026_10_27_000002_add_slug_to_content_tables ........................................................... 2 giây DONE
+  2026_10_27_000003_add_data_integrity_indexes .......................................................... 10 giây DONE
+  2026_10_27_000004_add_b14_privacy_workflow_columns ..................................................... 2 giây DONE
+  2026_10_28_000001_widen_mfa_secret_column ............................................................ 197.25ms DONE
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\LanguageSeeder ............................................................................ RUNNING  
+  Database\Seeders\LanguageSeeder ........................................................................ 404 ms DONE  
+
+  Database\Seeders\UserSeeder ................................................................................ RUNNING  
+Generated local admin password: vGfJsVU6xxaT2fXsQkJePxEl
+  Database\Seeders\UserSeeder ............................................................................ 958 ms DONE  
+
+  Database\Seeders\DemoUserSeeder ............................................................................ RUNNING  
+Generated local editor password: yejPzsQtSXU7CYR6Xm0u
+  Database\Seeders\DemoUserSeeder ........................................................................ 475 ms DONE  
+
+  Database\Seeders\SettingSeeder ............................................................................. RUNNING  
+  Database\Seeders\SettingSeeder ....................................................................... 5,941 ms DONE  
+
+  Database\Seeders\LangSeeder ................................................................................ RUNNING  
+  Database\Seeders\LangSeeder .......................................................................... 4,326 ms DONE  
+
+  Database\Seeders\MenuSeeder ................................................................................ RUNNING  
+  Database\Seeders\MenuSeeder .......................................................................... 2,764 ms DONE  
+
+  Database\Seeders\HeroSlideSeeder ........................................................................... RUNNING  
+  Database\Seeders\HeroSlideSeeder ..................................................................... 1,861 ms DONE  
+
+  Database\Seeders\VideoSeeder ............................................................................... RUNNING  
+  Database\Seeders\VideoSeeder ........................................................................... 723 ms DONE  
+
+  Database\Seeders\CopyrightSeeder ........................................................................... RUNNING  
+  Database\Seeders\CopyrightSeeder ....................................................................... 268 ms DONE  
+
+  Database\Seeders\CategorySeeder ............................................................................ RUNNING  
+  Database\Seeders\CategorySeeder ........................................................................ 711 ms DONE  
+
+  Database\Seeders\GioithieuSeeder ........................................................................... RUNNING  
+  Database\Seeders\GioithieuSeeder ....................................................................... 151 ms DONE  
+
+  Database\Seeders\LeadershipSeeder .......................................................................... RUNNING  
+  Database\Seeders\LeadershipSeeder ...................................................................... 853 ms DONE  
+
+  Database\Seeders\EquipmentSeeder ........................................................................... RUNNING  
+  Database\Seeders\EquipmentSeeder ..................................................................... 5,359 ms DONE  
+
+  Database\Seeders\HistoryTimelineSeeder ..................................................................... RUNNING  
+  Database\Seeders\HistoryTimelineSeeder ................................................................. 729 ms DONE  
+
+  Database\Seeders\CapacityReportSeeder ...................................................................... RUNNING  
+  Database\Seeders\CapacityReportSeeder .................................................................. 433 ms DONE  
+
+  Database\Seeders\CongtythanhvienSeeder ..................................................................... RUNNING  
+  Database\Seeders\CongtythanhvienSeeder ................................................................. 949 ms DONE  
+
+  Database\Seeders\CongtrinhxaydungSeeder .................................................................... RUNNING  
+  Database\Seeders\CongtrinhxaydungSeeder .............................................................. 7,830 ms DONE  
+
+  Database\Seeders\DuandautuSeeder ........................................................................... RUNNING  
+  Database\Seeders\DuandautuSeeder ..................................................................... 4,123 ms DONE  
+
+  Database\Seeders\NewsSeeder ................................................................................ RUNNING  
+  Database\Seeders\NewsSeeder .......................................................................... 1,540 ms DONE  
+
+  Database\Seeders\RecruitmentSeeder ......................................................................... RUNNING  
+  Database\Seeders\RecruitmentSeeder ..................................................................... 655 ms DONE  
+
+  Database\Seeders\AwardSeeder ............................................................................... RUNNING  
+  Database\Seeders\AwardSeeder ......................................................................... 1,406 ms DONE  
+
+  Database\Seeders\DemoDataEnrichmentSeeder .................................................................. RUNNING  
+✅ News enriched: +12 articles (total news in system: 15)
+✅ Construction Projects enriched: +11 (total projects: 19)
+✅ Investments enriched: +6 (total investments: 8)
+✅ Subsidiaries enriched: +2 (total: 6)
+✅ Capacity Reports enriched: +2 (total: 4)
+  Database\Seeders\DemoDataEnrichmentSeeder ........................................................... 10,033 ms DONE  
+

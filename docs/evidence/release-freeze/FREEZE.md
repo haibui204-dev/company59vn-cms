@@ -150,7 +150,7 @@ fixed, covered by regression tests, and verified again:
 
 **Verification after fixes:**
 
-- Full suite: **581 tests / 4,447 assertions**, exit 0.
+- Full suite: **582 tests / 4,450 assertions**, exit 0.
 - PHP lint: 14/14 changed files clean.
 - Config, route and view caches warm; `composer audit` 0.
 - Browser QA: core public/admin pages clean; **0 CSP violations** on 15 tested
@@ -166,3 +166,28 @@ and production deployment remain **NOT RUN**.
 **Candidate revision:** code commit `6e16686`; the annotated tag
 `release-candidate-2026-10-28` points at the documentation commit that records
 this re-freeze and this report.
+
+---
+
+## 9. Database portability re-freeze (2026-10-28)
+
+The MySQL-family gate ran on **MariaDB 10.4.32** (the only MySQL-compatible
+engine on this host; MySQL 8 itself and Docker/WSL are unavailable).
+
+**Results:**
+
+- `migrate:fresh --seed --force`: **PASS**.
+- Full suite on seeded MariaDB: **581 passed, 1 skipped, 0 failed / 4,438
+  assertions**.
+- Clean seeded SQLite: **582 passed / 4,445 assertions**.
+- Default SQLite: **582 passed / 4,450 assertions**.
+- `cms:data-integrity` on a fresh MariaDB seed: **0 errors, 0 flags**.
+
+**Real fixes:** composite-key description saves (`where id is null`), encrypted
+MFA secret width, CI MySQL bootstrap missing `--seed`/client tools, and five
+test-portability assumptions. Details:
+[`../mariadb-compat/REPORT.md`](../mariadb-compat/REPORT.md).
+
+**Still NOT RUN:** MySQL 8.0 itself, GitHub Actions, MySQL/offsite backup restore,
+production migration and PHP 8.3/8.4. The CI `test-mysql` job must be the
+authoritative MySQL 8 evidence.

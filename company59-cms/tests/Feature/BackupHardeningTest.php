@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Services\Backup\BackupEncryptor;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -152,6 +153,10 @@ class BackupHardeningTest extends TestCase
 
     public function test_restore_drill_restores_into_scratch_sqlite_only(): void
     {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('The SQLite scratch restore drill is SQLite-only; MySQL uses the mysqldump path.');
+        }
+
         $archive = $this->runBackup('database');
         $scratch = $this->workDirectory . '/scratch-restore.sqlite';
 

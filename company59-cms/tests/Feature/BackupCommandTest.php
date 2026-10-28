@@ -60,6 +60,6 @@ class BackupCommandTest extends TestCase
 
         $audit = AuditLog::where('action', 'backup_created')->orderByDesc('id')->first();
         $this->assertTrue($audit->details['encrypted']);
-        $this->assertSame('sqlite', $audit->details['database_driver']);
+        $this->assertSame(\Illuminate\Support\Facades\DB::connection()->getDriverName(), $audit->details['database_driver']);
     }
 }

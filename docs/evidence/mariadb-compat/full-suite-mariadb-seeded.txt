@@ -1,0 +1,476 @@
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_frontend_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\CspRenderSmokeTest::test_admin_page_renders_without_inline_handlers(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerPurifierTest::test_sanitizer_strips_xss_payloads(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_primary_sanitizer_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\HtmlSanitizerRegressionTest::test_fail_closed_fallback_removes_payload(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+   WARN  Metadata found in doc-comment for method Tests\Feature\JavaScriptDomSinkTest::test_javascript_builds_dom_without_html_string_sinks(). Metadata in doc-comments is deprecated and will no longer be supported in PHPUnit 12. Update your test code to use attributes instead.
+
+  .............................................................⨯......................................................
+  ...................⨯⨯.⨯.⨯...........................................................................⨯.........⨯.....
+  ...............................................................................................................⨯....
+  .................⨯⨯.⨯⨯⨯.............................................................................................
+  .............................................⨯......................................................................
+  .
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\AdminUserLifecycleTest > logout all and reset mfa revoke access and audit     QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlVMek1tTFBjemdNVUczdERyVXRSOGc9PSIsInZhbHVlIjoiTEN6VE9WeEtzazVJMUlsYWFxbk1ienNrMUkzbHJWNzNwVVdzUEVnbW12SzNkWWxKY25lSHN6Y3AwS0lycUFTRiIsIm1hYyI6ImNlNDQxZTMyZjNlNzBiNDNjNDIwMDA4MjA1ZjhmZjJmOTIyNjNmZDU0YjhkMzExYjIyYTI1OGRmZDk3YmY3ZjIiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:29:03, `mfa_recovery_codes` = ["a759371d0f62c31272a0778687f37e0e47c1a08f153b88bbfe15bed47c7ed22f","47157463d1ecefd9ef25c4b58df970d0301307543097772f226b2af9290366f4","e390b10e348c174ad7c8b511f219a392d1e3c98303d708ddd993cb4b9b25b302","aa612914be227010a78c7f2e8b4ab6564b848fe38811f970e037c65bc633b8a6","b491ef7f3acb1ccefcf2509509472f6389cae4cb16f9ebb019a07493cab9b053","f79660e9f09a9768085bca4e2eeef98086243286376f345798d64b5787bbb13e","c015a272af005e8f5759049289e6ae213be1839665148ea6ae6e9627de446a32","fc1e39844daed20340efa165b12d4fec1a9184563b4cfd87b4e81b79cb27efe6","3d8501912a27b4f04ea256218902dc317db35636059cb166b3c98f7a0ea20bca","363c800a8116a52aed49cec933a68e49a2106078b90263c3cf0637e6bf1ec5d4"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:29:03 where `user_id` = 37)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupCommandTest > backup command runs successfully                                           
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupCommandTest.php:54
+     50▕     public function test_backup_command_runs_successfully()
+     51▕     {
+     52▕         $this->artisan('app:backup', ['--type' => 'database'])
+     53▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜  54▕             ->assertExitCode(0);
+     55▕ 
+     56▕         $this->assertDatabaseHas('audit_logs', [
+     57▕             'action' => 'backup_created',
+     58▕             'module' => 'system',
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > full archive includes private cvs public uploads and never includes e…   
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:63
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > restore drill restores into scratch sqlite only                          
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:155
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\BackupHardeningTest > offsite hook uploads encrypted archive and sidecar when enabled          
+  Expected status code 0 but received 1.
+Failed asserting that 1 matches expected 0.
+
+  at tests\Feature\BackupHardeningTest.php:263
+    259▕     private function runBackup(string $type): string
+    260▕     {
+    261▕         $this->artisan('app:backup', ['--type' => $type])
+    262▕             ->expectsOutputToContain('BACKUP COMPLETED SUCCESSFULLY')
+  ➜ 263▕             ->assertExitCode(0);
+    264▕ 
+    265▕         $archives = glob($this->workDirectory . '/backups/company59_backup_*.zip.enc') ?: [];
+    266▕         $this->assertNotEmpty($archives, 'No encrypted backup archive was created.');
+    267▕
+
+  1   tests\Feature\BackupHardeningTest.php:211
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\DataIntegrityAndMySqlSearchTest > contact quick search uses subject and never queries title    
+  Expected: select * from `oc_contact` where `fullname` like ? or `email` like ? or `phone` like ? or `subject` like ? limit 4
+
+  To contain: "subject"
+
+  at tests\Feature\DataIntegrityAndMySqlSearchTest.php:98
+     94▕ 
+     95▕             foreach ($queries as $sql) {
+     96▕                 if (str_contains($sql, 'oc_contact')) {
+     97▕                     $this->assertStringNotContainsString('"title"', $sql);
+  ➜  98▕                     $this->assertStringContainsString('"subject"', $sql);
+     99▕                 }
+    100▕             }
+    101▕         } finally {
+    102▕             $contact->delete();
+
+  1   tests\Feature\DataIntegrityAndMySqlSearchTest.php:98
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\DataIntegrityAndMySqlSearchTest > b11 indexes exist and fulltext is provide…  QueryException   
+  SQLSTATE[42S02]: Base table or view not found: 1146 Table 'company59_ci_mariadb.sqlite_master' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: select 1 from sqlite_master where type = 'index' and name = idx_congtrinhxaydung_status_sort limit 1)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:420
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[42S02]: Base table or view not found: 1146 Table 'company59_ci_mariadb.sqlite_master' doesn't exist")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\LeadershipDivisionTest > admin can create leader in board or department heads group            
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 403.
+Failed asserting that false is true.
+
+  at tests\Feature\LeadershipDivisionTest.php:45
+     41▕             'status'           => 1,
+     42▕         ];
+     43▕ 
+     44▕         $response = $this->actingAs($this->admin)->post(route('admin.leadership.store'), $payloadBoard);
+  ➜  45▕         $response->assertRedirect(route('admin.leadership.index'));
+     46▕ 
+     47▕         $leaderBoard = Leadership::whereHas('descriptions', function ($q) {
+     48▕             $q->where('name', 'Nguyễn Văn A');
+     49▕         })->first();
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > mfa is disabled by default and enrolment routes are hidden          QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6ImxqRzF5Qk5uYmZ3c0lDK2l4VWpBNEE9PSIsInZhbHVlIjoiNlBQWUlCbkEreko1V2g4YmtCVGkrUUI2SmFRdXpDZEtiamcySWExZEZBUVgyRXp6RlJzbzk5NEtROFVrTFhoOCIsIm1hYyI6ImMwOWFlOTM2NjM2YTYzNTQwOGFjNzZjZDM1ZmVlZjAyNjEyMzcyZDkzNmU0M2FiYTRhYmI3NGVjOGYzZTA3ODAiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:39, `mfa_recovery_codes` = ["a01932be8a104a1b0062d09449ec4d9e130f45fbd8e95772647086d2aecbd268","325f367cd3919132529e5fb225b661e62ac6722ebb6392a0b96dbabfa0b260bc","fd77c8926fe70d731e004961ac19cebc33dab62d3996694aac6d957570512830","9d3163c218eb60c0dbc2c72b3a464671ed900ab565512e8b5a640a6ad69fa629","3a04459dffc6dff5940ffb36ff1fc91c19b7487ba0d28f42d65be6bb95200ace","1345113269fec0598a9d2fee0632b1c64c814128fda14fcc5dd1362f9839dbed","1509c2190c06c4c7a0098a957ff713e2c4115b0f4e7ffb858ea167e8ca1523aa","75c19e2f35fc2dd1f412397bb6de7932067f09c6fb0e9598a2640375d0a6e738","0f2124f727e53f6b4fe701d06a7a6268804d89bfdc69506453acc54ed05ab033","8bf9510698f14a5475a3c58719dbc8c117016ef908397f91fb951c2dfd18d554"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:39 where `user_id` = 91)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > enrol verify with totp and recovery code                                             
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 500.
+Failed asserting that false is true.
+
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 in D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+Stack trace:
+#0 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(609): PDOStatement->execute()
+#1 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(827): Illuminate\Database\Connection->Illuminate\Database\{closure}('update `oc_user...', Array)
+#2 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('update `oc_user...', Array, Object(Closure))
+#3 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(597): Illuminate\Database\Connection->run('update `oc_user...', Array, Object(Closure))
+#4 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(549): Illuminate\Database\Connection->affectingStatement('update `oc_user...', Array)
+#5 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4238): Illuminate\Database\Connection->update('update `oc_user...', Array)
+#6 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1266): Illuminate\Database\Query\Builder->update(Object(Illuminate\Support\Collection))
+#7 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1316): Illuminate\Database\Eloquent\Builder->update(Array)
+#8 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1233): Illuminate\Database\Eloquent\Model->performUpdate(Object(Illuminate\Database\Eloquent\Builder))
+#9 D:\Web 59\company59-cms\app\Services\MfaService.php(39): Illuminate\Database\Eloquent\Model->save()
+#10 D:\Web 59\company59-cms\app\Http\Controllers\Admin\MfaController.php(181): App\Services\MfaService->enable(Object(App\Models\User), 'S6N43VKIJTKIQL3...')
+#11 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Controller.php(54): App\Http\Controllers\Admin\MfaController->enable(Object(Illuminate\Http\Request))
+#12 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(43): Illuminate\Routing\Controller->callAction('enable', Array)
+#13 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Admin\MfaController), 'enable')
+#14 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#15 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#16 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#17 D:\Web 59\company59-cms\app\Http\Middleware\ForcePasswordChange.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\ForcePasswordChange->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\Web 59\company59-cms\app\Http\Middleware\RequireMfa.php(25): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\RequireMfa->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Web 59\company59-cms\app\Http\Middleware\AdminAuth.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AdminAuth->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Web 59\company59-cms\app\Http\Middleware\UrlRedirectMiddleware.php(138): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlRedirectMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Web 59\company59-cms\app\Http\Middleware\UrlAliasMiddleware.php(67): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlAliasMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Web 59\company59-cms\app\Http\Middleware\SetLanguage.php(66): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SetLanguage->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken->handle(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\AuthenticateSession.php(70): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\Web 59\company59-cms\app\Http\Middleware\AuthenticateSession.php(44): Illuminate\Session\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#40 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#47 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#48 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#49 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#50 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#51 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#52 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#53 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#59 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#60 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#61 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#62 D:\Web 59\company59-cms\app\Http\Middleware\SecurityHeaders.php(18): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#63 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SecurityHeaders->handle(Object(Illuminate\Http\Request), Object(Closure))
+#64 D:\Web 59\company59-cms\app\Http\Middleware\CspNonce.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#65 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\CspNonce->handle(Object(Illuminate\Http\Request), Object(Closure))
+#66 D:\Web 59\company59-cms\app\Http\Middleware\AssignRequestId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#67 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AssignRequestId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#68 D:\Web 59\company59-cms\app\Http\Middleware\LocalizeRoutes.php(49): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#69 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\LocalizeRoutes->handle(Object(Illuminate\Http\Request), Object(Closure))
+#70 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#71 D:\Web 59\company59-cms\app\Http\Middleware\TrustProxies.php(33): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#72 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#73 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(78): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#74 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustHosts->handle(Object(Illuminate\Http\Request), Object(Closure))
+#75 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#76 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#77 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#78 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#79 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', 'http://127.0.0....', Array, Array, Array, Array)
+#80 D:\Web 59\company59-cms\tests\Feature\MfaTest.php(72): Illuminate\Foundation\Testing\TestCase->post('http://127.0.0....', Array)
+#81 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\MfaTest->test_enrol_verify_with_totp_and_recovery_code()
+#82 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#83 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#84 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\MfaTest))
+#85 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#86 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#87 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#88 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#89 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#90 D:\Web 59\company59-cms\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#91 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlhoUzA1ZFRJVUlLMWx5cCsyS2E1aUE9PSIsInZhbHVlIjoiL3RsYWFrUWsvNTd1N2JZbmJqK2Y5YkUvaVgzdEoza3N2K01aWDRqdnppaGZyNC9MeUhFRDdabklsR01BZlZ2YSIsIm1hYyI6ImY5NTRhMTFkYmEwZTE1MTExYmFmZWVhNGVkNTAxNWMxOGU5NDIxMzgxOWFkOGVmNjkxNTgxYTkxMDAzZWFkMzEiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:39, `mfa_recovery_codes` = ["110750520b659c435f81d9c2a533828d786ca42be9d41fd71a80d80389aeb7ff","bfd92fe2dfff570645cdc5bf098230617893a809bf6701cd7a68ac52d778194d","97ed43d4d0a2f6f9c32dac023864f70d757c319dbdc572186085b161c77cac74","a8f1889e0e8c0085504ab39c940319e2ff6ef632506f84a6722645550b3b5cbb","403e2a1cbd477ad1e157ab75a363eb866a2645fc676c4aa20988b64124b77a4b","07bbac4a20539df579c95d5c2bacfeb78bc48c3ef51050da518bdd9f8458c48b","8b5c4afc9f4f99efde8e0bd350c425c9e28747520775ea8a84f6e371273d08d1","22dd9cfe32e546e78e5961031ebfcbf9ab7df950a0e12398fe8ca2639d5dedd2","ff3761bf4a4ec08f844989c0bc35ef9920824119dac89f4102da9cde78428900","96dfc8e06db055be5c8df0d1f37094853b2ce2e96eee89b1d71f7f64c4177d1a"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:39 where `user_id` = 92) in D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+Stack trace:
+#0 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('update `oc_user...', Array, Object(Closure))
+#1 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(597): Illuminate\Database\Connection->run('update `oc_user...', Array, Object(Closure))
+#2 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Connection.php(549): Illuminate\Database\Connection->affectingStatement('update `oc_user...', Array)
+#3 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4238): Illuminate\Database\Connection->update('update `oc_user...', Array)
+#4 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1266): Illuminate\Database\Query\Builder->update(Object(Illuminate\Support\Collection))
+#5 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1316): Illuminate\Database\Eloquent\Builder->update(Array)
+#6 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1233): Illuminate\Database\Eloquent\Model->performUpdate(Object(Illuminate\Database\Eloquent\Builder))
+#7 D:\Web 59\company59-cms\app\Services\MfaService.php(39): Illuminate\Database\Eloquent\Model->save()
+#8 D:\Web 59\company59-cms\app\Http\Controllers\Admin\MfaController.php(181): App\Services\MfaService->enable(Object(App\Models\User), 'S6N43VKIJTKIQL3...')
+#9 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Controller.php(54): App\Http\Controllers\Admin\MfaController->enable(Object(Illuminate\Http\Request))
+#10 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(43): Illuminate\Routing\Controller->callAction('enable', Array)
+#11 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Admin\MfaController), 'enable')
+#12 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#13 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#14 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#15 D:\Web 59\company59-cms\app\Http\Middleware\ForcePasswordChange.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#16 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\ForcePasswordChange->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 D:\Web 59\company59-cms\app\Http\Middleware\RequireMfa.php(25): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\RequireMfa->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\Web 59\company59-cms\app\Http\Middleware\AdminAuth.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AdminAuth->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\Web 59\company59-cms\app\Http\Middleware\UrlRedirectMiddleware.php(138): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlRedirectMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\Web 59\company59-cms\app\Http\Middleware\UrlAliasMiddleware.php(67): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\UrlAliasMiddleware->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\Web 59\company59-cms\app\Http\Middleware\SetLanguage.php(66): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SetLanguage->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\AuthenticateSession.php(70): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\Web 59\company59-cms\app\Http\Middleware\AuthenticateSession.php(44): Illuminate\Session\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#33 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AuthenticateSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#38 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#45 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#46 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#47 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#48 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#49 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#50 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#51 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#56 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#57 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#59 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#60 D:\Web 59\company59-cms\app\Http\Middleware\SecurityHeaders.php(18): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#61 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\SecurityHeaders->handle(Object(Illuminate\Http\Request), Object(Closure))
+#62 D:\Web 59\company59-cms\app\Http\Middleware\CspNonce.php(30): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#63 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\CspNonce->handle(Object(Illuminate\Http\Request), Object(Closure))
+#64 D:\Web 59\company59-cms\app\Http\Middleware\AssignRequestId.php(33): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#65 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\AssignRequestId->handle(Object(Illuminate\Http\Request), Object(Closure))
+#66 D:\Web 59\company59-cms\app\Http\Middleware\LocalizeRoutes.php(49): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#67 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\LocalizeRoutes->handle(Object(Illuminate\Http\Request), Object(Closure))
+#68 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#69 D:\Web 59\company59-cms\app\Http\Middleware\TrustProxies.php(33): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#70 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): App\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#71 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustHosts.php(78): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#72 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustHosts->handle(Object(Illuminate\Http\Request), Object(Closure))
+#73 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#74 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#75 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#76 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#77 D:\Web 59\company59-cms\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase->call('POST', 'http://127.0.0....', Array, Array, Array, Array)
+#78 D:\Web 59\company59-cms\tests\Feature\MfaTest.php(72): Illuminate\Foundation\Testing\TestCase->post('http://127.0.0....', Array)
+#79 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\MfaTest->test_enrol_verify_with_totp_and_recovery_code()
+#80 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#81 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#82 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\MfaTest))
+#83 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#84 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#85 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#86 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#87 D:\Web 59\company59-cms\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#88 D:\Web 59\company59-cms\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#89 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlhoUzA1ZFRJVUlLMWx5cCsyS2E1aUE9PSIsInZhbHVlIjoiL3RsYWFrUWsvNTd1N2JZbmJqK2Y5YkUvaVgzdEoza3N2K01aWDRqdnppaGZyNC9MeUhFRDdabklsR01BZlZ2YSIsIm1hYyI6ImY5NTRhMTFkYmEwZTE1MTExYmFmZWVhNGVkNTAxNWMxOGU5NDIxMzgxOWFkOGVmNjkxNTgxYTkxMDAzZWFkMzEiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:39, `mfa_recovery_codes` = ["110750520b659c435f81d9c2a533828d786ca42be9d41fd71a80d80389aeb7ff","bfd92fe2dfff570645cdc5bf098230617893a809bf6701cd7a68ac52d778194d","97ed43d4d0a2f6f9c32dac023864f70d757c319dbdc572186085b161c77cac74","a8f1889e0e8c0085504ab39c940319e2ff6ef632506f84a6722645550b3b5cbb","403e2a1cbd477ad1e157ab75a363eb866a2645fc676c4aa20988b64124b77a4b","07bbac4a20539df579c95d5c2bacfeb78bc48c3ef51050da518bdd9f8458c48b","8b5c4afc9f4f99efde8e0bd350c425c9e28747520775ea8a84f6e371273d08d1","22dd9cfe32e546e78e5961031ebfcbf9ab7df950a0e12398fe8ca2639d5dedd2","ff3761bf4a4ec08f844989c0bc35ef9920824119dac89f4102da9cde78428900","96dfc8e06db055be5c8df0d1f37094853b2ce2e96eee89b1d71f7f64c4177d1a"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:39 where `user_id` = 92)
+
+  at tests\Feature\MfaTest.php:74
+     70▕             ->assertSee((new MfaService($totp))->formatSecret($secret), false);
+     71▕ 
+     72▕         $this->post(route('admin.mfa.enable'), [
+     73▕             'code' => $totp->codeForTimestamp($secret, time()),
+  ➜  74▕         ])->assertRedirect(route('admin.mfa.recovery-codes'));
+     75▕ 
+     76▕         $codes = session(AuthSession::RECOVERY_CODES_FLASH);
+     77▕         $this->assertIsArray($codes);
+     78▕         $this->assertCount(10, $codes);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > disable requires password and a valid code                          QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IkJaM3MwYWxzQ29BdTQwY0xveG92dmc9PSIsInZhbHVlIjoiMTJSb1RKdnFlcHNXK2VFcXk1ckJLZ0dlakNNcXFLYks1THBSRFRRcjkvcjlKVnRYZEZTN0N1b0xKNkszVDVCdCIsIm1hYyI6IjU2ODU1Y2U0MjM1MTJiYWJhYTlmMTNjYzZiM2JiYjQ0M2E4YzE2MjhkYjNmNmI4YzM4OTc1ZTgyYzNiN2FkOTciLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:40, `mfa_recovery_codes` = ["de521d4724dffee53b3dbacfac7d5c36b5a6af22e89226c72532140273fdc7bc","0f11cefe90f01ec833edf633fc50fb8e99c050c78d47d108e3fb60d8e02c5de8","b9bbae79453837456aca1d322f69d2b385aeeaff83a3d19d8fca7f7dbf3213c3","ea18484c453fe853747dac9c61990b9e3a002d61dc705967cdc5baf698d33904","e294c10635a5fa997c9191d6b5b4673599fa914d0ac2b468ea3d954868bc674a","d01020cdb484620100f8cbc63f00553f0c0079f56ff6b0414af6acbfd1177d47","7a74d3293ede949f2d487b547694ae6e3be94383b6d95112079445958a63874d","12668650a4600fc255b4d6fa569abc84fbc1cb180fae2519f895aa4fb0789907","f5101b000375a4e764578ba68d81e88b9debe4a36a802c6508a8a1ad57046bc9","ddbdd414a179f17347a26fd3d245af98c9df48153192a253eba0f85dc537704c"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:40 where `user_id` = 94)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > recovery codes can be regenerated and old codes stop working        QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6Ik50OE90UHRhZXNvUDBFRDNYTjJrTlE9PSIsInZhbHVlIjoiY3E3NjEwLzh2UzkzY2V6amtJdGxqMWZISE04NU94UlhPcW5SbHowR21RbGdUY05hY2pNS1ZiTUNOSE5iMU5LYyIsIm1hYyI6IjMzNzU1YWM0NTU4YzBhYWUyNzcwNGNiMTZlYjRhZWJhMzJiZjYzOGNjMGM1ZGEwODc1NThhNWNmMGZlNmJjOWIiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:41, `mfa_recovery_codes` = ["23605f1dc9520d003a22be0eccaa9291c57a960b260a757b87c90b1c930355c0","21f6b95169b701db39b63ba2df496d02b23c8a9434e855d3037dc9da56ec4bf0","1f8bfc6528bc062e0e0a6a8bfe6b5e4345b00be413903a2897ea9a9e8568facf","5b5126da849634a876134da4506d14bb11f3ae8c72c15d44862c87e59f512dd8","d7d4b5a93845fcdb5254725389c2e54d39725dbbd64da452c46651fbc840495e","b1367ea03207a7075b2542039654b3c5ff06523786a5ede9ec117c7123593c22","23f762f205477b0a056a233b128cb08e362feb8974dfa1e78eab9bf4ce39ca7b","72b28f2e871392da5b4981c19c788773e216519b2f78ffab3ed961498cfc4976","dc893c6f80f78f738ff75799f32d2e253828efd51462f528fcdf3fe729851579","6b40f2b8c9a03ee9ddd104d889c3249bb004f83a56deccaefbf9cc08f1e719d7"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:41 where `user_id` = 95)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\MfaTest > challenge is rate limited                                           QueryException   
+  SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1 (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: company59_ci_mariadb, SQL: update `oc_user` set `mfa_secret` = eyJpdiI6IlFiaWhjeFI3U2VqaFo5M0VkbmNKVmc9PSIsInZhbHVlIjoiNTJPQThMTkx1NHhIZzd4ZUptamxCWTZ5cUQ4QktsNEFVQk9ZL0x3Y0UrNXF3ZWZiOHk4N285WU9pWHdpakx5aiIsIm1hYyI6ImFlOTM3OTRmZWIwMTRmNzdlZGM5NmE2ODMzYmEwYjJjMDIwM2JiOWVhYzI1NDkzZTFjZWI5ZGU4Njg5ZDQ3MjgiLCJ0YWciOiIifQ==, `mfa_enabled_at` = 2026-10-28 08:30:41, `mfa_recovery_codes` = ["7e5e1b95d08798a776b5796012dc388535c106729ae4f26355e02888c5beed0c","023e85b4fcc92fe574a70a2a11f4d0ded0c17213ee6829a6bd8fb748237c3a02","2a6941a4c3dd26cb1ac45a9b3113bf2c890b914f49e47e184be513d59fd6bff8","21d01d68b6d7bb5447264519e00e2bbe1d233b60601fd86a63167c425ed5acc1","0524f91f1d4e582bf87382404cd9b9aa083880ecce1aad54f1d1b6d651596d54","d85b2bd79cd2bfd0e1fe7565779e23850b8f7d9f47710e86baeb6d43d03b8558","391de3e160a6356eccd824d182149f31abaa20a75b4cd9091f1803001b47e9b5","918ed084b3fe619a6ea89ab10ff59c31a5d5de89cb0bc654cae3de2ef6c04160","4b5627587510f331cc23720f918ecbc5faab320a297c8a4687d83eda35cefbff","c7a934f20c4125da43611f0a994aa4a6ea7f24fdcd1bd53182766e3912b5e9b0"], `mfa_last_used_step` = ?, `oc_user`.`updated_at` = 2026-10-28 08:30:41 where `user_id` = 96)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:609
+      NunoMaduro\Collision\Exceptions\TestException::("SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'mfa_secret' at row 1")
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\SlugLookupAndCanonicalRedirectTest > slug lookup uses the unique index                         
+  congtrinhxaydung lookup must use uk_congtrinhxaydung_slug
+Failed asserting that null is identical to 'uk_congtrinhxaydung_slug'.
+
+  at tests\Feature\SlugLookupAndCanonicalRedirectTest.php:87
+     83▕                 'EXPLAIN SELECT * FROM `'.$prefixed.'` WHERE slug = ? AND status = 1 LIMIT 1',
+     84▕                 ['b08-missing-slug']
+     85▕             );
+     86▕ 
+  ➜  87▕             $this->assertSame($index, $plan[0]->key ?? null, $table.' lookup must use '.$index);
+     88▕         }
+     89▕     }
+     90▕ 
+     91▕     public function test_unknown_slug_returns_404_with_bounded_queries_and_memory(): void
+
+  1   tests\Feature\SlugLookupAndCanonicalRedirectTest.php:87
+
+
+  Tests:    14 failed, 567 passed (4302 assertions)
+  Duration: 214.98s
+

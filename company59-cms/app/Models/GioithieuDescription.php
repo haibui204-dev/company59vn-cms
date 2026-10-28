@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCompositeKey;
 use Illuminate\Database\Eloquent\Model;
 
 class GioithieuDescription extends Model
 {
+    use HasCompositeKey;
+
+    protected $compositeKey = ['gioithieu_id', 'language_id'];
     protected $table = 'gioithieu_description';
     public $incrementing = false;
     protected $fillable = [

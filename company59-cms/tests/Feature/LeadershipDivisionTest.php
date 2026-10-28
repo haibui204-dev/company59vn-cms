@@ -20,6 +20,7 @@ class LeadershipDivisionTest extends TestCase
                 'email'    => 'admin_lead_tester@company59.vn',
                 'fullname' => 'Admin Leadership Tester',
                 'password' => bcrypt('Admin@123456'),
+                'role'     => 'superadmin',
                 'status'   => 1,
             ]
         );
