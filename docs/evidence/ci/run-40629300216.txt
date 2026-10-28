@@ -1,0 +1,39 @@
+
+✓ release/b-hardening-12.70.1 CI · 40629300216
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Tests (MySQL 8) in 1m30s (ID 122621654474)
+✓ Static analysis (advisory, not blocking) in 11s (ID 122621654589)
+✓ PHP syntax (changed files) in 12s (ID 122621654618)
+✓ test in 46s (ID 122621654627)
+✓ Composer audit gate (blocking) in 15s (ID 122621654640)
+
+ANNOTATIONS
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Tests (MySQL 8): .github#1
+
+- Larastan/PHPStan is intentionally NOT installed by B-01.
+Static analysis (advisory, not blocking): .github#7
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Static analysis (advisory, not blocking): .github#1
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+PHP syntax (changed files): .github#1
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+test: .github#1
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Composer audit gate (blocking): .github#2
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+Composer audit gate (blocking): .github#1
+
+
+ARTIFACTS
+composer-audit-607d8ac7b8349e4f2a77ef65dfc4462753c22ee9
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/haibui204-dev/company59vn-cms/actions/runs/40629300216

@@ -256,3 +256,34 @@ CI now also triggers on `release/**` branches; the MySQL job still has never run
 
 **Not run:** MySQL 8.0, GitHub Actions, DAST/load, 320 px/screen readers,
 offsite restore, production migration, PHP 8.3/8.4. CSP remains report-only.
+
+---
+
+## 12. CI re-freeze — GitHub Actions and MySQL 8 (2026-10-28)
+
+The release branch and tag were pushed to `origin`. GitHub Actions run
+**40629300216** completed **success** on commit `607d8ac`:
+
+| Job | Result |
+|---|---|
+| Composer audit gate | PASS |
+| PHP syntax (changed files) | PASS |
+| Tests (SQLite, PHP 8.3) | **589 passed / 4,488 assertions** |
+| Tests (MySQL 8.0, PHP 8.3) | **588 passed, 1 skipped, 0 failed / 4,481 assertions** |
+| Static analysis (advisory) | PASS (placeholder) |
+
+The MySQL skip is the SQLite-only scratch restore drill; MySQL uses the
+`mysqldump` path (also exercised by the backup tests). This closes the
+**MySQL 8**, **GitHub Actions** and **PHP 8.3 test-execution** gates.
+
+CI surfaced and the candidate fixed three environment-only failures:
+scheduler quote style, an empty `LEGACY_HASH_MIGRATION_UNTIL` under
+`config:cache`, and a missing `storage:link`/`.htaccess` plus the SQLite fixture
+in the MySQL job.
+
+**Still NOT RUN:** DAST/load, 320 px/screenshots/screen readers, staging CSP
+enforcement, MySQL/offsite restore drill, production migration, real
+`.env.production`, provider WAF/SIEM/TLS/DB grants, and owner decisions.
+CSP remains report-only.
+
+Evidence: [`../ci/README.md`](../ci/README.md).

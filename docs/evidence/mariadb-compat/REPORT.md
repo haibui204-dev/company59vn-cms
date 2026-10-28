@@ -2,9 +2,8 @@
 
 **Date:** 2026-10-28 (Asia/Ho_Chi_Minh)
 **Candidate:** `release-candidate-2026-10-28` + portability fixes
-**Result:** **PASS on MariaDB 10.4.32**; **MySQL 8 remains NOT RUN** (no MySQL 8 binary,
-Docker/Podman/WSL unavailable on this host). MariaDB is a MySQL-family proxy, not a
-substitute for the CI `mysql:8.0` job.
+**Result:** **PASS on MariaDB 10.4.32** and **PASS on MySQL 8.0 via GitHub Actions**
+(run 40629300216: 588 passed, 1 skipped / 4,481 assertions).
 
 ---
 
@@ -96,14 +95,15 @@ php artisan migrate:fresh --seed --force
 DB_CONNECTION=mysql ... php artisan test --compact
 ```
 
-For the CI gate, use the `test-mysql` job (MySQL 8.0 service) after this commit;
-it is the authoritative MySQL 8 result.
+For the CI gate, the `test-mysql` job (MySQL 8.0 service) is the authoritative
+MySQL 8 result; it passed in run 40629300216.
 
 ---
 
 ## 5. Still NOT RUN
 
-1. **MySQL 8.0** execution — this report is MariaDB 10.4 only.
+1. **MySQL 8.0** on this host — not available; the authoritative MySQL 8.0 result
+   is the CI `mysql:8.0` job (run 40629300216, green).
 2. GitHub Actions — the fixed workflow has not run.
 3. Offsite/MySQL backup restore drill with a real dump (SQLite drill was exercised).
 4. Production DB migration and grants.
