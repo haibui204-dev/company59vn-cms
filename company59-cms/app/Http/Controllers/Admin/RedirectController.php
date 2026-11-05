@@ -19,7 +19,9 @@ class RedirectController extends Controller
         $query = DB::table('redirects')->orderBy('hit_count', 'desc')->orderBy('created_at', 'desc');
 
         if ($request->filled('q')) {
-            $search = '%' . trim($request->q) . '%';
+            $q = $request->input('q');
+            $q = is_string($q) ? trim($q) : '';
+            $search = '%' . $q . '%';
             $query->where(function ($w) use ($search) {
                 $w->where('source_path', 'like', $search)
                   ->orWhere('target_path', 'like', $search);

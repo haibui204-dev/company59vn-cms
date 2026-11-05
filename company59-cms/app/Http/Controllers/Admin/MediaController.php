@@ -20,7 +20,9 @@ class MediaController extends Controller
         $query = DB::table('media')->orderBy('created_at', 'desc');
 
         if ($request->filled('q')) {
-            $search = '%' . trim($request->q) . '%';
+            $q = $request->input('q');
+            $q = is_string($q) ? trim($q) : '';
+            $search = '%' . $q . '%';
             $query->where(function ($w) use ($search) {
                 $w->where('file_name', 'like', $search)
                   ->orWhere('title', 'like', $search)
@@ -43,7 +45,9 @@ class MediaController extends Controller
         $query = DB::table('media')->orderBy('created_at', 'desc');
 
         if ($request->filled('q')) {
-            $search = '%' . trim($request->q) . '%';
+            $q = $request->input('q');
+            $q = is_string($q) ? trim($q) : '';
+            $search = '%' . $q . '%';
             $query->where(function ($w) use ($search) {
                 $w->where('file_name', 'like', $search)
                   ->orWhere('title', 'like', $search)
@@ -53,7 +57,8 @@ class MediaController extends Controller
         }
 
         if ($request->filled('folder') && $request->folder !== 'all') {
-            $folder = trim($request->folder);
+            $folder = $request->input('folder');
+            $folder = is_string($folder) ? trim($folder) : '';
             $query->where('file_path', 'like', '%' . $folder . '%');
         }
 

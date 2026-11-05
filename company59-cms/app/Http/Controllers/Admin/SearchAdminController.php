@@ -27,7 +27,8 @@ class SearchAdminController extends Controller
      */
     public function quickSearch(Request $request): JsonResponse
     {
-        $q = trim($request->input('q', ''));
+        $q = $request->input('q', '');
+        $q = is_string($q) ? trim($q) : '';
         if (mb_strlen($q) < 1) {
             return response()->json(['results' => []]);
         }
