@@ -1,7 +1,7 @@
 # Current status — Company 59 CMS
 
 **As of:** 2026-11-13 (Asia/Ho_Chi_Minh)
-**Scope:** repository `D:\Web 59`, branch `main`, code commit `b5afb31`, tag `release-candidate-2026-11-13` (fast-forwarded from `fix/symfony-audit-trim-guards`; the older `release-candidate-2026-10-28` tag stays at `900c7b0` and is 2 commits behind).
+**Scope:** repository `D:\Web 59`, branch `main`, code commit `b5afb31` (HEAD `0479b49` is 4 docs-only commits ahead: 1 CI + 3 docs), tag `release-candidate-2026-11-13` (fast-forwarded from `fix/symfony-audit-trim-guards`; the older `release-candidate-2026-10-28` tag stays at `900c7b0` and is 2 commits behind).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green locally (**592 tests / 4,500
@@ -161,3 +161,4 @@ in §1. Planning-level reports live outside this repository under
 | Date | Change |
 |---|---|
 | 2026-10-27 | B-18 created this index; corrected stale launch-readiness and percentage claims in handover, SEO and performance docs; added incident, dependency-review, SIEM/log-retention and locale/canonical policies; added `security.txt`; aligned architecture/test metrics with Laravel 12.70.1 and the 542/4,107 suite. No application behavior changed. |
+| 2026-11-13 | Tagged `release-candidate-2026-11-13` at `aa861e4` (code commit `b5afb31`); widened CI and secret-scan triggers to `release/**` and `fix/**`; README records 592 tests; this page now reflects `main` (`0479b49`). No application behavior changed. |
