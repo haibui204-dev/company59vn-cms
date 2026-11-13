@@ -6,7 +6,12 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Company 59 - REST API Documentation (OpenAPI 3.0)</title>
     <link rel="icon" href="/pictures/logo/logo-vi.png" type="image/png">
-    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
+    {{-- Swagger UI is pinned to swagger-ui-dist 5.11.0 and protected with SRI;
+         this page is gated to local/testing or admins with api.docs.view. --}}
+    <link rel="stylesheet"
+          href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css"
+          integrity="sha384-+yyzNgM3K92sROwsXxYCxaiLWxWJ0G+v/9A+qIZ2rgefKgkdcmJI+L601cqPD/Ut"
+          crossorigin="anonymous" />
     <style>
         body {
             margin: 0;
@@ -60,8 +65,12 @@
 
     <div id="swagger-ui"></div>
 
-    <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"></script>
-    <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js"
+            integrity="sha384-qn5tagrAjZi8cSmvZ+k3zk4+eDEEUcP9myuR2J6V+/H6rne++v6ChO7EeHAEzqxQ"
+            crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js"
+            integrity="sha384-SiLF+uYBf9lVQW98s/XUYP14enXJN31bn0zu3BS1WFqr5hvnMF+w132WkE/v0uJw"
+            crossorigin="anonymous"></script>
     <script src="{{ asset_versioned('js/api-docs.js') }}"></script>
 </body>
 </html>

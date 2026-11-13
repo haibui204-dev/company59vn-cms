@@ -270,10 +270,6 @@ class MfaController extends Controller
 
     private function pendingUser(Request $request): ?User
     {
-        if (! config('mfa.enabled', false)) {
-            return null;
-        }
-
         $userId = $request->session()->get(AuthSession::MFA_PENDING_ID);
         $startedAt = (int) $request->session()->get(AuthSession::MFA_PENDING_AT, 0);
 

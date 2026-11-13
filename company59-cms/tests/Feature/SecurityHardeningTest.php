@@ -23,7 +23,7 @@ class SecurityHardeningTest extends TestCase
         // Verify enterprise security headers
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
-        $response->assertHeader('X-XSS-Protection', '1; mode=block');
+        $response->assertHeader('X-XSS-Protection', '0');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
         // B-04b: the policy ships report-only until browser QA is clean.
         $this->assertTrue(

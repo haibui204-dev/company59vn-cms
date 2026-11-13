@@ -7,14 +7,17 @@ return [
     | Malware scanning for uploaded documents (B-12)
     |--------------------------------------------------------------------------
     |
-    | The hook is disabled by default because ClamAV is not installed on the
-    | application host. Enable it only after the clamscan binary (or a
-    | compatible command-line scanner) is deployed and its signature database
-    | is updated. See docs/security/upload-scanning.md.
+    | The hook is disabled by default for local/dev because ClamAV is not
+    | installed on the application host. Uploads then pass unscanned and a
+    | warning is logged; production must enable the hook after the clamscan
+    | binary (or a compatible command-line scanner) is deployed and its
+    | signature database is updated. See docs/security/upload-scanning.md.
     |
     | The command is executed as an argument array (never through a shell), so
     | a filename cannot inject extra commands. The {file} placeholder is
-    | replaced with the uploaded file's real path.
+    | replaced with the uploaded file's real path. With fail_closed=true a
+    | missing binary, timeout or non-zero/non-1 exit is a rejection, and an
+    | infected/error event also raises a PII-free OperationsAlertHook alert.
     |
     */
     'av' => [

@@ -52,13 +52,17 @@ class User extends Authenticatable
     }
 
     /**
-     * MFA is required when the feature is enabled and the account enrolled.
+     * Enrolled accounts always require a challenge, even if the policy flag is
+     * later turned off: an existing second factor must never be silently
+     * bypassed. While the flag is on, accounts that have not enrolled yet are
+     * also required to complete first-login enrolment.
+     *
      * This is checked separately from hasMfaEnabled() so a corrupt/unreadable
      * secret fails closed instead of silently bypassing the second factor.
      */
     public function requiresMfa(): bool
     {
-        return (bool) config('mfa.enabled', false) && $this->mfa_enabled_at !== null;
+        return $this->mfa_enabled_at !== null || (bool) config('mfa.enabled', false);
     }
 
     public function hasMfaEnabled(): bool

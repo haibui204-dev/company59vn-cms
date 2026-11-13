@@ -12,6 +12,7 @@ use App\Services\Uploads\VirusScanResult;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
@@ -115,6 +116,42 @@ class UploadScanningTest extends TestCase
         $response->assertSessionHasErrors('cv_file');
         $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
         $this->assertCount(1, $fake->scanned);
+    }
+
+    public function test_infected_upload_raises_a_pii_free_alert(): void
+    {
+        Storage::fake('local');
+        Http::fake();
+
+        config([
+            'uploads.av.enabled' => true,
+            'operations.alerts.enabled' => true,
+            'operations.alerts.webhook_url' => 'https://ops.test/upload-alert',
+        ]);
+
+        $this->app->instance(
+            VirusScannerDriver::class,
+            new B12FakeVirusScannerDriver(VirusScanResult::infected('Eicar-Test-Signature'))
+        );
+
+        $job = $this->recruitment();
+        $email = 'b12_alert_' . uniqid() . '@test.vn';
+
+        $this->post('/tuyen-dung/nop-ho-so', [
+            'recruitment_id' => $job->recruitment_id,
+            'fullname' => 'B12 Alert Candidate',
+            'email' => $email,
+            'phone' => '0912345678',
+            'cv_file' => $this->fakePdfUpload('b12_alert.pdf'),
+        ])->assertSessionHasErrors('cv_file');
+
+        Http::assertSent(function ($request) use ($email) {
+            $body = json_encode($request->data()) ?: '';
+
+            return ($request->data()['event'] ?? null) === 'upload.av.infected'
+                && ! str_contains($body, $email)
+                && ! str_contains($body, '0912345678');
+        });
     }
 
     public function test_infected_media_pdf_is_rejected_before_persistence(): void

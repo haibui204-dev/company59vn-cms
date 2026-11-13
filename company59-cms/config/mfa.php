@@ -5,11 +5,14 @@
 | Multi-factor authentication (B-10, dependency-free TOTP)
 |--------------------------------------------------------------------------
 |
-| OD-12 (MFA policy / mandatory-for-admins) is still an owner decision, so
-| this feature ships DISABLED by default. Setting MFA_ENABLED=true makes the
-| enrolment pages and the login challenge active for users who have enrolled;
-| it does not force enrolment. A future OD-12 approval can add the mandatory
-| policy without a schema change.
+| OD-12 (MFA policy / mandatory-for-admins) is still an owner decision. The
+| feature is enabled by configuration and defaults to false for local
+| development; the production template sets MFA_ENABLED=true. Enrolled
+| accounts are always challenged, even if the flag is later turned off, and
+| while the flag is on accounts that have not enrolled are forced through
+| first-login enrolment before panel access. The IP/VPN allowlist remains
+| part of OD-12. A future mandatory-for-admins policy can build on this
+| without a schema change.
 |
 | TOTP follows RFC 6238 with SHA-1, 6 digits and 30-second steps, which is
 | compatible with Google Authenticator, Microsoft Authenticator, Authy, etc.

@@ -9,6 +9,7 @@ class Kernel extends HttpKernel
     protected $middleware = [
         \App\Http\Middleware\TrustHosts::class,
         \App\Http\Middleware\TrustProxies::class,
+        \App\Http\Middleware\ForceHttps::class,
         \App\Http\Middleware\LocalizeRoutes::class,
         \App\Http\Middleware\AssignRequestId::class,
         \App\Http\Middleware\CspNonce::class,

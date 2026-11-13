@@ -123,11 +123,12 @@ class AuthController extends Controller
     }
 
     /**
-     * Finish a password-verified login, optionally through the MFA challenge.
+     * Finish a password-verified login, through the MFA challenge or forced
+     * first-login enrolment when the policy requires it.
      */
     private function completeLogin(Request $request, User $user, bool $remember)
     {
-        if ($user->requiresMfa()) {
+        if ($user->requiresMfa() && $user->mfa_enabled_at !== null) {
             if (! $user->hasMfaEnabled()) {
                 Log::error('MFA is required but the stored secret is unreadable', [
                     'user_id'  => $user->user_id,
@@ -173,6 +174,11 @@ class AuthController extends Controller
         AuditLogService::log('login', 'auth', (string) $user->user_id, [
             'method' => 'password',
         ], $user);
+
+        if ($user->requiresMfa() && $user->mfa_enabled_at === null) {
+            return redirect()->route('admin.mfa.setup')
+                ->with('error', 'Tài khoản của bạn phải thiết lập xác thực hai lớp trước khi tiếp tục.');
+        }
 
         if ($user->must_change_password) {
             return redirect()->route('admin.change-password')

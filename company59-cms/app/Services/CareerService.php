@@ -50,7 +50,8 @@ class CareerService
                     ]);
                 }
 
-                // B-12: malware scan hook (disabled by default; fail closed).
+                // B-12: malware scan hook (disabled locally; fail closed; alerts
+                // on rejection).
                 $this->virusScanner->assertClean($file, 'cv_file');
 
                 $storedName = 'cv_' . Str::uuid() . '.' . $validated['ext'];
@@ -71,9 +72,9 @@ class CareerService
                 'consent_version' => $consented ? (string) config('privacy.policy.version', 'draft') : null,
             ]);
 
+            // Record ID only: no candidate email or other PII in the log.
             Log::info('Candidate application submitted successfully', [
                 'application_id' => $application->formtuyendung_id,
-                'email'          => $data['email'],
                 'recruitment_id' => $data['recruitment_id'] ?? null,
             ]);
 

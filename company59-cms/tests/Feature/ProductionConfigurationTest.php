@@ -45,9 +45,31 @@ class ProductionConfigurationTest extends TestCase
             'app.trusted_proxies' => null,
         ]);
 
-        $this->get('/')
+        $this->get('https://company59.vn/')
             ->assertOk()
             ->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+
+    public function test_insecure_web_requests_redirect_to_https_when_app_url_is_https(): void
+    {
+        config([
+            'app.url' => 'https://company59.vn',
+            'app.trusted_proxies' => null,
+        ]);
+
+        $this->get('http://company59.vn/?q=1')
+            ->assertStatus(301)
+            ->assertRedirect('https://company59.vn/?q=1');
+    }
+
+    public function test_local_http_requests_are_not_redirected(): void
+    {
+        config([
+            'app.url' => 'http://localhost',
+            'app.trusted_proxies' => null,
+        ]);
+
+        $this->get('http://localhost/')->assertOk();
     }
 
     public function test_hsts_is_emitted_behind_a_trusted_proxy(): void

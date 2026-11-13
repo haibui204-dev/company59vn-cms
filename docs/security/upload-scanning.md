@@ -1,7 +1,10 @@
 # Upload malware scanning (B-12)
 
-**Status:** hook implemented, **disabled by default**. No scanner is installed
-on the application host and no system package was installed by this card.
+**Status:** hook implemented, **disabled by default for local/dev**. No scanner
+is installed on the application host and no system package was installed by
+this card. Production must set `UPLOAD_AV_ENABLED=true` with
+`UPLOAD_AV_FAIL_CLOSED=true` once ClamAV is deployed (see below); a disabled
+hook is logged as a `warning` on every upload that would have been scanned.
 
 ## What is scanned
 
@@ -60,11 +63,16 @@ private `local` disk. A rejected upload leaves no file and no database row.
 
 | Scanner state | Result |
 |---|---|
-| Disabled (`UPLOAD_AV_ENABLED=false`, default) | Upload accepted without a scan; no process is started. |
+| Disabled (`UPLOAD_AV_ENABLED=false`, default) | Upload accepted without a scan; no process is started; `warning` logged (local/dev only). |
 | Clean | Upload accepted. |
-| Infected | **Always rejected**, generic validation message; signature is logged at `warning`. |
-| Scanner error, timeout, missing binary | Rejected when `UPLOAD_AV_FAIL_CLOSED=true` (default); logged at `critical`. |
-| Scanner error with `UPLOAD_AV_FAIL_CLOSED=false` | Upload accepted; logged at `critical`. Not recommended. |
+| Infected | **Always rejected**, generic validation message; signature is logged at `warning` and a PII-free `upload.av.infected` alert is dispatched. |
+| Scanner error, timeout, missing binary | Rejected when `UPLOAD_AV_FAIL_CLOSED=true` (default); logged at `critical` and a PII-free `upload.av.error` alert is dispatched. |
+| Scanner error with `UPLOAD_AV_FAIL_CLOSED=false` | Upload accepted; logged at `critical` and alerted. Not recommended. |
+
+Alerts use the existing `App\Services\Operations\OperationsAlertHook` (the
+B-06/B-17 receiver). They are silently skipped when no operations/backup
+webhook is configured and never carry an email, IP, candidate name, filename
+or storage path.
 
 The user-facing message is always:
 

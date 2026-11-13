@@ -33,8 +33,6 @@ class MfaTest extends TestCase
         config(['mfa.enabled' => false]);
 
         $user = $this->makeUser('b10_mfa_off_');
-        $secret = (new TotpService())->generateSecret();
-        app(MfaService::class)->enable($user, $secret);
 
         $this->actingAs($user)->get(route('admin.mfa.setup'))->assertNotFound();
 
@@ -44,6 +42,46 @@ class MfaTest extends TestCase
         ])->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_enrolled_users_are_challenged_even_when_flag_is_off(): void
+    {
+        config(['mfa.enabled' => false]);
+
+        $user = $this->makeUser('b10_mfa_failclosed_');
+        $totp = new TotpService();
+        $secret = $totp->generateSecret();
+        app(MfaService::class)->enable($user, $secret);
+
+        $this->post('/cpanellogin/login', [
+            'username' => $user->username,
+            'password' => 'StrongPass123!',
+        ])->assertRedirect(route('admin.mfa.challenge'));
+
+        $this->assertGuest();
+
+        $this->post(route('admin.mfa.challenge.submit'), [
+            'code' => $totp->codeForTimestamp($secret, time()),
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($user->fresh());
+    }
+
+    public function test_admin_without_mfa_is_forced_to_enrol_when_flag_is_on(): void
+    {
+        config(['mfa.enabled' => true]);
+
+        $user = $this->makeUser('b10_mfa_force_');
+
+        $this->post('/cpanellogin/login', [
+            'username' => $user->username,
+            'password' => 'StrongPass123!',
+        ])->assertRedirect(route('admin.mfa.setup'));
+
+        $this->assertAuthenticatedAs($user);
+
+        $this->get(route('admin.dashboard'))->assertRedirect(route('admin.mfa.setup'));
+        $this->get(route('admin.mfa.setup'))->assertOk();
     }
 
     public function test_enrol_verify_with_totp_and_recovery_code(): void

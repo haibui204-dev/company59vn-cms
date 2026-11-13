@@ -8,12 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Defence-in-depth challenge gate for users who have MFA enrolled.
+ * MFA gate for the admin panel.
  *
- * The login controller normally sends a password-verified user to the
- * challenge before creating an authenticated session. This middleware also
- * catches a session that was authenticated before MFA was enabled, or one
- * whose verified marker is missing.
+ * Enrolled users must present a challenge even if the policy flag is off.
+ * While the flag is on, users who have not enrolled yet are sent to
+ * first-login enrolment. The login controller normally performs the same
+ * checks before creating the session; this catches pre-existing sessions and
+ * missing verified markers.
  */
 class RequireMfa
 {
@@ -21,8 +22,24 @@ class RequireMfa
     {
         $user = $request->user();
 
-        if (! $user || ! config('mfa.enabled', false) || ! $user->requiresMfa()) {
+        if (! $user || ! $user->requiresMfa()) {
             return $next($request);
+        }
+
+        if ($user->mfa_enabled_at === null) {
+            // The policy flag is on but this account has never enrolled.
+            // Force first-login enrolment instead of locking the account out.
+            if ($request->routeIs(
+                'admin.mfa.setup*',
+                'admin.mfa.enable',
+                'admin.mfa.recovery-codes*',
+                'admin.change-password*'
+            )) {
+                return $next($request);
+            }
+
+            return redirect()->route('admin.mfa.setup')
+                ->with('error', 'Tài khoản của bạn phải thiết lập xác thực hai lớp trước khi tiếp tục.');
         }
 
         if (! $user->hasMfaEnabled()) {

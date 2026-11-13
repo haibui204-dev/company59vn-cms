@@ -98,6 +98,10 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    # PHP announces its version in X-Powered-By unless expose_php is off in
+    # php.ini (often not editable on cPanel). Strip it at the web server too.
+    Header unset X-Powered-By
+
     <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|avif|js|css|swf|woff|woff2|ttf)$">
         Header set Cache-Control "max-age=31536000, public, immutable"
     </FilesMatch>

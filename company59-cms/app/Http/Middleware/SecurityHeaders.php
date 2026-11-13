@@ -23,8 +23,9 @@ class SecurityHeaders
         // Clickjacking protection (disallow framing except same origin)
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
 
-        // Cross-site scripting (XSS) filter
-        $response->headers->set('X-XSS-Protection', '1; mode=block');
+        // Legacy XSS filter. Modern browsers ignore it; 0 disables the
+        // deprecated auditor, which can itself introduce XSS in old engines.
+        $response->headers->set('X-XSS-Protection', '0');
 
         // Referrer policy
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -61,7 +62,9 @@ class SecurityHeaders
         }
 
         // HSTS when the configured APP_URL is HTTPS or the request is secure.
-        // Behind a TLS-terminating proxy, set TRUSTED_PROXIES or rely on APP_URL.
+        // ForceHttps performs the http->https redirect in the web group; behind
+        // a TLS-terminating proxy, TRUSTED_PROXIES makes X-Forwarded-Proto
+        // trustworthy (or APP_URL alone triggers HSTS).
         $appUrl = (string) config('app.url', '');
         $httpsConfigured = str_starts_with($appUrl, 'https://');
         if ($httpsConfigured || $request->isSecure()) {
@@ -111,7 +114,9 @@ class SecurityHeaders
 
         $styleSources = ["'self'"];
         if ((bool) config('security.csp.style_unsafe_inline', true)) {
-            // Documented residual: ~1,600 inline style="" attributes in Blade.
+            // Documented residual: ~1,758 inline style="" attributes in Blade.
+            // Sprint 3 migrates them to classes; until then the style directive
+            // must stay permissive or the layout breaks.
             $styleSources[] = "'unsafe-inline'";
         }
         // B-15: Google Fonts is self-hosted; no external style/font origin is

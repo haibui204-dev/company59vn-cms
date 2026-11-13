@@ -31,10 +31,9 @@ class ContactService
             'consent_version' => $consented ? (string) config('privacy.policy.version', 'draft') : null,
         ]);
 
+        // Record ID only: no email or IP address in the log.
         Log::info('Contact message received', [
             'contact_id' => $contact->id ?? $contact->contact_id,
-            'email'      => $data['email'],
-            'ip'         => $ip,
         ]);
 
         // B-14: queued transactional hook. A mail/queue failure is logged and
