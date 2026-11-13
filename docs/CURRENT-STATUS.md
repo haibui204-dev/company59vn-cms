@@ -19,7 +19,7 @@
 
 | Card | Status | Latest evidence in this repo | Still open |
 |---|---|---|---|
-| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI green on `607d8ac` (runs 40629300216 / 40629612017) and on `main` `aa861e4` (run 43435926454, both PHP 8.3 test jobs); `secret-scan` red on `main` for a local smoke-evidence session token; no independent G4 review |
+| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI green on `607d8ac` (runs 40629300216 / 40629612017), on `aa861e4` (run 43435926454) and on `a299f1d` (run 43436905929, both PHP 8.3 test jobs); `secret-scan` run 43435926408 failed once on a historic local-token finding (`cf410f5`, `docs/evidence/security-smoke/local.txt`), later pushes pass; no independent G4 review |
 | **B-02** | Code/config applied | [`evidence/B02-REPORT.md`](evidence/B02-REPORT.md) | Real `.env.production` still has invalid key/mail/session/proxy values; real reset delivery untested |
 | **B-03** | Seeder gate applied | [`evidence/B03-REPORT.md`](evidence/B03-REPORT.md) | **OD-14** truthful content baseline absent; `ProductionSeeder` intentionally fails after structural rows |
 | **B-04a / B-04b / B-04c** | Applied; CSP is **report-only** | [`evidence/B04A-REPORT.md`](evidence/B04A-REPORT.md), [`B04B`](evidence/B04B-REPORT.md), [`B04C`](evidence/B04C-REPORT.md) | Local browser QA passed; staging/CSP enforcement pending |

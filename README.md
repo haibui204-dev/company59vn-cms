@@ -86,8 +86,9 @@ The current baseline is **592 passed / 4,500 assertions** on PHP 8.2/SQLite
 (commit `b5afb31`, 2026-11-13). CI uses PHP 8.3 and adds a MySQL 8 `test-mysql`
 job; CI is green on `main` (`aa861e4`, run 43435926454) and on
 `release/b-hardening-12.70.1` (`607d8ac`, runs 40629300216 / 40629612017).
-`secret-scan` is red on `main` for a local smoke-evidence session token
-(gitleaks `generic-api-key`); no production credential is involved. Do not rely
+`secret-scan` flagged one historic local smoke-evidence token (gitleaks
+`generic-api-key`, `docs/evidence/security-smoke/local.txt`, commit `cf410f5`);
+no production credential is involved and later `main` pushes pass. Do not rely
 on a pre-populated `database/testing.sqlite`; CI creates its own. Run the MySQL
 job before claiming a release gate.
 
