@@ -8,8 +8,9 @@ The legacy OpenCart reference project lives outside this repository.
 The code/config for B-01..B-18 is applied; the latest local suite is
 **592 tests / 4,500 assertions** (commit `b5afb31`, PHP 8.2/SQLite). **This is
 not a release-authorized state and must not be treated as launch-ready.**
-Browser QA, the MySQL suite, GitHub Actions, WAF/alert/log-shipping controls, CSP
-enforcement and the production migration have not run on `main` or `fix/**`. See
+Staging browser QA, WAF/alert/log-shipping controls, CSP enforcement and the
+production migration remain unrun; `secret-scan` is red on `main` (local
+smoke-evidence token). See
 [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md) for the card-by-card state,
 open owner decisions and the latest evidence links.
 
@@ -83,10 +84,12 @@ php artisan test --compact
 
 The current baseline is **592 passed / 4,500 assertions** on PHP 8.2/SQLite
 (commit `b5afb31`, 2026-11-13). CI uses PHP 8.3 and adds a MySQL 8 `test-mysql`
-job; the only green runs so far are 40629300216 / 40629612017 on
-`release/b-hardening-12.70.1` (`607d8ac`), so CI has not yet run on `main` or
-`fix/**`. Do not rely on a pre-populated `database/testing.sqlite`; CI creates
-its own. Run the MySQL job before claiming a release gate.
+job; CI is green on `main` (`aa861e4`, run 43435926454) and on
+`release/b-hardening-12.70.1` (`607d8ac`, runs 40629300216 / 40629612017).
+`secret-scan` is red on `main` for a local smoke-evidence session token
+(gitleaks `generic-api-key`); no production credential is involved. Do not rely
+on a pre-populated `database/testing.sqlite`; CI creates its own. Run the MySQL
+job before claiming a release gate.
 
 ## Browser and security state
 
