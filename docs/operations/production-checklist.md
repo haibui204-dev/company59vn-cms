@@ -190,5 +190,7 @@ runs. Offsite provider/key custody/RPO/RTO are **OD-11**; see
 3. Roll back migrations only after a verified backup; the B-14/B-10 schema is
    additive but `down()` drops columns.
 4. Keep feature flags at their safe defaults (`CSP_REPORT_ONLY=true`,
-   `MFA_ENABLED=false`, `OPS_*` disabled) while investigating.
+   `OPS_*` disabled) while investigating. Production runs with
+   `MFA_ENABLED=true`; turning MFA off is not a rollback step and requires
+   explicit owner approval (OD-12) with a recorded reason and re-enable date.
 5. Re-run `/health`, `ops:check`, login and a public detail page; record the result.

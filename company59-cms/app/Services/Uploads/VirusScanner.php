@@ -140,8 +140,13 @@ class VirusScanner
      */
     private function alert(string $event, string $severity, array $context): void
     {
+        $webhookConfigured = false;
+
         try {
-            app(OperationsAlertHook::class)->dispatch(array_merge([
+            $hook = app(OperationsAlertHook::class);
+            $webhookConfigured = $hook->enabled();
+
+            $hook->dispatch(array_merge([
                 'event' => $event,
                 'severity' => $severity,
                 'application' => config('app.name'),
@@ -151,6 +156,7 @@ class VirusScanner
             Log::warning('Upload antivirus alert could not be dispatched', [
                 'event' => $event,
                 'exception' => get_class($e),
+                'webhook_configured' => $webhookConfigured,
             ]);
         }
     }

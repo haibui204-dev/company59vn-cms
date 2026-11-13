@@ -119,8 +119,12 @@ class SecurityHeaders
             // must stay permissive or the layout breaks.
             $styleSources[] = "'unsafe-inline'";
         }
-        // B-15: Google Fonts is self-hosted; no external style/font origin is
-        // needed. The report-only policy therefore allows local assets only.
+        // B-15: Google Fonts is self-hosted; no external font origin is
+        // needed. Styles stay local except the Swagger CDN on /api/docs so the
+        // docs page keeps its stylesheet once the inline-style residual is removed.
+        if ($request !== null && $request->is('api/docs')) {
+            $styleSources[] = 'https://unpkg.com';
+        }
 
         $directives = [
             "default-src 'self'",
