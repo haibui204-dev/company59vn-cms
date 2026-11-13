@@ -5,12 +5,13 @@ The legacy OpenCart reference project lives outside this repository.
 
 ## Current status
 
-The code/config for B-01..B-14 and B-17 is applied; the latest local suite is
-**542 tests / 4,107 assertions**. **This is not a release-authorized state and
-must not be treated as launch-ready.** Browser QA, the MySQL suite, GitHub
-Actions, WAF/alert/log-shipping controls, CSP enforcement and the production
-migration have not run. See [`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md)
-for the card-by-card state, open owner decisions and the latest evidence links.
+The code/config for B-01..B-18 is applied; the latest local suite is
+**592 tests / 4,500 assertions** (commit `b5afb31`, PHP 8.2/SQLite). **This is
+not a release-authorized state and must not be treated as launch-ready.**
+Browser QA, the MySQL suite, GitHub Actions, WAF/alert/log-shipping controls, CSP
+enforcement and the production migration have not run on `main` or `fix/**`. See
+[`docs/CURRENT-STATUS.md`](docs/CURRENT-STATUS.md) for the card-by-card state,
+open owner decisions and the latest evidence links.
 
 ## Requirements
 
@@ -80,9 +81,11 @@ cd company59-cms
 php artisan test --compact
 ```
 
-The current baseline is **542 passed / 4,107 assertions** on PHP 8.2/SQLite.
-CI uses PHP 8.3 and adds a MySQL 8 `test-mysql` job, but **CI has never executed
-on GitHub**. Do not rely on a pre-populated `database/testing.sqlite`; CI creates
+The current baseline is **592 passed / 4,500 assertions** on PHP 8.2/SQLite
+(commit `b5afb31`, 2026-11-13). CI uses PHP 8.3 and adds a MySQL 8 `test-mysql`
+job; the only green runs so far are 40629300216 / 40629612017 on
+`release/b-hardening-12.70.1` (`607d8ac`), so CI has not yet run on `main` or
+`fix/**`. Do not rely on a pre-populated `database/testing.sqlite`; CI creates
 its own. Run the MySQL job before claiming a release gate.
 
 ## Browser and security state

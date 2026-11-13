@@ -1,7 +1,7 @@
 # Current status — Company 59 CMS
 
-**As of:** 2026-10-28 (Asia/Ho_Chi_Minh)
-**Scope:** repository `D:\Web 59`, branch `release/b-hardening-12.70.1`, code commit `1f866c0`, tag `release-candidate-2026-10-28` (tag includes the QA/security/CI/a11y evidence commits).
+**As of:** 2026-11-13 (Asia/Ho_Chi_Minh)
+**Scope:** repository `D:\Web 59`, branch `main`, code commit `b5afb31`, tag `release-candidate-2026-11-13` (fast-forwarded from `fix/symfony-audit-trim-guards`; the older `release-candidate-2026-10-28` tag stays at `900c7b0` and is 2 commits behind).
 **Status:** **code/config for B-01..B-18 is applied and frozen as a release candidate.** This is **not** a production-readiness statement and **not** a release authorization.
 
 > **Bottom line.** The application is green locally (**592 tests / 4,500
@@ -19,7 +19,7 @@
 
 | Card | Status | Latest evidence in this repo | Still open |
 |---|---|---|---|
-| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI never run on GitHub; MySQL CI job never run; no independent G4 review (candidate is now committed/tagged) |
+| **B-01** | Applied locally (baseline, audit gate, CI workflow) | [`B01-REPORT.md`](../B01-REPORT.md), `security/audit-gate.php`, `.github/workflows/ci.yml` | CI green only for `607d8ac` (runs 40629300216 / 40629612017); not re-run since the final commits; no independent G4 review |
 | **B-02** | Code/config applied | [`evidence/B02-REPORT.md`](evidence/B02-REPORT.md) | Real `.env.production` still has invalid key/mail/session/proxy values; real reset delivery untested |
 | **B-03** | Seeder gate applied | [`evidence/B03-REPORT.md`](evidence/B03-REPORT.md) | **OD-14** truthful content baseline absent; `ProductionSeeder` intentionally fails after structural rows |
 | **B-04a / B-04b / B-04c** | Applied; CSP is **report-only** | [`evidence/B04A-REPORT.md`](evidence/B04A-REPORT.md), [`B04B`](evidence/B04B-REPORT.md), [`B04C`](evidence/B04C-REPORT.md) | Local browser QA passed; staging/CSP enforcement pending |
