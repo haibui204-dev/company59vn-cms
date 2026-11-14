@@ -52,7 +52,14 @@ class Setting extends Model
     {
         $app = app();
 
-        if (self::$cachedMap !== null && self::$cachedMapApp === $app) {
+        // Sprint 2 review: a queue worker or other long-lived CLI process keeps
+        // the same app instance while other processes invalidate PublicCache,
+        // so the static request memo would serve settings forever. Use only
+        // the versioned cache there and keep the memo for short-lived HTTP
+        // requests, where it removes the per-call cache round-trip.
+        $longLived = $app->runningInConsole() && ! $app->runningUnitTests();
+
+        if (! $longLived && self::$cachedMap !== null && self::$cachedMapApp === $app) {
             return self::$cachedMap;
         }
 
@@ -66,6 +73,10 @@ class Setting extends Model
                 ]
             )
         );
+
+        if ($longLived) {
+            return $map;
+        }
 
         self::$cachedMapApp = $app;
 

@@ -37,7 +37,7 @@
                     <div class="project-card" data-category="{{ $catSlug }}" data-index="{{ $idx }}">
                         <div class="project-thumb-box">
                             @php 
-                                $projImg = $p->image && file_exists(public_path($p->image)) ? asset($p->image) : asset('images/hero/hero-civil-landmark.jpg'); 
+                                $projImg = image_display_url($p->image, 'images/hero/hero-civil-landmark.jpg');
                             @endphp
                             <x-responsive-image
                                 :src="$projImg"

@@ -168,7 +168,11 @@ class HomeController extends Controller
 
                 $reports = CapacityReport::with('descriptions')->where('status', 1)->orderBy('sort_order', 'asc')->get();
 
-                $featuredAwards = Award::with('translations')
+                // Sprint 2 review: only vi/en are rendered (with vi fallback in
+                // compliance-iso.blade.php), so do not eager-load every locale.
+                $awardTranslations = static fn ($q) => $q->whereIn('locale', ['vi', 'en']);
+
+                $featuredAwards = Award::with(['translations' => $awardTranslations])
                     ->where('is_active', true)
                     ->where('is_featured', true)
                     ->orderBy('sort_order', 'asc')
@@ -176,7 +180,7 @@ class HomeController extends Controller
                     ->get();
 
                 if ($featuredAwards->isEmpty()) {
-                    $featuredAwards = Award::with('translations')
+                    $featuredAwards = Award::with(['translations' => $awardTranslations])
                         ->where('is_active', true)
                         ->orderBy('sort_order', 'asc')
                         ->orderBy('year_awarded', 'desc')

@@ -67,7 +67,7 @@ final class SlugResolutionService
         }
 
         // 4. A direct hit on an old redirect row's target path -> 301.
-        $entity = SlugService::findByRedirectTarget($type, $config['prefixes'][0].$slug);
+        $entity = SlugService::findByRedirectTarget($type, ($config['prefixes'][0] ?? '').$slug);
 
         if ($entity !== null) {
             return SlugResolution::found($entity, self::canonicalRedirect($entity));

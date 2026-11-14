@@ -94,7 +94,7 @@
         <div class="container">
             <div class="floating-widget-inner">
                 @if(isset($featuredNews[0]) && ($fnDesc = $featuredNews[0]->description($langId)))
-                    @php $fnImg = $featuredNews[0]->image && file_exists(public_path($featuredNews[0]->image)) ? asset($featuredNews[0]->image) : asset('images/hero/hero-defense-hq.jpg'); @endphp
+                    @php $fnImg = image_display_url($featuredNews[0]->image, 'images/hero/hero-defense-hq.jpg'); @endphp
                     <div class="widget-content-item">
                         <img src="{{ $fnImg }}" alt="News" class="widget-thumb" width="75" height="52" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
                         <div class="widget-info">
@@ -105,7 +105,7 @@
                 @endif
 
                 @if(isset($featuredProjects[0]) && ($fpDesc = $featuredProjects[0]->description($langId)))
-                    @php $fpImg = $featuredProjects[0]->image && file_exists(public_path($featuredProjects[0]->image)) ? asset($featuredProjects[0]->image) : asset('images/hero/hero-civil-landmark.jpg'); @endphp
+                    @php $fpImg = image_display_url($featuredProjects[0]->image, 'images/hero/hero-civil-landmark.jpg'); @endphp
                     <div class="widget-content-item">
                         <img src="{{ $fpImg }}" alt="Project" class="widget-thumb" width="75" height="52" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}">
                         <div class="widget-info">

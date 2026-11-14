@@ -77,11 +77,25 @@ class SeoPresenter
         ],
     ];
 
+    private SeoMetaBuilder $meta;
+
+    private SeoSchemaBuilder $schema;
+
+    private SeoAlternateBuilder $alternates;
+
+    /**
+     * Sprint 2 review: the builders are optional so `new SeoPresenter()` also
+     * works outside the container (scripts, ad-hoc tests). The container still
+     * injects its instances, so DI behaviour is unchanged.
+     */
     public function __construct(
-        private SeoMetaBuilder $meta,
-        private SeoSchemaBuilder $schema,
-        private SeoAlternateBuilder $alternates
+        ?SeoMetaBuilder $meta = null,
+        ?SeoSchemaBuilder $schema = null,
+        ?SeoAlternateBuilder $alternates = null
     ) {
+        $this->alternates = $alternates ?? new SeoAlternateBuilder();
+        $this->meta = $meta ?? new SeoMetaBuilder($this->alternates);
+        $this->schema = $schema ?? new SeoSchemaBuilder($this->meta, $this->alternates);
     }
 
     public function forHome(int $langId): SeoMeta

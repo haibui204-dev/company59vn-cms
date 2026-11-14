@@ -6,6 +6,10 @@
    from resources/views/frontend/layouts/main.blade.php so the preload scanner
    can fetch them in parallel. This file is kept only so HTML cached before the
    deploy keeps its styles; do not add new @imports here.
+
+   REMOVAL TIMELINE: delete this shim after 2027-05 or on the next major
+   frontend release, whichever comes first. Do not add imports, tokens or
+   overrides here; add them to the matching public/css/modules/*.css file.
    ========================================================================== */
 
 /* 1. Base Variables, Tokens & Resets */
