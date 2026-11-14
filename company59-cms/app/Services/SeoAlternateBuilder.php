@@ -28,7 +28,7 @@ class SeoAlternateBuilder
 
         $path = '/'.ltrim($path, '/');
 
-        if ($langId === 2) {
+        if (LanguageService::isEnglish($langId)) {
             return $path === '/' ? url('/en') : url('/en/'.ltrim($path, '/'));
         }
 
@@ -57,7 +57,7 @@ class SeoAlternateBuilder
      */
     public function breadcrumbs(array $crumbs, int $langId): array
     {
-        $home = $langId === 2 ? 'Home' : 'Trang chủ';
+        $home = LanguageService::isEnglish($langId) ? 'Home' : 'Trang chủ';
         $normalised = [];
 
         foreach ($crumbs as $crumb) {

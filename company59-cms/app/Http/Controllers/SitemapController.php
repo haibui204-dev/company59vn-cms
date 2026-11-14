@@ -6,6 +6,7 @@ use App\Models\Congtrinhxaydung;
 use App\Models\Congtythanhvien;
 use App\Models\Duandautu;
 use App\Models\News;
+use App\Services\LanguageService;
 use App\Support\PublicCache;
 use Illuminate\Http\Response;
 
@@ -50,7 +51,7 @@ class SitemapController extends Controller
                     ->whereNotNull('slug')->where('slug', '!=', '')
                     ->select('congtrinhxaydung_id', 'slug', 'updated_at')
                     ->withExists(['descriptions as has_en' => function ($query) {
-                        $query->where('language_id', 2)->whereNotNull('name')->where('name', '!=', '');
+                        $query->where('language_id', LanguageService::EN_ID)->whereNotNull('name')->where('name', '!=', '');
                     }])
                     ->orderBy('updated_at', 'desc')
                     ->get();
@@ -59,7 +60,7 @@ class SitemapController extends Controller
                     ->whereNotNull('slug')->where('slug', '!=', '')
                     ->select('duandautu_id', 'slug', 'updated_at')
                     ->withExists(['descriptions as has_en' => function ($query) {
-                        $query->where('language_id', 2)->whereNotNull('name')->where('name', '!=', '');
+                        $query->where('language_id', LanguageService::EN_ID)->whereNotNull('name')->where('name', '!=', '');
                     }])
                     ->orderBy('updated_at', 'desc')
                     ->get();
@@ -68,7 +69,7 @@ class SitemapController extends Controller
                     ->whereNotNull('slug')->where('slug', '!=', '')
                     ->select('news_id', 'slug', 'updated_at')
                     ->withExists(['descriptions as has_en' => function ($query) {
-                        $query->where('language_id', 2)->whereNotNull('name')->where('name', '!=', '');
+                        $query->where('language_id', LanguageService::EN_ID)->whereNotNull('name')->where('name', '!=', '');
                     }])
                     ->orderBy('updated_at', 'desc')
                     ->get();
@@ -77,7 +78,7 @@ class SitemapController extends Controller
                     ->whereNotNull('slug')->where('slug', '!=', '')
                     ->select('congtythanhvien_id', 'slug', 'updated_at')
                     ->withExists(['descriptions as has_en' => function ($query) {
-                        $query->where('language_id', 2)->whereNotNull('name')->where('name', '!=', '');
+                        $query->where('language_id', LanguageService::EN_ID)->whereNotNull('name')->where('name', '!=', '');
                     }])
                     ->orderBy('updated_at', 'desc')
                     ->get();

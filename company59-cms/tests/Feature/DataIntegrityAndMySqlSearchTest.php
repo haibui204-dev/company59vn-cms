@@ -564,7 +564,7 @@ class DataIntegrityAndMySqlSearchTest extends TestCase
 
     public function test_production_sql_baseline_uses_valid_varchar_lengths(): void
     {
-        $sql = (string) file_get_contents(database_path('company59_production_clean.sql'));
+        $sql = (string) file_get_contents(database_path('fixtures/company59_production_clean.sql'));
 
         $this->assertDoesNotMatchRegularExpression(
             '/\bVARCHAR\b(?!\s*\()/i',

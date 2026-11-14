@@ -16,15 +16,15 @@
 <section class="section-padding">
     <div class="container">
         <!-- SECTION 1: BAN LÃNH ĐẠO & BAN GIÁM ĐỐC / BOARD OF DIRECTORS -->
-        <div class="leadership-section-block" style="margin-bottom: 4rem;">
-            <div style="text-align: center; margin-bottom: 2.5rem;">
+        <div class="leadership-section-block mb-4">
+            <div class="text-center mb-25">
                 <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(245, 158, 11, 0.1); color: #d97706; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; border: 1px solid rgba(245, 158, 11, 0.25);">
                     <i class="fa-solid fa-star"></i> {{ $isEn ? 'Executive Command' : 'Cơ Quan Đầu Não Lãnh Đạo' }}
                 </div>
-                <h2 class="inner-section-heading" style="margin-bottom: 0.5rem;">
+                <h2 class="inner-section-heading mb-05">
                     {{ $isEn ? 'BOARD OF DIRECTORS & EXECUTIVE MANAGEMENT' : 'HỘI ĐỒNG THÀNH VIÊN & BAN GIÁM ĐỐC' }}
                 </h2>
-                <p class="inner-section-subtitle" style="margin-bottom: 0;">
+                <p class="inner-section-subtitle mb-0">
                     {{ $isEn ? 'Military leadership discipline combined with modern corporate management, driving sustainable development.' : 'Bản lĩnh chỉ huy quân đội, tư duy quản trị hiện đại, dẫn dắt Công ty 59 phát triển vững chắc.' }}
                 </p>
             </div>
@@ -84,14 +84,14 @@
         <!-- SECTION 2: CHỈ HUY CÁC PHÒNG BAN CHỨC NĂNG / DEPARTMENT HEADS -->
         @if($deptLeaders && $deptLeaders->count() > 0)
             <div class="leadership-section-block" style="padding-top: 3rem; border-top: 2px dashed var(--border-light, #e2e8f0);">
-                <div style="text-align: center; margin-bottom: 2.5rem;">
+                <div class="text-center mb-25">
                     <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(2, 132, 199, 0.1); color: #0284c7; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; border: 1px solid rgba(2, 132, 199, 0.25);">
                         <i class="fa-solid fa-building-user"></i> {{ $isEn ? 'Functional Divisions' : 'Cơ Quan Tham Mưu & Điều Hành' }}
                     </div>
-                    <h2 class="inner-section-heading" style="margin-bottom: 0.5rem;">
+                    <h2 class="inner-section-heading mb-05">
                         {{ $isEn ? 'DEPARTMENT HEADS & FUNCTIONAL DIVISIONS' : 'CHỈ HUY CÁC PHÒNG BAN CHỨC NĂNG' }}
                     </h2>
-                    <p class="inner-section-subtitle" style="margin-bottom: 0;">
+                    <p class="inner-section-subtitle mb-0">
                         {{ $isEn ? 'Professional, dedicated officers executing technical, administrative, and strategic operations.' : 'Đội ngũ cán bộ chỉ huy phòng ban chuyên nghiệp, mẫn cán, đảm bảo công tác tham mưu và thực thi hiệu quả.' }}
                     </p>
                 </div>

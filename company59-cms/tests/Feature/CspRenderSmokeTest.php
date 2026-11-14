@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -33,9 +34,7 @@ class CspRenderSmokeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider frontendRoutes
-     */
+    #[DataProvider('frontendRoutes')]
     public function test_frontend_page_renders_without_inline_handlers(string $path): void
     {
         $this->assertPageIsCspClean($path);
@@ -65,9 +64,7 @@ class CspRenderSmokeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider adminRoutes
-     */
+    #[DataProvider('adminRoutes')]
     public function test_admin_page_renders_without_inline_handlers(string $path): void
     {
         $admin = $this->superadmin();

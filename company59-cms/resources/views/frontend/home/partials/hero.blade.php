@@ -1,9 +1,8 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 1. HERO SHOWCASE SECTION ================= -->
 <section class="hero-section" id="hero">
     <div class="hero-slider" id="hero-slider">
         @if($slides->isEmpty())
-            <h1 class="hero-title">{{ $langId == 2 ? 'COMPANY 59 - MINISTRY OF NATIONAL DEFENCE' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG' }}</h1>
+            <h1 class="hero-title">{{ lang_is('en', $langId) ? 'COMPANY 59 - MINISTRY OF NATIONAL DEFENCE' : 'CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG' }}</h1>
         @endif
         @foreach($slides as $index => $slide)
             @php
@@ -62,19 +61,19 @@
                     
                     <div class="hero-stats-panel">
                         <div class="hero-stat-item">
-                            <span class="hero-stat-num">{{ $heroStats['stat_1']['num'] ?? '49' }} @if(!empty($heroStats['stat_1']['unit']))<span style="font-size: 1.2rem;">{{ $heroStats['stat_1']['unit'] }}</span>@endif</span>
+                            <span class="hero-stat-num">{{ $heroStats['stat_1']['num'] ?? '49' }} @if(!empty($heroStats['stat_1']['unit']))<span class="fs-12">{{ $heroStats['stat_1']['unit'] }}</span>@endif</span>
                             <span class="hero-stat-lbl">{{ $heroStats['stat_1']['lbl'] ?? 'Kinh nghiệm thi công' }}</span>
                         </div>
                         <div class="hero-stat-item">
-                            <span class="hero-stat-num">{{ $heroStats['stat_2']['num'] ?? '450k+' }} @if(!empty($heroStats['stat_2']['unit']))<span style="font-size: 1.2rem;">{{ $heroStats['stat_2']['unit'] }}</span>@endif</span>
+                            <span class="hero-stat-num">{{ $heroStats['stat_2']['num'] ?? '450k+' }} @if(!empty($heroStats['stat_2']['unit']))<span class="fs-12">{{ $heroStats['stat_2']['unit'] }}</span>@endif</span>
                             <span class="hero-stat-lbl">{{ $heroStats['stat_2']['lbl'] ?? 'm² Sàn hoàn thành' }}</span>
                         </div>
                         <div class="hero-stat-item">
-                            <span class="hero-stat-num">{{ $heroStats['stat_3']['num'] ?? '100%' }} @if(!empty($heroStats['stat_3']['unit']))<span style="font-size: 1.2rem;">{{ $heroStats['stat_3']['unit'] }}</span>@endif</span>
+                            <span class="hero-stat-num">{{ $heroStats['stat_3']['num'] ?? '100%' }} @if(!empty($heroStats['stat_3']['unit']))<span class="fs-12">{{ $heroStats['stat_3']['unit'] }}</span>@endif</span>
                             <span class="hero-stat-lbl">{{ $heroStats['stat_3']['lbl'] ?? 'Đúng & Vượt tiến độ' }}</span>
                         </div>
                         <div class="hero-stat-item">
-                            <span class="hero-stat-num">{{ $heroStats['stat_4']['num'] ?? '0' }} @if(!empty($heroStats['stat_4']['unit']))<span style="font-size: 1.2rem;">{{ $heroStats['stat_4']['unit'] }}</span>@endif</span>
+                            <span class="hero-stat-num">{{ $heroStats['stat_4']['num'] ?? '0' }} @if(!empty($heroStats['stat_4']['unit']))<span class="fs-12">{{ $heroStats['stat_4']['unit'] }}</span>@endif</span>
                             <span class="hero-stat-lbl">{{ $heroStats['stat_4']['lbl'] ?? 'An toàn lao động HSE' }}</span>
                         </div>
                     </div>

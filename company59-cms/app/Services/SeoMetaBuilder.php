@@ -30,14 +30,14 @@ class SeoMetaBuilder
 
     public function siteName(int $langId): string
     {
-        return $langId === 2
+        return LanguageService::isEnglish($langId)
             ? 'Company 59 - Ministry of National Defence'
             : 'Công ty TNHH MTV 59 - Bộ Quốc Phòng';
     }
 
     public function langCode(int $langId): string
     {
-        return $langId === 2 ? 'en' : 'vi';
+        return LanguageService::isEnglish($langId) ? 'en' : 'vi';
     }
 
     /**
@@ -75,7 +75,7 @@ class SeoMetaBuilder
             ogImageHeight: $ogHeight,
             alternates: $this->alternates->alternates($canonical, $langId, $enAlternate),
             locale: $this->langCode($langId),
-            localeAlternate: $langId === 2 ? 'vi' : 'en',
+            localeAlternate: LanguageService::isEnglish($langId) ? 'vi' : 'en',
             schema: $schema,
             breadcrumbs: $breadcrumbs,
             publishedTime: $publishedTime,
@@ -90,7 +90,7 @@ class SeoMetaBuilder
         try {
             if ($entity->relationLoaded('descriptions')) {
                 return $entity->descriptions->contains(
-                    static fn ($description): bool => (int) ($description->language_id ?? 0) === 2
+                    static fn ($description): bool => LanguageService::isEnglish((int) ($description->language_id ?? 0))
                         && trim((string) ($description->name ?? '')) !== ''
                 );
             }
@@ -146,7 +146,7 @@ class SeoMetaBuilder
             $title = $this->siteName($langId);
         }
 
-        $brand = $langId === 2 ? 'Company 59' : 'Công ty 59';
+        $brand = LanguageService::isEnglish($langId) ? 'Company 59' : 'Công ty 59';
 
         if (mb_stripos($title, $brand) !== false || mb_stripos($title, 'Company 59') !== false || mb_stripos($title, 'Công ty TNHH MTV 59') !== false) {
             return $this->limit($title, self::TITLE_LIMIT);
@@ -168,7 +168,7 @@ class SeoMetaBuilder
         }
 
         if (mb_strlen($text) < 60) {
-            $text = trim($text.' '.($langId === 2
+            $text = trim($text.' '.(LanguageService::isEnglish($langId)
                 ? 'Official information from Company 59 - Ministry of National Defence.'
                 : 'Thông tin chính thức từ Công ty TNHH MTV 59 - Bộ Quốc Phòng.'));
         }

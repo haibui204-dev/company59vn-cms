@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Services\HtmlSanitizerService;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class HtmlSanitizerRegressionTest extends TestCase
@@ -10,9 +11,8 @@ class HtmlSanitizerRegressionTest extends TestCase
     /**
      * 15+ payload dataset covering tag, attribute, scheme, entity-encoding,
      * SVG/MathML, and form/base sinks.
-     *
-     * @dataProvider xssPayloads
      */
+    #[DataProvider('xssPayloads')]
     public function test_primary_sanitizer_removes_payload(string $payload, string $forbidden): void
     {
         $clean = HtmlSanitizerService::clean($payload);
@@ -20,9 +20,7 @@ class HtmlSanitizerRegressionTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase($forbidden, $clean);
     }
 
-    /**
-     * @dataProvider xssPayloads
-     */
+    #[DataProvider('xssPayloads')]
     public function test_fail_closed_fallback_removes_payload(string $payload, string $forbidden): void
     {
         $clean = HtmlSanitizerService::cleanFallback($payload);

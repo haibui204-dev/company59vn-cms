@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Services\AuditLogService;
+use App\Support\ContentSearch;
 use App\Support\Csv;
 use App\Traits\AuthorizesDestructiveActions;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -21,29 +23,7 @@ class AuditLogController extends Controller
         // (OD-10). The check runs before any query.
         $this->authorizeAuditRead();
 
-        $action = $request->input('action');
-        $module = $request->input('module');
-        $keyword = $request->input('q');
-
-        $query = AuditLog::orderBy('created_at', 'desc');
-
-        if ($action) {
-            $query->where('action', $action);
-        }
-
-        if ($module) {
-            $query->where('module', $module);
-        }
-
-        if ($keyword) {
-            $query->where(function ($q) use ($keyword) {
-                $q->where('username', 'like', "%{$keyword}%")
-                  ->orWhere('ip_address', 'like', "%{$keyword}%")
-                  ->orWhere('entity_id', 'like', "%{$keyword}%")
-                  ->orWhere('action', 'like', "%{$keyword}%")
-                  ->orWhere('module', 'like', "%{$keyword}%");
-            });
-        }
+        [$query, $action, $module, $keyword] = $this->filter($request);
 
         $logs = $query->paginate(25)->withQueryString();
 
@@ -118,25 +98,7 @@ class AuditLogController extends Controller
     {
         $this->authorizeAuditExport();
 
-        $action = $request->input('action');
-        $module = $request->input('module');
-        $keyword = $request->input('q');
-
-        $query = AuditLog::orderBy('created_at', 'desc');
-
-        if ($action) {
-            $query->where('action', $action);
-        }
-        if ($module) {
-            $query->where('module', $module);
-        }
-        if ($keyword) {
-            $query->where(function ($q) use ($keyword) {
-                $q->where('username', 'like', "%{$keyword}%")
-                  ->orWhere('ip_address', 'like', "%{$keyword}%")
-                  ->orWhere('entity_id', 'like', "%{$keyword}%");
-            });
-        }
+        [$query, $action, $module, $keyword] = $this->filter($request);
 
         $filename = 'company59_audit_logs_' . date('Ymd_His') . '.csv';
 
@@ -183,5 +145,50 @@ class AuditLogController extends Controller
             'Content-Type'        => 'text/csv; charset=UTF-8',
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",
         ]);
+    }
+
+    /**
+     * Validated filter set shared by the index list and the CSV export.
+     *
+     * `module` labels come from BulkActionService and may be human-readable
+     * Vietnamese names (spaces allowed); `action` values are machine tokens.
+     *
+     * @return array{0: Builder<AuditLog>, 1: string|null, 2: string|null, 3: string|null}
+     */
+    private function filter(Request $request): array
+    {
+        $validated = $request->validate([
+            'action' => ['nullable', 'string', 'max:64', 'alpha_dash'],
+            'module' => ['nullable', 'string', 'max:64', 'regex:/^[\pL\pM\pN _-]+$/u'],
+            'q'      => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $action = $validated['action'] ?? null;
+        $module = $validated['module'] ?? null;
+        $keyword = $validated['q'] ?? null;
+
+        $query = AuditLog::orderBy('created_at', 'desc');
+
+        if ($action !== null && $action !== '') {
+            $query->where('action', $action);
+        }
+
+        if ($module !== null && $module !== '') {
+            $query->where('module', $module);
+        }
+
+        if ($keyword !== null && trim($keyword) !== '') {
+            $like = ContentSearch::likeTerm($keyword);
+
+            $query->where(function (Builder $q) use ($like) {
+                $q->where('username', 'like', $like)
+                  ->orWhere('ip_address', 'like', $like)
+                  ->orWhere('entity_id', 'like', $like)
+                  ->orWhere('action', 'like', $like)
+                  ->orWhere('module', 'like', $like);
+            });
+        }
+
+        return [$query, $action, $module, $keyword];
     }
 }

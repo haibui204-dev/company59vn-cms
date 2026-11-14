@@ -35,7 +35,7 @@
             @endforeach
         </div>
 
-        <div style="text-align: center; margin-top: 2rem;">
+        <div class="text-center mt-2">
             <a href="{{ route('news.index') }}" class="btn-primary">
                 Xem Tất Cả Tin Tức <i class="fa-solid fa-arrow-right"></i>
             </a>

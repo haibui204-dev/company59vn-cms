@@ -1,14 +1,13 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}');">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
-        <h1>{{ \App\Helpers\BannerHelper::getTitle('tin_tuc', $langId, $langId == 2 ? 'COMPANY 59 NEWS & ACTIVITIES' : 'TIN TỨC & SỰ KIỆN CÔNG TY 59') }}</h1>
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('tin_tuc', $langId, lang_is('en', $langId) ? 'COMPANY 59 NEWS & ACTIVITIES' : 'TIN TỨC & SỰ KIỆN CÔNG TY 59') }}</h1>
         <p class="breadcrumbs">
-            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
-            <span>{{ $langId == 2 ? 'News & Events' : 'Tin tức & sự kiện' }}</span>
+            <a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> /
+            <span>{{ lang_is('en', $langId) ? 'News & Events' : 'Tin tức & sự kiện' }}</span>
         </p>
     </div>
 </div>
@@ -36,8 +35,8 @@
                                 <div class="news-body">
                                     <h2 class="news-title"><a href="{{ detail_url($n, 'news.show') }}">{{ $nDesc->name }}</a></h2>
                                     <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($nDesc->intro, 110) }}</p>
-                                    <a href="{{ detail_url($n, 'news.show') }}" class="news-link" aria-label="{{ ($langId == 2 ? 'Read more: ' : 'Xem chi tiết: ').$nDesc->name }}">
-                                        {{ $langId == 2 ? 'Read more' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    <a href="{{ detail_url($n, 'news.show') }}" class="news-link" aria-label="{{ (lang_is('en', $langId) ? 'Read more: ' : 'Xem chi tiết: ').$nDesc->name }}">
+                                        {{ lang_is('en', $langId) ? 'Read more' : 'Xem chi tiết' }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                                     </a>
                                 </div>
                             </div>
@@ -45,24 +44,24 @@
                     @endforeach
                 </div>
 
-                <div style="margin-top: 2rem;">
+                <div class="mt-2">
                     {{ $newsList->links() }}
                 </div>
             </div>
 
             <div>
-                <div style="background: #ffffff; padding: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-blue); box-shadow: var(--shadow-sm);">
+                <div class="bg-white p-15 rounded-sm border-blue shadow-sm">
                     <h2 style="color: var(--blue-primary); font-size: 1.1rem; font-weight: 800; font-family: var(--font-heading); border-bottom: 2px solid var(--orange-accent); padding-bottom: 0.5rem; margin-bottom: 1rem;">
-                        🔥 {{ $langId == 2 ? 'FEATURED NEWS' : 'TIN NỔI BẬT' }}
+                        🔥 {{ lang_is('en', $langId) ? 'FEATURED NEWS' : 'TIN NỔI BẬT' }}
                     </h2>
                     @foreach($hotNews as $hn)
                         @php $hnDesc = $hn->description($langId); @endphp
                         @if($hnDesc)
                             <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);">
-                                <h3 style="font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">
+                                <h3 class="fs-09 fw-700 text-main mb-025">
                                     <a href="{{ detail_url($hn, 'news.show') }}">{{ $hnDesc->name }}</a>
                                 </h3>
-                                <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-regular fa-calendar"></i> {{ $hn->created_at->format('d/m/Y') }}</span>
+                                <span class="fs-075 text-muted"><i class="fa-regular fa-calendar"></i> {{ $hn->created_at->format('d/m/Y') }}</span>
                             </div>
                         @endif
                     @endforeach

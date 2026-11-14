@@ -24,7 +24,7 @@ class UserController extends Controller
     public function index()
     {
         $this->authorize('viewAny', User::class);
-        $users = User::orderBy('user_id', 'asc')->get();
+        $users = User::orderBy('user_id', 'asc')->paginate(20)->withQueryString();
 
         return view('admin.users.index', compact('users'));
     }

@@ -1,16 +1,15 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 4. CÔNG TRÌNH & DỰ ÁN ================= -->
 <section class="section projects-section" id="projects">
     <div class="container">
         <div class="section-header" data-aos="fade-up">
-            <span class="section-subtitle">{{ $langId == 2 ? 'FEATURED PORTFOLIO' : 'Bộ Sưu Tập Công Trình' }}</span>
-            <h2 class="section-title">{{ $langId == 2 ? 'FEATURED' : 'CÁC CÔNG TRÌNH' }} <span>{{ $langId == 2 ? "PROJECTS ({$featuredProjects->count()} PROJECTS)" : "TIÊU BIỂU ({$featuredProjects->count()} DỰ ÁN)" }}</span></h2>
+            <span class="section-subtitle">{{ lang_is('en', $langId) ? 'FEATURED PORTFOLIO' : 'Bộ Sưu Tập Công Trình' }}</span>
+            <h2 class="section-title">{{ lang_is('en', $langId) ? 'FEATURED' : 'CÁC CÔNG TRÌNH' }} <span>{{ lang_is('en', $langId) ? "PROJECTS ({$featuredProjects->count()} PROJECTS)" : "TIÊU BIỂU ({$featuredProjects->count()} DỰ ÁN)" }}</span></h2>
             <div class="section-divider"></div>
         </div>
 
         <!-- Filter Buttons -->
         <div class="project-filter-tabs" data-aos="fade-up">
-            <button class="filter-btn active" data-filter="all">{{ $langId == 2 ? 'All' : 'Tất cả' }} ({{ $featuredProjects->count() }} {{ $langId == 2 ? 'projects' : 'công trình' }})</button>
+            <button class="filter-btn active" data-filter="all">{{ lang_is('en', $langId) ? 'All' : 'Tất cả' }} ({{ $featuredProjects->count() }} {{ lang_is('en', $langId) ? 'projects' : 'công trình' }})</button>
             @if(isset($projectCategories) && $projectCategories->count() > 0)
                 @foreach($projectCategories as $cat)
                     @php $catDesc = $cat->description($langId); @endphp
@@ -80,12 +79,12 @@
             @endforeach
         </div>
 
-        <div class="projects-action-bar" style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;" data-aos="fade-up">
+        <div class="projects-action-bar flex justify-center items-center gap-1 mt-25 flex-wrap" data-aos="fade-up">
             <button type="button" id="load-more-projects-btn" class="btn btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.85rem; font-weight: 700; cursor: pointer; transition: all var(--transition-fast);">
-                <i class="fa-solid fa-angles-down"></i> <span>{{ $langId == 2 ? 'Load More Projects' : 'Xem Thêm Công Trình' }}</span>
+                <i class="fa-solid fa-angles-down"></i> <span>{{ lang_is('en', $langId) ? 'Load More Projects' : 'Xem Thêm Công Trình' }}</span>
             </button>
             <a href="{{ route('projects.index') }}" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.85rem;">
-                {{ $langId == 2 ? 'View All Portfolio' : 'Xem Toàn Bộ Portfolio' }} <i class="fa-solid fa-arrow-right"></i>
+                {{ lang_is('en', $langId) ? 'View All Portfolio' : 'Xem Toàn Bộ Portfolio' }} <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </div>

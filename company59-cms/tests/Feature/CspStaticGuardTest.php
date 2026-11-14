@@ -206,4 +206,82 @@ class CspStaticGuardTest extends TestCase
         );
         $this->assertStringContainsString("'nonce-", $middleware);
     }
+
+    /**
+     * Sprint 3 CSP inline-style budget.
+     *
+     * Baseline history:
+     *  - main d401461, start of Sprint 3: 1,758 style="" attributes in
+     *    resources/views (admin 1,499 / frontend 248 / vendor 8 / api 3).
+     *  - after Sprint 3 slice 1 (frontend high-traffic views + utilities.css):
+     *    1,620 non-empty style attributes (frontend 108, everything else
+     *    untouched). Empty `style=""` in comments is not counted.
+     *
+     * The 10% tolerance absorbs small template churn without hiding a real
+     * regression. The second assertion is the hard ratchet: the count may
+     * never climb back to the pre-Sprint-3 1,758, even though the tolerance
+     * window (1,782) is wider than that baseline.
+     */
+    public function test_inline_style_attribute_count_does_not_regress(): void
+    {
+        $baseline = 1620; // post Sprint 3 slice 1
+        $preSprint3 = 1758; // main d401461
+        $count = 0;
+        $perDirectory = [];
+
+        foreach ($this->bladeFiles() as $path) {
+            $contents = (string) file_get_contents($path);
+            $hits = preg_match_all('/style="[^"]+"/', $contents);
+            if ($hits === 0) {
+                continue;
+            }
+            $count += $hits;
+            $relative = str_replace(
+                str_replace('\\', '/', base_path()) . '/resources/views/',
+                '',
+                str_replace('\\', '/', $path)
+            );
+            $directory = explode('/', $relative)[0];
+            $perDirectory[$directory] = ($perDirectory[$directory] ?? 0) + $hits;
+        }
+
+        arsort($perDirectory);
+        $breakdown = implode(', ', array_map(
+            fn ($directory, $hits) => "{$directory}={$hits}",
+            array_keys($perDirectory),
+            $perDirectory
+        ));
+
+        $this->assertLessThanOrEqual(
+            (int) ceil($baseline * 1.10),
+            $count,
+            "Inline style=\"\" attributes grew past the Sprint 3 budget of {$baseline} (+10%).\nCurrent: {$count} ({$breakdown})"
+        );
+        $this->assertLessThan(
+            $preSprint3,
+            $count,
+            "Inline style=\"\" attributes climbed back to the pre-Sprint-3 count of {$preSprint3}.\nCurrent: {$count} ({$breakdown})"
+        );
+    }
+
+    public function test_frontend_layout_links_the_utility_stylesheet(): void
+    {
+        $layout = (string) file_get_contents(
+            base_path('resources/views/frontend/layouts/main.blade.php')
+        );
+
+        $this->assertStringContainsString(
+            "asset_versioned('css/modules/utilities.css')",
+            $layout,
+            'The Sprint 3 utilities must stay linked through the versioned helper.'
+        );
+        // Utilities are the last design-system layer; inline styles they
+        // replaced always won, so the utilities must win by source order.
+        $this->assertGreaterThan(
+            strpos($layout, "asset_versioned('css/modules/responsive.css')"),
+            strpos($layout, "asset_versioned('css/modules/utilities.css')"),
+            'utilities.css must load after responsive.css.'
+        );
+        $this->assertFileExists(public_path('css/modules/utilities.css'));
+    }
 }

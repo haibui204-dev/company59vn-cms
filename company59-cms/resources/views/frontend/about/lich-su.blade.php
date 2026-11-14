@@ -1,25 +1,24 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lich_su') }}');">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
-        <h1>{{ \App\Helpers\BannerHelper::getTitle('lich_su', $langId, $langId == 2 ? 'TRADITIONAL HISTORY & MILESTONES (1977 - 2026)' : 'LỊCH SỬ TRUYỀN THỐNG (1977 - 2026)') }}</h1>
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('lich_su', $langId, lang_is('en', $langId) ? 'TRADITIONAL HISTORY & MILESTONES (1977 - 2026)' : 'LỊCH SỬ TRUYỀN THỐNG (1977 - 2026)') }}</h1>
         <p class="breadcrumbs">
-            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
-            <span>{{ $langId == 2 ? 'Traditional History' : 'Lịch sử truyền thống' }}</span>
+            <a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> /
+            <span>{{ lang_is('en', $langId) ? 'Traditional History' : 'Lịch sử truyền thống' }}</span>
         </p>
     </div>
 </div>
 
 <section class="section-padding">
     <div class="container">
-        <h2 class="inner-section-heading" style="text-align: center; display: block; margin-bottom: 0.5rem;">
-            {{ \App\Helpers\BannerHelper::getSectionHeading('lich_su', $langId, $langId == 2 ? 'HISTORICAL DEVELOPMENT MILESTONES' : 'CÁC CỘT MỐC LỊCH SỬ PHÁT TRIỂN') }}
+        <h2 class="inner-section-heading text-center block mb-05">
+            {{ \App\Helpers\BannerHelper::getSectionHeading('lich_su', $langId, lang_is('en', $langId) ? 'HISTORICAL DEVELOPMENT MILESTONES' : 'CÁC CỘT MỐC LỊCH SỬ PHÁT TRIỂN') }}
         </h2>
-        <p class="inner-section-subtitle" style="text-align: center; margin-bottom: 3rem;">
-            {{ \App\Helpers\BannerHelper::getSectionSubtitle('lich_su', $langId, $langId == 2 ? 'Nearly 50 years journey of construction, devotion, and sustainable development of Company 59.' : 'Hành trình gần 50 năm xây dựng, trưởng thành và phát triển vững chắc của Công ty 59.') }}
+        <p class="inner-section-subtitle text-center mb-3">
+            {{ \App\Helpers\BannerHelper::getSectionSubtitle('lich_su', $langId, lang_is('en', $langId) ? 'Nearly 50 years journey of construction, devotion, and sustainable development of Company 59.' : 'Hành trình gần 50 năm xây dựng, trưởng thành và phát triển vững chắc của Công ty 59.') }}
         </p>
 
         <div class="timeline-container">

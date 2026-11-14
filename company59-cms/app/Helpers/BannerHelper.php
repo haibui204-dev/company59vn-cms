@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use App\Models\Setting;
+use App\Services\LanguageService;
 
 class BannerHelper
 {
@@ -232,7 +233,7 @@ class BannerHelper
      */
     public static function getSubtitle(string $pageKey, int $langId = 1, ?string $fallback = null): string
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $custom = Setting::getByKey("banner_{$pageKey}_subtitle_{$langSuffix}");
 
         if (!empty($custom)) {
@@ -253,7 +254,7 @@ class BannerHelper
      */
     public static function getTitle(string $pageKey, int $langId = 1, ?string $fallback = null): string
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $custom = Setting::getByKey("banner_{$pageKey}_title_{$langSuffix}");
 
         if (!empty($custom)) {
@@ -274,7 +275,7 @@ class BannerHelper
      */
     public static function getSectionHeading(string $pageKey, int $langId = 1, ?string $fallback = null): string
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $custom = Setting::getByKey("subpage_{$pageKey}_sec_heading_{$langSuffix}");
 
         if (!empty($custom)) {
@@ -295,7 +296,7 @@ class BannerHelper
      */
     public static function getSectionSubtitle(string $pageKey, int $langId = 1, ?string $fallback = null): string
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $custom = Setting::getByKey("subpage_{$pageKey}_sec_subtitle_{$langSuffix}");
 
         if (!empty($custom)) {
@@ -316,7 +317,7 @@ class BannerHelper
      */
     public static function getBadgeTag(string $pageKey, int $langId = 1, ?string $fallback = null): string
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $custom = Setting::getByKey("subpage_{$pageKey}_badge_{$langSuffix}");
 
         if (!empty($custom)) {
@@ -337,7 +338,7 @@ class BannerHelper
      */
     public static function getPillar1(int $langId = 1): array
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $title = Setting::getByKey("subpage_gioi_thieu_p1_title_{$langSuffix}");
         $desc = Setting::getByKey("subpage_gioi_thieu_p1_desc_{$langSuffix}");
 
@@ -356,7 +357,7 @@ class BannerHelper
      */
     public static function getPillar2(int $langId = 1): array
     {
-        $langSuffix = $langId == 2 ? 'en' : 'vi';
+        $langSuffix = LanguageService::isEnglish($langId) ? 'en' : 'vi';
         $title = Setting::getByKey("subpage_gioi_thieu_p2_title_{$langSuffix}");
         $desc = Setting::getByKey("subpage_gioi_thieu_p2_desc_{$langSuffix}");
 

@@ -1,21 +1,20 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}');">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
-        <h1>{{ \App\Helpers\BannerHelper::getTitle('cong_trinh', $langId, $langId == 2 ? 'FEATURED ENGINEERING & CONSTRUCTION WORKS' : 'CÔNG TRÌNH XÂY DỰNG TIÊU BIỂU') }}</h1>
-        <p class="breadcrumbs"><a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / <span>{{ $langId == 2 ? 'Projects' : 'Công trình xây dựng' }}</span></p>
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('cong_trinh', $langId, lang_is('en', $langId) ? 'FEATURED ENGINEERING & CONSTRUCTION WORKS' : 'CÔNG TRÌNH XÂY DỰNG TIÊU BIỂU') }}</h1>
+        <p class="breadcrumbs"><a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> / <span>{{ lang_is('en', $langId) ? 'Projects' : 'Công trình xây dựng' }}</span></p>
     </div>
 </div>
 
 <section class="section projects-section">
     <div class="container">
         <!-- Category Filter Tabs -->
-        <div class="project-filter-tabs" style="margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+        <div class="project-filter-tabs mb-25 flex flex-wrap gap-075 justify-center">
             <a href="{{ route('projects.index') }}" class="filter-btn {{ !$catSlug ? 'active' : '' }}">
-                {{ $langId == 2 ? 'All Projects' : 'Tất Cả Công Trình' }}
+                {{ lang_is('en', $langId) ? 'All Projects' : 'Tất Cả Công Trình' }}
             </a>
             @foreach($categories as $c)
                 @php $cDesc = $c->description($langId); @endphp
@@ -69,7 +68,7 @@
                                     <span class="p-metric-lbl">Tiến độ</span>
                                 </div>
                             </div>
-                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link" aria-label="{{ ($langId == 2 ? 'View details: ' : 'Xem chi tiết: ').$pDesc->name }}">
+                            <a href="{{ detail_url($p, 'projects.show') }}" class="btn-detail-link" aria-label="{{ (lang_is('en', $langId) ? 'View details: ' : 'Xem chi tiết: ').$pDesc->name }}">
                                 Xem Chi Tiết Công Trình <i class="fa-solid fa-arrow-right"></i>
                             </a>
                         </div>
@@ -78,7 +77,7 @@
             @endforeach
         </div>
 
-        <div style="margin-top: 2rem;">
+        <div class="mt-2">
             {{ $projects->links('vendor.pagination.custom') }}
         </div>
     </div>

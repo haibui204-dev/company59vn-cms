@@ -9,6 +9,10 @@ name: CI
 # B-07 (2026-10-27): Laravel 12.70.1 upgrade. The audit gate now runs on an empty
 # allowlist and reports 0 advisories. PHP 8.3 is the proposed target runtime
 # (OD-08 pending); keep every php-version pin below in lockstep with production.
+#
+# Sprint 3 / OD-08: every job pins php-version '8.3' (audit, php-lint, test,
+# test-mysql). composer.json still allows "^8.2" so a local XAMPP PHP 8.2 can
+# run the suite, but CI is the 8.3 gate: never lower these pins to 8.2.
 
 on:
   push:
@@ -157,6 +161,9 @@ jobs:
           APP_DEBUG: 'false'
         run: php artisan deploy:verify
 
+      # Sprint 3: default (file) order is intentional. Do not add random order
+      # here until a clean local `order-by=random` run is evidenced in
+      # docs/evidence/ci/; random order can surface unrelated inter-test coupling.
       - name: Run tests
         run: php artisan test --compact
 
@@ -246,6 +253,8 @@ jobs:
       - name: Bootstrap a clean MySQL test database
         run: php artisan migrate:fresh --seed --force
 
+      # Sprint 3: default (file) order is intentional here too; see the SQLite
+      # test job comment above before enabling random order.
       - name: Run tests on MySQL
         run: php artisan test --compact
 

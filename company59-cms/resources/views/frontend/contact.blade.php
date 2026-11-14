@@ -21,10 +21,10 @@
             </div>
         @endif
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+        <div class="grid grid-2 gap-3">
             <!-- Contact Form -->
-            <div style="background: #ffffff; padding: 2.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);">
-                <h2 class="inner-section-heading text-left" style="margin-bottom: 1.5rem;">
+            <div class="bg-white p-225 rounded-md shadow-sm border-light">
+                <h2 class="inner-section-heading text-left mb-15">
                     <i class="fa-solid fa-paper-plane"></i> {{ $isEn ? 'SEND AN INQUIRY' : 'GỬI THƯ LIÊN HỆ' }}
                 </h2>
                 <form action="{{ route('contact.submit') }}" method="POST">
@@ -38,26 +38,26 @@
                         </div>
                     @endif
 
-                    <div style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="contact-fullname" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $isEn ? 'Full Name *' : 'Họ và tên *' }}</label>
+                    <div class="mb-125">
+                        <label class="form-label block fw-600 mb-04 text-main" for="contact-fullname">{{ $isEn ? 'Full Name *' : 'Họ và tên *' }}</label>
                         <input type="text" id="contact-fullname" name="fullname" class="form-control" autocomplete="name" required placeholder="{{ $isEn ? 'Enter your full name' : 'Nhập họ và tên đầy đủ' }}" value="{{ old('fullname') }}" @error('fullname') aria-invalid="true" @enderror>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div class="grid grid-2 gap-1 mb-125">
                         <div>
-                            <label class="form-label" for="contact-email" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">Email *</label>
+                            <label class="form-label block fw-600 mb-04 text-main" for="contact-email">Email *</label>
                             <input type="email" id="contact-email" name="email" class="form-control" autocomplete="email" inputmode="email" required placeholder="example@domain.com" value="{{ old('email') }}" @error('email') aria-invalid="true" @enderror>
                         </div>
                         <div>
-                            <label class="form-label" for="contact-phone" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $isEn ? 'Phone Number' : 'Số điện thoại' }}</label>
+                            <label class="form-label block fw-600 mb-04 text-main" for="contact-phone">{{ $isEn ? 'Phone Number' : 'Số điện thoại' }}</label>
                             <input type="tel" id="contact-phone" name="phone" class="form-control" autocomplete="tel" inputmode="tel" placeholder="0901234567" value="{{ old('phone') }}">
                         </div>
                     </div>
-                    <div style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="contact-subject" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $isEn ? 'Subject' : 'Tiêu đề' }}</label>
+                    <div class="mb-125">
+                        <label class="form-label block fw-600 mb-04 text-main" for="contact-subject">{{ $isEn ? 'Subject' : 'Tiêu đề' }}</label>
                         <input type="text" id="contact-subject" name="subject" class="form-control" autocomplete="off" placeholder="{{ $isEn ? 'Engineering consultation / Bidding inquiry' : 'Về việc thi công / tư vấn dự án' }}" value="{{ old('subject') }}">
                     </div>
-                    <div style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="contact-message" style="display:block; font-weight:600; margin-bottom:0.4rem; color:var(--text-main);">{{ $isEn ? 'Message Content *' : 'Nội dung tin nhắn *' }}</label>
+                    <div class="mb-125">
+                        <label class="form-label block fw-600 mb-04 text-main" for="contact-message">{{ $isEn ? 'Message Content *' : 'Nội dung tin nhắn *' }}</label>
                         <textarea id="contact-message" name="message" rows="5" class="form-control" autocomplete="off" required placeholder="{{ $isEn ? 'Enter details of your project or requirements...' : 'Nội dung cần liên hệ tư vấn...' }}" @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>
                     </div>
 
@@ -76,10 +76,10 @@
                     <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 900; color: var(--accent-gold); margin-bottom: 1.25rem; text-transform: uppercase;">
                         {{ $isEn ? 'COMPANY 59 HEADQUARTERS' : 'TRỤ SỞ CÔNG TY 59' }}
                     </h3>
-                    <p style="margin-bottom: 0.85rem; font-size: 0.95rem;"><i class="fa-solid fa-location-dot" style="color: var(--accent-gold); width: 22px;"></i> {{ $address }}</p>
-                    <p style="margin-bottom: 0.85rem; font-size: 0.95rem;"><i class="fa-solid fa-phone" style="color: var(--accent-gold); width: 22px;"></i> Hotline: {{ $hotline }}</p>
-                    <p style="margin-bottom: 0.85rem; font-size: 0.95rem;"><i class="fa-solid fa-fax" style="color: var(--accent-gold); width: 22px;"></i> Fax: {{ $fax }}</p>
-                    <p style="margin-bottom: 0.85rem; font-size: 0.95rem;"><i class="fa-solid fa-envelope" style="color: var(--accent-gold); width: 22px;"></i> Email: {{ $email }}</p>
+                    <p class="mb-085 fs-095"><i class="fa-solid fa-location-dot text-gold w-22"></i> {{ $address }}</p>
+                    <p class="mb-085 fs-095"><i class="fa-solid fa-phone text-gold w-22"></i> Hotline: {{ $hotline }}</p>
+                    <p class="mb-085 fs-095"><i class="fa-solid fa-fax text-gold w-22"></i> Fax: {{ $fax }}</p>
+                    <p class="mb-085 fs-095"><i class="fa-solid fa-envelope text-gold w-22"></i> Email: {{ $email }}</p>
                 </div>
 
                 @if($mapEmbedUrl)

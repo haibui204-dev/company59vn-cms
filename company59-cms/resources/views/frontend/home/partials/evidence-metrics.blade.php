@@ -1,4 +1,3 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 3. EVIDENCE-BASED METRICS ================= -->
 <section class="section about-section" id="about">
     <div class="container">
@@ -38,7 +37,7 @@
 
             <div class="evidence-card">
                 <div class="evidence-icon"><i class="{{ $counters['stat_3']['icon'] ?? 'fa-solid fa-shield-virus' }}"></i></div>
-                <div class="evidence-num" data-counter="0" data-suffix="{{ $langId == 2 ? ' Incidents' : ' Sự Cố' }}">{{ $counters['stat_3']['val'] ?? ($langId == 2 ? '0 Incidents' : '0 Sự Cố') }}</div>
+                <div class="evidence-num" data-counter="0" data-suffix="{{ lang_is('en', $langId) ? ' Incidents' : ' Sự Cố' }}">{{ $counters['stat_3']['val'] ?? (lang_is('en', $langId) ? '0 Incidents' : '0 Sự Cố') }}</div>
                 <div class="evidence-title">{{ $counters['stat_3']['title'] ?? 'An toàn lao động HSE tuyệt đối' }}</div>
                 <div class="evidence-desc">{{ $counters['stat_3']['desc'] ?? 'Áp dụng nghiêm ngặt quy trình quản lý ISO 45001:2018 và bảo hộ lao động tiêu chuẩn Quân đội.' }}</div>
             </div>

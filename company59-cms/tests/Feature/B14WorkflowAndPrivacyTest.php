@@ -446,7 +446,11 @@ class B14WorkflowAndPrivacyTest extends TestCase
         $target = $this->user('b14_lifecycle_target', 'editor');
 
         try {
-            $response = $this->actingAs($super)->get(route('admin.users.index'));
+            // The user index is paginated at 20 rows, ordered by user_id.
+            $rank = User::where('user_id', '<=', $target->user_id)->count();
+            $page = (int) ceil($rank / 20);
+
+            $response = $this->actingAs($super)->get(route('admin.users.index', ['page' => $page]));
             $response->assertOk();
             $response->assertSee(route('admin.users.force-password-reset', $target->user_id), false);
             $response->assertSee(route('admin.users.logout-all', $target->user_id), false);

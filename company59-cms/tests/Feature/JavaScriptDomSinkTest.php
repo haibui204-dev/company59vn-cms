@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -17,9 +18,7 @@ class JavaScriptDomSinkTest extends TestCase
         'public/js/image-uploader.js',
     ];
 
-    /**
-     * @dataProvider guardedFiles
-     */
+    #[DataProvider('guardedFiles')]
     public function test_javascript_builds_dom_without_html_string_sinks(string $relativePath): void
     {
         $path = base_path($relativePath);

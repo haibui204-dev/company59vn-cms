@@ -1,0 +1,153 @@
+/* ==========================================================================
+   UTILITY CLASSES (Sprint 3 CSP inline-style migration)
+   ==========================================================================
+   These classes replace the most repeated inline style="" declarations in
+   the frontend Blade templates so that style-src can eventually drop
+   'unsafe-inline'. Each rule mirrors the inline declaration it replaced,
+   value for value.
+
+   Loaded LAST in frontend/layouts/main.blade.php (after responsive.css):
+   equal-specificity rules win by source order, exactly like the inline
+   style they replaced. No !important, so the deliberate responsive.css
+   overrides that used to beat those inline styles keep beating them.
+
+   Each selector is deliberately doubled (`.mb-1.mb-1`) for specificity
+   0,2,0. Inline styles beat component rules such as `.compliance-list li`
+   (0,1,1); a single-class utility would lose that cascade and change the
+   layout. The doubled form restores the inline precedence without using
+   !important, keeping the documented responsive !important overrides
+   (mobile grid collapse) in control.
+
+   Top repeated patterns migrated (baseline 1,758 inline styles):
+     1.  margin-bottom: 1rem              -> .mb-1
+     2.  align-items: center              -> .items-center
+     3.  display: flex                    -> .flex
+     4.  width: 100%                      -> .w-100
+     5.  font-weight: 700                 -> .fw-700
+     6.  display: block                   -> .block
+     7.  text-align: center               -> .text-center
+     8.  color: var(--blue-primary)       -> .text-blue
+     9.  gap: 0.5rem                      -> .gap-05
+     10. color: var(--accent-gold)        -> .text-gold
+     11. display: grid                    -> .grid
+     12. box-shadow: var(--shadow-sm)     -> .shadow-sm
+     13. font-weight: 600                 -> .fw-600
+     14. font-size: 0.85rem               -> .fs-085
+     15. font-weight: 800                 -> .fw-800
+     16. color: var(--text-muted)         -> .text-muted
+     17. margin-bottom: 1.25rem           -> .mb-125
+     18. font-family: var(--font-heading) -> .font-heading
+     19. margin-bottom: 2rem              -> .mb-2
+     20. border-radius: var(--radius-sm)  -> .rounded-sm
+
+   Only classes actually used by the migrated templates are defined here.
+   ========================================================================== */
+
+/* --- Spacing: margin-bottom (0.25rem steps) --- */
+.mb-0.mb-0 { margin-bottom: 0; }
+.mb-025.mb-025 { margin-bottom: 0.25rem; }
+.mb-035.mb-035 { margin-bottom: 0.35rem; }
+.mb-04.mb-04 { margin-bottom: 0.4rem; }
+.mb-05.mb-05 { margin-bottom: 0.5rem; }
+.mb-085.mb-085 { margin-bottom: 0.85rem; }
+.mb-1.mb-1 { margin-bottom: 1rem; }
+.mb-125.mb-125 { margin-bottom: 1.25rem; }
+.mb-15.mb-15 { margin-bottom: 1.5rem; }
+.mb-2.mb-2 { margin-bottom: 2rem; }
+.mb-25.mb-25 { margin-bottom: 2.5rem; }
+.mb-3.mb-3 { margin-bottom: 3rem; }
+.mb-4.mb-4 { margin-bottom: 4rem; }
+
+/* --- Spacing: margin-top --- */
+.mt-025.mt-025 { margin-top: 0.25rem; }
+.mt-035.mt-035 { margin-top: 0.35rem; }
+.mt-15.mt-15 { margin-top: 1.5rem; }
+.mt-2.mt-2 { margin-top: 2rem; }
+.mt-25.mt-25 { margin-top: 2.5rem; }
+
+/* --- Spacing: shorthand --- */
+.m-0.m-0 { margin: 0; }
+.my-075.my-075 { margin: 0.75rem 0; }
+.my-15-05.my-15-05 { margin: 1.5rem 0 .5rem; }
+
+/* --- Spacing: padding --- */
+.p-04.p-04 { padding: 0.4rem; }
+.p-15.p-15 { padding: 1.5rem; }
+.p-225.p-225 { padding: 2.25rem; }
+
+/* --- Layout & flexbox --- */
+.flex.flex { display: flex; }
+.block.block { display: block; }
+.inline-flex.inline-flex { display: inline-flex; }
+.grid.grid { display: grid; }
+.items-center.items-center { align-items: center; }
+.items-start.items-start { align-items: flex-start; }
+.justify-center.justify-center { justify-content: center; }
+.justify-between.justify-between { justify-content: space-between; }
+.flex-wrap.flex-wrap { flex-wrap: wrap; }
+.gap-05.gap-05 { gap: 0.5rem; }
+.gap-075.gap-075 { gap: 0.75rem; }
+.gap-1.gap-1 { gap: 1rem; }
+.gap-125.gap-125 { gap: 1.25rem; }
+.gap-3.gap-3 { gap: 3rem; }
+.flex-1.flex-1 { flex: 1; }
+.w-100.w-100 { width: 100%; }
+.h-100.h-100 { height: 100%; }
+.w-22.w-22 { width: 22px; }
+
+/* Grid templates. .grid-2 is also listed in responsive.css so the mobile
+   one-column override keeps applying now that the inline style is gone. */
+.grid-2.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-21.grid-21 { grid-template-columns: 2fr 1fr; }
+
+/* --- Typography --- */
+.text-center.text-center { text-align: center; }
+.fw-600.fw-600 { font-weight: 600; }
+.fw-700.fw-700 { font-weight: 700; }
+.fw-800.fw-800 { font-weight: 800; }
+.fs-075.fs-075 { font-size: 0.75rem; }
+.fs-078.fs-078 { font-size: 0.78rem; }
+.fs-082.fs-082 { font-size: 0.82rem; }
+.fs-085.fs-085 { font-size: 0.85rem; }
+.fs-088.fs-088 { font-size: 0.88rem; }
+.fs-09.fs-09 { font-size: 0.9rem; }
+.fs-095.fs-095 { font-size: 0.95rem; }
+.fs-11.fs-11 { font-size: 1.1rem; }
+.fs-12.fs-12 { font-size: 1.2rem; }
+.fs-125.fs-125 { font-size: 1.25rem; }
+.fs-135.fs-135 { font-size: 1.35rem; }
+.fs-14.fs-14 { font-size: 1.4rem; }
+.fs-15.fs-15 { font-size: 1.5rem; }
+.fs-3.fs-3 { font-size: 3rem; }
+.font-heading.font-heading { font-family: var(--font-heading); }
+.leading-16.leading-16 { line-height: 1.6; }
+.leading-165.leading-165 { line-height: 1.65; }
+.leading-18.leading-18 { line-height: 1.8; }
+.underline.underline { text-decoration: underline; }
+
+/* --- Brand & neutral colors --- */
+.text-blue.text-blue { color: var(--blue-primary); }
+.text-gold.text-gold { color: var(--accent-gold); }
+.text-orange.text-orange { color: var(--orange-accent); }
+.text-orange-text.text-orange-text { color: var(--orange-text); }
+.text-main.text-main { color: var(--text-main); }
+.text-muted.text-muted { color: var(--text-muted); }
+.text-white.text-white { color: #ffffff; }
+.text-navy.text-navy { color: #0b2545; }
+.text-amber.text-amber { color: #f59e0b; }
+.text-sky-700.text-sky-700 { color: #0369a1; }
+.text-red-700.text-red-700 { color: #991b1b; }
+.text-slate-500.text-slate-500 { color: #64748b; }
+.text-slate-600.text-slate-600 { color: #475569; }
+.text-slate-700.text-slate-700 { color: #334155; }
+.text-slate-800.text-slate-800 { color: #1e293b; }
+
+/* --- Surfaces & depth --- */
+.bg-white.bg-white { background: #ffffff; }
+.border-light.border-light { border: 1px solid var(--border-light); }
+.border-blue.border-blue { border: 1px solid var(--border-blue); }
+.border-slate-300.border-slate-300 { border: 1px solid #cbd5e1; }
+.rounded-sm.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md.rounded-md { border-radius: var(--radius-md); }
+.rounded-4.rounded-4 { border-radius: 4px; }
+.shadow-sm.shadow-sm { box-shadow: var(--shadow-sm); }

@@ -41,6 +41,11 @@ class Kernel extends HttpKernel
         ],
     ];
 
+    // Laravel 13 runway: this legacy `$routeMiddleware` alias list is still
+    // supported in Laravel 12, but Laravel 11+ expects the aliases in
+    // bootstrap/app.php via ->withMiddleware(fn (Middleware $middleware) =>
+    // $middleware->alias([...])). Move it there during the upgrade; do not add
+    // new aliases here.
     protected $routeMiddleware = [
         'auth'       => \Illuminate\Auth\Middleware\Authenticate::class,
         'admin.auth' => \App\Http\Middleware\AdminAuth::class,

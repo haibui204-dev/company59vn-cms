@@ -103,8 +103,8 @@ class SeoPresenter
         $title = $this->meta->siteName($langId);
         $description = $this->meta->describe(
             Setting::getByKey(
-                $langId === 2 ? 'seo_description_home_en' : 'seo_description_home',
-                $langId === 2
+                LanguageService::isEnglish($langId) ? 'seo_description_home_en' : 'seo_description_home',
+                LanguageService::isEnglish($langId)
                     ? 'Company 59 - Ministry of National Defence delivers defence, civil, industrial and infrastructure construction with safety, efficiency and sustainable development.'
                     : 'Công ty TNHH MTV 59 - Bộ Quốc Phòng thi công công trình quốc phòng, dân dụng, công nghiệp và hạ tầng kỹ thuật; an toàn, hiệu quả, phát triển vững chắc.'
             ),
@@ -176,16 +176,16 @@ class SeoPresenter
         $heading = $this->meta->plain(BannerHelper::getTitle($key, $langId));
         $title = $heading;
         if ($page > 1) {
-            $title .= $langId === 2 ? ' - Page '.$page : ' - Trang '.$page;
+            $title .= LanguageService::isEnglish($langId) ? ' - Page '.$page : ' - Trang '.$page;
         }
         $title = $this->meta->titleWithBrand($title, $langId);
 
         $description = BannerHelper::getSectionSubtitle($key, $langId);
         if ($cat !== null) {
-            $description .= $langId === 2 ? ' Filtered results.' : ' Kết quả đã lọc.';
+            $description .= LanguageService::isEnglish($langId) ? ' Filtered results.' : ' Kết quả đã lọc.';
         }
         if ($page > 1) {
-            $description .= $langId === 2 ? ' Page '.$page.'.' : ' Trang '.$page.'.';
+            $description .= LanguageService::isEnglish($langId) ? ' Page '.$page.'.' : ' Trang '.$page.'.';
         }
         $description = $this->meta->describe($description, $heading, $langId);
 
@@ -208,14 +208,14 @@ class SeoPresenter
     public function forSearch(string $query, int $langId): SeoMeta
     {
         $query = $this->meta->plain($query);
-        $base = $langId === 2 ? 'Search results' : 'Kết quả tìm kiếm';
+        $base = LanguageService::isEnglish($langId) ? 'Search results' : 'Kết quả tìm kiếm';
         $title = $this->meta->titleWithBrand($query !== '' ? $base.': '.$query : $base, $langId);
         $description = $this->meta->describe(
             $query !== ''
-                ? ($langId === 2
+                ? (LanguageService::isEnglish($langId)
                     ? 'Search results for "'.$query.'" on the official Company 59 website.'
                     : 'Kết quả tra cứu cho "'.$query.'" trên website chính thức của Công ty 59.')
-                : ($langId === 2
+                : (LanguageService::isEnglish($langId)
                     ? 'Search Company 59 projects, news, capacity reports and member companies.'
                     : 'Tra cứu công trình, tin tức, báo cáo năng lực và đơn vị thành viên của Công ty 59.'),
             $base,
@@ -242,8 +242,8 @@ class SeoPresenter
      */
     public function forPrivacy(int $langId): SeoMeta
     {
-        $title = $langId === 2 ? 'Privacy Policy' : 'Chính sách bảo mật';
-        $description = $langId === 2
+        $title = LanguageService::isEnglish($langId) ? 'Privacy Policy' : 'Chính sách bảo mật';
+        $description = LanguageService::isEnglish($langId)
             ? 'How Company 59 collects, uses, stores and deletes personal data submitted through its contact and recruitment forms.'
             : 'Cách Công ty 59 thu thập, sử dụng, lưu trữ và xóa dữ liệu cá nhân gửi qua biểu mẫu liên hệ và tuyển dụng.';
         $canonical = $this->alternates->absolute('/chinh-sach-bao-mat', $langId);
@@ -274,7 +274,7 @@ class SeoPresenter
         );
 
         $hasEnglish = $this->meta->hasEnglish($entity);
-        $robots = ($langId === 2 && ! $hasEnglish) ? 'noindex, follow' : 'index, follow';
+        $robots = (LanguageService::isEnglish($langId) && ! $hasEnglish) ? 'noindex, follow' : 'index, follow';
         if ($type === SlugService::NEWS) {
             $robots = $robots === 'index, follow'
                 ? 'index, follow, max-image-preview:large'
@@ -439,8 +439,8 @@ class SeoPresenter
 
         $requestPath = (string) ($request->attributes->get('seo_original_path') ?: '/'.ltrim($request->path(), '/'));
         $canonical = $this->alternates->absolute($requestPath, $langId);
-        $title = $langId === 2 ? 'Page not found | Company 59' : 'Không tìm thấy trang | Công ty 59';
-        $description = $langId === 2
+        $title = LanguageService::isEnglish($langId) ? 'Page not found | Company 59' : 'Không tìm thấy trang | Công ty 59';
+        $description = LanguageService::isEnglish($langId)
             ? 'The requested page does not exist on the Company 59 website.'
             : 'Trang bạn yêu cầu không tồn tại trên website Công ty 59.';
 

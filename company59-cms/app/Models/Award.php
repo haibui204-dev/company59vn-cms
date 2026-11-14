@@ -29,8 +29,17 @@ class Award extends Model
         return $this->hasMany(AwardTranslation::class, 'award_id');
     }
 
+    /**
+     * Sprint 3: reuse the eager-loaded `translations` relation when present so
+     * list pages do not re-query once per row. Callers keep their existing
+     * locale fallback chain when a translation is missing.
+     */
     public function translation(string $locale = 'vi')
     {
+        if ($this->relationLoaded('translations')) {
+            return $this->getRelation('translations')->firstWhere('locale', $locale);
+        }
+
         return $this->translations()->where('locale', $locale)->first();
     }
 }

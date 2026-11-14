@@ -96,7 +96,8 @@ company59-cms/
 ├── database/
 │   ├── migrations/                 # Automated database migrations
 │   ├── seeders/                    # Deterministic production seeders
-│   └── company59_production_clean.sql # Legacy sanitized dump — owner-gated; do not import without OD-14 approval
+│   └── fixtures/
+│       └── company59_production_clean.sql # Legacy sanitized dump — owner-gated; do not import without OD-14 approval
 ├── docs/                           # Handover, deployment, and architecture documentation
 ├── public/
 │   ├── css/

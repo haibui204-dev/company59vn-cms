@@ -1,22 +1,21 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('nang_luc_thiet_bi') }}');">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
-        <h1>{{ \App\Helpers\BannerHelper::getTitle('nang_luc_thiet_bi', $langId, $langId == 2 ? 'EQUIPMENT & HEAVY MACHINERY CAPACITY' : 'NĂNG LỰC CƠ GIỚI & THIẾT BỊ THI CÔNG') }}</h1>
-        <p class="breadcrumbs"><a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / <span>{{ $langId == 2 ? 'Machinery & Equipment' : 'Năng lực thiết bị' }}</span></p>
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('nang_luc_thiet_bi', $langId, lang_is('en', $langId) ? 'EQUIPMENT & HEAVY MACHINERY CAPACITY' : 'NĂNG LỰC CƠ GIỚI & THIẾT BỊ THI CÔNG') }}</h1>
+        <p class="breadcrumbs"><a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> / <span>{{ lang_is('en', $langId) ? 'Machinery & Equipment' : 'Năng lực thiết bị' }}</span></p>
     </div>
 </div>
 
 <section class="section-padding">
     <div class="container">
         <h2 class="inner-section-heading">
-            {{ \App\Helpers\BannerHelper::getSectionHeading('nang_luc_thiet_bi', $langId, $langId == 2 ? 'HEAVY MACHINERY & SPECIALIZED FLEET CAPACITY' : 'TRANG THIẾT BỊ & CƠ GIỚI THI CÔNG HIỆN ĐẠI') }}
+            {{ \App\Helpers\BannerHelper::getSectionHeading('nang_luc_thiet_bi', $langId, lang_is('en', $langId) ? 'HEAVY MACHINERY & SPECIALIZED FLEET CAPACITY' : 'TRANG THIẾT BỊ & CƠ GIỚI THI CÔNG HIỆN ĐẠI') }}
         </h2>
         <p class="inner-section-subtitle">
-            {{ \App\Helpers\BannerHelper::getSectionSubtitle('nang_luc_thiet_bi', $langId, $langId == 2 ? 'Modern specialized construction machinery synchronously imported from Germany and Japan.' : 'Sở hữu hệ thống máy móc, thiết bị cơ giới thi công tiên tiến đáp ứng mọi công trình quy mô lớn của Quân đội và Dân dụng.') }}
+            {{ \App\Helpers\BannerHelper::getSectionSubtitle('nang_luc_thiet_bi', $langId, lang_is('en', $langId) ? 'Modern specialized construction machinery synchronously imported from Germany and Japan.' : 'Sở hữu hệ thống máy móc, thiết bị cơ giới thi công tiên tiến đáp ứng mọi công trình quy mô lớn của Quân đội và Dân dụng.') }}
         </p>
 
         <div class="equip-grid">

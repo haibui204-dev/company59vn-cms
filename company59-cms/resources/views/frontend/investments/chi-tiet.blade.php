@@ -1,9 +1,8 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @php 
     $iDesc = $investment->description($langId); 
-    $invTitle = $iDesc ? $iDesc->name : ($langId == 2 ? 'Investment Project Details' : 'Chi tiết dự án đầu tư');
+    $invTitle = $iDesc ? $iDesc->name : (lang_is('en', $langId) ? 'Investment Project Details' : 'Chi tiết dự án đầu tư');
     $invImg = image_display_url($investment->image, 'images/hero/hero_banner_civil_landmark.jpg');
 @endphp
 
@@ -13,8 +12,8 @@
     <div class="container banner-content">
         <h1>{{ $invTitle }}</h1>
         <p class="breadcrumbs">
-            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
-            <a href="{{ route('investments.index') }}">{{ $langId == 2 ? 'Investments' : 'Dự án đầu tư' }}</a> / 
+            <a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> /
+            <a href="{{ route('investments.index') }}">{{ lang_is('en', $langId) ? 'Investments' : 'Dự án đầu tư' }}</a> /
             <span>{{ \Illuminate\Support\Str::limit($invTitle, 35) }}</span>
         </p>
     </div>
@@ -22,11 +21,11 @@
 
 <section class="section-padding">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+        <div class="grid grid-21 gap-3">
             <div>
                 <!-- Main Image -->
-                <div style="margin-bottom: 2rem;">
-                    <x-responsive-image
+                <div class="mb-2">
+                    <x-responsive-image class="w-100 rounded-md shadow-sm"
                         :src="$invImg"
                         :alt="$invTitle"
                         sizes="(max-width: 900px) 100vw, 900px"
@@ -35,12 +34,12 @@
                         fetchpriority="high"
                         fallback="images/hero/hero_banner_civil_landmark.jpg"
                         data-fallback-src="{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}"
-                        style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);" />
+                        />
                 </div>
 
                 @if($investment->images && $investment->images->count() > 0)
-                    <h2 style="color: var(--blue-primary); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-images" style="color: #f59e0b;"></i> {{ $langId == 2 ? 'INVESTMENT PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ' }}
+                    <h2 class="text-blue font-heading fs-125 fw-800 mb-1 flex items-center gap-05">
+                        <i class="fa-solid fa-images text-amber"></i> {{ lang_is('en', $langId) ? 'INVESTMENT PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ' }}
                     </h2>
                     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
                         @foreach($investment->images as $idx => $gImg)
@@ -51,7 +50,7 @@
                             <a href="{{ $gPath }}" class="glightbox" data-gallery="investment-gallery" data-title="{{ $gCaption }}" style="display: block; position: relative; border-radius: var(--radius-sm, 6px); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid var(--border-light, #e2e8f0); text-decoration: none;">
                                 <img src="{{ $gPath }}" alt="{{ $gCaption }}" data-fallback-src="{{ asset('images/hero/hero_banner_civil_landmark.jpg') }}" style="width: 100%; height: 140px; object-fit: cover; transition: transform 0.3s ease; display: block;" class="gallery-zoom-img">
                                 <div style="position: absolute; bottom: 0; inset-inline: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%); padding: 0.4rem 0.6rem; color: #fff; font-size: 0.75rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between;">
-                                    <span><i class="fa-solid fa-camera"></i> {{ $langId == 2 ? 'Photo #' : 'Ảnh #' }}{{ $idx + 1 }}</span>
+                                    <span><i class="fa-solid fa-camera"></i> {{ lang_is('en', $langId) ? 'Photo #' : 'Ảnh #' }}{{ $idx + 1 }}</span>
                                     <i class="fa-solid fa-magnifying-glass-plus"></i>
                                 </div>
                             </a>
@@ -60,36 +59,36 @@
                 @endif
 
                 <h2 class="inner-section-heading text-left">
-                    {{ $langId == 2 ? 'PROJECT OVERVIEW & SPECIFICATIONS' : 'NỘI DUNG CHI TIẾT DỰ ÁN' }}
+                    {{ lang_is('en', $langId) ? 'PROJECT OVERVIEW & SPECIFICATIONS' : 'NỘI DUNG CHI TIẾT DỰ ÁN' }}
                 </h2>
-                <div class="article-body" style="margin-top: 1.5rem; line-height: 1.8;">
+                <div class="article-body mt-15 leading-18">
                     {!! \App\Services\HtmlSanitizerService::clean($iDesc->description ?? $iDesc->intro ?? '') !!}
                 </div>
             </div>
 
             <div>
                 <div class="spec-panel">
-                    <h3 class="spec-panel-title">{{ $langId == 2 ? 'INVESTMENT PARAMETERS' : 'THÔNG SỐ ĐẦU TƯ' }}</h3>
+                    <h3 class="spec-panel-title">{{ lang_is('en', $langId) ? 'INVESTMENT PARAMETERS' : 'THÔNG SỐ ĐẦU TƯ' }}</h3>
 
                     <div class="spec-row">
-                        <span class="spec-label">{{ $langId == 2 ? 'Total Capital' : 'Tổng vốn đầu tư' }}</span>
-                        <span class="spec-value" style="color: var(--orange-text);">{{ $investment->total_capital }}</span>
+                        <span class="spec-label">{{ lang_is('en', $langId) ? 'Total Capital' : 'Tổng vốn đầu tư' }}</span>
+                        <span class="spec-value text-orange-text">{{ $investment->total_capital }}</span>
                     </div>
                     <div class="spec-row">
-                        <span class="spec-label">{{ $langId == 2 ? 'Location' : 'Địa điểm' }}</span>
+                        <span class="spec-label">{{ lang_is('en', $langId) ? 'Location' : 'Địa điểm' }}</span>
                         <span class="spec-value">{{ $investment->location }}</span>
                     </div>
                     <div class="spec-row">
-                        <span class="spec-label">{{ $langId == 2 ? 'Land Area' : 'Diện tích quỹ đất' }}</span>
+                        <span class="spec-label">{{ lang_is('en', $langId) ? 'Land Area' : 'Diện tích quỹ đất' }}</span>
                         <span class="spec-value">{{ $investment->land_area }}</span>
                     </div>
                     <div class="spec-row">
-                        <span class="spec-label">{{ $langId == 2 ? 'Project Status' : 'Trạng thái tiến độ' }}</span>
+                        <span class="spec-label">{{ lang_is('en', $langId) ? 'Project Status' : 'Trạng thái tiến độ' }}</span>
                         <span class="spec-value">{{ $investment->project_status }}</span>
                     </div>
 
-                    <a href="{{ route('contact.index') }}" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-envelope"></i> {{ $langId == 2 ? 'Contact for Investment Inquiries' : 'Liên hệ tư vấn đầu tư' }}
+                    <a href="{{ route('contact.index') }}" class="btn btn-primary w-100 justify-center mt-15 flex items-center gap-05">
+                        <i class="fa-solid fa-envelope"></i> {{ lang_is('en', $langId) ? 'Contact for Investment Inquiries' : 'Liên hệ tư vấn đầu tư' }}
                     </a>
                 </div>
             </div>

@@ -1,10 +1,9 @@
-{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @php
     $aboutDesc = $about ? $about->description($langId) : null;
-    $aboutTitle = $aboutDesc ? $aboutDesc->name : ($langId == 2 ? 'COMPANY OVERVIEW - COMPANY 59' : 'TỔNG QUAN CÔNG TY TNHH MTV 59');
-    $aboutContent = $aboutDesc ? $aboutDesc->description : ($langId == 2 
+    $aboutTitle = $aboutDesc ? $aboutDesc->name : (lang_is('en', $langId) ? 'COMPANY OVERVIEW - COMPANY 59' : 'TỔNG QUAN CÔNG TY TNHH MTV 59');
+    $aboutContent = $aboutDesc ? $aboutDesc->description : (lang_is('en', $langId)
         ? 'Company 59 is a leading military enterprise under the Ministry of National Defence, specializing in defense, civil, industrial and infrastructure construction.'
         : 'Công ty TNHH MTV 59 - Bộ Quốc Phòng là doanh nghiệp quân đội uy tín hàng đầu trong lĩnh vực thi công xây lắp công trình quốc phòng, dân dụng, công nghiệp và phát triển hạ tầng kỹ thuật hiện đại.');
     
@@ -23,8 +22,8 @@
     <div class="container banner-content">
         <h1>{{ $aboutTitle }}</h1>
         <p class="breadcrumbs">
-            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
-            <span>{{ $langId == 2 ? 'About Us' : 'Giới thiệu' }}</span>
+            <a href="{{ route('home') }}">{{ lang_is('en', $langId) ? 'Home' : 'Trang chủ' }}</a> /
+            <span>{{ lang_is('en', $langId) ? 'About Us' : 'Giới thiệu' }}</span>
         </p>
     </div>
 </div>
@@ -34,11 +33,11 @@
         <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center;">
             <div>
                 @php
-                    $badgeTag = \App\Helpers\BannerHelper::getBadgeTag('gioi_thieu', $langId, $langId == 2 ? 'MINISTRY OF NATIONAL DEFENCE - TRADITION SINCE 1977' : 'BỘ QUỐC PHÒNG — TRUYỀN THỐNG TỪ 1977');
+                    $badgeTag = \App\Helpers\BannerHelper::getBadgeTag('gioi_thieu', $langId, lang_is('en', $langId) ? 'MINISTRY OF NATIONAL DEFENCE - TRADITION SINCE 1977' : 'BỘ QUỐC PHÒNG — TRUYỀN THỐNG TỪ 1977');
                     $pillar1 = \App\Helpers\BannerHelper::getPillar1($langId);
                     $pillar2 = \App\Helpers\BannerHelper::getPillar2($langId);
                 @endphp
-                <div class="section-tag" style="margin-bottom: 0.5rem;">
+                <div class="section-tag mb-05">
                     <i class="fa-solid fa-shield-halved" style="color: var(--accent-gold); margin-right: 6px;"></i>
                     {{ $badgeTag }}
                 </div>
@@ -53,32 +52,32 @@
                 <!-- Core Pillars Highlights -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2rem;">
                     <div style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-sm); border-left: 4px solid var(--blue-primary); box-shadow: var(--shadow-sm);">
-                        <div style="font-weight: 700; color: var(--blue-primary); margin-bottom: 0.25rem;">
+                        <div class="fw-700 text-blue mb-025">
                             <i class="fa-solid fa-medal" style="color: var(--accent-gold); margin-right: 6px;"></i>
                             {{ $pillar1['title'] }}
                         </div>
-                        <div style="font-size: 0.88rem; color: var(--text-muted);">
+                        <div class="fs-088 text-muted">
                             {{ $pillar1['desc'] }}
                         </div>
                     </div>
 
                     <div style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-sm); border-left: 4px solid var(--accent-gold); box-shadow: var(--shadow-sm);">
-                        <div style="font-weight: 700; color: var(--blue-primary); margin-bottom: 0.25rem;">
+                        <div class="fw-700 text-blue mb-025">
                             <i class="fa-solid fa-truck-monster" style="color: var(--accent-gold); margin-right: 6px;"></i>
                             {{ $pillar2['title'] }}
                         </div>
-                        <div style="font-size: 0.88rem; color: var(--text-muted);">
+                        <div class="fs-088 text-muted">
                             {{ $pillar2['desc'] }}
                         </div>
                     </div>
                 </div>
 
-                <div style="margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div class="mt-25 flex gap-1 flex-wrap">
                     <a href="{{ route('projects.index') }}" class="btn btn-primary" style="padding: 0.85rem 1.75rem;">
-                        <i class="fa-solid fa-building"></i> {{ $langId == 2 ? 'View Projects' : 'Xem Công Trình Tiêu Biểu' }}
+                        <i class="fa-solid fa-building"></i> {{ lang_is('en', $langId) ? 'View Projects' : 'Xem Công Trình Tiêu Biểu' }}
                     </a>
                     <a href="{{ route('about.capacity') }}" class="btn btn-secondary" style="padding: 0.85rem 1.75rem;">
-                        <i class="fa-solid fa-chart-pie"></i> {{ $langId == 2 ? 'Capacity Metrics' : 'Báo Cáo Năng Lực' }}
+                        <i class="fa-solid fa-chart-pie"></i> {{ lang_is('en', $langId) ? 'Capacity Metrics' : 'Báo Cáo Năng Lực' }}
                     </a>
                 </div>
             </div>
@@ -88,10 +87,10 @@
                     <img src="{{ $featureImg }}" alt="{{ $aboutTitle }}" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}" style="width: 100%; height: auto; display: block; object-fit: cover;">
                     <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(10,37,64,0.92)); padding: 1.5rem; color: #fff;">
                         <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700; margin-bottom: 0.25rem;">
-                            {{ $langId == 2 ? 'Defense & Key Projects' : 'Trụ Sở & Công Trình Trọng Điểm' }}
+                            {{ lang_is('en', $langId) ? 'Defense & Key Projects' : 'Trụ Sở & Công Trình Trọng Điểm' }}
                         </div>
-                        <div style="font-size: 1.1rem; font-weight: 600; font-family: var(--font-heading);">
-                            {{ $langId == 2 ? 'Company 59 - Ministry of National Defence' : 'Công Ty TNHH MTV 59 — Bộ Quốc Phòng' }}
+                        <div class="fs-11 fw-600 font-heading">
+                            {{ lang_is('en', $langId) ? 'Company 59 - Ministry of National Defence' : 'Công Ty TNHH MTV 59 — Bộ Quốc Phòng' }}
                         </div>
                     </div>
                 </div>

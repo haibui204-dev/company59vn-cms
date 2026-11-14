@@ -15,7 +15,7 @@ class CapacityReportController extends Controller
     use AuthorizesDestructiveActions;
     public function index()
     {
-        $reports = CapacityReport::with('descriptions')->orderBy('sort_order', 'asc')->get();
+        $reports = CapacityReport::with('descriptions')->orderBy('sort_order', 'asc')->paginate(15)->withQueryString();
         return view('admin.capacity-reports.index', compact('reports'));
     }
 

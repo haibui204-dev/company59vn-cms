@@ -77,7 +77,7 @@ class SeoSchemaBuilder
         $phone = $this->firstPhone($hotline);
         $email = (string) Setting::getByKey('config_email', 'info@company59.vn');
         $address = (string) Setting::getByKey(
-            $langId === 2 ? 'config_address_en' : 'config_address',
+            LanguageService::isEnglish($langId) ? 'config_address_en' : 'config_address',
             'Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội'
         );
         // Use the committed mark, not a settings lookup: the contact page and
@@ -163,7 +163,7 @@ class SeoSchemaBuilder
     public function jobPostingNodes(iterable $jobs, string $canonical, int $langId): array
     {
         $address = (string) Setting::getByKey(
-            $langId === 2 ? 'config_address_en' : 'config_address',
+            LanguageService::isEnglish($langId) ? 'config_address_en' : 'config_address',
             'Số 59, Đường Lý Nam Đế, P. Cửa Đông, Q. Hoàn Kiếm, Hà Nội'
         );
 
@@ -232,6 +232,6 @@ class SeoSchemaBuilder
 
     private function inLanguage(int $langId): string
     {
-        return $langId === 2 ? 'en-US' : 'vi-VN';
+        return LanguageService::isEnglish($langId) ? 'en-US' : 'vi-VN';
     }
 }

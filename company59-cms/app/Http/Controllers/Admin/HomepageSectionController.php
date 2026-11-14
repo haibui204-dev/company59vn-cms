@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\HomepageSectionRequest;
 use App\Models\Setting;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -17,21 +17,9 @@ class HomepageSectionController extends Controller
         return view('admin.homepage-sections.index', compact('settings'));
     }
 
-    public function update(Request $request)
+    public function update(HomepageSectionRequest $request)
     {
-        $toggles = [
-            'home_section_hero_enable',
-            'home_section_metrics_enable',
-            'home_section_capabilities_enable',
-            'home_section_projects_enable',
-            'home_section_video_enable',
-            'home_section_compliance_enable',
-            'home_section_subsidiaries_enable',
-            'home_section_news_enable',
-            'home_section_careers_enable',
-            'home_section_contact_enable',
-            'home_section_partners_enable',
-        ];
+        $toggles = HomepageSectionRequest::TOGGLES;
 
         foreach ($toggles as $key) {
             $val = $request->input($key);
@@ -41,23 +29,10 @@ class HomepageSectionController extends Controller
 
         // Allow only known homepage content families; block dangerous tracking/embed keys.
         $blockedKeys = ['config_google_analytics', 'config_map_iframe'];
-        $allowedPrefixes = [
-            'hero_stat_',
-            'evidence_section_',
-            'stat_',
-            'video_section_',
-            'video_stat_',
-            'compliance_',
-            'iso_card_',
-            'careers_',
-        ];
+        $allowedPrefixes = HomepageSectionRequest::ALLOWED_PREFIXES;
 
         // Section titles keep the <span> highlight but no other markup.
-        $sectionTitlePrefixes = [
-            'evidence_section_title_',
-            'video_section_title_',
-            'compliance_title_',
-        ];
+        $sectionTitlePrefixes = HomepageSectionRequest::TITLE_PREFIXES;
 
         foreach ($request->except(['_token', '_method']) as $key => $value) {
             if (!is_string($key) || in_array($key, $toggles, true) || is_array($value)) {

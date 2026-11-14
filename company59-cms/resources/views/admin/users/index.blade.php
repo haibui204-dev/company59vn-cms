@@ -143,6 +143,12 @@
                 @endforeach
             </tbody>
         </table>
+
+        @if($users->hasPages())
+            <div style="margin-top: 1rem;">
+                {{ $users->links() }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection

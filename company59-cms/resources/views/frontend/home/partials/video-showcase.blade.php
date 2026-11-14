@@ -1,14 +1,14 @@
 <!-- ================= 2. VISUAL SHOWCASE ================= -->
 <section class="section visual-showcase-section" id="visual-showcase">
     <div class="container">
-        <div class="section-header" data-aos="fade-up" style="color: #ffffff;">
+        <div class="section-header text-white" data-aos="fade-up">
             <span class="section-subtitle">{{ $videoSection['subtitle'] ?? 'Trực Quan Hóa Thi Công' }}</span>
             @php
                 $videoTitleParts = \App\Services\HtmlSanitizerService::sectionTitleParts(
                     $videoSection['title'] ?? 'DRONE 4K & TIMELAPSE — <span>GIÁM SÁT CÔNG TRƯỜNG</span>'
                 );
             @endphp
-            <h2 class="section-title" style="color: #ffffff;">
+            <h2 class="section-title text-white">
                 @foreach($videoTitleParts as $titlePart)
                     @if($titlePart['highlight'])
                         <span>{{ $titlePart['text'] }}</span>
@@ -29,7 +29,7 @@
                             @if($vid->video_type === 'youtube')
                                 @php $youtubeEmbed = safe_youtube_embed($vid->youtube_script); @endphp
                                 @if($youtubeEmbed !== '')
-                                    <iframe src="{{ $youtubeEmbed }}" title="Company 59 Video Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border-radius: var(--radius-sm);"></iframe>
+                                    <iframe class="w-100 h-100 rounded-sm" src="{{ $youtubeEmbed }}" title="Company 59 Video Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                                 @endif
                             @else
                                 <img src="{{ safe_image_url($vid->image_poster ?? 'images/drone_construction_site.png', asset('images/drone_construction_site.png')) }}" alt="Drone Timelapse thi công" class="video-poster-img" loading="lazy" decoding="async">
@@ -76,7 +76,7 @@
                         </div>
                         <div class="stat-meta">
                             <span>{{ $vStat['meta_left'] ?? '' }}</span>
-                            <span style="color: var(--orange-accent); font-weight: 700;">{{ $vStat['meta_right'] ?? '' }}</span>
+                            <span class="text-orange fw-700">{{ $vStat['meta_right'] ?? '' }}</span>
                         </div>
                     </div>
                 @endforeach

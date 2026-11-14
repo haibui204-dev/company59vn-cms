@@ -82,7 +82,7 @@
                     @include('frontend.partials.privacy-consent', ['consentId' => 'home-contact-consent'])
                     @include('frontend.partials.challenge')
 
-                    <button type="submit" class="btn-primary" style="width: 100%;">
+                    <button type="submit" class="btn-primary w-100">
                         Gửi Liên Hệ <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </form>

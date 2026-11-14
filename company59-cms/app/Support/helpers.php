@@ -283,7 +283,7 @@ if (! function_exists('locale_url')) {
 
         $url = url($path);
 
-        if (\App\Services\LanguageService::getLanguageId() !== 2) {
+        if (! \App\Services\LanguageService::isEnglish()) {
             return $url;
         }
 

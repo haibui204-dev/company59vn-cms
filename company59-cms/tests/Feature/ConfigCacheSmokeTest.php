@@ -8,7 +8,25 @@ class ConfigCacheSmokeTest extends TestCase
 {
     public function test_legacy_hash_gate_stays_off_under_config_cache(): void
     {
-        $cacheFile = base_path('bootstrap/cache/config.php');
+        // Sprint 3: cache into the system temp directory instead of
+        // bootstrap/cache so a killed run or a parallel suite cannot leave a
+        // stale config.php behind in the working tree.
+        $cacheDir = sys_get_temp_dir() . '/cfg-cache-test';
+
+        if (! is_dir($cacheDir) && ! mkdir($cacheDir, 0777, true) && ! is_dir($cacheDir)) {
+            $this->fail('Could not create the temporary config cache directory: ' . $cacheDir);
+        }
+
+        $cacheFile = $cacheDir . '/config.php';
+        $previousEnv = $_ENV['APP_CONFIG_CACHE'] ?? null;
+        $previousServer = $_SERVER['APP_CONFIG_CACHE'] ?? null;
+
+        // Laravel treats a cache path as absolute only when it starts with
+        // '/' or '\'; on Windows a "C:\..." temp path would be rebased onto
+        // the project. Register the temp root, then point the cache at it.
+        $this->app->addAbsoluteCachePathPrefix($cacheDir);
+        $_ENV['APP_CONFIG_CACHE'] = $cacheFile;
+        $_SERVER['APP_CONFIG_CACHE'] = $cacheFile;
 
         try {
             $this->artisan('config:cache')->assertExitCode(0);
@@ -20,6 +38,21 @@ class ConfigCacheSmokeTest extends TestCase
             $this->assertNull($cached['auth']['legacy_hash_migration_until'] ?? null);
         } finally {
             $this->artisan('config:clear');
+
+            if ($previousEnv === null) {
+                unset($_ENV['APP_CONFIG_CACHE']);
+            } else {
+                $_ENV['APP_CONFIG_CACHE'] = $previousEnv;
+            }
+
+            if ($previousServer === null) {
+                unset($_SERVER['APP_CONFIG_CACHE']);
+            } else {
+                $_SERVER['APP_CONFIG_CACHE'] = $previousServer;
+            }
+
+            @unlink($cacheFile);
+            @rmdir($cacheDir);
         }
     }
 

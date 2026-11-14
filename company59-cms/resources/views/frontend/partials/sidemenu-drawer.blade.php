@@ -68,9 +68,9 @@
         <a href="{{ $webmail }}" target="_blank" rel="noopener" class="webmail-link drawer-webmail-link">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i> WEBMAIL
         </a>
-        <div class="drawer-lang-switch" role="group" aria-label="{{ $currLang === 'en' ? 'Language' : 'Ngôn ngữ' }}" style="display:flex; gap:0.5rem; margin:0.75rem 0;">
-            <a href="{{ language_switch_url('vi') }}" class="lang-btn {{ $currLang === 'vi' ? 'active' : '' }}" hreflang="vi" @if($currLang === 'vi') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>
-            <a href="{{ language_switch_url('en') }}" class="lang-btn {{ $currLang === 'en' ? 'active' : '' }}" hreflang="en" @if($currLang === 'en') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>
+        <div class="drawer-lang-switch flex gap-05 my-075" role="group" aria-label="{{ $currLang === 'en' ? 'Language' : 'Ngôn ngữ' }}">
+            <a href="{{ language_switch_url('vi') }}" class="lang-btn {{ $currLang === 'vi' ? 'active' : '' }} flex-1 text-center p-04 border-slate-300 rounded-4 no-underline" hreflang="vi" @if($currLang === 'vi') aria-current="true" @endif>Tiếng Việt</a>
+            <a href="{{ language_switch_url('en') }}" class="lang-btn {{ $currLang === 'en' ? 'active' : '' }} flex-1 text-center p-04 border-slate-300 rounded-4 no-underline" hreflang="en" @if($currLang === 'en') aria-current="true" @endif>English</a>
         </div>
         <a href="{{ url('bao-cao-nang-luc.html') }}" class="download-profile-btn">
             <i class="fa-solid fa-file-pdf"></i> Tải Hồ Sơ Năng Lực 2026

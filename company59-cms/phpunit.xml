@@ -2,7 +2,19 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
-         colors="true">
+         colors="true"
+         executionOrder="default">
+    <!--
+        Execution order (Sprint 3, no behaviour change):
+        The suite stays deterministic by default. Run `php artisan test` with
+        the "order-by=random" option locally to surface hidden inter-test
+        coupling.
+
+        CI (.github/workflows/ci.yml) intentionally keeps the default order for
+        now: a random run there could expose unrelated order dependencies and
+        turn main red. Only switch the CI job to random order after a clean
+        local random run is evidenced in docs/evidence/ci/.
+    -->
     <testsuites>
         <testsuite name="Feature">
             <directory suffix="Test.php">./tests/Feature</directory>
@@ -11,7 +23,19 @@
             <directory suffix="Test.php">./tests/Unit</directory>
         </testsuite>
     </testsuites>
+    <!--
+        Coverage placeholder (Sprint 3): floor is 0 and there is no gate yet.
+        The CI jobs install no coverage driver ("coverage: none"). When a driver
+        is added, set <include> to app/ and raise the floor in the same change
+        that makes it blocking; do not add report output before that.
+    -->
+    <coverage>
+        <!-- Floor: 0% (no gate) - note only, not enforced. -->
+    </coverage>
     <php>
+        <!-- Tests share database/testing.sqlite (migrated and seeded once), so
+             declaration order is part of the fixture contract: keep the default
+             order and never run this suite in parallel. -->
         <env name="APP_ENV" value="testing"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_DRIVER" value="array"/>

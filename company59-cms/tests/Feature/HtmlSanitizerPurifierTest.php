@@ -3,13 +3,12 @@
 namespace Tests\Feature;
 
 use App\Services\HtmlSanitizerService;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class HtmlSanitizerPurifierTest extends TestCase
 {
-    /**
-     * @dataProvider xssPayloads
-     */
+    #[DataProvider('xssPayloads')]
     public function test_sanitizer_strips_xss_payloads(string $payload, string $mustNotContain): void
     {
         $clean = HtmlSanitizerService::clean($payload);

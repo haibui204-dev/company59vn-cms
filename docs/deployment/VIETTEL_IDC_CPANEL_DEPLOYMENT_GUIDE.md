@@ -31,7 +31,7 @@ Dịch vụ Web Hosting của Viettel IDC hỗ trợ chuẩn môi trường Linu
 
 Trong thư mục dự án đã tạo sẵn 2 file cốt lõi cho triển khai:
 1. **Gói mã nguồn Production:** `company59_viettel_idc_deploy.zip` (~222 MB) — Đã bao gồm mã nguồn tối ưu, vendor dependencies, tài nguyên ảnh media 4K và cấu hình `.htaccess`.
-2. **Cơ sở dữ liệu chuẩn:** `company59-cms/database/company59_production_clean.sql` — Chứa toàn bộ cấu trúc 88 bảng chuẩn hóa, dữ liệu danh mục, 19 công trình, 8 thiết bị cơ giới, bài viết và tài liệu báo cáo.
+2. **Cơ sở dữ liệu chuẩn:** `company59-cms/database/fixtures/company59_production_clean.sql` — Chứa toàn bộ cấu trúc 88 bảng chuẩn hóa, dữ liệu danh mục, 19 công trình, 8 thiết bị cơ giới, bài viết và tài liệu báo cáo.
 3. **Cấu hình môi trường:** `company59-cms/.env.production`.
 
 ---

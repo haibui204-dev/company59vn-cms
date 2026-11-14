@@ -80,7 +80,15 @@ Every seeder is classified in
 ```bash
 cd company59-cms
 php artisan test --compact
+
+# Order-independence probe (local only; CI keeps the default order for now):
+php artisan test --compact --order-by=random
 ```
+
+`phpunit.xml` keeps `executionOrder="default"` and defines a coverage
+placeholder with a **0% floor** (no gate yet). Randomised order is a local
+hygiene probe: only switch the CI jobs to `--order-by=random` after a clean
+random run is recorded in `docs/evidence/ci/`.
 
 The current baseline is **592 passed / 4,500 assertions** on PHP 8.2/SQLite
 (commit `b5afb31`, 2026-11-13). CI uses PHP 8.3 and adds a MySQL 8 `test-mysql`

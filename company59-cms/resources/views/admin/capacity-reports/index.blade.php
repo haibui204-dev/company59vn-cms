@@ -62,6 +62,12 @@
                 @endforelse
             </tbody>
         </table>
+
+        @if($reports->hasPages())
+            <div style="margin-top: 1rem;">
+                {{ $reports->links() }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection

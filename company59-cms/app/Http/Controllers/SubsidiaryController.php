@@ -17,7 +17,7 @@ class SubsidiaryController extends Controller
     public function index()
     {
         $langId = LanguageService::getLanguageId();
-        $subsidiaries = Congtythanhvien::with('descriptions')->where('status', 1)->orderBy('sort_order', 'asc')->get();
+        $subsidiaries = Congtythanhvien::with('descriptions')->where('status', 1)->orderBy('sort_order', 'asc')->paginate(12)->withQueryString();
         $seo = $this->seoPresenter->forPage('subsidiaries.index', $langId);
 
         return view('frontend.subsidiaries.danh-sach', compact('seo', 'subsidiaries', 'langId'));

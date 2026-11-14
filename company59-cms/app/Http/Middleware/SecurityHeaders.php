@@ -114,9 +114,12 @@ class SecurityHeaders
 
         $styleSources = ["'self'"];
         if ((bool) config('security.csp.style_unsafe_inline', true)) {
-            // Documented residual: ~1,758 inline style="" attributes in Blade.
-            // Sprint 3 migrates them to classes; until then the style directive
-            // must stay permissive or the layout breaks.
+            // Documented residual: ~1,620 inline style="" attributes in Blade
+            // (1,758 before the Sprint 3 frontend slice). The guard test
+            // CspStaticGuardTest::test_inline_style_attribute_count_does_not_regress
+            // keeps this number from growing. Until the admin views are
+            // migrated the style directive must stay permissive or the layout
+            // breaks. Enforcement checklist: config/security.php.
             $styleSources[] = "'unsafe-inline'";
         }
         // B-15: Google Fonts is self-hosted; no external font origin is

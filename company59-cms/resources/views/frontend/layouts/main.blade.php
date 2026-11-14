@@ -91,8 +91,12 @@
     <link rel="stylesheet" href="{{ asset_versioned('css/modules/components.css') }}">
     <link rel="stylesheet" href="{{ asset_versioned('css/modules/cards.css') }}">
     <link rel="stylesheet" href="{{ asset_versioned('css/modules/inner-pages.css') }}">
-    <!-- 6. Responsive breakpoints & mobile rules (must stay last) -->
+    <!-- 6. Responsive breakpoints & mobile rules -->
     <link rel="stylesheet" href="{{ asset_versioned('css/modules/responsive.css') }}">
+    <!-- 7. Sprint 3 utility classes (CSP inline-style migration). Loaded after
+         responsive.css so equal-specificity utilities win by source order,
+         matching the inline style="" each class replaced. -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/utilities.css') }}">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/aos/aos.css') }}" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/glightbox/glightbox.min.css') }}" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous">
 
@@ -168,9 +172,9 @@
     <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-box">
             <button class="modal-close-btn" data-csp-action="project-modal-close" aria-label="Đóng cửa sổ dự án"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            <img id="modal-img" alt="Project modal" loading="lazy" decoding="async" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-blue);">
-            <h3 id="modal-title" style="font-family: var(--font-heading); color: var(--blue-primary); font-size: 1.4rem; margin-bottom: 0.5rem;"></h3>
-            <p id="modal-desc" style="color: var(--text-muted); line-height: 1.6;"></p>
+            <img class="w-100 rounded-sm mb-1 border-blue" id="modal-img" alt="Project modal" loading="lazy" decoding="async">
+            <h3 class="font-heading text-blue fs-14 mb-05" id="modal-title"></h3>
+            <p class="text-muted leading-16" id="modal-desc"></p>
         </div>
     </div>
 

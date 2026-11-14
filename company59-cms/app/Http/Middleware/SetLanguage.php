@@ -23,27 +23,29 @@ class SetLanguage
 
         if ($routeLocale === 'en') {
             // The /en tree is authoritative and does not write the session.
-            $languageId = 2;
+            $languageId = LanguageService::EN_ID;
         } elseif ($request->has('lang')) {
             // Legacy switch. It still works, but it is no longer the only
             // crawlable signal: /en is advertised in hreflang and the sitemap.
-            $languageId = strtolower((string) $request->get('lang')) === 'en' ? 2 : 1;
+            $languageId = strtolower((string) $request->get('lang')) === 'en' ? LanguageService::EN_ID : LanguageService::VI_ID;
             Session::put('language_id', $languageId);
-            Session::put('locale', $languageId === 2 ? 'en' : 'vi');
+            Session::put('locale', LanguageService::isEnglish($languageId) ? 'en' : 'vi');
         } else {
             // Root URLs are Vietnamese by default. A legacy session choice is
             // still honoured for the visitor, while crawlers (no cookie) get
             // the Vietnamese canonical page.
-            $languageId = (int) Session::get('language_id', 1) === 2 ? 2 : 1;
+            $languageId = LanguageService::isEnglish((int) Session::get('language_id', LanguageService::VI_ID))
+                ? LanguageService::EN_ID
+                : LanguageService::VI_ID;
         }
 
         LanguageService::setRequestLanguageId($languageId);
-        App::setLocale($languageId === 2 ? 'en' : 'vi');
+        App::setLocale(LanguageService::isEnglish($languageId) ? 'en' : 'vi');
 
         // The route parameter is required (for matching) but the Vietnamese
         // default is an empty string, so route() emits `/tin-tuc` and never
         // `/vi/tin-tuc`. The English tree emits the real `/en` prefix.
-        URL::defaults(['locale' => $languageId === 2 ? 'en' : '']);
+        URL::defaults(['locale' => LanguageService::isEnglish($languageId) ? 'en' : '']);
 
         /*
          * LocalizeRoutes rewrites /tin-tuc to /vi/tin-tuc before routing.
@@ -52,7 +54,7 @@ class SetLanguage
          */
         $originalPath = $request->attributes->get('seo_original_path');
         if (is_string($originalPath) && $originalPath !== '') {
-            $publicUrl = url($languageId === 2
+            $publicUrl = url(LanguageService::isEnglish($languageId)
                 ? '/en'.($originalPath === '/' ? '' : $originalPath)
                 : $originalPath);
 

@@ -5,7 +5,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 db_path = 'd:/Web 59/company59-cms/database/database.sqlite'
-sql_out_path = 'd:/Web 59/company59-cms/database/company59_production_clean.sql'
+sql_out_path = 'd:/Web 59/company59-cms/database/fixtures/company59_production_clean.sql'
 
 con = sqlite3.connect(db_path)
 cur = con.cursor()
