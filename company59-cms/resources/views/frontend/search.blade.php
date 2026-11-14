@@ -1,7 +1,8 @@
 @extends('frontend.layouts.main')
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tim_kiem') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('tim_kiem') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ lang_is('en', $langId) ? 'SEARCH RESULTS: ' : 'KẾT QUẢ TÌM KIẾM: ' }} "{{ $query }}"</h1>

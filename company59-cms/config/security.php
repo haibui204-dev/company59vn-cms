@@ -30,10 +30,12 @@ return [
     | There is no 'unsafe-inline' and no 'unsafe-eval' in script-src.
     |
     | style-src keeps 'unsafe-inline' as a documented residual: after the
-    | Sprint 3 frontend slice the Blade templates carry ~1,620 inline style=""
-    | attributes (from 1,758) and a few <style> blocks. The remaining work is
-    | mostly the admin views; until it is done the style directive must stay
-    | permissive or the layout breaks.
+    | Sprint 4 slice the Blade templates carry ~1,176 inline style=""
+    | attributes (from 1,758; 1,620 after Sprint 3) and a few <style> blocks.
+    | Sprint 4 removed the admin topbar and the five highest-volume admin
+    | views plus the frontend page banners and bespoke grids. The remaining
+    | work is the rest of the admin views and vendor pagination; until it is
+    | done the style directive must stay permissive or the layout breaks.
     |
     */
 
@@ -58,8 +60,8 @@ return [
         // Optional endpoint for violation reports. Empty disables report-uri.
         'report_uri' => env('CSP_REPORT_URI'),
 
-        // Documented residual: ~1,620 inline style="" attributes in Blade
-        // (1,758 before the Sprint 3 frontend slice).
+        // Documented residual: ~1,176 inline style="" attributes in Blade
+        // (1,758 before Sprint 3, 1,620 after it, 1,176 after Sprint 4).
         // Set CSP_STYLE_UNSAFE_INLINE=false only after the checklist above.
         'style_unsafe_inline' => (bool) env('CSP_STYLE_UNSAFE_INLINE', true),
 

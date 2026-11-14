@@ -1,7 +1,8 @@
 @extends('frontend.layouts.main')
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lich_su') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('lich_su') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ \App\Helpers\BannerHelper::getTitle('lich_su', $langId, lang_is('en', $langId) ? 'TRADITIONAL HISTORY & MILESTONES (1977 - 2026)' : 'LỊCH SỬ TRUYỀN THỐNG (1977 - 2026)') }}</h1>

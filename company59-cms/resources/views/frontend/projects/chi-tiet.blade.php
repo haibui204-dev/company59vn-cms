@@ -7,7 +7,8 @@
 @endphp
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('cong_trinh') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ $pTitle }}</h1>
@@ -41,7 +42,7 @@
                     <h2 class="text-blue font-heading fs-125 fw-800 mb-1">
                         <i class="fa-solid fa-images"></i> {{ lang_is('en', $langId) ? 'PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH CÔNG TRÌNH' }}
                     </h2>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem;">
+                    <div class="project-gallery-grid">
                         @foreach($project->images as $gImg)
                             @php
                                 $gPath = safe_image_url($gImg->image, asset('images/hero/hero_banner_infrastructure.jpg'));

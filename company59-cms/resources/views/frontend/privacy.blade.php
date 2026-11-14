@@ -13,7 +13,8 @@
 @section('title', ($isEn ? 'Privacy Policy' : 'Chính sách bảo mật') . ' | CÔNG TY TNHH MTV 59 - BỘ QUỐC PHÒNG')
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lien_he') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('lien_he') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ $isEn ? 'PRIVACY POLICY' : 'CHÍNH SÁCH BẢO MẬT & XỬ LÝ DỮ LIỆU CÁ NHÂN' }}</h1>

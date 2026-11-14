@@ -2,7 +2,8 @@
 
 @section('content')
 @php $isEn = lang_is('en', $langId); @endphp
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('ban_lanh_dao') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('ban_lanh_dao') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ \App\Helpers\BannerHelper::getTitle('ban_lanh_dao', $langId, $isEn ? 'EXECUTIVE LEADERSHIP BOARD' : 'BAN LÃNH ĐẠO CÔNG TY 59') }}</h1>
@@ -96,7 +97,7 @@
                     </p>
                 </div>
 
-                <div class="person-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+                <div class="person-grid">
                     @foreach($deptLeaders as $l)
                         @php 
                             $lDesc = $l->description($langId);

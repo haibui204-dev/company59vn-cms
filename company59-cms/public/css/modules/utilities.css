@@ -6,10 +6,12 @@
    'unsafe-inline'. Each rule mirrors the inline declaration it replaced,
    value for value.
 
-   Loaded LAST in frontend/layouts/main.blade.php (after responsive.css):
-   equal-specificity rules win by source order, exactly like the inline
-   style they replaced. No !important, so the deliberate responsive.css
-   overrides that used to beat those inline styles keep beating them.
+   Loaded LAST in frontend/layouts/main.blade.php (after responsive.css) and,
+   since Sprint 4, also in admin/layouts/admin.blade.php after the page
+   @stack('styles'): equal-specificity rules win by source order, exactly
+   like the inline style they replaced. No !important, so the deliberate
+   responsive.css overrides that used to beat those inline styles keep
+   beating them.
 
    Each selector is deliberately doubled (`.mb-1.mb-1`) for specificity
    0,2,0. Inline styles beat component rules such as `.compliance-list li`
@@ -49,6 +51,7 @@
 .mb-035.mb-035 { margin-bottom: 0.35rem; }
 .mb-04.mb-04 { margin-bottom: 0.4rem; }
 .mb-05.mb-05 { margin-bottom: 0.5rem; }
+.mb-075.mb-075 { margin-bottom: 0.75rem; }
 .mb-085.mb-085 { margin-bottom: 0.85rem; }
 .mb-1.mb-1 { margin-bottom: 1rem; }
 .mb-125.mb-125 { margin-bottom: 1.25rem; }
@@ -151,3 +154,73 @@
 .rounded-md.rounded-md { border-radius: var(--radius-md); }
 .rounded-4.rounded-4 { border-radius: 4px; }
 .shadow-sm.shadow-sm { box-shadow: var(--shadow-sm); }
+
+/* ==========================================================================
+   SPRINT 4: ADMIN + FRONTEND SLICE UTILITIES
+   ==========================================================================
+   Additions required by the Sprint 4 admin migration (topbar partial, top 5
+   admin views) and the remaining frontend grid/absolute-position blobs.
+   Values mirror the inline declarations one-for-one; the doubled selector
+   keeps the 0,2,0 specificity documented above. Only classes used by the
+   migrated templates are defined.
+   ========================================================================== */
+
+/* --- Spacing: margin-top / left / right --- */
+.mt-05.mt-05 { margin-top: 0.5rem; }
+.mt-1.mt-1 { margin-top: 1rem; }
+.ml-075.ml-075 { margin-left: 0.75rem; }
+.mr-3px.mr-3px { margin-right: 3px; }
+
+/* --- Spacing: padding --- */
+.p-125.p-125 { padding: 1.25rem; }
+.p-06.p-06 { padding: 0.6rem; }
+
+/* --- Layout & flexbox --- */
+.justify-end.justify-end { justify-content: flex-end; }
+.gap-035.gap-035 { gap: 0.35rem; }
+.gap-04.gap-04 { gap: 0.4rem; }
+.min-w-0.min-w-0 { min-width: 0; }
+.inline.inline { display: inline; }
+.d-none.d-none { display: none; }
+.overflow-hidden.overflow-hidden { overflow: hidden; }
+
+/* --- Sizing --- */
+.w-40.w-40 { width: 40px; }
+.w-60.w-60 { width: 60px; }
+.w-140.w-140 { width: 140px; }
+.w-170.w-170 { width: 170px; }
+.min-w-170.min-w-170 { min-width: 170px; }
+.max-w-240.max-w-240 { max-width: 240px; }
+.max-w-260.max-w-260 { max-width: 260px; }
+
+/* --- Typography --- */
+.fs-07.fs-07 { font-size: 0.7rem; }
+.fs-08.fs-08 { font-size: 0.8rem; }
+.fs-18.fs-18 { font-size: 1.8rem; }
+.fw-500.fw-500 { font-weight: 500; }
+.uppercase.uppercase { text-transform: uppercase; }
+.nowrap.nowrap { white-space: nowrap; }
+.break-all.break-all { word-break: break-all; }
+.ellipsis.ellipsis { text-overflow: ellipsis; }
+.text-left.text-left { text-align: left; }
+.no-underline.no-underline { text-decoration: none; }
+.monospace.monospace { font-family: monospace; }
+
+/* --- Text colours --- */
+.text-slate-300.text-slate-300 { color: #cbd5e1; }
+.text-slate-400.text-slate-400 { color: #94a3b8; }
+.text-sky-400.text-sky-400 { color: #38bdf8; }
+.text-sky-600.text-sky-600 { color: #0284c7; }
+.text-green-600.text-green-600 { color: #16a34a; }
+.text-amber-700.text-amber-700 { color: #b45309; }
+.text-amber-900.text-amber-900 { color: #92400e; }
+.text-red-600.text-red-600 { color: #dc2626; }
+
+/* --- Backgrounds --- */
+.bg-slate-100.bg-slate-100 { background: #f1f5f9; }
+.bg-sky-100.bg-sky-100 { background: #e0f2fe; }
+.bg-amber-100.bg-amber-100 { background: #fef3c7; }
+
+/* --- Borders --- */
+
+/* --- Radius & depth --- */

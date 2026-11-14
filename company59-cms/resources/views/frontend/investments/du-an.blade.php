@@ -1,7 +1,8 @@
 @extends('frontend.layouts.main')
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ \App\Helpers\BannerHelper::getTitle('du_an_dau_tu', $langId, lang_is('en', $langId) ? 'STRATEGIC INVESTMENT & REAL ESTATE PROJECTS' : 'DỰ ÁN ĐẦU TƯ & BẤT ĐỘNG SẢN') }}</h1>

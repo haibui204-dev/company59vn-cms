@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="{{ asset_versioned('css/admin.css') }}">
     @yield('styles')
     @stack('styles')
+    {{-- Sprint 4: shared utilities + admin component classes. Loaded last so
+         they keep the precedence the inline style attributes had. --}}
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/utilities.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/admin/components.css') }}">
     {{-- Declarative action dispatcher: must load before page-level scripts. --}}
     <script src="{{ asset_versioned('js/csp-actions.js') }}"></script>
 </head>

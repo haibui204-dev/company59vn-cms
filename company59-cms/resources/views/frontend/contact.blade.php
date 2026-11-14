@@ -2,7 +2,8 @@
 
 @section('content')
 @php $isEn = lang_is('en', $langId); @endphp
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('lien_he') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('lien_he') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ \App\Helpers\BannerHelper::getTitle('lien_he', $langId, $isEn ? 'CONTACT INFORMATION & CONSULTATION' : 'THÔNG TIN LIÊN HỆ & TƯ VẤN') }}</h1>

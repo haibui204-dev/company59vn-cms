@@ -1,7 +1,8 @@
 @extends('frontend.layouts.main')
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ \App\Helpers\BannerHelper::getTitle('tin_tuc', $langId, lang_is('en', $langId) ? 'COMPANY 59 NEWS & ACTIVITIES' : 'TIN TỨC & SỰ KIỆN CÔNG TY 59') }}</h1>

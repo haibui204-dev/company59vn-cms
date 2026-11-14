@@ -7,7 +7,8 @@
 @endphp
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('du_an_dau_tu') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ $invTitle }}</h1>
@@ -41,7 +42,7 @@
                     <h2 class="text-blue font-heading fs-125 fw-800 mb-1 flex items-center gap-05">
                         <i class="fa-solid fa-images text-amber"></i> {{ lang_is('en', $langId) ? 'INVESTMENT PROJECT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH DỰ ÁN ĐẦU TƯ' }}
                     </h2>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
+                    <div class="investment-gallery-grid">
                         @foreach($investment->images as $idx => $gImg)
                             @php
                                 $gPath = safe_media_url($gImg->image, asset('images/hero/hero_banner_civil_landmark.jpg'));

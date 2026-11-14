@@ -7,7 +7,8 @@
 @endphp
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('tin_tuc') }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h2 class="banner-title">{{ lang_is('en', $langId) ? 'NEWS & CORPORATE MEDIA' : 'CHI TIẾT TIN TỨC & SỰ KIỆN' }}</h2>
@@ -54,7 +55,7 @@
                 <h3 style="color: var(--blue-primary, #061934); font-family: var(--font-heading, 'Inter', sans-serif); font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
                     <i class="fa-solid fa-images text-amber"></i> {{ lang_is('en', $langId) ? 'EVENT PHOTO GALLERY' : 'THƯ VIỆN HÌNH ẢNH SỰ KIỆN' }}
                 </h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+                <div class="news-gallery-grid">
                     @foreach($news->images as $idx => $gImg)
                         @php
                             $gPath = safe_media_url($gImg->image, asset('images/hero/hero_banner_infrastructure.jpg'));

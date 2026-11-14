@@ -5,49 +5,49 @@
 
 @section('content')
 <!-- SUMMARY STATS -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+<div class="adm-stat-grid">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--sky">
             <i class="fa-solid fa-users"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Tổng hồ sơ nhận</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#0b2545;">{{ $submissions->total() }}</div>
+            <div class="adm-stat-label">Tổng hồ sơ nhận</div>
+            <div class="adm-stat-value">{{ $submissions->total() }}</div>
         </div>
     </div>
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#dcfce7; color:#16a34a; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--green">
             <i class="fa-solid fa-file-pdf"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Hồ sơ đính kèm CV</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#16a34a;">{{ $submissions->whereNotNull('cv_file')->count() }}</div>
+            <div class="adm-stat-label">Hồ sơ đính kèm CV</div>
+            <div class="adm-stat-value adm-stat-value--green">{{ $submissions->whereNotNull('cv_file')->count() }}</div>
         </div>
     </div>
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#fef3c7; color:#d97706; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--amber">
             <i class="fa-solid fa-briefcase"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Vị trí tuyển dụng</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#b45309;">{{ \App\Models\Recruitment::where('status', 1)->count() }}</div>
+            <div class="adm-stat-label">Vị trí tuyển dụng</div>
+            <div class="adm-stat-value adm-stat-value--amber">{{ \App\Models\Recruitment::where('status', 1)->count() }}</div>
         </div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+    <div class="card-header flex justify-between items-center flex-wrap gap-075">
         <h3 class="card-title"><i class="fa-solid fa-file-signature"></i> Danh Sách Hồ Sơ Ứng Tuyển Nhận Được</h3>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <div class="flex gap-05 flex-wrap items-center">
             <!-- Live In-Table Filter -->
-            <div style="position:relative; min-width:260px;">
-                <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>
-                <input type="text" id="candidate-live-filter" placeholder="Lọc nhanh tên, email, SĐT, vị trí..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#candidates-table tbody tr.candidate-row" data-filter-empty="#no-filter-results" data-filter-clear="#candidate-filter-clear">
-                <button type="button" id="candidate-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
+            <div class="adm-search-field">
+                <i class="fa-solid fa-magnifying-glass adm-search-icon"></i>
+                <input type="text" id="candidate-live-filter" placeholder="Lọc nhanh tên, email, SĐT, vị trí..." class="form-control adm-search-input" data-live-filter data-filter-rows="#candidates-table tbody tr.candidate-row" data-filter-empty="#no-filter-results" data-filter-clear="#candidate-filter-clear">
+                <button class="adm-search-clear" type="button" id="candidate-filter-clear">&times;</button>
             </div>
             @if(admin_can('exports.run'))
-            <a href="{{ route('admin.export.csv', 'formtuyendung') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất danh sách ứng viên ra CSV/Excel">
-                <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV
+            <a href="{{ route('admin.export.csv', 'formtuyendung') }}" class="btn btn-outline-secondary adm-btn-soft" title="Xuất danh sách ứng viên ra CSV/Excel">
+                <i class="fa-solid fa-file-excel text-green-600"></i> Xuất CSV
             </a>
             @endif
         </div>
@@ -64,18 +64,18 @@
             <table class="table" id="candidates-table">
                 <thead>
                     <tr>
-                        <th style="width: 40px; text-align: center;">
+                        <th class="w-40 text-center">
                             <input type="checkbox" class="bulk-select-all" data-module="formtuyendung" title="Chọn tất cả trên trang này">
                         </th>
-                        <th style="width: 60px;">STT</th>
+                        <th class="w-60">STT</th>
                         <th>Vị trí ứng tuyển</th>
                         <th>Họ và tên</th>
                         <th>Email / Điện thoại</th>
                         <th>Thư giới thiệu</th>
-                        <th style="text-align: center;">File CV</th>
+                        <th class="text-center">File CV</th>
                         <th>Ngày nộp</th>
-                        <th style="text-align:center; width:170px;">Trạng thái</th>
-                        <th style="text-align: center; width: 140px;">Thao tác</th>
+                        <th class="text-center w-170">Trạng thái</th>
+                        <th class="text-center w-140">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -94,66 +94,66 @@
                             'download_url' => route('admin.formtuyendung.download', $s->formtuyendung_id),
                             'delete_url'   => route('admin.formtuyendung.destroy', $s->formtuyendung_id)
                         ]), ENT_QUOTES, 'UTF-8') }}">
-                            <td style="text-align: center;">
+                            <td class="text-center">
                                 <input type="checkbox" class="bulk-row-select" data-module="formtuyendung" value="{{ $s->formtuyendung_id }}">
                             </td>
-                            <td><span style="color:#64748b; font-weight:600;">#{{ $s->formtuyendung_id }}</span></td>
-                            <td><span class="badge badge-info" style="background:#e0f2fe; color:#0284c7; font-weight:600;"><i class="fa-solid fa-briefcase" style="font-size:0.7rem; margin-right:3px;"></i> {{ $s->recruitment?->description(1)?->title ?? 'Chung' }}</span></td>
+                            <td><span class="text-slate-500 fw-600">#{{ $s->formtuyendung_id }}</span></td>
+                            <td><span class="badge badge-info bg-sky-100 text-sky-600 fw-600"><i class="fa-solid fa-briefcase fs-07 mr-3px"></i> {{ $s->recruitment?->description(1)?->title ?? 'Chung' }}</span></td>
                             <td>
-                                <strong style="color:#0b2545; font-size:0.95rem; cursor:pointer;" data-csp-action="candidate-open">{{ $s->fullname }}</strong>
+                                <strong class="adm-cell-name" data-csp-action="candidate-open">{{ $s->fullname }}</strong>
                             </td>
                             <td>
-                                <div style="display:flex; flex-direction:column; gap:2px;">
-                                    <a href="mailto:{{ $s->email }}" style="color:#0284c7; text-decoration:none; font-size:0.85rem;" title="Gửi email"><i class="fa-regular fa-envelope" style="font-size:0.75rem;"></i> {{ $s->email }}</a>
-                                    <a href="tel:{{ $s->phone }}" style="color:#64748b; text-decoration:none; font-size:0.8rem;" title="Gọi điện thoại"><i class="fa-solid fa-phone" style="font-size:0.7rem;"></i> {{ $s->phone }}</a>
+                                <div class="adm-cell-stack">
+                                    <a class="adm-cell-email" href="mailto:{{ $s->email }}" title="Gửi email"><i class="fa-regular fa-envelope fs-075"></i> {{ $s->email }}</a>
+                                    <a class="adm-cell-phone" href="tel:{{ $s->phone }}" title="Gọi điện thoại"><i class="fa-solid fa-phone fs-07"></i> {{ $s->phone }}</a>
                                 </div>
                             </td>
-                            <td style="max-width: 240px;">
-                                <span style="color:#475569; font-size:0.85rem;">{{ \Illuminate\Support\Str::limit($s->note ?? $s->cover_letter, 55, '...') }}</span>
+                            <td class="max-w-240">
+                                <span class="text-slate-600 fs-085">{{ \Illuminate\Support\Str::limit($s->note ?? $s->cover_letter, 55, '...') }}</span>
                             </td>
-                            <td style="text-align: center;">
+                            <td class="text-center">
                                 @if($s->cv_file)
-                                    <a href="{{ route('admin.formtuyendung.download', $s->formtuyendung_id) }}" class="btn btn-success" style="padding: 0.3rem 0.65rem; font-size: 0.75rem; text-decoration:none; border-radius:4px;" title="Tải CV ứng viên">
+                                    <a href="{{ route('admin.formtuyendung.download', $s->formtuyendung_id) }}" class="btn btn-success adm-btn-download" title="Tải CV ứng viên">
                                         <i class="fa-solid fa-download"></i> Tải CV
                                     </a>
                                 @else
-                                    <span class="badge" style="background:#f1f5f9; color:#94a3b8;">Không có</span>
+                                    <span class="badge bg-slate-100 text-slate-400">Không có</span>
                                 @endif
                             </td>
-                            <td style="font-size:0.85rem; color:#64748b; white-space:nowrap;">{{ optional($s->created_at)->format('d/m/Y H:i') ?? 'N/A' }}</td>
-                            <td style="text-align:center; min-width:170px;">
-                                <span class="badge" style="background:#f1f5f9; color:#334155; font-weight:700;">
+                            <td class="fs-085 text-slate-500 nowrap">{{ optional($s->created_at)->format('d/m/Y H:i') ?? 'N/A' }}</td>
+                            <td class="text-center min-w-170">
+                                <span class="badge bg-slate-100 text-slate-700 fw-700">
                                     {{ $s->statusLabel() }}
                                 </span>
                                 @if(admin_can('content.update'))
-                                    <details style="margin-top:0.35rem; text-align:left;">
-                                        <summary style="cursor:pointer; font-size:0.75rem; color:#0284c7; font-weight:600;">Cập nhật</summary>
-                                        <form action="{{ route('admin.formtuyendung.status', $s->formtuyendung_id) }}" method="POST" style="margin-top:0.4rem; display:flex; flex-direction:column; gap:0.35rem;">
+                                    <details class="adm-status-details">
+                                        <summary class="adm-status-summary">Cập nhật</summary>
+                                        <form class="adm-status-form" action="{{ route('admin.formtuyendung.status', $s->formtuyendung_id) }}" method="POST">
                                             @csrf
-                                            <label for="candidate-status-{{ $s->formtuyendung_id }}" style="font-size:0.72rem; font-weight:700; color:#475569;">Trạng thái</label>
-                                            <select id="candidate-status-{{ $s->formtuyendung_id }}" name="status" class="form-control" style="font-size:0.78rem; padding:0.35rem;">
+                                            <label class="adm-field-label-sm" for="candidate-status-{{ $s->formtuyendung_id }}">Trạng thái</label>
+                                            <select id="candidate-status-{{ $s->formtuyendung_id }}" name="status" class="form-control adm-select-sm">
                                                 @foreach($s->allowedStatuses() as $statusValue => $statusMeta)
                                                     <option value="{{ $statusValue }}" @selected((int) $s->status === $statusValue)>{{ $statusMeta['label'] }}</option>
                                                 @endforeach
                                             </select>
-                                            <label for="candidate-note-{{ $s->formtuyendung_id }}" style="font-size:0.72rem; font-weight:700; color:#475569;">Ghi chú nội bộ</label>
-                                            <textarea id="candidate-note-{{ $s->formtuyendung_id }}" name="note" maxlength="1000" rows="2" class="form-control" style="font-size:0.78rem; padding:0.35rem;" placeholder="Không nhập thông tin cá nhân không cần thiết">{{ $s->admin_note }}</textarea>
-                                            <button type="submit" class="btn btn-primary" style="padding:0.3rem 0.6rem; font-size:0.75rem;">
+                                            <label class="adm-field-label-sm" for="candidate-note-{{ $s->formtuyendung_id }}">Ghi chú nội bộ</label>
+                                            <textarea id="candidate-note-{{ $s->formtuyendung_id }}" name="note" maxlength="1000" rows="2" class="form-control adm-select-sm" placeholder="Không nhập thông tin cá nhân không cần thiết">{{ $s->admin_note }}</textarea>
+                                            <button type="submit" class="btn btn-primary adm-btn-xs">
                                                 <i class="fa-solid fa-floppy-disk"></i> Lưu
                                             </button>
                                         </form>
                                     </details>
                                 @endif
                             </td>
-                            <td style="text-align: center;">
-                                <div style="display:flex; justify-content:center; gap:0.35rem;">
-                                    <button type="button" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" data-csp-action="candidate-open" title="Xem chi tiết hồ sơ">
+                            <td class="text-center">
+                                <div class="adm-actions-cell">
+                                    <button type="button" class="btn btn-primary adm-btn-xs" data-csp-action="candidate-open" title="Xem chi tiết hồ sơ">
                                         <i class="fa-solid fa-eye"></i> Xem
                                     </button>
                                     @if(admin_can('content.delete'))
-                                    <form action="{{ route('admin.formtuyendung.destroy', $s->formtuyendung_id) }}" method="POST" data-confirm="Xác nhận xóa hồ sơ này và tệp CV đính kèm?" style="display:inline;">
+                                    <form class="inline" action="{{ route('admin.formtuyendung.destroy', $s->formtuyendung_id) }}" method="POST" data-confirm="Xác nhận xóa hồ sơ này và tệp CV đính kèm?">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Xóa hồ sơ"><i class="fa-solid fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-danger adm-btn-xs" title="Xóa hồ sơ"><i class="fa-solid fa-trash"></i></button>
                                     </form>
                                     @endif
                                 </div>
@@ -161,8 +161,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
-                                <i class="fa-regular fa-folder-open" style="font-size:2rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
+                            <td class="adm-empty-cell" colspan="10">
+                                <i class="fa-regular fa-folder-open adm-palette-empty-icon"></i>
                                 Chưa có hồ sơ ứng tuyển nào được gửi tới.
                             </td>
                         </tr>
@@ -171,79 +171,79 @@
             </table>
         </div>
 
-        <div id="no-filter-results" style="display:none; text-align:center; padding:2rem; color:#94a3b8;">
-            <i class="fa-solid fa-filter-circle-xmark" style="font-size:1.8rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
+        <div class="adm-no-results" id="no-filter-results">
+            <i class="fa-solid fa-filter-circle-xmark fs-18 mb-05 block text-slate-300"></i>
             Không tìm thấy hồ sơ nào khớp với từ khóa tìm kiếm.
         </div>
 
-        <div style="margin-top: 1rem;">
+        <div class="mt-1">
             {{ $submissions->links() }}
         </div>
     </div>
 </div>
 
 <!-- ================= CANDIDATE DOSSIER MODAL ================= -->
-<div id="candidate-dossier-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.7); backdrop-filter:blur(3px); z-index:9999; align-items:center; justify-content:center; padding:1rem;">
-    <div style="background:#ffffff; border-radius:12px; max-width:650px; width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 20px 25px -5px rgba(0,0,0,0.3); border:1px solid #cbd5e1; display:flex; flex-direction:column;">
-        <div style="background:#0b2545; color:#ffffff; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e65100; border-radius:12px 12px 0 0;">
-            <div style="display:flex; align-items:center; gap:0.75rem;">
-                <div style="width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:#38bdf8;">
+<div class="adm-modal" id="candidate-dossier-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-candidate-name" aria-hidden="true">
+    <div class="adm-modal-dialog">
+        <div class="adm-modal-head">
+            <div class="adm-modal-head-group">
+                <div class="adm-modal-avatar">
                     <i class="fa-solid fa-id-card"></i>
                 </div>
                 <div>
-                    <h3 id="modal-candidate-name" style="font-size:1.1rem; font-weight:700; margin:0; line-height:1.2;">Họ và tên Ứng Viên</h3>
-                    <span id="modal-candidate-position" style="font-size:0.8rem; color:#94a3b8;">Vị trí ứng tuyển</span>
+                    <h3 class="adm-modal-title" id="modal-candidate-name">Họ và tên Ứng Viên</h3>
+                    <span class="adm-modal-subtitle" id="modal-candidate-position">Vị trí ứng tuyển</span>
                 </div>
             </div>
-            <button type="button" data-csp-action="candidate-close" aria-label="Đóng hồ sơ ứng viên" style="background:none; border:none; color:#ffffff; font-size:1.5rem; cursor:pointer; line-height:1; padding:0.25rem;">&times;</button>
+            <button class="adm-modal-close" type="button" data-csp-action="candidate-close" aria-label="Đóng hồ sơ ứng viên">&times;</button>
         </div>
 
-        <div style="padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="adm-modal-body">
             <!-- Contact Card -->
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; background:#f8fafc; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+            <div class="adm-detail-grid">
                 <div>
-                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Email liên hệ</div>
-                    <a id="modal-candidate-email" href="#" style="color:#0284c7; font-weight:600; font-size:0.9rem; text-decoration:none; word-break:break-all;"></a>
+                    <div class="adm-detail-label">Email liên hệ</div>
+                    <a class="adm-detail-link" id="modal-candidate-email" href="#"></a>
                 </div>
                 <div>
-                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Số điện thoại</div>
-                    <a id="modal-candidate-phone" href="#" style="color:#0b2545; font-weight:600; font-size:0.9rem; text-decoration:none;"></a>
+                    <div class="adm-detail-label">Số điện thoại</div>
+                    <a class="adm-detail-link adm-detail-link--dark" id="modal-candidate-phone" href="#"></a>
                 </div>
                 <div>
-                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Ngày nộp hồ sơ</div>
-                    <span id="modal-candidate-date" style="color:#475569; font-size:0.85rem; font-weight:500;"></span>
+                    <div class="adm-detail-label">Ngày nộp hồ sơ</div>
+                    <span class="text-slate-600 fs-085 fw-500" id="modal-candidate-date"></span>
                 </div>
                 <div>
-                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Trạng thái CV</div>
-                    <span id="modal-candidate-cv-status" style="font-size:0.85rem; font-weight:600;"></span>
+                    <div class="adm-detail-label">Trạng thái CV</div>
+                    <span class="fs-085 fw-600" id="modal-candidate-cv-status"></span>
                 </div>
                 <div>
-                    <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:2px;">Trạng thái xử lý</div>
-                    <span id="modal-candidate-status" style="font-size:0.85rem; font-weight:600; color:#0b2545;"></span>
+                    <div class="adm-detail-label">Trạng thái xử lý</div>
+                    <span class="fs-085 fw-600 text-navy" id="modal-candidate-status"></span>
                 </div>
             </div>
 
             <!-- Cover Letter / Note -->
             <div>
-                <div style="font-size:0.8rem; font-weight:700; color:#0b2545; text-transform:uppercase; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
-                    <i class="fa-solid fa-envelope-open-text" style="color:#0284c7;"></i> Thư Giới Thiệu / Ghi Chú Ứng Tuyển
+                <div class="adm-note-heading">
+                    <i class="fa-solid fa-envelope-open-text text-sky-600"></i> Thư Giới Thiệu / Ghi Chú Ứng Tuyển
                 </div>
-                <div id="modal-candidate-note" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:1rem; font-size:0.9rem; color:#334155; line-height:1.6; white-space:pre-line; max-height:220px; overflow-y:auto; border-left:4px solid #0284c7;"></div>
+                <div class="adm-note-box" id="modal-candidate-note"></div>
             </div>
 
             <!-- Internal reviewer note (B-14) -->
-            <div id="modal-candidate-admin-note-wrap" style="display:none;">
-                <div style="font-size:0.8rem; font-weight:700; color:#0b2545; text-transform:uppercase; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
-                    <i class="fa-solid fa-lock" style="color:#b45309;"></i> Ghi Chú Nội Bộ (PII)
+            <div class="d-none" id="modal-candidate-admin-note-wrap">
+                <div class="adm-note-heading">
+                    <i class="fa-solid fa-lock text-amber-700"></i> Ghi Chú Nội Bộ (PII)
                 </div>
-                <div id="modal-candidate-admin-note" style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:1rem; font-size:0.9rem; color:#78350f; line-height:1.6; white-space:pre-line; max-height:180px; overflow-y:auto;"></div>
+                <div class="adm-note-box--admin" id="modal-candidate-admin-note"></div>
             </div>
         </div>
 
-        <div style="background:#f8fafc; padding:1rem 1.5rem; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; border-radius:0 0 12px 12px;">
-            <button type="button" data-csp-action="candidate-close" class="btn btn-outline-secondary" style="background:#ffffff; border:1px solid #cbd5e1; color:#475569;">Đóng</button>
-            <div style="display:flex; gap:0.5rem;">
-                <a id="modal-candidate-download" href="#" class="btn btn-success" style="display:inline-flex; align-items:center; gap:0.4rem;">
+        <div class="adm-modal-foot">
+            <button type="button" data-csp-action="candidate-close" class="btn btn-outline-secondary adm-btn-plain">Đóng</button>
+            <div class="flex gap-05">
+                <a id="modal-candidate-download" href="#" class="btn btn-success inline-flex items-center gap-04">
                     <i class="fa-solid fa-download"></i> Tải Xuống CV
                 </a>
             </div>

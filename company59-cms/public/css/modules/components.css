@@ -319,6 +319,18 @@
   overflow: hidden;
   border-bottom: 3px solid var(--accent-gold);
 }
+
+/* Sprint 4: the dynamic banner URL is rendered as a decorative <img> so no
+   inline background-image attribute is needed. Light DOM order matches the
+   old background: image, then overlay (z-index 1), then banner content (2). */
+.page-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .banner-overlay {
   position: absolute;
   inset: 0;

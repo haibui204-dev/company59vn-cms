@@ -238,3 +238,47 @@
 .gallery-zoom-img:hover {
     transform: scale(1.04);
 }
+
+/* ==========================================================================
+   SPRINT 4: INLINE GRID MIGRATION
+   ==========================================================================
+   Bespoke page grids moved out of style="" attributes. The declarations are
+   copied one-for-one; none of these grids had a responsive.css override, so
+   their mobile behaviour is unchanged (auto-fit/auto-fill or the original
+   fixed three columns).
+   ========================================================================== */
+
+.about-split-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.about-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.investment-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.news-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}

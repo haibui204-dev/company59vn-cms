@@ -17,7 +17,8 @@
 @endphp
 
 @section('content')
-<div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('gioi_thieu', $heroImg) }}');">
+<div class="page-banner">
+    <img src="{{ \App\Helpers\BannerHelper::getBannerUrl('gioi_thieu', $heroImg) }}" alt="" class="page-banner-bg">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
         <h1>{{ $aboutTitle }}</h1>
@@ -30,7 +31,7 @@
 
 <section class="section-padding">
     <div class="container">
-        <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center;">
+        <div class="about-split-grid">
             <div>
                 @php
                     $badgeTag = \App\Helpers\BannerHelper::getBadgeTag('gioi_thieu', $langId, lang_is('en', $langId) ? 'MINISTRY OF NATIONAL DEFENCE - TRADITION SINCE 1977' : 'BỘ QUỐC PHÒNG — TRUYỀN THỐNG TỪ 1977');
@@ -50,7 +51,7 @@
                 </div>
 
                 <!-- Core Pillars Highlights -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2rem;">
+                <div class="about-pillars-grid">
                     <div style="background: var(--bg-surface); padding: 1.25rem; border-radius: var(--radius-sm); border-left: 4px solid var(--blue-primary); box-shadow: var(--shadow-sm);">
                         <div class="fw-700 text-blue mb-025">
                             <i class="fa-solid fa-medal" style="color: var(--accent-gold); margin-right: 6px;"></i>

@@ -208,24 +208,27 @@ class CspStaticGuardTest extends TestCase
     }
 
     /**
-     * Sprint 3 CSP inline-style budget.
+     * Sprint 4 CSP inline-style budget.
      *
      * Baseline history:
      *  - main d401461, start of Sprint 3: 1,758 style="" attributes in
      *    resources/views (admin 1,499 / frontend 248 / vendor 8 / api 3).
-     *  - after Sprint 3 slice 1 (frontend high-traffic views + utilities.css):
-     *    1,620 non-empty style attributes (frontend 108, everything else
-     *    untouched). Empty `style=""` in comments is not counted.
+     *  - after Sprint 3 (frontend high-traffic views + utilities.css): 1,620
+     *    non-empty style attributes (admin 1,501 / frontend 108 / vendor 8 /
+     *    api 3). Empty `style=""` in comments is not counted.
+     *  - after Sprint 4 (admin topbar + top 5 admin views, frontend banners
+     *    and grids): 1,176 non-empty style attributes (admin 1,080 /
+     *    frontend 85 / vendor 8 / api 3).
      *
      * The 10% tolerance absorbs small template churn without hiding a real
      * regression. The second assertion is the hard ratchet: the count may
-     * never climb back to the pre-Sprint-3 1,758, even though the tolerance
-     * window (1,782) is wider than that baseline.
+     * never climb back to the post-Sprint-3 total of 1,620, even though the
+     * tolerance window (ceil(1176 * 1.10) = 1,294) is wider than that.
      */
     public function test_inline_style_attribute_count_does_not_regress(): void
     {
-        $baseline = 1620; // post Sprint 3 slice 1
-        $preSprint3 = 1758; // main d401461
+        $baseline = 1176; // post Sprint 4 slice
+        $postSprint3 = 1620; // end of Sprint 3, the hard ratchet
         $count = 0;
         $perDirectory = [];
 
@@ -255,12 +258,12 @@ class CspStaticGuardTest extends TestCase
         $this->assertLessThanOrEqual(
             (int) ceil($baseline * 1.10),
             $count,
-            "Inline style=\"\" attributes grew past the Sprint 3 budget of {$baseline} (+10%).\nCurrent: {$count} ({$breakdown})"
+            "Inline style=\"\" attributes grew past the Sprint 4 budget of {$baseline} (+10%).\nCurrent: {$count} ({$breakdown})"
         );
         $this->assertLessThan(
-            $preSprint3,
+            $postSprint3,
             $count,
-            "Inline style=\"\" attributes climbed back to the pre-Sprint-3 count of {$preSprint3}.\nCurrent: {$count} ({$breakdown})"
+            "Inline style=\"\" attributes climbed back to the post-Sprint-3 count of {$postSprint3}.\nCurrent: {$count} ({$breakdown})"
         );
     }
 
