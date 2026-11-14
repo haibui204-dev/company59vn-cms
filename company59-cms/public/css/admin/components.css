@@ -1037,3 +1037,118 @@
     font-size: 1.15rem;
     color: #0284c7;
 }
+
+/* ==========================================================================
+   SPRINT 5: HOMEPAGE SECTION PARTIALS + INDEX TABLES
+   ==========================================================================
+   Classes required by the drone-video and hero-banner homepage partials and
+   the equipment/projects/news index views. Each rule mirrors the inline style
+   it replaced, value for value; the doubled selector keeps the 0,2,0
+   precedence documented at the top of this file. Only classes used by the
+   migrated templates are defined.
+   ========================================================================== */
+
+/* --- Homepage section cards --- */
+.adm-card-accent-navy.adm-card-accent-navy {
+    border-left: 4px solid var(--blue-primary);
+}
+
+.adm-card-accent-purple.adm-card-accent-purple {
+    border-left: 4px solid #8b5cf6;
+}
+
+.adm-section-head--purple.adm-section-head--purple {
+    background: #f5f3ff;
+    border: 1px solid #ddd6fe;
+}
+
+.adm-grid-auto-240.adm-grid-auto-240 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.adm-mini-card--slate.adm-mini-card--slate {
+    background: #f1f5f9;
+    padding: 0.85rem;
+}
+
+.adm-stat-icon--red.adm-stat-icon--red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.adm-stat-value--red.adm-stat-value--red {
+    color: #b91c1c;
+}
+
+/* --- Index table helpers --- */
+.adm-search-field--240.adm-search-field--240 {
+    min-width: 240px;
+}
+
+.adm-table-thumb.adm-table-thumb {
+    width: 80px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.adm-btn-view.adm-btn-view {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.adm-btn-sky.adm-btn-sky {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0284c7;
+    height: 36px;
+}
+
+/* --- Equipment CSV import modal --- */
+.adm-import-dialog.adm-import-dialog {
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+}
+
+.adm-import-head.adm-import-head {
+    background: #0b2545;
+    color: #ffffff;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e65100;
+}
+
+.adm-import-title.adm-import-title {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.adm-import-close.adm-import-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.adm-code.adm-code {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+}

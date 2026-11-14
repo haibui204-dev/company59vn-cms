@@ -224,3 +224,19 @@
 /* --- Borders --- */
 
 /* --- Radius & depth --- */
+
+/* ==========================================================================
+   SPRINT 5: ADMIN HOMEPAGE PARTIAL + INDEX TABLE UTILITIES
+   ==========================================================================
+   Additions required by the drone-video/hero-banner partials and the
+   equipment/projects/news index views. Values mirror the inline declarations
+   one-for-one; the doubled selector keeps the 0,2,0 specificity documented
+   above. Only classes used by the migrated templates are defined.
+   ========================================================================== */
+
+/* --- Sizing --- */
+.h-36.h-36 { height: 36px; }
+.w-90.w-90 { width: 90px; }
+
+/* --- Typography --- */
+.leading-15.leading-15 { line-height: 1.5; }

@@ -5,60 +5,60 @@
 
 @section('content')
 <!-- SUMMARY STATS -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+<div class="adm-stat-grid">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--sky">
             <i class="fa-solid fa-building"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Tổng công trình</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#0b2545;">{{ $projects->total() }}</div>
+            <div class="adm-stat-label">Tổng công trình</div>
+            <div class="adm-stat-value">{{ $projects->total() }}</div>
         </div>
     </div>
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#fef3c7; color:#d97706; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--amber">
             <i class="fa-solid fa-star"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Dự án nổi bật</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#b45309;">{{ $projects->where('noibat', 1)->count() }}</div>
+            <div class="adm-stat-label">Dự án nổi bật</div>
+            <div class="adm-stat-value adm-stat-value--amber">{{ $projects->where('noibat', 1)->count() }}</div>
         </div>
     </div>
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <div style="width:44px; height:44px; border-radius:8px; background:#dcfce7; color:#16a34a; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+    <div class="adm-stat-card">
+        <div class="adm-stat-icon adm-stat-icon--green">
             <i class="fa-solid fa-folder-tree"></i>
         </div>
         <div>
-            <div style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase;">Danh mục dự án</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#16a34a;">{{ $categories->count() }}</div>
+            <div class="adm-stat-label">Danh mục dự án</div>
+            <div class="adm-stat-value adm-stat-value--green">{{ $categories->count() }}</div>
         </div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+    <div class="card-header flex justify-between items-center flex-wrap gap-075">
         <h3 class="card-title"><i class="fa-solid fa-building"></i> Danh Sách Công Trình Xây Dựng</h3>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+        <div class="flex gap-05 flex-wrap items-center">
             <!-- Live In-Table Filter -->
-            <div style="position:relative; min-width:240px;">
-                <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:0.85rem;"></i>
-                <input type="text" id="project-live-filter" placeholder="Lọc nhanh tên, địa điểm, quy mô..." class="form-control" style="padding-left:2rem; padding-right:1.75rem; font-size:0.85rem; height:36px;" data-live-filter data-filter-rows="#projects-table tbody tr.project-row" data-filter-empty="#no-project-results" data-filter-clear="#project-filter-clear">
-                <button type="button" id="project-filter-clear" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; color:#94a3b8; cursor:pointer; display:none;">&times;</button>
+            <div class="adm-search-field adm-search-field--240">
+                <i class="fa-solid fa-magnifying-glass adm-search-icon"></i>
+                <input type="text" id="project-live-filter" placeholder="Lọc nhanh tên, địa điểm, quy mô..." class="form-control adm-search-input" data-live-filter data-filter-rows="#projects-table tbody tr.project-row" data-filter-empty="#no-project-results" data-filter-clear="#project-filter-clear">
+                <button type="button" id="project-filter-clear" class="adm-search-clear">&times;</button>
             </div>
             @if(admin_can('exports.run'))
-            <a href="{{ route('admin.export.csv', 'projects') }}" class="btn btn-outline-secondary" style="background:#f8fafc; border:1px solid #cbd5e1; color:#334155; height:36px;" title="Xuất toàn bộ danh sách công trình ra file CSV/Excel">
-                <i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Xuất CSV
+            <a href="{{ route('admin.export.csv', 'projects') }}" class="btn btn-outline-secondary adm-btn-soft" title="Xuất toàn bộ danh sách công trình ra file CSV/Excel">
+                <i class="fa-solid fa-file-excel text-green-600"></i> Xuất CSV
             </a>
             @endif
-            <form method="GET" action="{{ route('admin.projects.index') }}" style="display:flex; gap:0.5rem; margin:0;">
-                <select name="category_id" class="form-control" data-auto-submit style="height:36px; font-size:0.85rem;">
+            <form method="GET" action="{{ route('admin.projects.index') }}" class="flex gap-05 m-0">
+                <select name="category_id" class="form-control h-36 fs-085" data-auto-submit>
                     <option value="">-- Tất cả danh mục --</option>
                     @foreach($categories as $c)
                         <option value="{{ $c->category_id }}" {{ $catId == $c->category_id ? 'selected' : '' }}>{{ $c->description(1)->name ?? '' }}</option>
                     @endforeach
                 </select>
             </form>
-            <a href="{{ route('admin.projects.create') }}" class="btn btn-primary" style="height:36px;"><i class="fa-solid fa-plus"></i> Thêm Mới</a>
+            <a href="{{ route('admin.projects.create') }}" class="btn btn-primary h-36"><i class="fa-solid fa-plus"></i> Thêm Mới</a>
         </div>
     </div>
     <div class="card-body">
@@ -74,58 +74,58 @@
             <table class="table" id="projects-table">
                 <thead>
                     <tr>
-                        <th style="width: 40px; text-align: center;">
+                        <th class="w-40 text-center">
                             <input type="checkbox" class="bulk-select-all" data-module="projects" title="Chọn tất cả trên trang này">
                         </th>
-                        <th style="width: 60px;">STT</th>
-                        <th style="width: 90px;">Hình ảnh</th>
+                        <th class="w-60">STT</th>
+                        <th class="w-90">Hình ảnh</th>
                         <th>Tên Công trình (VI)</th>
                         <th>Danh mục</th>
                         <th>Địa điểm</th>
                         <th>Quy mô</th>
                         <th>Trạng thái</th>
                         <th>Nổi bật</th>
-                        <th style="text-align: center; width: 170px;">Thao tác</th>
+                        <th class="text-center w-170">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($projects as $p)
                         <tr class="project-row">
-                            <td style="text-align: center;">
+                            <td class="text-center">
                                 <input type="checkbox" class="bulk-row-select" data-module="projects" value="{{ $p->congtrinhxaydung_id }}">
                             </td>
-                            <td><span style="color:#64748b; font-weight:600;">#{{ $p->congtrinhxaydung_id }}</span></td>
+                            <td><span class="text-slate-500 fw-600">#{{ $p->congtrinhxaydung_id }}</span></td>
                             <td>
-                                <img src="{{ $p->image }}" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; box-shadow:0 1px 2px rgba(0,0,0,0.05);" data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}">
+                                <img src="{{ $p->image }}" class="adm-table-thumb" data-fallback-src="{{ asset('images/hero/hero-civil-landmark.jpg') }}">
                             </td>
                             <td>
-                                <strong style="color:#0b2545; font-size:0.95rem;">{{ $p->description(1)?->name ?? '' }}</strong>
+                                <strong class="text-navy fs-095">{{ $p->description(1)?->name ?? '' }}</strong>
                             </td>
-                            <td><span class="badge badge-info" style="background:#e0f2fe; color:#0284c7; font-weight:600;"><i class="fa-solid fa-tag" style="font-size:0.7rem; margin-right:3px;"></i> {{ $p->category?->description(1)?->name ?? 'Chưa phân loại' }}</span></td>
-                            <td><span style="color:#475569; font-size:0.85rem;"><i class="fa-solid fa-location-dot" style="color:#94a3b8; font-size:0.75rem;"></i> {{ $p->location ?? '—' }}</span></td>
-                            <td><span style="color:#475569; font-size:0.85rem;">{{ $p->scale ?? '—' }}</span></td>
+                            <td><span class="badge badge-info fw-600"><i class="fa-solid fa-tag fs-07 mr-3px"></i> {{ $p->category?->description(1)?->name ?? 'Chưa phân loại' }}</span></td>
+                            <td><span class="text-slate-600 fs-085"><i class="fa-solid fa-location-dot text-slate-400 fs-075"></i> {{ $p->location ?? '—' }}</span></td>
+                            <td><span class="text-slate-600 fs-085">{{ $p->scale ?? '—' }}</span></td>
                             <td>
                                 @include('admin.components.publish-state', ['status' => $p->status, 'compact' => true])
                             </td>
                             <td>
                                 @if($p->noibat)
-                                    <span class="badge" style="background:#fef3c7; color:#b45309; font-weight:700;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Nổi bật</span>
+                                    <span class="badge badge-warning"><i class="fa-solid fa-star text-amber"></i> Nổi bật</span>
                                 @else
-                                    <span style="color:#94a3b8; font-size:0.8rem;">Bình thường</span>
+                                    <span class="text-slate-400 fs-08">Bình thường</span>
                                 @endif
                             </td>
-                            <td style="text-align: center;">
-                                <div style="display:flex; justify-content:center; gap:0.35rem;">
+                            <td class="text-center">
+                                <div class="adm-actions-cell">
                                     @if((int) $p->status === 1 && $p->slug)
-                                        <a href="{{ url('/cong-trinh/'.rawurlencode($p->slug)) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; color:#475569;" title="Xem trên website"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                        <a href="{{ url('/cong-trinh/'.rawurlencode($p->slug)) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary adm-btn-view" title="Xem trên website"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                     @else
-                                        <a href="{{ route('admin.previews.projects', $p->congtrinhxaydung_id) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary" style="padding: 0.3rem 0.55rem; font-size: 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; color:#475569;" title="Xem trước bản nháp (noindex)"><i class="fa-solid fa-eye"></i></a>
+                                        <a href="{{ route('admin.previews.projects', $p->congtrinhxaydung_id) }}" target="_blank" rel="noopener" class="btn btn-outline-secondary adm-btn-view" title="Xem trước bản nháp (noindex)"><i class="fa-solid fa-eye"></i></a>
                                     @endif
-                                    <a href="{{ route('admin.projects.edit', $p->congtrinhxaydung_id) }}" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;"><i class="fa-solid fa-pencil"></i> Sửa</a>
+                                    <a href="{{ route('admin.projects.edit', $p->congtrinhxaydung_id) }}" class="btn btn-primary adm-btn-xs"><i class="fa-solid fa-pencil"></i> Sửa</a>
                                     @if(admin_can('content.delete'))
-                                    <form action="{{ route('admin.projects.destroy', $p->congtrinhxaydung_id) }}" method="POST" data-confirm="Xóa công trình này?" style="display:inline;">
+                                    <form action="{{ route('admin.projects.destroy', $p->congtrinhxaydung_id) }}" method="POST" data-confirm="Xóa công trình này?" class="inline">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.75rem;" title="Xóa"><i class="fa-solid fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-danger adm-btn-xs" title="Xóa"><i class="fa-solid fa-trash"></i></button>
                                     </form>
                                     @endif
                                 </div>
@@ -133,8 +133,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" style="text-align: center; color: #94a3b8; padding: 2.5rem;">
-                                <i class="fa-regular fa-building" style="font-size:2rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
+                            <td colspan="10" class="adm-empty-cell">
+                                <i class="fa-regular fa-building adm-palette-empty-icon"></i>
                                 Chưa có công trình nào.
                             </td>
                         </tr>
@@ -143,12 +143,12 @@
             </table>
         </div>
 
-        <div id="no-project-results" style="display:none; text-align:center; padding:2rem; color:#94a3b8;">
-            <i class="fa-solid fa-filter-circle-xmark" style="font-size:1.8rem; margin-bottom:0.5rem; display:block; color:#cbd5e1;"></i>
+        <div id="no-project-results" class="adm-no-results">
+            <i class="fa-solid fa-filter-circle-xmark fs-18 mb-05 block text-slate-300"></i>
             Không tìm thấy công trình nào khớp với từ khóa tìm kiếm.
         </div>
 
-        <div style="margin-top: 1rem;">
+        <div class="mt-1">
             {{ $projects->links() }}
         </div>
     </div>

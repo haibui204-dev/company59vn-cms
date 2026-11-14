@@ -208,7 +208,7 @@ class CspStaticGuardTest extends TestCase
     }
 
     /**
-     * Sprint 4 CSP inline-style budget.
+     * Sprint 5 CSP inline-style budget.
      *
      * Baseline history:
      *  - main d401461, start of Sprint 3: 1,758 style="" attributes in
@@ -219,16 +219,19 @@ class CspStaticGuardTest extends TestCase
      *  - after Sprint 4 (admin topbar + top 5 admin views, frontend banners
      *    and grids): 1,176 non-empty style attributes (admin 1,080 /
      *    frontend 85 / vendor 8 / api 3).
+     *  - after Sprint 5 (drone-video, hero-banner, equipment/projects/news
+     *    index): 899 non-empty style attributes (admin 803 / frontend 85 /
+     *    vendor 8 / api 3).
      *
      * The 10% tolerance absorbs small template churn without hiding a real
      * regression. The second assertion is the hard ratchet: the count may
-     * never climb back to the post-Sprint-3 total of 1,620, even though the
-     * tolerance window (ceil(1176 * 1.10) = 1,294) is wider than that.
+     * never climb back to the Sprint 4 total of 1,176, even though the
+     * tolerance window (ceil(899 * 1.10) = 989) is wider than that.
      */
     public function test_inline_style_attribute_count_does_not_regress(): void
     {
-        $baseline = 1176; // post Sprint 4 slice
-        $postSprint3 = 1620; // end of Sprint 3, the hard ratchet
+        $baseline = 899; // post Sprint 5 slice
+        $postSprint4 = 1176; // end of Sprint 4, the hard ratchet
         $count = 0;
         $perDirectory = [];
 
@@ -258,12 +261,12 @@ class CspStaticGuardTest extends TestCase
         $this->assertLessThanOrEqual(
             (int) ceil($baseline * 1.10),
             $count,
-            "Inline style=\"\" attributes grew past the Sprint 4 budget of {$baseline} (+10%).\nCurrent: {$count} ({$breakdown})"
+            "Inline style=\"\" attributes grew past the Sprint 5 budget of {$baseline} (+10%).\nCurrent: {$count} ({$breakdown})"
         );
         $this->assertLessThan(
-            $postSprint3,
+            $postSprint4,
             $count,
-            "Inline style=\"\" attributes climbed back to the post-Sprint-3 count of {$postSprint3}.\nCurrent: {$count} ({$breakdown})"
+            "Inline style=\"\" attributes climbed back to the Sprint 4 count of {$postSprint4}.\nCurrent: {$count} ({$breakdown})"
         );
     }
 
