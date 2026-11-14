@@ -188,6 +188,20 @@
   .top-bar-left {
     display: none;
   }
+  /* Sprint 2: WEBMAIL lives in the drawer on phones, and the language switcher
+     collapses to its two-letter code so the top bar stays single-line. */
+  .top-bar .webmail-link {
+    display: none;
+  }
+  .top-bar .lang-full {
+    display: none;
+  }
+  .top-bar .lang-short {
+    display: inline;
+  }
+  .top-bar .lang-btn {
+    padding: 0.15rem 0.45rem;
+  }
   .trust-flex {
     grid-template-columns: 1fr;
   }

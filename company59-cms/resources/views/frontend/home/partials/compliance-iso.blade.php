@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 5. CHỨNG CHỈ ISO, HSE & ESG ================= -->
 <section class="section compliance-section" id="compliance">
     <div class="container">
@@ -68,12 +69,15 @@
                             @php 
                                 $faLocale = $langId == 2 ? 'en' : 'vi';
                                 $faTrans = $fa->translation($faLocale) ?? $fa->translation('vi') ?? $fa->translations->first();
-                                $hasRealBadge = $fa->badge_image && file_exists(public_path($fa->badge_image));
+                                // image_picture() resolves the file once and returns width=null when
+                                // the badge is missing, so no per-row existence stat is needed.
+                                $faBadge = $fa->badge_image ? image_picture($fa->badge_image) : null;
+                                $hasRealBadge = $faBadge !== null && $faBadge['width'] !== null;
                             @endphp
                             @if($faTrans)
                                 <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
                                     @if($hasRealBadge)
-                                        <img src="{{ asset($fa->badge_image) }}" alt="{{ $faTrans->title }}" style="width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
+                                        <img src="{{ $faBadge['fallback'] }}" alt="{{ $faTrans->title }}" style="width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
                                     @else
                                         <i class="fa-solid fa-medal" style="color: var(--orange-accent); flex-shrink: 0; margin-top: 3px; font-size: 1.05rem;"></i>
                                     @endif

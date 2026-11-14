@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Congtrinhxaydung;
 use App\Services\LanguageService;
 use App\Services\SeoPresenter;
+use App\Services\SlugResolutionService;
 use App\Services\SlugService;
 use App\Services\ViewCounterService;
 use Illuminate\Http\Request;
@@ -50,57 +51,20 @@ class ProjectController extends Controller
 
     public function show(string $slug)
     {
-        // B-13: the route also carries {locale}, so Laravel's positional
-        // resolution can pass the locale first. Read the named route value.
-        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
 
-        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
-        $project = SlugService::findBySlug(
+        $resolution = SlugResolutionService::resolve(
             SlugService::PROJECT,
             $slug,
             ['descriptions', 'category.descriptions', 'images']
         );
 
-        if ($project !== null) {
-            return $this->render($project, $langId);
+        if ($resolution->entity instanceof Congtrinhxaydung) {
+            return $resolution->redirect ?? $this->render($resolution->entity, $langId);
         }
 
-        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
-        $legacyId = SlugService::legacyId($slug);
-
-        if ($legacyId !== null) {
-            $project = Congtrinhxaydung::with(['descriptions', 'category.descriptions', 'images'])
-                ->where('status', 1)
-                ->find($legacyId);
-
-            if ($project !== null) {
-                return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
-            }
-        }
-
-        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
-        $project = SlugService::findByLegacyAlias(SlugService::PROJECT, $slug);
-
-        if ($project !== null) {
-            return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
-        }
-
-        // 4. A direct hit on an old redirect row's target path -> 301.
-        $project = SlugService::findByRedirectTarget(SlugService::PROJECT, '/cong-trinh/'.$slug);
-
-        if ($project !== null) {
-            return SlugService::canonicalRedirect($project, null, locale_prefix()) ?? $this->render($project, $langId);
-        }
-
-        // 5. A category slug still lands on the filtered list.
-        $category = Category::where('module_type', 'congtrinhxaydung')
-            ->where('status', 1)
-            ->where('slug', $slug)
-            ->first();
-
-        if ($category !== null) {
-            return redirect()->route('projects.index', ['cat' => $category->slug]);
+        if ($resolution->redirect !== null) {
+            return $resolution->redirect;
         }
 
         abort(404);

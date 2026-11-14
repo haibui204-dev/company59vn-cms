@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')

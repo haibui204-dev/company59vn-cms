@@ -588,6 +588,73 @@ class SlugService
         return $stats;
     }
 
+    /**
+     * Fill empty category slugs used by the listing filters.
+     *
+     * Categories have always carried their own slug column instead of a
+     * url_alias row. This is the same deterministic sequence the old admin
+     * batch used (base, then -1, -2 ...), but the claimed set is loaded once
+     * instead of issuing an exists query per suffix per category.
+     *
+     * @return int Number of categories that received a slug.
+     */
+    public static function backfillCategories(bool $dryRun = false): int
+    {
+        if (! Schema::hasTable('category')
+            || ! Schema::hasTable('category_description')
+            || ! Schema::hasColumn('category', 'slug')) {
+            return 0;
+        }
+
+        $used = [];
+
+        foreach (DB::table('category')->whereNotNull('slug')->where('slug', '!=', '')->get(['slug']) as $row) {
+            $used[(string) $row->slug] = true;
+        }
+
+        $names = DB::table('category_description')
+            ->where('language_id', 1)
+            ->orderBy('category_id')
+            ->pluck('name', 'category_id');
+
+        $filled = 0;
+
+        foreach (DB::table('category')->orderBy('category_id')->get(['category_id', 'slug']) as $category) {
+            if (trim((string) ($category->slug ?? '')) !== '') {
+                continue;
+            }
+
+            $entityId = $category->category_id;
+            $base = Str::slug($names[$entityId] ?? '');
+
+            if ($base === '') {
+                $base = 'danh-muc-'.$entityId;
+            }
+
+            $slug = $base;
+            $counter = 1;
+
+            while (isset($used[$slug])) {
+                $slug = $base.'-'.$counter;
+                $counter++;
+            }
+
+            $used[$slug] = true;
+
+            if (! $dryRun) {
+                DB::table('category')->where('category_id', $entityId)->update(['slug' => $slug]);
+            }
+
+            $filled++;
+        }
+
+        if (! $dryRun && $filled > 0) {
+            self::flushContent();
+        }
+
+        return $filled;
+    }
+
     public static function uniqueSlug(string $type, string $base, int|string|null $ignoreEntityId = null): string
     {
         $base = self::truncate($base !== '' ? $base : self::config($type)['prefix'].'-'.($ignoreEntityId ?? 'item'));

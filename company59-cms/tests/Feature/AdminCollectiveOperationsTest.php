@@ -16,11 +16,11 @@ use App\Models\News;
 use App\Models\NewsDescription;
 use App\Models\Recruitment;
 use App\Models\RecruitmentDescription;
-use App\Models\UrlAliasDescription;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class AdminCollectiveOperationsTest extends TestCase
@@ -208,13 +208,17 @@ class AdminCollectiveOperationsTest extends TestCase
         $uniqueNewsTitle = 'Bài viết kiểm tra slug ' . uniqid();
         NewsDescription::create(['news_id' => $news->news_id, 'language_id' => 1, 'name' => $uniqueNewsTitle]);
 
+        // Simulate a legacy row that predates canonical slugs.
+        DB::table('news')->where('news_id', $news->news_id)->update(['slug' => null]);
+
         $responseSlug = $this->actingAs($this->adminUser)
             ->postJson(route('admin.batch.regenerate-slugs'));
 
         $responseSlug->assertStatus(200);
         $responseSlug->assertJson(['success' => true]);
-        $this->assertDatabaseHas('url_alias_description', [
-            'query' => "news_id={$news->news_id}",
+        $this->assertDatabaseHas('news', [
+            'news_id' => $news->news_id,
+            'slug' => Str::slug($uniqueNewsTitle),
         ]);
 
         // Test media cleaner

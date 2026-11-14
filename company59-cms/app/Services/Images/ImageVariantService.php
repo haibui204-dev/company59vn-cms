@@ -2,7 +2,6 @@
 
 namespace App\Services\Images;
 
-use App\Services\PathContainment;
 use App\Support\AssetVersion;
 use Throwable;
 
@@ -18,35 +17,32 @@ use Throwable;
  * Nothing in the database is rewritten. Templates ask for a picture envelope;
  * when no variant exists the caller renders the original <img> exactly as
  * before, so a missing derivative can never break a page.
+ *
+ * Options, source resolution and variant path handling are split into
+ * ImageVariantOptions, ImageSourceResolver and ImageVariantPath; the public
+ * API of this service is unchanged.
  */
 class ImageVariantService
 {
-    private const SOURCE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
+    private ImageVariantOptions $options;
 
-    private const FORMAT_EXTENSIONS = [
-        'avif' => 'avif',
-        'webp' => 'webp',
-        'jpeg' => 'jpg',
-    ];
+    private ImageSourceResolver $resolver;
 
-    private const MIME_TYPES = [
-        'avif' => 'image/avif',
-        'webp' => 'image/webp',
-        'jpeg' => 'image/jpeg',
-    ];
+    private ImageVariantPath $paths;
 
-    /** @var array<string, array<string, mixed>|null> */
-    private array $resolved = [];
-
-    /** @var array<string, string[]> */
-    private array $directoryEntries = [];
+    public function __construct()
+    {
+        $this->options = new ImageVariantOptions();
+        $this->resolver = new ImageSourceResolver();
+        $this->paths = new ImageVariantPath();
+    }
 
     /**
      * @return int[]
      */
     public function widths(): array
     {
-        return $this->normalizeWidths((array) config('images.widths', [480, 768, 1280]));
+        return $this->options->widths();
     }
 
     /**
@@ -54,21 +50,12 @@ class ImageVariantService
      */
     public function formats(): array
     {
-        return $this->normalizeFormats((array) config('images.formats', ['avif', 'webp', 'jpeg']));
+        return $this->options->formats();
     }
 
     public function supports(string $format): bool
     {
-        if (! extension_loaded('gd')) {
-            return false;
-        }
-
-        return match ($format) {
-            'avif' => function_exists('imageavif'),
-            'webp' => function_exists('imagewebp'),
-            'jpeg' => function_exists('imagejpeg'),
-            default => false,
-        };
+        return $this->options->supports($format);
     }
 
     /**
@@ -78,72 +65,7 @@ class ImageVariantService
      */
     public function resolve(string $path): ?array
     {
-        $path = trim($path);
-        if ($path === '') {
-            return null;
-        }
-
-        $cacheKey = $path;
-        if (array_key_exists($cacheKey, $this->resolved)) {
-            return $this->resolved[$cacheKey];
-        }
-
-        $origin = null;
-        $relative = null;
-
-        if (preg_match('#^https?://#i', $path)) {
-            $parts = parse_url($path);
-            $host = isset($parts['host']) ? strtolower((string) $parts['host']) : '';
-            if ($host === '' || ! in_array($host, $this->localHosts(), true)) {
-                return $this->resolved[$cacheKey] = null;
-            }
-
-            $relative = ltrim((string) ($parts['path'] ?? ''), '/');
-            $scheme = strtolower((string) ($parts['scheme'] ?? 'https'));
-            $origin = $scheme.'://'.$host;
-            if (isset($parts['port'])) {
-                $origin .= ':'.(int) $parts['port'];
-            }
-        } else {
-            $relative = ltrim((string) parse_url($path, PHP_URL_PATH), '/');
-        }
-
-        if ($relative === null || $relative === '') {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        $extension = strtolower(pathinfo($relative, PATHINFO_EXTENSION));
-        if (! in_array($extension, self::SOURCE_EXTENSIONS, true)) {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        $full = PathContainment::publicPath($relative, $this->allowedPrefixes());
-        if ($full === null || ! is_file($full)) {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        $size = @filesize($full);
-        if ($size === false || $size > (int) config('images.max_source_bytes', 26_214_400)) {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        $info = @getimagesize($full);
-        if (! $info || empty($info[0]) || empty($info[1])) {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        if (((int) $info[0] * (int) $info[1]) > (int) config('images.max_source_pixels', 40_000_000)) {
-            return $this->resolved[$cacheKey] = null;
-        }
-
-        return $this->resolved[$cacheKey] = [
-            'relative' => str_replace('\\', '/', $relative),
-            'full' => $full,
-            'origin' => $origin,
-            'width' => (int) $info[0],
-            'height' => (int) $info[1],
-            'mime' => (string) ($info['mime'] ?? ''),
-        ];
+        return $this->resolver->resolve($path);
     }
 
     /**
@@ -190,7 +112,7 @@ class ImageVariantService
             : AssetVersion::url($resolved['relative']);
 
         $allowed = $widths !== null
-            ? $this->normalizeWidths($widths)
+            ? $this->options->normalizeWidths($widths)
             : null;
 
         // Absolute legacy URLs may point at a different host (for example the
@@ -199,18 +121,18 @@ class ImageVariantService
         // foreign origin can break <picture> (soft-404 HTML). Keep the absolute
         // <img> fallback and only add variants for the current origin.
         $emitSources = $resolved['origin'] === null
-            || $this->originMatchesCurrentHost($resolved['origin']);
+            || $this->resolver->originMatchesCurrentHost($resolved['origin']);
 
         $sources = [];
         if ($emitSources) {
-            foreach ($this->normalizeFormats($formats ?? $this->formats()) as $format) {
+            foreach ($this->options->normalizeFormats($formats ?? $this->formats()) as $format) {
                 if (! $this->supports($format)) {
                     continue;
                 }
 
-                $extension = self::FORMAT_EXTENSIONS[$format];
+                $extension = $this->options->extension($format);
                 $candidates = [];
-                foreach ($this->variantWidths($resolved['relative'], $extension) as $width) {
+                foreach ($this->paths->widths($resolved['relative'], $extension) as $width) {
                     if ($allowed !== null && ! in_array($width, $allowed, true)) {
                         continue;
                     }
@@ -221,13 +143,13 @@ class ImageVariantService
                         continue;
                     }
 
-                    $url = $this->variantUrl($resolved, $relative);
+                    $url = $this->paths->url($resolved, $relative);
                     $candidates[] = $url.' '.$width.'w';
                 }
 
                 if ($candidates !== []) {
                     $sources[] = [
-                        'type' => self::MIME_TYPES[$format],
+                        'type' => $this->options->mime($format),
                         'srcset' => implode(', ', $candidates),
                     ];
                 }
@@ -262,8 +184,8 @@ class ImageVariantService
             ];
         }
 
-        $requestedWidths = $this->normalizeWidths($widths ?? $this->widths());
-        $requestedFormats = $this->normalizeFormats($formats ?? $this->formats());
+        $requestedWidths = $this->options->normalizeWidths($widths ?? $this->widths());
+        $requestedFormats = $this->options->normalizeFormats($formats ?? $this->formats());
 
         $maxWidth = min($resolved['width'], (int) config('images.max_width', 1920));
         $targets = array_values(array_filter($requestedWidths, static fn (int $w): bool => $w >= 16 && $w <= $maxWidth));
@@ -417,148 +339,7 @@ class ImageVariantService
 
     public function variantRelative(string $sourceRelative, int $width, string $format): string
     {
-        $sourceRelative = str_replace('\\', '/', $sourceRelative);
-        $directory = dirname($sourceRelative);
-        $base = pathinfo($sourceRelative, PATHINFO_FILENAME);
-        $extension = self::FORMAT_EXTENSIONS[$format] ?? 'bin';
-        $prefix = $directory === '.' ? '' : $directory.'/';
-
-        return $prefix.$base.'-'.$width.'.'.$extension;
-    }
-
-    /**
-     * True when an absolute legacy image origin is the host this application
-     * is currently serving from. Only then are its generated variants
-     * guaranteed to be deployed alongside the page.
-     */
-    private function originMatchesCurrentHost(string $origin): bool
-    {
-        $current = '';
-
-        try {
-            if (app()->bound('request')) {
-                $current = request()->getSchemeAndHttpHost();
-            }
-        } catch (\Throwable $e) {
-            $current = '';
-        }
-
-        if ($current === '') {
-            $current = (string) config('app.url');
-        }
-
-        $currentHost = strtolower((string) parse_url($current, PHP_URL_HOST));
-        $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
-
-        if ($currentHost === '' || $originHost === '') {
-            return false;
-        }
-
-        return $originHost === $currentHost
-            || $originHost === 'www.'.$currentHost
-            || 'www.'.$originHost === $currentHost;
-    }
-
-    /**
-     * @return string[]
-     */
-    private function localHosts(): array
-    {
-        $hosts = array_map(
-            static fn ($host): string => strtolower(trim((string) $host)),
-            (array) config('images.local_hosts', [])
-        );
-
-        return array_values(array_filter($hosts));
-    }
-
-    /**
-     * @return string[]
-     */
-    private function allowedPrefixes(): array
-    {
-        return array_values(array_filter(array_map('strval', (array) config('images.allowed_prefixes', ['images', 'pictures', 'uploads']))));
-    }
-
-    /**
-     * @return int[]
-     */
-    private function normalizeWidths(array $widths): array
-    {
-        $normalized = [];
-        foreach ($widths as $width) {
-            $width = (int) $width;
-            if ($width >= 16 && $width <= 8192) {
-                $normalized[] = $width;
-            }
-        }
-        $normalized = array_values(array_unique($normalized));
-        sort($normalized);
-
-        return $normalized;
-    }
-
-    /**
-     * @return string[]
-     */
-    private function normalizeFormats(array $formats): array
-    {
-        $normalized = [];
-        foreach ($formats as $format) {
-            $format = strtolower(trim((string) $format));
-            if (isset(self::FORMAT_EXTENSIONS[$format])) {
-                $normalized[] = $format;
-            }
-        }
-
-        return array_values(array_unique($normalized));
-    }
-
-    /**
-     * Discover every generated width for a base name, including variants made
-     * by a custom --width run. Directory listings are cached per request.
-     *
-     * @return int[]
-     */
-    private function variantWidths(string $sourceRelative, string $extension): array
-    {
-        $directory = dirname($sourceRelative);
-        $directory = $directory === '.' ? '' : $directory;
-        $base = pathinfo($sourceRelative, PATHINFO_FILENAME);
-
-        if (! isset($this->directoryEntries[$directory])) {
-            $entries = @scandir(public_path($directory === '' ? '.' : $directory));
-            $this->directoryEntries[$directory] = is_array($entries) ? $entries : [];
-        }
-
-        $widths = [];
-        $pattern = '/^'.preg_quote($base, '/').'-(\d+)\.'.preg_quote($extension, '/').'$/';
-        foreach ($this->directoryEntries[$directory] as $entry) {
-            if (preg_match($pattern, $entry, $matches)) {
-                $widths[] = (int) $matches[1];
-            }
-        }
-
-        $widths = array_values(array_unique($widths));
-        sort($widths);
-
-        return $widths;
-    }
-
-    /**
-     * @param  array{relative: string, full: string, origin: ?string, width: int, height: int, mime: string}  $resolved
-     */
-    private function variantUrl(array $resolved, string $variantRelative): string
-    {
-        if ($resolved['origin'] !== null) {
-            $url = $resolved['origin'].'/'.str_replace(' ', '%20', ltrim($variantRelative, '/'));
-        } else {
-            $url = asset($variantRelative);
-        }
-
-        $mtime = @filemtime(public_path($variantRelative));
-
-        return $mtime ? $url.(str_contains($url, '?') ? '&' : '?').'v='.$mtime : $url;
+        return $this->paths->relative($sourceRelative, $width, $format);
     }
 
     /**

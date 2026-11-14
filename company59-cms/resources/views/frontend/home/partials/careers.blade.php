@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 8. TUYỂN DỤNG BANNER ================= -->
 <section class="section careers-section" id="careers">
     <div class="container">

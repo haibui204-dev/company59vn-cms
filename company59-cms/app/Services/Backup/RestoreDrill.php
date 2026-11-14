@@ -4,10 +4,7 @@ namespace App\Services\Backup;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use PDO;
-use PDOException;
 use RuntimeException;
-use Symfony\Component\Process\Process;
 use ZipArchive;
 
 /**
@@ -17,11 +14,20 @@ use ZipArchive;
  * Checks: archive readability, authentication (encryption MAC), sidecar hash,
  * manifest/schema, every checksum, absence of .env, media counts, SQLite
  * integrity + table count, or a MySQL dump into an explicitly named scratch DB.
+ *
+ * Database restore mechanics live in RestoreDrillDatabase; path handling is
+ * shared with BackupManager through BackupPaths.
  */
 class RestoreDrill
 {
+    private BackupPaths $paths;
+
+    private RestoreDrillDatabase $database;
+
     public function __construct(private BackupEncryptor $encryptor)
     {
+        $this->paths = new BackupPaths();
+        $this->database = new RestoreDrillDatabase($this->paths);
     }
 
     /**
@@ -39,7 +45,7 @@ class RestoreDrill
         $checks = [];
         $encrypted = false;
         $archivePath = $this->resolveArchive($archive);
-        $tempRoot = $this->resolvePath((string) config('backup.restore.temp_path', storage_path('app/temp')));
+        $tempRoot = $this->paths->resolve((string) config('backup.restore.temp_path', storage_path('app/temp')));
         $tempDirectory = $tempRoot . DIRECTORY_SEPARATOR . 'restore-drill-' . now()->format('Ymd-His') . '-' . Str::lower(Str::random(6));
         $extractDirectory = $tempDirectory . DIRECTORY_SEPARATOR . 'extracted';
         $archiveCopy = $tempDirectory . DIRECTORY_SEPARATOR . 'archive.zip';
@@ -81,10 +87,10 @@ class RestoreDrill
             $this->verifyChecksums($extractDirectory, $manifest, $checks);
             $this->verifyGroupCounts($extractDirectory, $manifest, $checks);
 
-            $this->restoreDatabase($extractDirectory, $manifest, $tempDirectory, $options, $checks);
+            $this->database->restore($extractDirectory, $manifest, $tempDirectory, $options, $checks);
 
             if (!empty($options['extract_to'])) {
-                $destination = $this->resolvePath((string) $options['extract_to']);
+                $destination = $this->paths->resolve((string) $options['extract_to']);
                 if (is_dir($destination) && count(File::allFiles($destination)) > 0) {
                     $this->addCheck($checks, 'Extract copy', 'FAIL', 'Destination is not empty: ' . $destination);
                 } else {
@@ -281,7 +287,7 @@ class RestoreDrill
             }
 
             $relative = str_replace('\\', '/', $matches[2]);
-            if ($this->isUnsafeRelativePath($relative)) {
+            if ($this->paths->isUnsafeRelativePath($relative)) {
                 $invalid++;
                 continue;
             }
@@ -369,242 +375,15 @@ class RestoreDrill
         );
     }
 
-    private function restoreDatabase(string $extractDirectory, array $manifest, string $tempDirectory, array $options, array &$checks): void
-    {
-        $database = is_array($manifest['database'] ?? null) ? $manifest['database'] : [];
-        $driver = (string) ($database['driver'] ?? '');
-        $format = (string) ($database['format'] ?? '');
-        $entry = (string) ($database['file'] ?? '');
-        $tableCount = (int) ($database['table_count'] ?? 0);
-
-        if ($format === 'json-rows' || ($database['restorable'] ?? true) === false) {
-            $this->addCheck(
-                $checks,
-                'Database restore',
-                'NOT RUN',
-                'JSON row fallback cannot be restored automatically; use the documented manual import path.'
-            );
-            return;
-        }
-
-        if ($entry === '' || $this->isUnsafeRelativePath($entry)) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Manifest database entry is invalid.');
-            return;
-        }
-
-        $dumpPath = $extractDirectory . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $entry);
-        if (!is_file($dumpPath)) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Database dump missing from archive: ' . $entry);
-            return;
-        }
-
-        if ($driver === 'sqlite') {
-            $this->restoreSqlite($dumpPath, $tableCount, $tempDirectory, $options, $checks);
-            return;
-        }
-
-        if (in_array($driver, ['mysql', 'mariadb'], true) && $format === 'mysqldump') {
-            $this->restoreMysql($dumpPath, $tableCount, $tempDirectory, $options, $checks);
-            return;
-        }
-
-        $this->addCheck($checks, 'Database restore', 'NOT RUN', "Unsupported dump driver/format: {$driver}/{$format}.");
-    }
-
-    private function restoreSqlite(string $dumpPath, int $expectedTables, string $tempDirectory, array $options, array &$checks): void
-    {
-        $scratch = (string) ($options['scratch_db'] ?? '');
-        $explicitScratch = $scratch !== '';
-        $scratch = $explicitScratch ? $this->resolvePath($scratch) : $tempDirectory . DIRECTORY_SEPARATOR . 'scratch.sqlite';
-
-        if (str_contains($scratch, ':memory:')) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'An in-memory SQLite database cannot be used as a restore target.');
-            return;
-        }
-
-        $production = (string) config('database.connections.sqlite.database');
-        if ($production !== '' && $production !== ':memory:' && $this->samePath($scratch, $this->absolutePath($production))) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Refusing to restore over the configured application SQLite database.');
-            return;
-        }
-
-        if (is_file($scratch) && (int) filesize($scratch) > 0 && !((bool) ($options['force'] ?? false))) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Scratch SQLite target exists; pass --force to overwrite: ' . $scratch);
-            return;
-        }
-
-        File::ensureDirectoryExists(dirname($scratch));
-        if (!copy($dumpPath, $scratch)) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Unable to copy the SQLite snapshot to the scratch target.');
-            return;
-        }
-
-        try {
-            $pdo = new PDO('sqlite:' . $scratch);
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-            $integrity = $pdo->query('PRAGMA integrity_check')->fetchColumn();
-            if ($integrity !== 'ok') {
-                $this->addCheck($checks, 'Database restore', 'FAIL', 'SQLite integrity_check failed: ' . $this->limit((string) $integrity, 300));
-                return;
-            }
-
-            $tables = $pdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")->fetchColumn();
-            if ((int) $tables !== $expectedTables) {
-                $this->addCheck(
-                    $checks,
-                    'Database restore',
-                    'FAIL',
-                    "Restored table count mismatch: expected {$expectedTables}, found {$tables}."
-                );
-                return;
-            }
-
-            $this->addCheck(
-                $checks,
-                'Database restore',
-                'PASS',
-                "SQLite integrity_check=ok, {$tables} tables restored into scratch."
-            );
-            $this->addCheck(
-                $checks,
-                'Scratch database',
-                'PASS',
-                $explicitScratch ? $scratch : 'Temporary scratch file (removed with the drill).'
-            );
-        } catch (PDOException $e) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Scratch SQLite open failed: ' . $this->limit($e->getMessage(), 300));
-        }
-    }
-
-    private function restoreMysql(string $dumpPath, int $expectedTables, string $tempDirectory, array $options, array &$checks): void
-    {
-        $scratch = trim((string) ($options['scratch_db'] ?? config('backup.restore.scratch_database', '')));
-        if ($scratch === '') {
-            $this->addCheck(
-                $checks,
-                'Database restore',
-                'NOT RUN',
-                'MySQL dump present; provide --scratch-db=<empty database> to run the restore drill.'
-            );
-            return;
-        }
-
-        if (preg_match('/^[A-Za-z0-9_]+$/', $scratch) !== 1) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Scratch MySQL database name contains invalid characters.');
-            return;
-        }
-
-        $connection = (array) config('database.connections.mysql', []);
-        $production = (string) ($connection['database'] ?? '');
-        if ($production !== '' && strcasecmp($scratch, $production) === 0) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Refusing to restore into the configured production MySQL database.');
-            return;
-        }
-
-        $dsn = sprintf(
-            'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-            $connection['host'] ?? '127.0.0.1',
-            $connection['port'] ?? '3306',
-            $scratch
-        );
-
-        try {
-            $pdo = new PDO($dsn, (string) ($connection['username'] ?? ''), (string) ($connection['password'] ?? ''));
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        } catch (PDOException $e) {
-            $this->addCheck(
-                $checks,
-                'Database restore',
-                'NOT RUN',
-                'Scratch MySQL database is not reachable; verify server/client. ' . $this->limit($e->getMessage(), 200)
-            );
-            return;
-        }
-
-        $existing = (int) $pdo->query('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchColumn();
-        if ($existing > 0 && !((bool) ($options['force'] ?? false))) {
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Scratch MySQL database is not empty; pass --force to overwrite.');
-            return;
-        }
-
-        $defaultsFile = $tempDirectory . DIRECTORY_SEPARATOR . '.mysql-restore-' . bin2hex(random_bytes(6)) . '.cnf';
-        $this->writeMysqlDefaultsFile($defaultsFile, $connection);
-        $binary = (string) config('backup.restore.mysql_binary', 'mysql');
-        $input = fopen($dumpPath, 'rb');
-
-        if ($input === false) {
-            @unlink($defaultsFile);
-            $this->addCheck($checks, 'Database restore', 'FAIL', 'Unable to open the MySQL dump for restore.');
-            return;
-        }
-
-        try {
-            $process = new Process([$binary, '--defaults-extra-file=' . $defaultsFile, '--database=' . $scratch]);
-            $process->setInput($input);
-            $process->setTimeout(null);
-            $process->run();
-
-            if (!$process->isSuccessful()) {
-                $error = trim($process->getErrorOutput()) ?: trim($process->getOutput());
-                $this->addCheck($checks, 'Database restore', 'FAIL', 'mysql restore failed: ' . $this->limit($error, 600));
-                return;
-            }
-
-            $pdo = new PDO($dsn, (string) ($connection['username'] ?? ''), (string) ($connection['password'] ?? ''));
-            $tables = (int) $pdo->query('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()')->fetchColumn();
-
-            if ($tables !== $expectedTables) {
-                $this->addCheck(
-                    $checks,
-                    'Database restore',
-                    'FAIL',
-                    "Restored MySQL table count mismatch: expected {$expectedTables}, found {$tables}."
-                );
-                return;
-            }
-
-            $this->addCheck($checks, 'Database restore', 'PASS', "{$tables} tables restored into MySQL scratch database {$scratch}.");
-            $this->addCheck($checks, 'Scratch database', 'PASS', $scratch);
-        } catch (\Throwable $e) {
-            $this->addCheck($checks, 'Database restore', 'NOT RUN', 'MySQL client unavailable: ' . $this->limit($e->getMessage(), 300));
-        } finally {
-            fclose($input);
-            @unlink($defaultsFile);
-        }
-    }
-
-    private function writeMysqlDefaultsFile(string $path, array $config): void
-    {
-        $values = [
-            'host' => (string) ($config['host'] ?? '127.0.0.1'),
-            'port' => (string) ($config['port'] ?? '3306'),
-            'user' => (string) ($config['username'] ?? ''),
-            'password' => (string) ($config['password'] ?? ''),
-        ];
-
-        $lines = ['[client]'];
-        foreach ($values as $key => $value) {
-            $value = str_replace(["\r", "\n"], '', $value);
-            $lines[] = $key . '="' . str_replace(['\\', '"'], ['\\\\', '\\"'], $value) . '"';
-        }
-
-        if (file_put_contents($path, implode(PHP_EOL, $lines) . PHP_EOL, LOCK_EX) === false) {
-            throw new RuntimeException('Unable to write the temporary MySQL restore option file.');
-        }
-
-        @chmod($path, 0600);
-    }
-
     private function resolveArchive(?string $archive): string
     {
         if ($archive !== null && trim($archive) !== '') {
-            $candidate = $this->resolvePath($archive);
+            $candidate = $this->paths->resolve($archive);
             if (is_file($candidate)) {
                 return $candidate;
             }
 
-            $inLocalDirectory = $this->localDirectory() . DIRECTORY_SEPARATOR . basename($archive);
+            $inLocalDirectory = $this->paths->localDirectory() . DIRECTORY_SEPARATOR . basename($archive);
             if (is_file($inLocalDirectory)) {
                 return $inLocalDirectory;
             }
@@ -613,8 +392,8 @@ class RestoreDrill
         }
 
         $candidates = array_merge(
-            glob($this->localDirectory() . DIRECTORY_SEPARATOR . 'company59_backup_*.zip.enc') ?: [],
-            glob($this->localDirectory() . DIRECTORY_SEPARATOR . 'company59_backup_*.zip') ?: []
+            glob($this->paths->localDirectory() . DIRECTORY_SEPARATOR . 'company59_backup_*.zip.enc') ?: [],
+            glob($this->paths->localDirectory() . DIRECTORY_SEPARATOR . 'company59_backup_*.zip') ?: []
         );
 
         if ($candidates === []) {
@@ -624,50 +403,6 @@ class RestoreDrill
         usort($candidates, static fn (string $a, string $b) => filemtime($b) <=> filemtime($a));
 
         return $candidates[0];
-    }
-
-    private function localDirectory(): string
-    {
-        return $this->resolvePath((string) config('backup.local.path', storage_path('app/backups')));
-    }
-
-    private function resolvePath(string $path): string
-    {
-        $path = trim($path);
-        if ($path === '') {
-            throw new RuntimeException('A required path is empty.');
-        }
-
-        if (preg_match('#^([A-Za-z]:[\\\\/]|[\\\\/])#', $path) === 1) {
-            return $path;
-        }
-
-        return base_path($path);
-    }
-
-    private function absolutePath(string $path): string
-    {
-        return $this->resolvePath($path);
-    }
-
-    private function samePath(string $a, string $b): bool
-    {
-        $normalise = static function (string $path): string {
-            $real = realpath($path);
-
-            return strtolower(str_replace('\\', '/', $real !== false ? $real : $path));
-        };
-
-        return $normalise($a) === $normalise($b);
-    }
-
-    private function isUnsafeRelativePath(string $path): bool
-    {
-        if ($path === '' || str_contains($path, "\0") || str_starts_with($path, '/') || preg_match('#^[A-Za-z]:#', $path) === 1) {
-            return true;
-        }
-
-        return in_array('..', explode('/', str_replace('\\', '/', $path)), true);
     }
 
     private function addCheck(array &$checks, string $name, string $status, string $detail): void

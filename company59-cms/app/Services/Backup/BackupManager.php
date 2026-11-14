@@ -14,11 +14,14 @@ use ZipArchive;
  */
 class BackupManager
 {
+    private BackupPaths $paths;
+
     public function __construct(
         private DatabaseDumper $dumper,
         private BackupEncryptor $encryptor,
         private OffsiteUploader $offsite
     ) {
+        $this->paths = new BackupPaths();
     }
 
     /**
@@ -44,7 +47,7 @@ class BackupManager
         $includeOffsite = (bool) ($options['offsite'] ?? true);
         $prune = (bool) ($options['prune'] ?? true);
         $stamp = now()->format('Y-m-d_His');
-        $workDirectory = $this->workRoot() . DIRECTORY_SEPARATOR . 'backup-work-' . $stamp . '-' . Str::lower(Str::random(6));
+        $workDirectory = $this->paths->workRoot('A backup path is configured as empty.') . DIRECTORY_SEPARATOR . 'backup-work-' . $stamp . '-' . Str::lower(Str::random(6));
 
         if (!is_dir($workDirectory) && !@mkdir($workDirectory, 0750, true) && !is_dir($workDirectory)) {
             throw new RuntimeException("Unable to create backup work directory: {$workDirectory}");
@@ -75,7 +78,7 @@ class BackupManager
                 $progress('WARNING: encryption is disabled; this archive contains production data in plaintext.');
             }
 
-            $localDirectory = $this->localDirectory();
+            $localDirectory = $this->paths->localDirectory('A backup path is configured as empty.');
             if (!is_dir($localDirectory) && !@mkdir($localDirectory, 0750, true) && !is_dir($localDirectory)) {
                 throw new RuntimeException("Unable to create local backup directory: {$localDirectory}");
             }
@@ -281,7 +284,7 @@ class BackupManager
      */
     private function addDirectory(ZipArchive $zip, string $source, string $prefix, array &$checksums): array
     {
-        $source = $this->resolvePath($source);
+        $source = $this->paths->resolve($source, 'A backup path is configured as empty.');
         if (!is_dir($source)) {
             return ['files' => 0, 'bytes' => 0, 'missing' => true];
         }
@@ -440,30 +443,6 @@ class BackupManager
         if ($method !== BackupEncryptor::METHOD) {
             throw new RuntimeException("Unsupported backup encryption method [{$method}].");
         }
-    }
-
-    private function localDirectory(): string
-    {
-        return $this->resolvePath((string) config('backup.local.path', storage_path('app/backups')));
-    }
-
-    private function workRoot(): string
-    {
-        return $this->resolvePath((string) config('backup.restore.temp_path', storage_path('app/temp')));
-    }
-
-    private function resolvePath(string $path): string
-    {
-        $path = trim($path);
-        if ($path === '') {
-            throw new RuntimeException('A backup path is configured as empty.');
-        }
-
-        if (preg_match('#^([A-Za-z]:[\\\\/]|[\\\\/])#', $path) === 1) {
-            return $path;
-        }
-
-        return base_path($path);
     }
 
     private function isEnvironmentFile(string $path): bool

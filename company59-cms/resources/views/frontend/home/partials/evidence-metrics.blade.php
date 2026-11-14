@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 3. EVIDENCE-BASED METRICS ================= -->
 <section class="section about-section" id="about">
     <div class="container">

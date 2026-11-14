@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\News;
 use App\Services\LanguageService;
 use App\Services\SeoPresenter;
+use App\Services\SlugResolutionService;
 use App\Services\SlugService;
 use App\Services\ViewCounterService;
 use Illuminate\Http\Request;
@@ -46,56 +47,20 @@ class NewsFrontendController extends Controller
 
     public function show(string $slug)
     {
-        // B-13: the route also carries {locale}; read the named route value.
-        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
 
-        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
-        $news = SlugService::findBySlug(
+        $resolution = SlugResolutionService::resolve(
             SlugService::NEWS,
             $slug,
             ['descriptions', 'category', 'images']
         );
 
-        if ($news !== null) {
-            return $this->render($news, $langId);
+        if ($resolution->entity instanceof News) {
+            return $resolution->redirect ?? $this->render($resolution->entity, $langId);
         }
 
-        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
-        $legacyId = SlugService::legacyId($slug);
-
-        if ($legacyId !== null) {
-            $news = News::with(['descriptions', 'category', 'images'])
-                ->where('status', 1)
-                ->find($legacyId);
-
-            if ($news !== null) {
-                return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
-            }
-        }
-
-        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
-        $news = SlugService::findByLegacyAlias(SlugService::NEWS, $slug);
-
-        if ($news !== null) {
-            return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
-        }
-
-        // 4. A direct hit on an old redirect row's target path -> 301.
-        $news = SlugService::findByRedirectTarget(SlugService::NEWS, '/tin-tuc/'.$slug);
-
-        if ($news !== null) {
-            return SlugService::canonicalRedirect($news, null, locale_prefix()) ?? $this->render($news, $langId);
-        }
-
-        // 5. A category slug still lands on the filtered list.
-        $category = Category::where('module_type', 'news')
-            ->where('status', 1)
-            ->where('slug', $slug)
-            ->first();
-
-        if ($category !== null) {
-            return redirect()->route('news.index', ['cat' => $category->slug]);
+        if ($resolution->redirect !== null) {
+            return $resolution->redirect;
         }
 
         abort(404);

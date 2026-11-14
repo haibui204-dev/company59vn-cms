@@ -1,6 +1,11 @@
 /* ==========================================================================
    CÔNG TY 59 - OFFICIAL CORPORATE BLUE & SKY TONE DESIGN SYSTEM
    Master Stylesheet & Module Manifest
+
+   DEPRECATED (Sprint 2): the frontend layout now links each module directly
+   from resources/views/frontend/layouts/main.blade.php so the preload scanner
+   can fetch them in parallel. This file is kept only so HTML cached before the
+   deploy keeps its styles; do not add new @imports here.
    ========================================================================== */
 
 /* 1. Base Variables, Tokens & Resets */

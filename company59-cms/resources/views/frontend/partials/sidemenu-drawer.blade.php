@@ -11,6 +11,7 @@
     $logo = safe_image_url($logoVal, asset('images/logo-vi.png'));
     $hotline = Setting::getByKey('config_hotline', '(024) 3845 5959');
     $email = Setting::getByKey('config_email', 'info@company59.vn');
+    $webmail = safe_url(Setting::getByKey('config_link_webmail', 'http://mail.company59.vn/webmail/'));
 
     $menus = Menu::with('children')->where('parent_id', 0)->orderBy('sort_order', 'asc')->get();
 @endphp
@@ -63,6 +64,10 @@
             <i class="fa-solid fa-envelope"></i>
             <span>Email: {{ $email }}</span>
         </div>
+        {{-- Phones hide the top-bar WEBMAIL pill, so keep the same link reachable here. --}}
+        <a href="{{ $webmail }}" target="_blank" rel="noopener" class="webmail-link drawer-webmail-link">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> WEBMAIL
+        </a>
         <div class="drawer-lang-switch" role="group" aria-label="{{ $currLang === 'en' ? 'Language' : 'Ngôn ngữ' }}" style="display:flex; gap:0.5rem; margin:0.75rem 0;">
             <a href="{{ language_switch_url('vi') }}" class="lang-btn {{ $currLang === 'vi' ? 'active' : '' }}" hreflang="vi" @if($currLang === 'vi') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">Tiếng Việt</a>
             <a href="{{ language_switch_url('en') }}" class="lang-btn {{ $currLang === 'en' ? 'active' : '' }}" hreflang="en" @if($currLang === 'en') aria-current="true" @endif style="flex:1; text-align:center; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px; text-decoration:none;">English</a>

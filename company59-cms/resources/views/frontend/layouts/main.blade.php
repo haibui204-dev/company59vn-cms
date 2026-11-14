@@ -69,7 +69,30 @@
     <link rel="preload" href="{{ asset('fonts/be-vietnam-pro-400-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset_versioned('fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/fontawesome/css/all.min.css') }}" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
-    <link rel="stylesheet" href="{{ asset_versioned('css/style.css') }}">
+    <!-- PERFORMANCE (Sprint 2): the design-system modules are linked directly
+         instead of @import-ed from style.css. @import is discovered only after
+         style.css has downloaded (serial waterfall); <link> tags are found by
+         the preload scanner and fetched in parallel. Order matches the old
+         manifest, and each file keeps its own filemtime cache-buster, so a
+         module edit invalidates just that file. -->
+    <!-- 1. Base variables, tokens & resets -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/base.css') }}">
+    <!-- 2. Navigation & header elements -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/header.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/drawer.css') }}">
+    <!-- 3. Hero showcase & floating KPI panels -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/hero.css') }}">
+    <!-- 4. Showcase & content sections -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/visual-showcase.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/projects-metrics.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/trust-news-careers.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/contact-footer.css') }}">
+    <!-- 5. Shared reusable components & modals -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/components.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/cards.css') }}">
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/inner-pages.css') }}">
+    <!-- 6. Responsive breakpoints & mobile rules (must stay last) -->
+    <link rel="stylesheet" href="{{ asset_versioned('css/modules/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/aos/aos.css') }}" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset_versioned('vendor/glightbox/glightbox.min.css') }}" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous">
 
@@ -120,8 +143,10 @@
     <!-- HEADER & MAIN NAV -->
     @include('frontend.partials.header')
 
-    <!-- TRUST BAR -->
-    @include('frontend.partials.trust-bar')
+    <!-- TRUST BAR: homepage-only (included from frontend/home.blade.php).
+         Inner pages intentionally render no trust block here. If certification
+         proof is needed later, add a compact one-line ticker inside the page
+         instead of restoring this 450px block above <main>. -->
 
     <!-- MAIN SSR CONTENT -->
     <main class="site-main" id="site-main" tabindex="-1">

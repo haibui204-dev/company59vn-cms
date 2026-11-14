@@ -8,6 +8,11 @@ use Illuminate\Support\Facades\Session;
 
 class LanguageService
 {
+    /** Sprint 2: named ids for the two public locales (see `lang` table). */
+    public const VI_ID = 1;
+
+    public const EN_ID = 2;
+
     /**
      * B-13: per-request language resolved from the /en path prefix.
      *
@@ -24,12 +29,28 @@ class LanguageService
 
     public static function getLanguageId(): int
     {
-        return self::$requestLanguageId ?? Session::get('language_id', 1);
+        return self::$requestLanguageId ?? Session::get('language_id', self::VI_ID);
+    }
+
+    /**
+     * Sprint 2: replace `$langId == 2` magic checks.
+     *
+     * Pass the id the caller already holds (controllers/views) or omit it to
+     * use the current request language.
+     */
+    public static function isEnglish(?int $languageId = null): bool
+    {
+        return ($languageId ?? static::getLanguageId()) === self::EN_ID;
+    }
+
+    public static function isVietnamese(?int $languageId = null): bool
+    {
+        return ($languageId ?? static::getLanguageId()) === self::VI_ID;
     }
 
     public static function getLanguageCode(): string
     {
-        return static::getLanguageId() === 2 ? 'en' : 'vi';
+        return static::isEnglish() ? 'en' : 'vi';
     }
 
     public static function trans(string $key, string $default = ''): string
@@ -59,7 +80,7 @@ class LanguageService
 
     public static function flushDictionaryCache(): void
     {
-        Cache::forget('lang_dictionary_1');
-        Cache::forget('lang_dictionary_2');
+        Cache::forget('lang_dictionary_'.self::VI_ID);
+        Cache::forget('lang_dictionary_'.self::EN_ID);
     }
 }

@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 <!-- ================= 1. HERO SHOWCASE SECTION ================= -->
 <section class="hero-section" id="hero">
     <div class="hero-slider" id="hero-slider">

@@ -2,6 +2,10 @@
 
 @section('content')
 
+    {{-- Homepage-only trust & certificate bar (previously in the shared layout;
+         inner pages must start at <main> so their content stays above the fold). --}}
+    @include('frontend.partials.trust-bar')
+
     {{-- 1. Hero Banner Slider & Floating KPI Widget --}}
     @include('frontend.home.partials.hero')
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Duandautu;
 use App\Services\LanguageService;
 use App\Services\SeoPresenter;
+use App\Services\SlugResolutionService;
 use App\Services\SlugService;
 use App\Services\ViewCounterService;
 
@@ -26,46 +27,20 @@ class InvestmentController extends Controller
 
     public function show(string $slug)
     {
-        // B-13: the route also carries {locale}; read the named route value.
-        $slug = (string) (request()->route('slug') ?: $slug);
         $langId = LanguageService::getLanguageId();
 
-        // 1. Canonical slug: one indexed lookup, no full-table loop (B-08).
-        $investment = SlugService::findBySlug(
+        $resolution = SlugResolutionService::resolve(
             SlugService::INVESTMENT,
             $slug,
             ['descriptions', 'images']
         );
 
-        if ($investment !== null) {
-            return $this->render($investment, $langId);
+        if ($resolution->entity instanceof Duandautu) {
+            return $resolution->redirect ?? $this->render($resolution->entity, $langId);
         }
 
-        // 2. Legacy numeric id or `<slug>-<id>` / `<id>-<slug>` -> 301.
-        $legacyId = SlugService::legacyId($slug);
-
-        if ($legacyId !== null) {
-            $investment = Duandautu::with(['descriptions', 'images'])
-                ->where('status', 1)
-                ->find($legacyId);
-
-            if ($investment !== null) {
-                return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
-            }
-        }
-
-        // 3. Legacy OpenCart url_alias under the detail prefix -> 301.
-        $investment = SlugService::findByLegacyAlias(SlugService::INVESTMENT, $slug);
-
-        if ($investment !== null) {
-            return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
-        }
-
-        // 4. A direct hit on an old redirect row's target path -> 301.
-        $investment = SlugService::findByRedirectTarget(SlugService::INVESTMENT, '/du-an-dau-tu/'.$slug);
-
-        if ($investment !== null) {
-            return SlugService::canonicalRedirect($investment, null, locale_prefix()) ?? $this->render($investment, $langId);
+        if ($resolution->redirect !== null) {
+            return $resolution->redirect;
         }
 
         abort(404);

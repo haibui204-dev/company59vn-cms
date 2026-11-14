@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
@@ -22,11 +23,18 @@
             @forelse($equipmentList as $eq)
                 @php 
                     $eqDesc = $eq->description($langId);
-                    $eqImg = $eq->image && file_exists(public_path($eq->image)) ? asset($eq->image) : asset('images/hero/hero-infrastructure.jpg');
+                    $eqImg = image_display_url($eq->image, 'images/hero/hero-infrastructure.jpg');
                 @endphp
                 @if($eqDesc)
                     <div class="equip-card">
-                        <img src="{{ $eqImg }}" alt="{{ $eqDesc->name }}" class="equip-card-img" loading="lazy" data-fallback-src="{{ asset('images/hero/hero-infrastructure.jpg') }}">
+                        <x-responsive-image
+                            :src="$eqImg"
+                            :alt="$eqDesc->name"
+                            class="equip-card-img"
+                            sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                            loading="lazy"
+                            fallback="images/hero/hero-infrastructure.jpg"
+                            data-fallback-src="{{ asset('images/hero/hero-infrastructure.jpg') }}" />
                         <div class="equip-card-body">
                             <span class="equip-card-tag">{{ $eq->category }}</span>
                             <h3 class="equip-card-name">{{ $eqDesc->name }}</h3>

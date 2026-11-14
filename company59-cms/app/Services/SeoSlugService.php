@@ -2,168 +2,75 @@
 
 namespace App\Services;
 
-use App\Models\Category;
-use App\Models\Congtrinhxaydung;
-use App\Models\Duandautu;
-use App\Models\News;
-use App\Models\UrlAliasDescription;
-use Illuminate\Support\Str;
-
+/**
+ * @deprecated B-08: canonical slugs live on the content tables and are owned
+ *             by SlugService. This class is kept as a delegating shim for
+ *             callers of the old SEO-slug API; it no longer writes
+ *             url_alias_description rows. The table and its data stay in
+ *             place because legacy aliases are still resolved for 301s.
+ */
 class SeoSlugService
 {
     /**
-     * Scan and batch regenerate missing or empty SEO slugs across all modules.
+     * Scan and batch regenerate missing or empty slugs across all modules.
+     *
+     * @deprecated Use SlugService::backfill() and
+     *             SlugService::backfillCategories() directly.
      */
     public function regenerateAllSlugs(): array
     {
-        $stats = [
-            'news'        => $this->regenerateNewsSlugs(),
-            'projects'    => $this->regenerateProjectSlugs(),
-            'investments' => $this->regenerateInvestmentSlugs(),
-            'categories'  => $this->regenerateCategorySlugs(),
+        $stats = SlugService::backfill();
+        $stats['categories'] = [
+            'filled' => SlugService::backfillCategories(),
+            'collisions' => 0,
+            'alias' => 0,
+            'kept' => 0,
         ];
 
-        $totalGenerated = array_sum($stats);
+        $total = array_sum(array_column($stats, 'filled'));
 
         AuditLogService::log('batch_seo_slug_regenerate', 'system', null, [
             'stats' => $stats,
-            'total' => $totalGenerated,
+            'total' => $total,
         ]);
 
         return [
             'success' => true,
-            'stats'   => $stats,
-            'total'   => $totalGenerated,
-            'message' => "Đã đồng bộ và tạo mới thành công {$totalGenerated} SEO Slugs trên toàn hệ thống.",
+            'stats' => $stats,
+            'total' => $total,
+            'message' => "Đã đồng bộ và tạo mới thành công {$total} SEO Slugs trên toàn hệ thống.",
         ];
     }
 
+    /**
+     * @deprecated Use SlugService::backfill(SlugService::NEWS).
+     */
     public function regenerateNewsSlugs(): int
     {
-        $count = 0;
-        $articles = News::with('descriptions')->get();
-
-        foreach ($articles as $article) {
-            $viDesc = $article->descriptions->firstWhere('language_id', 1);
-            if (!$viDesc || empty($viDesc->name)) continue;
-
-            $queryStr = "news_id={$article->news_id}";
-            $existing = UrlAliasDescription::where('query', $queryStr)->first();
-
-            if (!$existing || empty($existing->link_than_thien)) {
-                $slug = $this->generateUniqueSlug($viDesc->name, $queryStr);
-                UrlAliasDescription::updateOrCreate(
-                    ['query' => $queryStr],
-                    [
-                        'link_than_thien' => $slug,
-                        'language_id'     => 1,
-                    ]
-                );
-                $count++;
-            }
-        }
-
-        return $count;
+        return SlugService::backfill(SlugService::NEWS)[SlugService::NEWS]['filled'] ?? 0;
     }
 
+    /**
+     * @deprecated Use SlugService::backfill(SlugService::PROJECT).
+     */
     public function regenerateProjectSlugs(): int
     {
-        $count = 0;
-        $projects = Congtrinhxaydung::with('descriptions')->get();
-
-        foreach ($projects as $project) {
-            $viDesc = $project->descriptions->firstWhere('language_id', 1);
-            if (!$viDesc || empty($viDesc->name)) continue;
-
-            $queryStr = "congtrinhxaydung_id={$project->congtrinhxaydung_id}";
-            $existing = UrlAliasDescription::where('query', $queryStr)->first();
-
-            if (!$existing || empty($existing->link_than_thien)) {
-                $slug = $this->generateUniqueSlug($viDesc->name, $queryStr);
-                UrlAliasDescription::updateOrCreate(
-                    ['query' => $queryStr],
-                    [
-                        'link_than_thien' => $slug,
-                        'language_id'     => 1,
-                    ]
-                );
-                $count++;
-            }
-        }
-
-        return $count;
+        return SlugService::backfill(SlugService::PROJECT)[SlugService::PROJECT]['filled'] ?? 0;
     }
 
+    /**
+     * @deprecated Use SlugService::backfill(SlugService::INVESTMENT).
+     */
     public function regenerateInvestmentSlugs(): int
     {
-        $count = 0;
-        $investments = Duandautu::with('descriptions')->get();
-
-        foreach ($investments as $inv) {
-            $viDesc = $inv->descriptions->firstWhere('language_id', 1);
-            if (!$viDesc || empty($viDesc->name)) continue;
-
-            $queryStr = "duandautu_id={$inv->duandautu_id}";
-            $existing = UrlAliasDescription::where('query', $queryStr)->first();
-
-            if (!$existing || empty($existing->link_than_thien)) {
-                $slug = $this->generateUniqueSlug($viDesc->name, $queryStr);
-                UrlAliasDescription::updateOrCreate(
-                    ['query' => $queryStr],
-                    [
-                        'link_than_thien' => $slug,
-                        'language_id'     => 1,
-                    ]
-                );
-                $count++;
-            }
-        }
-
-        return $count;
+        return SlugService::backfill(SlugService::INVESTMENT)[SlugService::INVESTMENT]['filled'] ?? 0;
     }
 
+    /**
+     * @deprecated Use SlugService::backfillCategories().
+     */
     public function regenerateCategorySlugs(): int
     {
-        $count = 0;
-        $categories = Category::with('descriptions')->get();
-
-        foreach ($categories as $cat) {
-            if (empty($cat->slug)) {
-                $viDesc = $cat->descriptions->firstWhere('language_id', 1);
-                $rawTitle = $viDesc?->name ?? 'danh-muc-' . $cat->category_id;
-                $slug = Str::slug($rawTitle);
-
-                $baseSlug = $slug;
-                $counter = 1;
-                while (Category::where('slug', $slug)->where('category_id', '!=', $cat->category_id)->exists()) {
-                    $slug = "{$baseSlug}-{$counter}";
-                    $counter++;
-                }
-
-                $cat->update(['slug' => $slug]);
-                $count++;
-            }
-        }
-
-        return $count;
+        return SlugService::backfillCategories();
     }
-
-    protected function generateUniqueSlug(string $title, string $query): string
-    {
-        $baseSlug = Str::slug($title);
-        if (empty($baseSlug)) {
-            $baseSlug = 'bai-viet-' . md5($query);
-        }
-
-        $slug = $baseSlug;
-        $counter = 1;
-
-        while (UrlAliasDescription::where('link_than_thien', $slug)->where('query', '!=', $query)->exists()) {
-            $slug = "{$baseSlug}-{$counter}";
-            $counter++;
-        }
-
-        return $slug;
-    }
-
 }

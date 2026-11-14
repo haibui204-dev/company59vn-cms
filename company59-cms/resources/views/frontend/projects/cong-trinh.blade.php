@@ -1,3 +1,4 @@
+{{-- @todo Sprint 3: replace remaining $langId == 2 with lang_is('en', $langId) / LanguageService::isEnglish(). --}}
 @extends('frontend.layouts.main')
 
 @section('content')
@@ -31,7 +32,7 @@
             @foreach($projects as $p)
                 @php 
                     $pDesc = $p->description($langId); 
-                    $projImg = $p->image && file_exists(public_path($p->image)) ? asset($p->image) : asset('images/hero/hero-civil-landmark.jpg');
+                    $projImg = image_display_url($p->image, 'images/hero/hero-civil-landmark.jpg');
                 @endphp
                 @if($pDesc)
                     <div class="project-card">

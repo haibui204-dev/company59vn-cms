@@ -108,7 +108,8 @@ class AssetVersionTest extends TestCase
         $layout = (string) file_get_contents(resource_path('views/frontend/layouts/main.blade.php'));
 
         foreach ([
-            "asset_versioned('css/style.css')",
+            "asset_versioned('css/modules/base.css')",
+            "asset_versioned('css/modules/responsive.css')",
             "asset_versioned('vendor/fontawesome/css/all.min.css')",
             "asset_versioned('vendor/aos/aos.css')",
             "asset_versioned('vendor/glightbox/glightbox.min.css')",
@@ -120,7 +121,8 @@ class AssetVersionTest extends TestCase
             $this->assertStringContainsString($expected, $layout);
         }
 
-        $this->assertStringNotContainsString("asset('css/style.css')", $layout);
+        $this->assertStringNotContainsString("asset_versioned('css/style.css')", $layout);
+        $this->assertStringNotContainsString("asset('css/modules/base.css')", $layout);
         $this->assertStringNotContainsString("asset('js/main.js')", $layout);
     }
 

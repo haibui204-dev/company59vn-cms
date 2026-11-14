@@ -120,6 +120,23 @@ if (! function_exists('locale_prefix')) {
     }
 }
 
+if (! function_exists('lang_is')) {
+    /**
+     * Sprint 2: Blade helper for locale checks that used to be `$langId == 2`.
+     *
+     * lang_is('en') uses the current request language; pass the controller's
+     * $langId as the second argument when the view already carries it.
+     */
+    function lang_is(string $code, ?int $langId = null): bool
+    {
+        return match (strtolower(trim($code))) {
+            'en' => \App\Services\LanguageService::isEnglish($langId),
+            'vi' => \App\Services\LanguageService::isVietnamese($langId),
+            default => false,
+        };
+    }
+}
+
 if (! function_exists('safe_url')) {
     /**
      * B-04a/B-05 follow-up: allow only safe link targets from editor data.

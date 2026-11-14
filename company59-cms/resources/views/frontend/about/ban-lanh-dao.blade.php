@@ -1,13 +1,14 @@
 @extends('frontend.layouts.main')
 
 @section('content')
+@php $isEn = lang_is('en', $langId); @endphp
 <div class="page-banner" style="background-image: url('{{ \App\Helpers\BannerHelper::getBannerUrl('ban_lanh_dao') }}');">
     <div class="banner-overlay"></div>
     <div class="container banner-content">
-        <h1>{{ \App\Helpers\BannerHelper::getTitle('ban_lanh_dao', $langId, $langId == 2 ? 'EXECUTIVE LEADERSHIP BOARD' : 'BAN LÃNH ĐẠO CÔNG TY 59') }}</h1>
+        <h1>{{ \App\Helpers\BannerHelper::getTitle('ban_lanh_dao', $langId, $isEn ? 'EXECUTIVE LEADERSHIP BOARD' : 'BAN LÃNH ĐẠO CÔNG TY 59') }}</h1>
         <p class="breadcrumbs">
-            <a href="{{ route('home') }}">{{ $langId == 2 ? 'Home' : 'Trang chủ' }}</a> / 
-            <span>{{ $langId == 2 ? 'Leadership' : 'Ban lãnh đạo' }}</span>
+            <a href="{{ route('home') }}">{{ $isEn ? 'Home' : 'Trang chủ' }}</a> /
+            <span>{{ $isEn ? 'Leadership' : 'Ban lãnh đạo' }}</span>
         </p>
     </div>
 </div>
@@ -18,13 +19,13 @@
         <div class="leadership-section-block" style="margin-bottom: 4rem;">
             <div style="text-align: center; margin-bottom: 2.5rem;">
                 <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(245, 158, 11, 0.1); color: #d97706; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; border: 1px solid rgba(245, 158, 11, 0.25);">
-                    <i class="fa-solid fa-star"></i> {{ $langId == 2 ? 'Executive Command' : 'Cơ Quan Đầu Não Lãnh Đạo' }}
+                    <i class="fa-solid fa-star"></i> {{ $isEn ? 'Executive Command' : 'Cơ Quan Đầu Não Lãnh Đạo' }}
                 </div>
                 <h2 class="inner-section-heading" style="margin-bottom: 0.5rem;">
-                    {{ $langId == 2 ? 'BOARD OF DIRECTORS & EXECUTIVE MANAGEMENT' : 'HỘI ĐỒNG THÀNH VIÊN & BAN GIÁM ĐỐC' }}
+                    {{ $isEn ? 'BOARD OF DIRECTORS & EXECUTIVE MANAGEMENT' : 'HỘI ĐỒNG THÀNH VIÊN & BAN GIÁM ĐỐC' }}
                 </h2>
                 <p class="inner-section-subtitle" style="margin-bottom: 0;">
-                    {{ $langId == 2 ? 'Military leadership discipline combined with modern corporate management, driving sustainable development.' : 'Bản lĩnh chỉ huy quân đội, tư duy quản trị hiện đại, dẫn dắt Công ty 59 phát triển vững chắc.' }}
+                    {{ $isEn ? 'Military leadership discipline combined with modern corporate management, driving sustainable development.' : 'Bản lĩnh chỉ huy quân đội, tư duy quản trị hiện đại, dẫn dắt Công ty 59 phát triển vững chắc.' }}
                 </p>
             </div>
 
@@ -32,12 +33,19 @@
                 @foreach($boardLeaders as $l)
                     @php 
                         $lDesc = $l->description($langId);
-                        $avatarPath = ($l->avatar && file_exists(public_path($l->avatar))) ? asset($l->avatar) : (str_starts_with($l->avatar ?? '', 'http') ? $l->avatar : asset('images/hero/hero-defense-hq.jpg'));
+                        $avatarPath = image_display_url($l->avatar, 'images/hero/hero-defense-hq.jpg');
                     @endphp
                     @if($lDesc)
                         <div class="person-card">
                             <div class="person-card-avatar-box">
-                                <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
+                                <x-responsive-image
+                                    :src="$avatarPath"
+                                    :alt="$lDesc->name"
+                                    class="person-card-avatar"
+                                    sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 300px"
+                                    loading="lazy"
+                                    fallback="images/hero/hero-defense-hq.jpg"
+                                    data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}" />
                                 @if($l->military_rank)
                                     <span class="person-card-rank-badge"><i class="fa-solid fa-star"></i> {{ $l->military_rank }}</span>
                                 @endif
@@ -50,15 +58,15 @@
                                     <div class="person-metrics-strip">
                                         <div class="person-metric-item">
                                             <span class="person-metric-val">{{ $l->experience_years ?? 25 }}</span>
-                                            <span class="person-metric-lbl">{{ $langId == 2 ? 'Yrs Exp' : 'Năm KN' }}</span>
+                                            <span class="person-metric-lbl">{{ $isEn ? 'Yrs Exp' : 'Năm KN' }}</span>
                                         </div>
                                         <div class="person-metric-item">
                                             <span class="person-metric-val">{{ $l->projects_count ?? 30 }}+</span>
-                                            <span class="person-metric-lbl">{{ $langId == 2 ? 'Projects' : 'Công trình' }}</span>
+                                            <span class="person-metric-lbl">{{ $isEn ? 'Projects' : 'Công trình' }}</span>
                                         </div>
                                         <div class="person-metric-item">
                                             <span class="person-metric-val">{{ $l->awards_count ?? 15 }}</span>
-                                            <span class="person-metric-lbl">{{ $langId == 2 ? 'Awards' : 'Danh hiệu' }}</span>
+                                            <span class="person-metric-lbl">{{ $isEn ? 'Awards' : 'Danh hiệu' }}</span>
                                         </div>
                                     </div>
                                 @endif
@@ -78,13 +86,13 @@
             <div class="leadership-section-block" style="padding-top: 3rem; border-top: 2px dashed var(--border-light, #e2e8f0);">
                 <div style="text-align: center; margin-bottom: 2.5rem;">
                     <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(2, 132, 199, 0.1); color: #0284c7; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; border: 1px solid rgba(2, 132, 199, 0.25);">
-                        <i class="fa-solid fa-building-user"></i> {{ $langId == 2 ? 'Functional Divisions' : 'Cơ Quan Tham Mưu & Điều Hành' }}
+                        <i class="fa-solid fa-building-user"></i> {{ $isEn ? 'Functional Divisions' : 'Cơ Quan Tham Mưu & Điều Hành' }}
                     </div>
                     <h2 class="inner-section-heading" style="margin-bottom: 0.5rem;">
-                        {{ $langId == 2 ? 'DEPARTMENT HEADS & FUNCTIONAL DIVISIONS' : 'CHỈ HUY CÁC PHÒNG BAN CHỨC NĂNG' }}
+                        {{ $isEn ? 'DEPARTMENT HEADS & FUNCTIONAL DIVISIONS' : 'CHỈ HUY CÁC PHÒNG BAN CHỨC NĂNG' }}
                     </h2>
                     <p class="inner-section-subtitle" style="margin-bottom: 0;">
-                        {{ $langId == 2 ? 'Professional, dedicated officers executing technical, administrative, and strategic operations.' : 'Đội ngũ cán bộ chỉ huy phòng ban chuyên nghiệp, mẫn cán, đảm bảo công tác tham mưu và thực thi hiệu quả.' }}
+                        {{ $isEn ? 'Professional, dedicated officers executing technical, administrative, and strategic operations.' : 'Đội ngũ cán bộ chỉ huy phòng ban chuyên nghiệp, mẫn cán, đảm bảo công tác tham mưu và thực thi hiệu quả.' }}
                     </p>
                 </div>
 
@@ -92,12 +100,19 @@
                     @foreach($deptLeaders as $l)
                         @php 
                             $lDesc = $l->description($langId);
-                            $avatarPath = ($l->avatar && file_exists(public_path($l->avatar))) ? asset($l->avatar) : (str_starts_with($l->avatar ?? '', 'http') ? $l->avatar : asset('images/hero/hero-defense-hq.jpg'));
+                            $avatarPath = image_display_url($l->avatar, 'images/hero/hero-defense-hq.jpg');
                         @endphp
                         @if($lDesc)
                             <div class="person-card" style="border-top: 3px solid #0284c7;">
                                 <div class="person-card-avatar-box">
-                                    <img src="{{ $avatarPath }}" alt="{{ $lDesc->name }}" class="person-card-avatar" data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}">
+                                    <x-responsive-image
+                                        :src="$avatarPath"
+                                        :alt="$lDesc->name"
+                                        class="person-card-avatar"
+                                        sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 300px"
+                                        loading="lazy"
+                                        fallback="images/hero/hero-defense-hq.jpg"
+                                        data-fallback-src="{{ asset('images/hero/hero-defense-hq.jpg') }}" />
                                     @if($l->military_rank)
                                         <span class="person-card-rank-badge" style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #bae6fd; border-color: rgba(186, 230, 253, 0.4);">
                                             <i class="fa-solid fa-shield-halved"></i> {{ $l->military_rank }}
@@ -112,15 +127,15 @@
                                         <div class="person-metrics-strip">
                                             <div class="person-metric-item">
                                                 <span class="person-metric-val">{{ $l->experience_years ?? 20 }}</span>
-                                                <span class="person-metric-lbl">{{ $langId == 2 ? 'Yrs Exp' : 'Năm KN' }}</span>
+                                                <span class="person-metric-lbl">{{ $isEn ? 'Yrs Exp' : 'Năm KN' }}</span>
                                             </div>
                                             <div class="person-metric-item">
                                                 <span class="person-metric-val">{{ $l->projects_count ?? 15 }}+</span>
-                                                <span class="person-metric-lbl">{{ $langId == 2 ? 'Projects' : 'Dự án' }}</span>
+                                                <span class="person-metric-lbl">{{ $isEn ? 'Projects' : 'Dự án' }}</span>
                                             </div>
                                             <div class="person-metric-item">
                                                 <span class="person-metric-val">{{ $l->awards_count ?? 5 }}</span>
-                                                <span class="person-metric-lbl">{{ $langId == 2 ? 'Awards' : 'Khen thưởng' }}</span>
+                                                <span class="person-metric-lbl">{{ $isEn ? 'Awards' : 'Khen thưởng' }}</span>
                                             </div>
                                         </div>
                                     @endif

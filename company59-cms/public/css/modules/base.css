@@ -198,6 +198,12 @@ summary:focus-visible,
   font-size: 0.85rem;
 }
 
+/* Sprint 2: compact language codes on phones; responsive.css swaps the
+   full labels for these at <=576px so the top bar stays one line. */
+.lang-switch .lang-short {
+  display: none;
+}
+
 .lang-switch .lang-btn[aria-current="true"] {
   font-weight: 800;
   text-decoration: underline;
