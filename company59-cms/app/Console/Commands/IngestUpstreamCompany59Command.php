@@ -1,0 +1,1577 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Congtrinhxaydung;
+use App\Models\CongtrinhxaydungImage;
+use App\Models\Duandautu;
+use App\Models\DuandautuImage;
+use App\Models\News;
+use App\Models\NewsImage;
+use App\Services\HtmlSanitizerService;
+use App\Services\SlugService;
+use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Throwable;
+
+/**
+ * Incremental, polite ingest of the live Company 59 OpenCart site.
+ *
+ * The command is dry-run by default. With --write it:
+ *   1. fetches the project/news category pages (single thread, >=1s apart);
+ *   2. localises every referenced image under storage/app/public/production_sync
+ *      (reusing the repository's already-downloaded public/pictures copy when
+ *      present, SHA-256 deduplicated otherwise);
+ *   3. upserts the rows on `migration_source_key`, regenerates canonical slugs
+ *      and records 301 redirects for the legacy "lorem ipsum" news URLs;
+ *   4. writes normalized JSON for the existing production migration command and
+ *      a report with every image SHA-256.
+ *
+ * No `migrate:fresh`, no seeding and no external hotlinks.
+ */
+class IngestUpstreamCompany59Command extends Command
+{
+    private const BASE = 'https://company59.vn';
+
+    private const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+        . '(KHTML, like Gecko) Chrome/120 Safari/537.36 C59-CMS-Ingest/1.0';
+
+    private const PROJECT_BLOCKS = '//div[contains(concat(" ", normalize-space(@class), " "), " content-project ")]'
+        . '//div[contains(concat(" ", normalize-space(@class), " "), " block-project ")]';
+
+    private const PROJECT_SOURCES = [
+        ['path' => '/cong-trinh-xay-dung/cong-trinh-dan-dung.html', 'category_id' => 1, 'label' => 'civil'],
+        ['path' => '/cong-trinh-xay-dung/cong-trinh-dang-thi-cong.html', 'category_id' => 4, 'label' => 'industrial'],
+        ['path' => '/cong-trinh-xay-dung/cong-trinh-ha-tang-co-so.html', 'category_id' => 2, 'label' => 'infrastructure'],
+    ];
+
+    private const INVESTMENT_SOURCE = '/du-an-dau-tu.html';
+
+    private const NEWS_SOURCES = [
+        ['path' => '/tin-tuc/tin-cong-ty.html', 'label' => 'company'],
+        ['path' => '/tin-tuc/tin-tuc-cong-trinh.html', 'label' => 'project'],
+        ['path' => '/tin-tuc/tin-thi-truong.html', 'label' => 'market'],
+    ];
+
+    private const NEWS_CATEGORY_ID = 5;
+
+    protected $signature = 'c59:ingest-upstream
+        {--limit=12 : Maximum records per group (construction projects, investments, news)}
+        {--dry-run : Fetch and report without writing media or database rows (default)}
+        {--write : Copy/download media and upsert database rows}
+        {--fresh-media : Re-copy or re-download media even when the hash manifest already has it}
+        {--only= : Comma-separated groups to ingest: projects,investments,news}';
+
+    protected $description = 'Ingest the latest Company 59 projects and news from company59.vn with local media (dry-run by default)';
+
+    private bool $write = false;
+
+    private bool $freshMedia = false;
+
+    private float $lastRequestAt = 0.0;
+
+    private int $httpRequests = 0;
+
+    private int $mediaPlanned = 0;
+
+    /** @var array<string, array<string, mixed>> */
+    private array $mediaByUrl = [];
+
+    /** @var array<string, string> */
+    private array $mediaBySha = [];
+
+    /** @var array<string, array<string, mixed>> */
+    private array $mediaLog = [];
+
+    /** @var list<string> */
+    private array $warnings = [];
+
+    /** @var array<string, mixed> */
+    private array $redirects = [];
+
+    public function handle(): int
+    {
+        $limit = max(1, min((int) $this->option('limit'), 50));
+        $this->write = (bool) $this->option('write') && ! (bool) $this->option('dry-run');
+        $this->freshMedia = (bool) $this->option('fresh-media');
+        $only = $this->parseOnly();
+
+        $this->loadMediaManifest();
+
+        $this->info('==============================================================================');
+        $this->info('COMPANY 59 UPSTREAM INGEST');
+        $this->info('Source:   '.self::BASE.' (vi canonical)');
+        $this->info('Mode:     '.($this->write ? 'WRITE (media + database)' : 'DRY RUN (no writes)'));
+        $this->info('Groups:   '.implode(', ', $only).' | limit: '.$limit);
+        $this->info('Target:   storage/app/public/production_sync + migration_source_key upsert');
+        $this->info('==============================================================================');
+
+        $records = [
+            'projects' => [],
+            'investments' => [],
+            'news' => [],
+        ];
+
+        if (in_array('projects', $only, true)) {
+            $records['projects'] = $this->crawlConstruction($limit);
+        }
+
+        if (in_array('investments', $only, true)) {
+            $records['investments'] = $this->crawlInvestments($limit);
+        }
+
+        if (in_array('news', $only, true)) {
+            $records['news'] = $this->crawlNews($limit);
+        }
+
+        if ($records['projects'] === [] && $records['investments'] === [] && $records['news'] === []) {
+            $this->error('No records were fetched. The site may be unavailable or the markup changed.');
+
+            return self::FAILURE;
+        }
+
+        $this->prepareMedia($records);
+        $this->renderPreview($records);
+
+        $persisted = ['projects' => [], 'investments' => [], 'news' => []];
+        $pruned = ['projects' => [], 'investments' => [], 'news' => []];
+
+        if ($this->write) {
+            DB::transaction(function () use (&$records, &$persisted, &$pruned, $only): void {
+                $persisted['projects'] = $this->persistProjects($records['projects']);
+                $persisted['investments'] = $this->persistInvestments($records['investments']);
+                $persisted['news'] = $this->persistNews($records['news']);
+
+                $pruned = $this->pruneSupersededDemoRows($persisted, $only);
+            });
+
+            $this->writeNormalizedJson($records);
+            $this->writeReport($records, $persisted, $pruned);
+        }
+
+        foreach ($this->warnings as $warning) {
+            $this->warn('  ! '.$warning);
+        }
+
+        $this->newLine();
+        $this->table(['Group', 'Fetched', 'Persisted', 'Pruned demo', 'Media'], [
+            ['Projects', count($records['projects']), count($persisted['projects']), count($pruned['projects']), $this->mediaCount($records['projects'])],
+            ['Investments', count($records['investments']), count($persisted['investments']), count($pruned['investments']), $this->mediaCount($records['investments'])],
+            ['News', count($records['news']), count($persisted['news']), count($pruned['news']), $this->mediaCount($records['news'])],
+        ]);
+
+        $this->line('HTTP requests: '.$this->httpRequests.' | media files: '.count($this->mediaLog));
+        $this->line($this->write
+            ? 'Report: storage/migration/company59/reports/production_sync_report.json'
+            : 'Dry run: no files or database rows were written. Re-run with --write to apply.');
+
+        return self::SUCCESS;
+    }
+
+    /** @return list<string> */
+    private function parseOnly(): array
+    {
+        $raw = trim((string) $this->option('only'));
+
+        if ($raw === '') {
+            return ['projects', 'investments', 'news'];
+        }
+
+        $allowed = ['projects', 'investments', 'news'];
+        $only = array_values(array_intersect($allowed, array_map('trim', explode(',', $raw))));
+
+        return $only === [] ? $allowed : $only;
+    }
+
+    private function crawlConstruction(int $limit): array
+    {
+        $records = [];
+        $seen = [];
+
+        foreach (self::PROJECT_SOURCES as $source) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $html = $this->httpGet(self::BASE.$source['path']);
+
+            if ($html === null) {
+                $this->warnings[] = 'Category unavailable: '.$source['path'];
+
+                continue;
+            }
+
+            $xpath = $this->xpath($html);
+
+            foreach ($xpath->query(self::PROJECT_BLOCKS) as $block) {
+                if (count($records) >= $limit) {
+                    break 2;
+                }
+
+                $record = $this->parseProjectBlock($xpath, $block, $source['category_id'], 'construction', count($records) + 1);
+
+                if ($record === null || isset($seen[$record['source_key']])) {
+                    continue;
+                }
+
+                $seen[$record['source_key']] = true;
+                $record['gallery_urls'] = $this->fetchGallery($record['gallery_url']);
+                $records[] = $record;
+            }
+        }
+
+        return $records;
+    }
+
+    private function crawlInvestments(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::INVESTMENT_SOURCE);
+
+        if ($html === null) {
+            $this->warnings[] = 'Investment category unavailable: '.self::INVESTMENT_SOURCE;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $records = [];
+        $seen = [];
+
+        foreach ($xpath->query(self::PROJECT_BLOCKS) as $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $record = $this->parseProjectBlock($xpath, $block, 0, 'investment', count($records) + 1);
+
+            if ($record === null || isset($seen[$record['source_key']])) {
+                continue;
+            }
+
+            $seen[$record['source_key']] = true;
+            $record['gallery_urls'] = $this->fetchGallery($record['gallery_url']);
+            $records[] = $record;
+        }
+
+        return $records;
+    }
+
+    private function parseProjectBlock(\DOMXPath $xpath, \DOMNode $block, int $categoryId, string $type, int $sortOrder): ?array
+    {
+        $titleNode = $xpath->query('.//h3', $block)->item(0);
+        $coverNode = $xpath->query('.//div[contains(@class,"project-pic")]//img', $block)->item(0);
+
+        if (! $titleNode instanceof \DOMNode || ! $coverNode instanceof \DOMElement) {
+            return null;
+        }
+
+        $title = $this->normaliseText($titleNode->textContent);
+
+        if ($title === '') {
+            return null;
+        }
+
+        $galleryNode = $xpath->query('.//a[contains(@class,"info-pictue")]', $block)->item(0);
+        $galleryUrl = $galleryNode instanceof \DOMElement
+            ? $this->absoluteUrl($galleryNode->getAttribute('data_href'))
+            : null;
+
+        $sourceId = null;
+        if (is_string($galleryUrl) && preg_match('/(?:congtrinhxaydung_id|duandautu_id)=(\d+)/', $galleryUrl, $matches)) {
+            $sourceId = $matches[1];
+        }
+
+        $sourceKey = $galleryUrl ?: 'company59:'.$type.':'.substr(sha1($title), 0, 16);
+        $coverUrl = $this->absoluteUrl($coverNode->getAttribute('src'));
+
+        if ($coverUrl === null) {
+            return null;
+        }
+
+        $textNode = $xpath->query('.//div[contains(@class,"project-text")]', $block)->item(0);
+        $textHtml = $textNode instanceof \DOMNode ? $this->innerHtml($textNode) : '';
+        $specText = $this->specText($textHtml);
+        $specs = $this->parseSpecs($specText);
+
+        $scaleParts = array_values(array_filter([
+            $this->specValue($specs, ['Quy mô', 'Quy mô xây dựng']),
+            $this->specValue($specs, ['Tổng diện tích xây dựng']),
+            $this->labelValue('Diện tích xây dựng', $this->specValue($specs, ['Diện tích xây dựng'])),
+            $this->labelValue('Diện tích sàn', $this->specValue($specs, ['Diện tích sàn'])),
+        ], static fn ($value) => is_string($value) && trim($value) !== ''));
+
+        $summary = Str::limit(trim(str_replace("\n", ' • ', $specText)), 480, '…');
+        $contentHtml = HtmlSanitizerService::clean($textHtml);
+
+        return [
+            'type' => $type,
+            'source_id' => $sourceId,
+            'source_key' => $sourceKey,
+            'category_id' => $categoryId,
+            'title_vi' => $title,
+            'title_en' => $title,
+            'slug_base' => Str::slug($title),
+            'summary' => $summary,
+            'content_html' => $contentHtml,
+            'investor' => $this->specValue($specs, ['Chủ đầu tư']),
+            'location' => $this->specValue($specs, ['Địa điểm', 'Địa điểm xây dựng']),
+            'scale' => Str::limit(implode('; ', array_unique($scaleParts)), 255, ''),
+            'execution_time' => $this->specValue($specs, ['Tiến độ thi công', 'Thời gian thi công']),
+            'role' => null,
+            'total_capital' => $this->specValue($specs, ['Giá trị đầu tư', 'Tổng vốn đầu tư']),
+            'land_area' => Str::limit((string) $this->specValue($specs, ['Quy mô', 'Quy mô xây dựng', 'Tổng diện tích xây dựng', 'Diện tích xây dựng']), 255, ''),
+            'project_status' => null,
+            'cover_url' => $coverUrl,
+            'gallery_url' => is_string($galleryUrl) ? $galleryUrl : null,
+            'gallery_urls' => [],
+            'sort_order' => $sortOrder,
+            'is_featured' => $type === 'construction' && $sortOrder <= 9,
+        ];
+    }
+
+    private function fetchGallery(?string $url): array
+    {
+        if ($url === null) {
+            return [];
+        }
+
+        $html = $this->httpGet($url);
+
+        if ($html === null) {
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $images = [];
+
+        foreach ($xpath->query('//div[contains(@class,"album-load")]//div[contains(@class,"album-pic-center")]//img') as $img) {
+            if (! $img instanceof \DOMElement) {
+                continue;
+            }
+
+            $src = $this->absoluteUrl($img->getAttribute('src'));
+
+            if ($src !== null && ! in_array($src, $images, true)) {
+                $images[] = $src;
+            }
+        }
+
+        return $images;
+    }
+
+    private function crawlNews(int $limit): array
+    {
+        $links = [];
+        $seen = [];
+
+        foreach (self::NEWS_SOURCES as $source) {
+            if (count($links) >= $limit) {
+                break;
+            }
+
+            $html = $this->httpGet(self::BASE.$source['path']);
+
+            if ($html === null) {
+                $this->warnings[] = 'News category unavailable: '.$source['path'];
+
+                continue;
+            }
+
+            $xpath = $this->xpath($html);
+
+            foreach ($xpath->query('//div[contains(@class,"news-list")]//a[@data-details]') as $anchor) {
+                if (! $anchor instanceof \DOMElement) {
+                    continue;
+                }
+
+                if (count($links) >= $limit) {
+                    break 2;
+                }
+
+                $url = $this->absoluteUrl($anchor->getAttribute('data-details'));
+
+                if ($url === null || isset($seen[$url])) {
+                    continue;
+                }
+
+                $title = $this->normaliseText($anchor->getAttribute('title') ?: $anchor->textContent);
+
+                if ($title === '') {
+                    continue;
+                }
+
+                $seen[$url] = true;
+                $links[] = [
+                    'url' => $url,
+                    'title' => $title,
+                    'category' => $source['label'],
+                ];
+            }
+        }
+
+        $records = [];
+
+        foreach ($links as $index => $link) {
+            $record = $this->fetchNewsDetail($link, $index + 1);
+
+            if ($record !== null) {
+                $records[] = $record;
+            }
+        }
+
+        return $records;
+    }
+
+    private function fetchNewsDetail(array $link, int $sortOrder): ?array
+    {
+        $html = $this->httpGet($link['url'], true);
+
+        if ($html === null || stripos($html, 'detail-news') === false) {
+            $html = $this->httpGet($link['url']);
+        }
+
+        if ($html === null) {
+            $this->warnings[] = 'News detail unavailable: '.$link['url'];
+
+            return null;
+        }
+
+        $xpath = $this->xpath($html);
+        $root = $xpath->query('//div[contains(@class,"detail-news")]')->item(0);
+
+        if (! $root instanceof \DOMNode) {
+            $this->warnings[] = 'News body not rendered: '.$link['url'];
+
+            return null;
+        }
+
+        $titleNode = $xpath->query('.//div[contains(@class,"news-text")]//h3', $root)->item(0);
+        $title = $titleNode instanceof \DOMNode
+            ? $this->normaliseText($titleNode->textContent)
+            : $link['title'];
+
+        if ($title === '') {
+            $title = $link['title'];
+        }
+
+        $bodyNode = $xpath->query('.//div[contains(@class,"news-text")]', $root)->item(0);
+        $bodyHtml = $bodyNode instanceof \DOMNode ? $this->innerHtml($bodyNode) : '';
+
+        $bodyHtml = preg_replace('#<h3\b[^>]*>.*?</h3>#is', '', $bodyHtml, 1) ?? $bodyHtml;
+        $bodyHtml = preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', '', $bodyHtml) ?? $bodyHtml;
+
+        $imageUrls = [];
+
+        if ($bodyNode instanceof \DOMNode) {
+            foreach ($xpath->query('.//img', $bodyNode) as $img) {
+                if (! $img instanceof \DOMElement) {
+                    continue;
+                }
+
+                $src = $this->absoluteUrl($img->getAttribute('src'));
+
+                if ($src !== null && ! in_array($src, $imageUrls, true)) {
+                    $imageUrls[] = $src;
+                }
+            }
+        }
+
+        $intro = '';
+
+        if ($bodyNode instanceof \DOMNode) {
+            foreach ($xpath->query('.//p', $bodyNode) as $paragraph) {
+                if (! $paragraph instanceof \DOMNode) {
+                    continue;
+                }
+
+                $candidate = HtmlSanitizerService::plainText($this->innerHtml($paragraph));
+
+                if (mb_strlen($candidate) >= 40) {
+                    $intro = $candidate;
+                    break;
+                }
+            }
+        }
+
+        $plainBody = HtmlSanitizerService::plainText($bodyHtml);
+
+        if ($intro === '') {
+            $intro = Str::limit($plainBody, 300, '…');
+        }
+
+        return [
+            'type' => 'news',
+            'source_key' => $link['url'],
+            'source_id' => null,
+            'category_id' => self::NEWS_CATEGORY_ID,
+            'category' => $link['category'],
+            'title_vi' => $title,
+            'title_en' => $title,
+            'slug_base' => Str::slug($title),
+            'summary' => Str::limit($intro, 480, '…'),
+            'intro' => Str::limit($intro, 480, '…'),
+            'body_html' => $bodyHtml,
+            'content_html' => '',
+            'cover_url' => $imageUrls[0] ?? null,
+            'image_urls' => $imageUrls,
+            'gallery_urls' => [],
+            'published_at' => $this->extractDate($plainBody) ?? now(),
+            'sort_order' => $sortOrder,
+            'is_hot' => $sortOrder <= 5,
+        ];
+    }
+
+    private function prepareMedia(array &$records): void
+    {
+        foreach ($records['projects'] as &$record) {
+            if (! $this->write) {
+                $this->mediaPlanned += 1 + count($record['gallery_urls']);
+                $record['cover'] = $record['cover_url'];
+                $record['gallery'] = $record['gallery_urls'];
+
+                continue;
+            }
+
+            $cover = $this->localise($record['cover_url'], $record['slug_base']);
+
+            if ($cover === null) {
+                $this->warnings[] = 'Cover unavailable, record skipped: '.$record['title_vi'];
+                $record['skip'] = true;
+
+                continue;
+            }
+
+            $gallery = [];
+
+            foreach ($record['gallery_urls'] as $url) {
+                $path = $this->localise($url, $record['slug_base']);
+
+                if ($path !== null && $path !== $cover) {
+                    $gallery[] = $path;
+                }
+            }
+
+            $record['cover'] = $cover;
+            $record['gallery'] = array_values(array_unique($gallery));
+        }
+        unset($record);
+
+        foreach ($records['investments'] as &$record) {
+            if (! $this->write) {
+                $this->mediaPlanned += 1 + count($record['gallery_urls']);
+                $record['cover'] = $record['cover_url'];
+                $record['gallery'] = $record['gallery_urls'];
+
+                continue;
+            }
+
+            $cover = $this->localise($record['cover_url'], $record['slug_base']);
+
+            if ($cover === null) {
+                $this->warnings[] = 'Cover unavailable, record skipped: '.$record['title_vi'];
+                $record['skip'] = true;
+
+                continue;
+            }
+
+            $gallery = [];
+
+            foreach ($record['gallery_urls'] as $url) {
+                $path = $this->localise($url, $record['slug_base']);
+
+                if ($path !== null && $path !== $cover) {
+                    $gallery[] = $path;
+                }
+            }
+
+            $record['cover'] = $cover;
+            $record['gallery'] = array_values(array_unique($gallery));
+        }
+        unset($record);
+
+        foreach ($records['news'] as &$record) {
+            if (! $this->write) {
+                $this->mediaPlanned += count($record['image_urls']);
+                $record['cover'] = $record['cover_url'];
+                $record['content_html'] = HtmlSanitizerService::clean($record['body_html']);
+
+                continue;
+            }
+
+            $map = [];
+
+            foreach ($record['image_urls'] as $url) {
+                $path = $this->localise($url, $record['slug_base']);
+
+                if ($path !== null) {
+                    $map[$url] = $path;
+                }
+            }
+
+            $record['cover'] = $record['cover_url'] !== null ? ($map[$record['cover_url']] ?? null) : null;
+            $record['content_html'] = $this->rewriteBodyImages($record['body_html'], $map);
+
+            if ($record['cover'] === null) {
+                $record['cover'] = 'images/hero/hero_banner_civil_landmark.jpg';
+            }
+        }
+        unset($record);
+    }
+
+    private function localise(?string $url, string $slugBase): ?string
+    {
+        if ($url === null) {
+            return null;
+        }
+
+        $url = $this->absoluteUrl($url);
+
+        if ($url === null) {
+            return null;
+        }
+
+        if (! $this->write) {
+            return null;
+        }
+
+        if (! $this->freshMedia && isset($this->mediaByUrl[$url])) {
+            $cached = (string) $this->mediaByUrl[$url]['path'];
+
+            if (Storage::disk('public')->exists('production_sync/'.basename($cached))) {
+                return $cached;
+            }
+        }
+
+        $origin = 'download';
+        $bytes = null;
+        $local = $this->findRepositoryImage($url);
+
+        if ($local !== null) {
+            $bytes = @file_get_contents($local);
+            $origin = 'repository';
+        }
+
+        if ($bytes === false || $bytes === null || $bytes === '') {
+            $bytes = $this->httpGet($url);
+            $origin = 'download';
+        }
+
+        if (! is_string($bytes) || $bytes === '') {
+            $this->warnings[] = 'Image download failed: '.$url;
+
+            return null;
+        }
+
+        $info = @getimagesizefromstring($bytes);
+
+        if ($info === false) {
+            $this->warnings[] = 'Not an image, skipped: '.$url;
+
+            return null;
+        }
+
+        $sha = hash('sha256', $bytes);
+
+        if (isset($this->mediaBySha[$sha])) {
+            $existing = $this->mediaBySha[$sha];
+
+            if (Storage::disk('public')->exists('production_sync/'.basename($existing))) {
+                $this->mediaByUrl[$url] = ['url' => $url, 'sha256' => $sha, 'path' => $existing, 'origin' => $origin];
+                $this->mediaLog[$url] = $this->mediaByUrl[$url];
+
+                return $existing;
+            }
+        }
+
+        $extension = $this->imageExtension((int) $info[2]);
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        $segments = array_values(array_filter(explode('/', trim(rawurldecode($path), '/'))));
+        $filenameBase = Str::slug(implode('-', array_slice($segments, -4)));
+
+        if ($filenameBase === '') {
+            $filenameBase = Str::slug($slugBase);
+        }
+
+        $filenameBase = Str::limit($filenameBase !== '' ? $filenameBase : 'image', 80, '');
+        $filename = $filenameBase.'-'.substr($sha, 0, 16).'.'.$extension;
+        $relative = 'production_sync/'.$filename;
+        $path = 'storage/'.$relative;
+
+        Storage::disk('public')->makeDirectory('production_sync');
+        Storage::disk('public')->put($relative, $bytes);
+
+        $this->mediaBySha[$sha] = $path;
+        $this->mediaByUrl[$url] = [
+            'url' => $url,
+            'sha256' => $sha,
+            'path' => $path,
+            'bytes' => strlen($bytes),
+            'mime' => (string) ($info['mime'] ?? 'application/octet-stream'),
+            'origin' => $origin,
+        ];
+        $this->mediaLog[$url] = $this->mediaByUrl[$url];
+
+        return $path;
+    }
+
+    private function findRepositoryImage(string $url): ?string
+    {
+        $path = parse_url($url, PHP_URL_PATH);
+
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        $relative = ltrim(rawurldecode($path), '/');
+
+        if (! str_starts_with($relative, 'pictures/')) {
+            return null;
+        }
+
+        $candidates = [public_path($relative)];
+
+        $aliases = [
+            'logo-min.png' => 'logo-vi-m.png',
+            'logo-en-min.png' => 'logo-en-m.png',
+        ];
+
+        $basename = basename($relative);
+
+        if (isset($aliases[$basename])) {
+            $candidates[] = public_path(dirname($relative).'/'.$aliases[$basename]);
+        }
+
+        foreach ($candidates as $candidate) {
+            if (is_file($candidate) && @getimagesize($candidate) !== false) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+
+    private function rewriteBodyImages(string $bodyHtml, array $map): string
+    {
+        if ($bodyHtml === '') {
+            return '';
+        }
+
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $previous = libxml_use_internal_errors(true);
+        $dom->loadHTML(
+            '<?xml encoding="UTF-8"><div id="c59-ingest-root">'.$bodyHtml.'</div>',
+            LIBXML_NOERROR | LIBXML_NOWARNING
+        );
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $root = $dom->getElementById('c59-ingest-root');
+
+        if (! $root instanceof \DOMElement) {
+            return HtmlSanitizerService::clean($bodyHtml);
+        }
+
+        $remove = [];
+
+        foreach ($root->getElementsByTagName('img') as $img) {
+            $src = $this->absoluteUrl($img->getAttribute('src'));
+
+            if ($src !== null && isset($map[$src])) {
+                $img->setAttribute('src', $map[$src]);
+                $img->removeAttribute('style');
+                $img->removeAttribute('class');
+            } else {
+                $remove[] = $img;
+            }
+        }
+
+        foreach ($remove as $img) {
+            $img->parentNode?->removeChild($img);
+        }
+
+        $html = '';
+
+        foreach ($root->childNodes as $child) {
+            $html .= $dom->saveHTML($child);
+        }
+
+        return HtmlSanitizerService::clean($html);
+    }
+
+    private function persistProjects(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(
+                Congtrinhxaydung::class,
+                'congtrinhxaydung_id',
+                $targetId,
+                (string) $record['source_key']
+            );
+
+            $model->fill([
+                'category_id' => $record['category_id'],
+                'image' => $record['cover'],
+                'image_og' => $record['cover'],
+                'investor' => $this->nullIfBlank($record['investor']),
+                'location' => $this->nullIfBlank($record['location']),
+                'scale' => $this->nullIfBlank($record['scale']),
+                'execution_time' => $this->nullIfBlank($record['execution_time']),
+                'role' => null,
+                'noibat' => $record['is_featured'] ? 1 : 0,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+                'custom_fields' => [
+                    'source' => 'company59.vn',
+                    'source_url' => $record['source_key'],
+                    'source_id' => $record['source_id'],
+                    'needs_translation_en' => true,
+                ],
+            ]);
+            $model->slug = SlugService::uniqueSlug(
+                SlugService::PROJECT,
+                (string) $record['slug_base'],
+                $model->congtrinhxaydung_id
+            );
+            $model->save();
+
+            $id = (int) $model->congtrinhxaydung_id;
+
+            $this->upsertDescription('congtrinhxaydung_description', 'congtrinhxaydung_id', $id, $record);
+            $this->replaceGallery(
+                CongtrinhxaydungImage::class,
+                'congtrinhxaydung_id',
+                $id,
+                $record['gallery'],
+                $record['title_vi']
+            );
+            $this->upsertAlias('congtrinhxaydung_id='.$id, (string) $model->slug);
+            $this->recordContentRedirects(SlugService::PROJECT, (string) $model->slug, (string) $record['source_key']);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_id' => $record['source_id'],
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'slug' => $model->slug,
+                'sort_order' => $record['sort_order'],
+                'featured' => (bool) $record['is_featured'],
+                'image' => $record['cover'],
+                'gallery' => count($record['gallery']),
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistInvestments(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(
+                Duandautu::class,
+                'duandautu_id',
+                $targetId,
+                (string) $record['source_key']
+            );
+
+            $model->fill([
+                'category_id' => 0,
+                'image' => $record['cover'],
+                'image_og' => $record['cover'],
+                'total_capital' => $this->nullIfBlank($record['total_capital']),
+                'location' => $this->nullIfBlank($record['location']),
+                'land_area' => $this->nullIfBlank($record['land_area']),
+                'project_status' => null,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+                'custom_fields' => [
+                    'source' => 'company59.vn',
+                    'source_url' => $record['source_key'],
+                    'source_id' => $record['source_id'],
+                    'needs_translation_en' => true,
+                ],
+            ]);
+            $model->slug = SlugService::uniqueSlug(
+                SlugService::INVESTMENT,
+                (string) $record['slug_base'],
+                $model->duandautu_id
+            );
+            $model->save();
+
+            $id = (int) $model->duandautu_id;
+
+            $this->upsertDescription('duandautu_description', 'duandautu_id', $id, $record);
+            $this->replaceGallery(
+                DuandautuImage::class,
+                'duandautu_id',
+                $id,
+                $record['gallery'],
+                $record['title_vi']
+            );
+            $this->upsertAlias('duandautu_id='.$id, (string) $model->slug);
+            $this->recordContentRedirects(SlugService::INVESTMENT, (string) $model->slug, (string) $record['source_key']);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_id' => $record['source_id'],
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'slug' => $model->slug,
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+                'gallery' => count($record['gallery']),
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistNews(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(
+                News::class,
+                'news_id',
+                $targetId,
+                (string) $record['source_key']
+            );
+
+            $model->fill([
+                'category_id' => $record['category_id'],
+                'image' => $record['cover'],
+                'image_og' => $record['cover'],
+                'tinhot' => $record['is_hot'] ? 1 : 0,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->slug = SlugService::uniqueSlug(
+                SlugService::NEWS,
+                (string) $record['slug_base'],
+                $model->news_id
+            );
+
+            $model->created_at = $record['published_at'];
+            $model->save();
+
+            $id = (int) $model->news_id;
+
+            NewsImage::query()->where('news_id', $id)->delete();
+            $this->upsertDescription('news_description', 'news_id', $id, $record);
+            $this->upsertAlias('news_id='.$id, (string) $model->slug);
+            $this->recordContentRedirects(SlugService::NEWS, (string) $model->slug, (string) $record['source_key']);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'slug' => $model->slug,
+                'sort_order' => $record['sort_order'],
+                'hot' => (bool) $record['is_hot'],
+                'image' => $record['cover'],
+                'published_at' => $record['published_at']->toDateTimeString(),
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function resolveModel(string $class, string $keyColumn, int $targetId, string $sourceKey): object
+    {
+        /** @var object|null $existing */
+        $existing = $class::query()->where('migration_source_key', $sourceKey)->first();
+
+        if ($existing !== null) {
+            return $existing;
+        }
+
+        /** @var object|null $candidate */
+        $candidate = $class::query()->where($keyColumn, $targetId)->first();
+
+        if ($candidate !== null && trim((string) $candidate->migration_source_key) === '') {
+            $candidate->migration_source_key = $sourceKey;
+            $candidate->save();
+
+            return $candidate;
+        }
+
+        /** @var object $model */
+        $model = new $class();
+        $model->migration_source_key = $sourceKey;
+
+        if ($candidate === null) {
+            $model->{$keyColumn} = $targetId;
+        }
+
+        return $model;
+    }
+
+    private function upsertDescription(string $table, string $key, int $id, array $record): void
+    {
+        $now = now();
+        $payload = [
+            'name' => $record['title_vi'],
+            'intro' => $record['summary'],
+            'description' => $record['content_html'],
+            'meta_title' => Str::limit($record['title_vi'], 255, ''),
+            'meta_description' => Str::limit((string) $record['summary'], 160, ''),
+            'updated_at' => $now,
+        ];
+
+        foreach ([1, 2] as $languageId) {
+            DB::table($table)->updateOrInsert(
+                [$key => $id, 'language_id' => $languageId],
+                $payload + ['created_at' => $now]
+            );
+        }
+    }
+
+    private function replaceGallery(string $class, string $keyColumn, int $id, array $images, string $caption): void
+    {
+        $class::query()->where($keyColumn, $id)->delete();
+        $now = now();
+
+        foreach (array_values($images) as $index => $image) {
+            $payload = [
+                $keyColumn => $id,
+                'image' => $image,
+                'image_sort_order' => $index + 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+
+            if ($class !== DuandautuImage::class) {
+                $payload['caption'] = Str::limit($caption, 255, '');
+            }
+
+            $class::query()->create($payload);
+        }
+    }
+
+    private function upsertAlias(string $query, string $slug): void
+    {
+        if (! Str::contains($query, '=')) {
+            return;
+        }
+
+        DB::table('url_alias_description')->updateOrInsert(
+            ['query' => $query, 'language_id' => 1],
+            ['link_than_thien' => $slug, 'created_at' => now(), 'updated_at' => now()]
+        );
+    }
+
+    private function recordContentRedirects(string $type, string $slug, string $sourceKey): void
+    {
+        $prefix = match ($type) {
+            SlugService::PROJECT => '/cong-trinh/',
+            SlugService::NEWS => '/tin-tuc/',
+            SlugService::INVESTMENT => '/du-an-dau-tu/',
+            default => null,
+        };
+
+        if ($prefix === null) {
+            return;
+        }
+
+        $target = $prefix.rawurlencode($slug);
+
+        $path = parse_url($sourceKey, PHP_URL_PATH);
+
+        // Project/investment source keys are gallery popup URLs; their path is
+        // shared by every row and must never become a redirect source.
+        if (is_string($path) && $path !== '' && ! str_contains($path, '_pic.html')) {
+            $path = rawurldecode($path);
+            $this->recordRedirect($path, $target);
+
+            if (str_ends_with($path, '.html')) {
+                $this->recordRedirect(substr($path, 0, -5), $target);
+            }
+        }
+    }
+
+    private function recordRedirect(string $source, string $target): void
+    {
+        $source = '/'.ltrim($source, '/');
+
+        if ($source === '/' || $source === $target || str_starts_with($source, '/storage/') || str_starts_with($source, '/images/')) {
+            return;
+        }
+
+        if (strlen($source) > 512 || strlen($target) > 512) {
+            return;
+        }
+
+        DB::table('redirects')->updateOrInsert(
+            ['source_path' => $source],
+            [
+                'target_path' => $target,
+                'status_code' => 301,
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
+
+        $this->redirects[$source] = $target;
+    }
+
+    private function pruneSupersededDemoRows(array $persisted, array $only): array
+    {
+        $pruned = ['projects' => [], 'investments' => [], 'news' => []];
+
+        $ranges = [
+            'projects' => ['table' => 'congtrinhxaydung', 'key' => 'congtrinhxaydung_id', 'max' => 19, 'description' => 'congtrinhxaydung_description', 'image' => 'congtrinhxaydung_image', 'type' => SlugService::PROJECT],
+            'investments' => ['table' => 'duandautu', 'key' => 'duandautu_id', 'max' => 8, 'description' => 'duandautu_description', 'image' => 'duandautu_image', 'type' => SlugService::INVESTMENT],
+            'news' => ['table' => 'news', 'key' => 'news_id', 'max' => 15, 'description' => 'news_description', 'image' => 'news_image', 'type' => SlugService::NEWS],
+        ];
+
+        foreach ($ranges as $group => $range) {
+            if (! in_array($group, $only, true)) {
+                continue;
+            }
+
+            $keptIds = array_map(
+                static fn (array $row): int => (int) $row['id'],
+                $persisted[$group] ?? []
+            );
+
+            $ids = DB::table($range['table'])
+                ->whereBetween($range['key'], [1, $range['max']])
+                ->when($keptIds !== [], static fn ($query) => $query->whereNotIn($range['key'], $keptIds))
+                ->where(function ($query): void {
+                    $query->whereNull('migration_source_key')->orWhere('migration_source_key', '');
+                })
+                ->pluck($range['key'])
+                ->map(static fn ($id): int => (int) $id)
+                ->all();
+
+            foreach ($ids as $id) {
+                DB::table($range['description'])->where($range['key'], $id)->delete();
+                DB::table($range['image'])->where($range['key'], $id)->delete();
+                SlugService::deleteAliasesForEntity($range['type'], $id);
+                DB::table($range['table'])->where($range['key'], $id)->delete();
+                $pruned[$group][] = $id;
+            }
+        }
+
+        return $pruned;
+    }
+
+    private function renderPreview(array $records): void
+    {
+        $rows = [];
+
+        $labels = ['projects' => 'Project', 'investments' => 'Investment', 'news' => 'News'];
+
+        foreach (['projects', 'investments', 'news'] as $group) {
+            foreach ($records[$group] as $record) {
+                $rows[] = [
+                    $labels[$group],
+                    (string) $record['sort_order'],
+                    (string) ($record['source_id'] ?? '-'),
+                    Str::limit($record['title_vi'], 58),
+                    $record['cover'] ?? '',
+                    (string) count($record['gallery'] ?? []),
+                ];
+            }
+        }
+
+        $this->table(['Group', '#', 'Source ID', 'Title', 'Cover', 'Gallery'], $rows);
+    }
+
+    private function mediaCount(array $records): int
+    {
+        $count = 0;
+
+        foreach ($records as $record) {
+            $count += 1 + count($record['gallery'] ?? []);
+        }
+
+        return $count;
+    }
+
+    private function writeNormalizedJson(array $records): void
+    {
+        $directory = storage_path('migration/company59/normalized/production_sync');
+        File::ensureDirectoryExists($directory);
+
+        $projects = [];
+        $news = [];
+
+        foreach ($records['projects'] as $record) {
+            $projects[] = $this->normalizedProject($record, 'construction');
+        }
+
+        foreach ($records['investments'] as $record) {
+            $projects[] = $this->normalizedProject($record, 'investment');
+        }
+
+        foreach ($records['news'] as $record) {
+            $news[] = [
+                'migration_source_key' => $record['source_key'],
+                'category_id' => $record['category_id'],
+                'title_vi' => $record['title_vi'],
+                'title_en' => $record['title_en'],
+                'slug' => Str::slug($record['title_vi']),
+                'summary' => $record['summary'],
+                'content_html' => $record['content_html'],
+                'featured_image' => $record['cover'],
+                'gallery_images' => [],
+                'published_at' => $record['published_at']->toDateTimeString(),
+                'is_hot' => (bool) $record['is_hot'],
+                'is_active' => true,
+                'sort_order' => $record['sort_order'],
+            ];
+        }
+
+        File::put(
+            $directory.'/projects.json',
+            json_encode($projects, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        );
+        File::put(
+            $directory.'/news.json',
+            json_encode($news, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        );
+    }
+
+    private function normalizedProject(array $record, string $type): array
+    {
+        return [
+            'migration_source_key' => $record['source_key'],
+            'project_type' => $type,
+            'category_id' => $record['category_id'],
+            'title_vi' => $record['title_vi'],
+            'title_en' => $record['title_en'],
+            'slug' => Str::slug($record['title_vi']),
+            'investor' => $record['investor'],
+            'location' => $record['location'],
+            'scale' => $record['scale'],
+            'execution_time' => $record['execution_time'],
+            'total_capital' => $record['total_capital'],
+            'land_area' => $record['land_area'],
+            'featured_image' => $record['cover'],
+            'gallery_images' => $record['gallery'],
+            'summary' => $record['summary'],
+            'content_html' => $record['content_html'],
+            'is_featured' => (bool) $record['is_featured'],
+            'is_active' => true,
+            'sort_order' => $record['sort_order'],
+        ];
+    }
+
+    private function writeReport(array $records, array $persisted, array $pruned): void
+    {
+        $directory = storage_path('migration/company59/reports');
+        File::ensureDirectoryExists($directory);
+
+        $report = [
+            'generated_at' => now()->toIso8601String(),
+            'source' => self::BASE,
+            'mode' => $this->write ? 'write' : 'dry-run',
+            'http_requests' => $this->httpRequests,
+            'counts' => [
+                'projects' => count($records['projects']),
+                'investments' => count($records['investments']),
+                'news' => count($records['news']),
+            ],
+            'media' => array_values($this->mediaLog),
+            'persisted' => $persisted,
+            'pruned_demo_rows' => $pruned,
+            'redirects' => $this->redirects,
+            'warnings' => $this->warnings,
+        ];
+
+        File::put(
+            $directory.'/production_sync_report.json',
+            json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        );
+
+        $mediaItems = [];
+
+        foreach ($this->mediaLog as $item) {
+            $mediaItems[] = [
+                'url' => $item['url'],
+                'sha256' => $item['sha256'],
+                'path' => $item['path'],
+                'bytes' => $item['bytes'] ?? null,
+                'mime' => $item['mime'] ?? null,
+                'origin' => $item['origin'] ?? 'download',
+            ];
+        }
+
+        File::put(
+            $directory.'/production_sync_media.json',
+            json_encode([
+                'generated_at' => now()->toIso8601String(),
+                'items' => $mediaItems,
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        );
+    }
+
+    private function loadMediaManifest(): void
+    {
+        $path = storage_path('migration/company59/reports/production_sync_media.json');
+
+        if (! File::exists($path)) {
+            return;
+        }
+
+        $decoded = json_decode((string) File::get($path), true);
+
+        if (! is_array($decoded) || ! is_array($decoded['items'] ?? null)) {
+            return;
+        }
+
+        foreach ($decoded['items'] as $item) {
+            if (! is_array($item) || ! is_string($item['url'] ?? null) || ! is_string($item['path'] ?? null)) {
+                continue;
+            }
+
+            $filename = basename($item['path']);
+
+            if ($filename === '' || ! Storage::disk('public')->exists('production_sync/'.$filename)) {
+                continue;
+            }
+
+            $entry = [
+                'url' => $item['url'],
+                'sha256' => (string) ($item['sha256'] ?? ''),
+                'path' => $item['path'],
+                'bytes' => $item['bytes'] ?? null,
+                'mime' => $item['mime'] ?? null,
+                'origin' => $item['origin'] ?? 'manifest',
+            ];
+
+            $this->mediaByUrl[$item['url']] = $entry;
+
+            if ($entry['sha256'] !== '') {
+                $this->mediaBySha[$entry['sha256']] = $entry['path'];
+            }
+        }
+    }
+
+    private function httpGet(string $url, bool $ajax = false): ?string
+    {
+        $url = str_replace(' ', '%20', trim(html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
+            $this->throttle();
+            $this->httpRequests++;
+
+            try {
+                $request = Http::withHeaders([
+                    'User-Agent' => self::USER_AGENT,
+                    'Accept' => 'text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8',
+                    'Accept-Language' => 'vi,en;q=0.8',
+                ])->timeout(15);
+
+                if ($ajax) {
+                    $request = $request->withHeaders(['X-Requested-With' => 'XMLHttpRequest']);
+                }
+
+                $response = $request->get($url);
+
+                if ($response->successful()) {
+                    return $response->body();
+                }
+
+                $this->warnings[] = 'HTTP '.$response->status().' '.$url;
+            } catch (Throwable $exception) {
+                $this->warnings[] = 'Fetch error (attempt '.$attempt.'): '.$url.' — '.$exception->getMessage();
+            }
+
+            if ($attempt < 3) {
+                usleep(1_000_000 * $attempt);
+            }
+        }
+
+        return null;
+    }
+
+    private function throttle(): void
+    {
+        if ($this->lastRequestAt > 0.0) {
+            $wait = 1.0 - (microtime(true) - $this->lastRequestAt);
+
+            if ($wait > 0) {
+                usleep((int) ($wait * 1_000_000));
+            }
+        }
+
+        $this->lastRequestAt = microtime(true);
+    }
+
+    private function xpath(string $html): \DOMXPath
+    {
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $previous = libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="UTF-8">'.$html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        return new \DOMXPath($dom);
+    }
+
+    private function innerHtml(\DOMNode $node): string
+    {
+        $html = '';
+
+        foreach ($node->childNodes as $child) {
+            $html .= $node->ownerDocument?->saveHTML($child) ?? '';
+        }
+
+        return $html;
+    }
+
+    private function specText(string $html): string
+    {
+        $text = str_replace(
+            ['<br>', '<br/>', '<br />', '</p>', '</div>'],
+            "\n",
+            $html
+        );
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $lines = preg_split('/\r?\n/', $text) ?: [];
+        $lines = array_map(
+            static fn ($line): string => trim((string) preg_replace('/\s+/u', ' ', (string) $line)),
+            $lines
+        );
+
+        return implode("\n", array_values(array_filter($lines, static fn ($line): bool => $line !== '')));
+    }
+
+    /** @return array<string, string> */
+    private function parseSpecs(string $text): array
+    {
+        $specs = [];
+        $lastLabel = null;
+
+        foreach (explode("\n", $text) as $line) {
+            $line = trim($line);
+
+            if ($line === '') {
+                continue;
+            }
+
+            if (preg_match('/^([^:]{2,60}):\s*(.+)$/u', $line, $matches)) {
+                $label = trim($matches[1]);
+                $label = rtrim($label, '. ');
+                $value = trim($matches[2]);
+                $lastLabel = $label;
+
+                if (isset($specs[$label])) {
+                    $specs[$label] .= ' '.$value;
+                } else {
+                    $specs[$label] = $value;
+                }
+
+                continue;
+            }
+
+            if ($lastLabel !== null) {
+                $specs[$lastLabel] = trim($specs[$lastLabel].' '.$line);
+            }
+        }
+
+        return $specs;
+    }
+
+    private function specValue(array $specs, array $labels): ?string
+    {
+        foreach ($labels as $label) {
+            if (isset($specs[$label]) && trim($specs[$label]) !== '') {
+                return trim($specs[$label]);
+            }
+        }
+
+        return null;
+    }
+
+    private function labelValue(string $label, ?string $value): ?string
+    {
+        return $value !== null && $value !== '' ? $label.': '.$value : null;
+    }
+
+    private function extractDate(string $text): ?Carbon
+    {
+        if (! preg_match('/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/u', $text, $matches)) {
+            return null;
+        }
+
+        try {
+            return Carbon::createFromFormat('!d/m/Y', $matches[1].'/'.$matches[2].'/'.$matches[3])->startOfDay();
+        } catch (Throwable $exception) {
+            return null;
+        }
+    }
+
+    private function absoluteUrl(?string $url): ?string
+    {
+        $url = trim(html_entity_decode((string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+        if ($url === '') {
+            return null;
+        }
+
+        if (str_starts_with($url, '//')) {
+            return 'https:'.$url;
+        }
+
+        if (str_starts_with($url, '/')) {
+            return self::BASE.$url;
+        }
+
+        if (preg_match('#^https?://#i', $url)) {
+            return $url;
+        }
+
+        return self::BASE.'/'.ltrim($url, '/');
+    }
+
+    private function normaliseText(string $text): string
+    {
+        $text = str_replace("\xC2\xA0", ' ', $text);
+        $text = preg_replace('/\s+/u', ' ', $text) ?? $text;
+
+        return trim($text);
+    }
+
+    private function nullIfBlank(?string $value): ?string
+    {
+        $value = trim((string) $value);
+
+        return $value === '' ? null : $value;
+    }
+
+    private function imageExtension(int $type): string
+    {
+        return match ($type) {
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_GIF => 'gif',
+            IMAGETYPE_WEBP => 'webp',
+            IMAGETYPE_BMP => 'bmp',
+            default => 'jpg',
+        };
+    }
+}

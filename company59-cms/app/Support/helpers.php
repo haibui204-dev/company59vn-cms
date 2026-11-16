@@ -60,8 +60,17 @@ if (! function_exists('image_display_url')) {
      */
     function image_display_url($path, string $fallback = ''): string
     {
+        $path = trim((string) ($path ?? ''));
+
+        // The production sync writes to the public storage disk (served through
+        // the public/storage symlink). The variant resolver is intentionally
+        // limited to public/ prefixes, so resolve this contract directly.
+        if (str_starts_with($path, 'storage/')) {
+            return safe_image_url($path, $fallback === '' ? '' : asset($fallback));
+        }
+
         try {
-            $url = app(\App\Services\Images\ImageVariantService::class)->displayUrl((string) ($path ?? ''));
+            $url = app(\App\Services\Images\ImageVariantService::class)->displayUrl($path);
         } catch (\Throwable $e) {
             $url = null;
         }

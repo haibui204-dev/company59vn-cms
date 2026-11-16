@@ -1,0 +1,685 @@
+{
+    "generated_at": "2026-11-17T06:08:17+07:00",
+    "items": [
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-03/1.jpg",
+            "sha256": "bfb3d3e21fe633c3eab4efa915b0cf67fff4cb5efaddec4178bf1c455d619132",
+            "path": "storage/production_sync/projects-civil-project-03-1jpg-bfb3d3e21fe633c3.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-03/2.jpg",
+            "sha256": "5fe98909e154f09061a6ece8362535ca570c4fc5772e06d787c29fad6cda05a3",
+            "path": "storage/production_sync/projects-civil-project-03-2jpg-5fe98909e154f090.jpg",
+            "bytes": 858957,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/1.jpg",
+            "sha256": "b1ab551d6247daee26ddef9282c3a69cd1c7c9076f1a71385faec0242839ef24",
+            "path": "storage/production_sync/projects-civil-project-06-1jpg-b1ab551d6247daee.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/8.jpg",
+            "sha256": "8e0b35fdb4ab166c57a700701e6d874d74c95f2fb57c40420d4685cc55a43314",
+            "path": "storage/production_sync/projects-civil-project-06-8jpg-8e0b35fdb4ab166c.jpg",
+            "bytes": 231923,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/7.jpg",
+            "sha256": "b8aa098d57ec6f9ebc41e9c2c7427850f7055f3816fad713f33ca1dcb8e79a68",
+            "path": "storage/production_sync/projects-civil-project-06-7jpg-b8aa098d57ec6f9e.jpg",
+            "bytes": 145288,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/6.jpg",
+            "sha256": "9d5163a8b8ee91ee29b65b3602b49f5876c80234a14fa270fb25b10079d67939",
+            "path": "storage/production_sync/projects-civil-project-06-6jpg-9d5163a8b8ee91ee.jpg",
+            "bytes": 172028,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/5.jpg",
+            "sha256": "96757021c8624630cd740e0ed354aa4d13de51119c6f2dd51860bc065b260d66",
+            "path": "storage/production_sync/projects-civil-project-06-5jpg-96757021c8624630.jpg",
+            "bytes": 194902,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/4.jpg",
+            "sha256": "c6ec4151841ab8ea78b4a6bfd88e8ca3d70d8113322d44c868a5a4e8a0bc0b27",
+            "path": "storage/production_sync/projects-civil-project-06-4jpg-c6ec4151841ab8ea.jpg",
+            "bytes": 347899,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/3.jpg",
+            "sha256": "aaafbfbd81c1a9157593ccc385f5307d1ade7a2896ea109be03fc81631d5f9b6",
+            "path": "storage/production_sync/projects-civil-project-06-3jpg-aaafbfbd81c1a915.jpg",
+            "bytes": 240059,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-06/2.jpg",
+            "sha256": "f567cdf5b545e9d4c17c0ec9d9884a7fafd96ea393a02644ed6becd77ead5934",
+            "path": "storage/production_sync/projects-civil-project-06-2jpg-f567cdf5b545e9d4.jpg",
+            "bytes": 217022,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-01/1.jpg",
+            "sha256": "249414f1c8ee3af1d6123a0db516924e004545bbccf15d4b5c9b8c4f2230ea2e",
+            "path": "storage/production_sync/projects-civil-project-01-1jpg-249414f1c8ee3af1.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-01/2.jpg",
+            "sha256": "fa1842e511c04f544726fc8ca5e808a44f28d32cf90bbcb0bbe1f7e8d87a635d",
+            "path": "storage/production_sync/projects-civil-project-01-2jpg-fa1842e511c04f54.jpg",
+            "bytes": 452655,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-02/1.jpg",
+            "sha256": "d352941a19aedc4d4622fca0c21f9fb4a0c3ea12d9ed3574637d59760c4043ff",
+            "path": "storage/production_sync/projects-civil-project-02-1jpg-d352941a19aedc4d.jpg",
+            "bytes": 242821,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-02/3.jpg",
+            "sha256": "0071e6562f42cff6440a422649a1b60a266223649dede1a3b56d8fae4b5312c1",
+            "path": "storage/production_sync/projects-civil-project-02-3jpg-0071e6562f42cff6.jpg",
+            "bytes": 303209,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-02/2.jpg",
+            "sha256": "41cd35bd02a7d05f97612a021e6dcb80e70b95b648c6d685f96abd97b65cec65",
+            "path": "storage/production_sync/projects-civil-project-02-2jpg-41cd35bd02a7d05f.jpg",
+            "bytes": 197135,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-04/1.jpg",
+            "sha256": "b6d74a97c89492de6c83308c01e942241bf3d5b41cf86718534baed29dd02ef5",
+            "path": "storage/production_sync/projects-civil-project-04-1jpg-b6d74a97c89492de.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-04/2.jpg",
+            "sha256": "b77c69dc0e0a3b619f4a67c2b6b8d8118278494ffe7417c7f0520e17e678c2ba",
+            "path": "storage/production_sync/projects-civil-project-04-2jpg-b77c69dc0e0a3b61.jpg",
+            "bytes": 298242,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-04/3.jpg",
+            "sha256": "f596bb528b31dbdce73027a1b06609a9d8b49355cdf8d69f4f1c7ae6b893e1b7",
+            "path": "storage/production_sync/projects-civil-project-04-3jpg-f596bb528b31dbdc.jpg",
+            "bytes": 121902,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-04/4.jpg",
+            "sha256": "13ffea6086a56403a6033472f07244d38933ccdcc23632ef072b59c64fdd2bee",
+            "path": "storage/production_sync/projects-civil-project-04-4jpg-13ffea6086a56403.jpg",
+            "bytes": 226058,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-05/1.jpg",
+            "sha256": "f461f3062cdc80d8f19c5b5b6be68038b9e91e8357184f2020d703c60847924a",
+            "path": "storage/production_sync/projects-civil-project-05-1jpg-f461f3062cdc80d8.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-05/2.jpg",
+            "sha256": "08e06fc2fe9cd6c68fd8c30c9d7bff6af2d0368f64bd69d3cc9ce5b2e60f9e3b",
+            "path": "storage/production_sync/projects-civil-project-05-2jpg-08e06fc2fe9cd6c6.jpg",
+            "bytes": 189909,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-05/3.jpg",
+            "sha256": "88f14e5fda9e2f4a083ec7e69bb4539f25777badd1cc81bc45e80f671e627b31",
+            "path": "storage/production_sync/projects-civil-project-05-3jpg-88f14e5fda9e2f4a.jpg",
+            "bytes": 330037,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-07/1.jpg",
+            "sha256": "aec88abc139581fc7052d00efb31cc944c40b87a9632d88f58773bc77f83643a",
+            "path": "storage/production_sync/projects-civil-project-07-1jpg-aec88abc139581fc.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-07/2.jpg",
+            "sha256": "9a2164de6f8dda1ec7e95395b3e2d90a08dff2140be2fd239829e49023c9763c",
+            "path": "storage/production_sync/projects-civil-project-07-2jpg-9a2164de6f8dda1e.jpg",
+            "bytes": 268169,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-07/3.jpg",
+            "sha256": "a5f97d96f793a7f00d50425367936af28fbe2ede14c9a15f277de80866570ec5",
+            "path": "storage/production_sync/projects-civil-project-07-3jpg-a5f97d96f793a7f0.jpg",
+            "bytes": 248349,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-07/4.jpg",
+            "sha256": "fefa14b5f389e36c5c24518c91a7619ec89a383bba35dbf6195f3eabb40b44e3",
+            "path": "storage/production_sync/projects-civil-project-07-4jpg-fefa14b5f389e36c.jpg",
+            "bytes": 235989,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-08/1.jpg",
+            "sha256": "c7c054c4894ae920c8a47788d79c6e0cd9719d3efa215069ce7cb4029d299a2d",
+            "path": "storage/production_sync/projects-civil-project-08-1jpg-c7c054c4894ae920.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/civil/project-08/2.jpg",
+            "sha256": "30ddf5c7bb05ec2cee17ceed7fb81eb79136b04221fbaeba8cedd8088beca993",
+            "path": "storage/production_sync/projects-civil-project-08-2jpg-30ddf5c7bb05ec2c.jpg",
+            "bytes": 421440,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-01/1.jpg",
+            "sha256": "d2e9d6ecd2d8393b5aee5b3a57b21bd6027ee2ef156cea8cd46e27022cb688e8",
+            "path": "storage/production_sync/projects-industrial-project-01-1jpg-d2e9d6ecd2d8393b.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-01/2.jpg",
+            "sha256": "ec7d69144a69e61d79f5df0adfafbfdf73160f60f7f1c5c59d3fa47610429456",
+            "path": "storage/production_sync/projects-industrial-project-01-2jpg-ec7d69144a69e61d.jpg",
+            "bytes": 437236,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-02/1.jpg",
+            "sha256": "26b7ad8e810851b9b8337ce1592ef33614771a290770fe6645ec4d3ca203c60a",
+            "path": "storage/production_sync/projects-industrial-project-02-1jpg-26b7ad8e810851b9.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-02/2.jpg",
+            "sha256": "48c10ecba52c3986d30c7cd1e5dac7f679e6890a6a763003d0f1314cb1f8c660",
+            "path": "storage/production_sync/projects-industrial-project-02-2jpg-48c10ecba52c3986.jpg",
+            "bytes": 661820,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-02/3.jpg",
+            "sha256": "918fe10d015ee1fef64c2592f490acf88e832bd3335949e13c8ac0f8181dbc65",
+            "path": "storage/production_sync/projects-industrial-project-02-3jpg-918fe10d015ee1fe.jpg",
+            "bytes": 573232,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-02/4.jpg",
+            "sha256": "ee674abc10d64a0eda7467f2cd25a30c76b7bad9d690390c23f8e65ca7691dce",
+            "path": "storage/production_sync/projects-industrial-project-02-4jpg-ee674abc10d64a0e.jpg",
+            "bytes": 606689,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-03/1.jpg",
+            "sha256": "7fa9724d5fafbe92d53b00a32754d8a8dee76b69a593dcc02f7de21df0ec16f4",
+            "path": "storage/production_sync/projects-industrial-project-03-1jpg-7fa9724d5fafbe92.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-03/2.jpg",
+            "sha256": "6cee3c87e7ff68d6f88700d71f9c4bc7366173d5593b7f89e567396f28dba539",
+            "path": "storage/production_sync/projects-industrial-project-03-2jpg-6cee3c87e7ff68d6.jpg",
+            "bytes": 310404,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-03/3.jpg",
+            "sha256": "f2c557ee190e1a839ac6a9d4a0de083adc7e131bcdc1716e0a366ddda9deff56",
+            "path": "storage/production_sync/projects-industrial-project-03-3jpg-f2c557ee190e1a83.jpg",
+            "bytes": 311854,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/industrial/project-03/4.jpg",
+            "sha256": "1505fb738a56c50afd3d31c51d8e693a717962b5df014e8811973860e4589512",
+            "path": "storage/production_sync/projects-industrial-project-03-4jpg-1505fb738a56c50a.jpg",
+            "bytes": 743619,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/infrastructure/project-01/1.jpg",
+            "sha256": "44b809d8aa46445706bbd867b9d695b9791732163bdc12a4a2b6bbc23dfe062e",
+            "path": "storage/production_sync/projects-infrastructure-project-01-1jpg-44b809d8aa464457.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/projects/infrastructure/project-01/2.jpg",
+            "sha256": "f26c5ff5a0f7adbee5343e840f07c0a44fe045437f318145c73583b02e058889",
+            "path": "storage/production_sync/projects-infrastructure-project-01-2jpg-f26c5ff5a0f7adbe.jpg",
+            "bytes": 245932,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-01/1.jpg",
+            "sha256": "f37b2cc7b1299e6ed5e23811ee9e09a55a50e009d1c1120908a1c12f65549b11",
+            "path": "storage/production_sync/pictures-investment-project-01-1jpg-f37b2cc7b1299e6e.jpg",
+            "bytes": 302355,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/large/p1-2.jpg",
+            "sha256": "ba94771b09085c37d84640252c75d3f655158a5125171479ca3ff117c57c9917",
+            "path": "storage/production_sync/pictures-investment-large-p1-2jpg-ba94771b09085c37.jpg",
+            "bytes": 861237,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/large/p1-1.jpg",
+            "sha256": "8a55dd177faf218e695d175da718f7d65bd3984ee0cddd1b07ae146b7fba37c4",
+            "path": "storage/production_sync/pictures-investment-large-p1-1jpg-8a55dd177faf218e.jpg",
+            "bytes": 837359,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/1.jpg",
+            "sha256": "a9ed3796b29767bdc0459fcbcfcce68c4c62f4c6674cd6818732f282e0406b7b",
+            "path": "storage/production_sync/pictures-investment-project-02-1jpg-a9ed3796b29767bd.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/2.jpg",
+            "sha256": "b3267630ae1745950101c453be94272cfd647592adc7fccfc171528ba1666f90",
+            "path": "storage/production_sync/pictures-investment-project-02-2jpg-b3267630ae174595.jpg",
+            "bytes": 329908,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/6.jpg",
+            "sha256": "feb11cb71e1b1e6f43813c728e4a6d46cf32733fb0b58178cd9789598272128a",
+            "path": "storage/production_sync/pictures-investment-project-02-6jpg-feb11cb71e1b1e6f.jpg",
+            "bytes": 337430,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/5.jpg",
+            "sha256": "607fdcdeccc3462a540a746899c83c34c6e626fe9864dfe227a47a8a0e9426e4",
+            "path": "storage/production_sync/pictures-investment-project-02-5jpg-607fdcdeccc3462a.jpg",
+            "bytes": 241539,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/4.jpg",
+            "sha256": "292bd8d764818c4a3e2b617c4ac38bda18aa6e3752700cf9e872f9d115f2321d",
+            "path": "storage/production_sync/pictures-investment-project-02-4jpg-292bd8d764818c4a.jpg",
+            "bytes": 323640,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-02/3.jpg",
+            "sha256": "0ce0ac2f3625ff169eedf3371ccb2b4f6b3e8cd717d738033c6915e70cb7dcf9",
+            "path": "storage/production_sync/pictures-investment-project-02-3jpg-0ce0ac2f3625ff16.jpg",
+            "bytes": 414384,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-03/1.jpg",
+            "sha256": "ddbaae8f6422bc0b4981cb668ca1a8b039e51de424dd642c6e045b9ad7c08666",
+            "path": "storage/production_sync/pictures-investment-project-03-1jpg-ddbaae8f6422bc0b.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-03/2.jpg",
+            "sha256": "bd2f08e88f3cd4637bfebe6fe209572c7b5781fb4329df4fa2b78a15520bfc34",
+            "path": "storage/production_sync/pictures-investment-project-03-2jpg-bd2f08e88f3cd463.jpg",
+            "bytes": 179870,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-04/1.jpg",
+            "sha256": "48316932405373cb4939610168de507bbae16e7df7f223365ab994fdf33918ad",
+            "path": "storage/production_sync/pictures-investment-project-04-1jpg-48316932405373cb.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-04/2.jpg",
+            "sha256": "262152727713240a9da55a2569c3607bd1ab48e6b4198ad0ed4dc5611b4e0002",
+            "path": "storage/production_sync/pictures-investment-project-04-2jpg-262152727713240a.jpg",
+            "bytes": 202386,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-05/1.jpg",
+            "sha256": "6348fa1f758e40ba40975b1fafce622bb57c774cddc0545c010e1057c2a07c54",
+            "path": "storage/production_sync/pictures-investment-project-05-1jpg-6348fa1f758e40ba.jpg",
+            "bytes": null,
+            "mime": null,
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-05/2.jpg",
+            "sha256": "09890b5a2aaf36efdd9eebf85af962879e971be9348287a96f180d950a0dceb8",
+            "path": "storage/production_sync/pictures-investment-project-05-2jpg-09890b5a2aaf36ef.jpg",
+            "bytes": 216560,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/investment/project-05/3.jpg",
+            "sha256": "d35b0073cd70304e8d6031510333c69b92a3128c023cbd8fdff56a6ccb6fdbde",
+            "path": "storage/production_sync/pictures-investment-project-05-3jpg-d35b0073cd70304e.jpg",
+            "bytes": 263118,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/ktra cbi 1.jpg",
+            "sha256": "a5fb2810f40b983104fd78909ba355c294a56201a11a36ac32c04cfcfe1e9b9d",
+            "path": "storage/production_sync/news-company-2026-ktra-cbi-1jpg-a5fb2810f40b9831.jpg",
+            "bytes": 586657,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/ktra cbi 2.jpg",
+            "sha256": "d81df30d6390505f77f2e1ec4e88024e7d98ba9bda5f9cc641fc78f78223abe8",
+            "path": "storage/production_sync/news-company-2026-ktra-cbi-2jpg-d81df30d6390505f.jpg",
+            "bytes": 272346,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/pick201.jpg",
+            "sha256": "3f8107fec438b0d6ff8485cd33bb9532cc2e52befa4dd3c424490eab81a0a2a0",
+            "path": "storage/production_sync/news-company-2026-pick201jpg-3f8107fec438b0d6.jpg",
+            "bytes": 544951,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/pick202.jpg",
+            "sha256": "90df40c08feb7154c5e4148f3deb80dfc434d9548197c6ac42d09216aa9f85cd",
+            "path": "storage/production_sync/news-company-2026-pick202jpg-90df40c08feb7154.jpg",
+            "bytes": 453651,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/PQ 2.jpg",
+            "sha256": "591d85a64b9cf83de59ead9db4bc091ee88dc7997a0fffc8c5f29c8375788e2b",
+            "path": "storage/production_sync/news-company-2026-pq-2jpg-591d85a64b9cf83d.jpg",
+            "bytes": 256861,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/PQ 1.jpg",
+            "sha256": "183d7b69e8edd671c6b2d31b0c84cabec96d4f00f63989a162e16b7c17640ceb",
+            "path": "storage/production_sync/news-company-2026-pq-1jpg-183d7b69e8edd671.jpg",
+            "bytes": 143454,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/Khai giang 5926.jpg",
+            "sha256": "ec66c1ebb3f090c2cc13af0da969f1daaf71b0b6e6ad2f76e793a69d5a35e737",
+            "path": "storage/production_sync/news-company-2026-khai-giang-5926jpg-ec66c1ebb3f090c2.jpg",
+            "bytes": 439118,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/Khai giang 5926 2.jpg",
+            "sha256": "dbc659aaa73fedf39e1c29c5ffe044c9ce7e5f59f5a904fcc0880cd2969a883d",
+            "path": "storage/production_sync/news-company-2026-khai-giang-5926-2jpg-dbc659aaa73fedf3.jpg",
+            "bytes": 312656,
+            "mime": "image/jpeg",
+            "origin": "download"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/KTDL1.jpg",
+            "sha256": "383df9cd4ec6d26582a4a96985d0cf261f2f0f17b92194b2679629313c07202c",
+            "path": "storage/production_sync/news-company-2026-ktdl1jpg-383df9cd4ec6d265.jpg",
+            "bytes": 279972,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/KTDL2.jpg",
+            "sha256": "651ab165fd8c03b84de993e174dcbe61de256da1ce4f1ad88b9f1bf2ca61d542",
+            "path": "storage/production_sync/news-company-2026-ktdl2jpg-651ab165fd8c03b8.jpg",
+            "bytes": 469708,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/teambuild2.jpg",
+            "sha256": "488caa6006f2b6b9043215d7057818a7afb036f6afea69d50f41f818616904ee",
+            "path": "storage/production_sync/news-company-2026-teambuild2jpg-488caa6006f2b6b9.jpg",
+            "bytes": 435220,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2026/teambuild1.jpg",
+            "sha256": "a9da96efd35db58847e7bd1401750224a3ea36c1f7b822608cfb7609bdfd102d",
+            "path": "storage/production_sync/news-company-2026-teambuild1jpg-a9da96efd35db588.jpg",
+            "bytes": 402283,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hcmcons1.jpg",
+            "sha256": "8e190ff3dd178cb3eced4fe33623531dddbc478d1b9de087f68ada64ae50c1de",
+            "path": "storage/production_sync/pictures-news-company-hcmcons1jpg-8e190ff3dd178cb3.jpg",
+            "bytes": 96970,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hcmcons2.jpg",
+            "sha256": "dd777d778571e9b54cb5c6e7857fe72476e82257defe6605053c7ddb0bc43c81",
+            "path": "storage/production_sync/pictures-news-company-hcmcons2jpg-dd777d778571e9b5.jpg",
+            "bytes": 106141,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/pick2026.jpg",
+            "sha256": "0cbda71d44beb55f57b613e1838c28dd3e27a8e570d96d37d8adf4589f5ce047",
+            "path": "storage/production_sync/pictures-news-company-pick2026jpg-0cbda71d44beb55f.jpg",
+            "bytes": 137458,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/2pn25.jpg",
+            "sha256": "8c5f33e04b8941184da772101233ba755950a05804f98cfee5009d1b94f1c16d",
+            "path": "storage/production_sync/pictures-news-company-2pn25jpg-8c5f33e04b894118.jpg",
+            "bytes": 209700,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/1pn25.jpg",
+            "sha256": "e8eb18d53a7b9b2cc59357f5fc41cad6caa38ffdfd518b82c4185ae5cb9a0f4d",
+            "path": "storage/production_sync/pictures-news-company-1pn25jpg-e8eb18d53a7b9b2c.jpg",
+            "bytes": 240484,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/4pn25.jpg",
+            "sha256": "2c85c90a99ed2d2eaeed69e481ab85294114857d5bb485a47cce59d2fe3717f8",
+            "path": "storage/production_sync/pictures-news-company-4pn25jpg-2c85c90a99ed2d2e.jpg",
+            "bytes": 249639,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/3pn25.jpg",
+            "sha256": "84c7a4d9ef464820d094c2478109f15e8eb7306d0325f42802938dee100f5cc8",
+            "path": "storage/production_sync/pictures-news-company-3pn25jpg-84c7a4d9ef464820.jpg",
+            "bytes": 250707,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/5pn25.jpg",
+            "sha256": "a8532577a81f1cc810590282327092f589fe17651ba0cc5ee78911d95de65613",
+            "path": "storage/production_sync/pictures-news-company-5pn25jpg-a8532577a81f1cc8.jpg",
+            "bytes": 323875,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hdat1.jpg",
+            "sha256": "7e43b0f7fb900eccc362635ffb98b6f31a9dbac6510e4d9c9bb270888d0102e6",
+            "path": "storage/production_sync/pictures-news-company-hdat1jpg-7e43b0f7fb900ecc.jpg",
+            "bytes": 470689,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hdat2.jpg",
+            "sha256": "72dc39f526ac9618e41c44d7f9fa9248a9a27bad77c0696ab7643a3666c69870",
+            "path": "storage/production_sync/pictures-news-company-hdat2jpg-72dc39f526ac9618.jpg",
+            "bytes": 465488,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hdat4.jpg",
+            "sha256": "2bce5627a4165024d22c927d59dbd1cfe097bfdc914cfd65badb90f88c4ab7d3",
+            "path": "storage/production_sync/pictures-news-company-hdat4jpg-2bce5627a4165024.jpg",
+            "bytes": 248282,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/news/company/hdat3.jpg",
+            "sha256": "b9ac9f6044af739aa15185aaf38d22e21f4b1b557d73b93de0744831b74f6c9e",
+            "path": "storage/production_sync/pictures-news-company-hdat3jpg-b9ac9f6044af739a.jpg",
+            "bytes": 299934,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/P1220366.JPG",
+            "sha256": "93c22eded947eacfee8ec01a99ee2852eb61b9e6e06e0ac77ccc4122037cf87d",
+            "path": "storage/production_sync/pictures-p1220366jpg-93c22eded947eacf.jpg",
+            "bytes": 84505,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/P1220377.JPG",
+            "sha256": "4ad769ff2142b9c5e6c398e6db857213b85731768e007db4d5d13222b3abad3a",
+            "path": "storage/production_sync/pictures-p1220377jpg-4ad769ff2142b9c5.jpg",
+            "bytes": 80009,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/P1220382.JPG",
+            "sha256": "0c01d86d83e3047c1d3ccf86754e2ed183d314c96d1af57fa3bed71104b370d3",
+            "path": "storage/production_sync/pictures-p1220382jpg-0c01d86d83e3047c.jpg",
+            "bytes": 73611,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/P1220380.JPG",
+            "sha256": "69f27c6d7dddcba35304a740b7e5880324462302e4efc3bf8c8e1a8a30c560a7",
+            "path": "storage/production_sync/pictures-p1220380jpg-69f27c6d7dddcba3.jpg",
+            "bytes": 78712,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/P1220344.JPG",
+            "sha256": "45bed2294082a5894e3eadf5e123ff165bd2b4480075e25cc1e03ec167a2bf8b",
+            "path": "storage/production_sync/pictures-p1220344jpg-45bed2294082a589.jpg",
+            "bytes": 69805,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        }
+    ]
+}

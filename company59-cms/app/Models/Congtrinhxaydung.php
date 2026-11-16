@@ -15,7 +15,7 @@ class Congtrinhxaydung extends Model
     protected $fillable = [
         'category_id', 'image', 'image_og', 'investor', 'location',
         'scale', 'execution_time', 'role', 'noibat', 'sort_order',
-        'status', 'custom_fields', 'viewed'
+        'status', 'custom_fields', 'viewed', 'slug', 'migration_source_key'
     ];
 
     protected $casts = [

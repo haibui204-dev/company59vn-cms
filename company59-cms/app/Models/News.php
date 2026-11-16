@@ -12,7 +12,10 @@ class News extends Model
 
     protected $table = 'news';
     protected $primaryKey = 'news_id';
-    protected $fillable = ['category_id', 'cate', 'image', 'image_og', 'tinhot', 'sort_order', 'status', 'viewed'];
+    protected $fillable = [
+        'category_id', 'cate', 'image', 'image_og', 'tinhot', 'sort_order',
+        'status', 'viewed', 'slug', 'migration_source_key',
+    ];
 
     public function descriptions()
     {

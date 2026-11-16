@@ -15,7 +15,7 @@ class Duandautu extends Model
     protected $fillable = [
         'category_id', 'image', 'image_og', 'total_capital', 'location',
         'land_area', 'project_status', 'sort_order', 'status',
-        'custom_fields', 'viewed'
+        'custom_fields', 'viewed', 'slug', 'migration_source_key'
     ];
 
     protected $casts = [
