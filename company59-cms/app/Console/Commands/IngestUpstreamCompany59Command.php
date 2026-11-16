@@ -643,6 +643,8 @@ class IngestUpstreamCompany59Command extends Command
             $cached = (string) $this->mediaByUrl[$url]['path'];
 
             if (Storage::disk('public')->exists('production_sync/'.basename($cached))) {
+                $this->mediaLog[$url] = $this->mediaByUrl[$url];
+
                 return $cached;
             }
         }
@@ -1514,15 +1516,33 @@ class IngestUpstreamCompany59Command extends Command
 
     private function extractDate(string $text): ?Carbon
     {
-        if (! preg_match('/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/u', $text, $matches)) {
-            return null;
+        $text = mb_substr($text, 0, 600);
+
+        // Prefer a publication phrase ("Ngày 13/10/2026", "Sáng ngày 05/9/2026").
+        // A bare date in the intro is usually an event anniversary (1975, 1977),
+        // so only accept it as a fallback when it is in the current era.
+        $patterns = [
+            '/\bngày\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\b/iu',
+            '/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/u',
+        ];
+
+        foreach ($patterns as $pattern) {
+            if (! preg_match($pattern, $text, $matches)) {
+                continue;
+            }
+
+            if ((int) $matches[3] < 2020) {
+                continue;
+            }
+
+            try {
+                return Carbon::createFromFormat('!d/m/Y', $matches[1].'/'.$matches[2].'/'.$matches[3])->startOfDay();
+            } catch (Throwable $exception) {
+                continue;
+            }
         }
 
-        try {
-            return Carbon::createFromFormat('!d/m/Y', $matches[1].'/'.$matches[2].'/'.$matches[3])->startOfDay();
-        } catch (Throwable $exception) {
-            return null;
-        }
+        return null;
     }
 
     private function absoluteUrl(?string $url): ?string
