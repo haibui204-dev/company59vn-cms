@@ -138,7 +138,7 @@ class ProductionSyncContentSeeder extends Seeder
         }
 
         $this->upsertDescription('congtrinhxaydung_description', 'congtrinhxaydung_id', $id, $record, $now);
-        $this->replaceGallery(
+        $this->mergeGallery(
             'congtrinhxaydung_image',
             'congtrinhxaydung_id',
             $id,
@@ -187,7 +187,7 @@ class ProductionSyncContentSeeder extends Seeder
         }
 
         $this->upsertDescription('duandautu_description', 'duandautu_id', $id, $record, $now);
-        $this->replaceGallery(
+        $this->mergeGallery(
             'duandautu_image',
             'duandautu_id',
             $id,
@@ -235,23 +235,34 @@ class ProductionSyncContentSeeder extends Seeder
     }
 
     /**
+     * Reseed a gallery without losing local rows: keep every existing row and
+     * append only snapshot images that are not there yet, continuing the sort
+     * order after the current maximum. A new record has no rows, so the
+     * snapshot is written as-is.
+     *
      * @param  array<int, mixed>  $images
      */
-    private function replaceGallery(string $table, string $key, int $id, array $images, ?string $caption): void
+    private function mergeGallery(string $table, string $key, int $id, array $images, ?string $caption): void
     {
-        DB::table($table)->where($key, $id)->delete();
+        $existing = DB::table($table)
+            ->where($key, $id)
+            ->orderBy('image_sort_order')
+            ->get(['image', 'image_sort_order']);
 
-        foreach (array_values($images) as $index => $image) {
+        $known = $existing->pluck('image')->all();
+        $sortOrder = (int) $existing->max('image_sort_order');
+
+        foreach (array_values($images) as $image) {
             $image = $this->nullIfBlank($image);
 
-            if ($image === null) {
+            if ($image === null || in_array($image, $known, true)) {
                 continue;
             }
 
             $row = [
                 $key => $id,
                 'image' => $image,
-                'image_sort_order' => $index + 1,
+                'image_sort_order' => ++$sortOrder,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
@@ -261,6 +272,7 @@ class ProductionSyncContentSeeder extends Seeder
             }
 
             DB::table($table)->insert($row);
+            $known[] = $image;
         }
     }
 

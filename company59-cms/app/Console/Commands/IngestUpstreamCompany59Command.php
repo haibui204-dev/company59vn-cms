@@ -2567,6 +2567,14 @@ class IngestUpstreamCompany59Command extends Command
             return;
         }
 
+        $existing = DB::table('redirects')->where('source_path', $source)->value('is_active');
+
+        // An owner-deactivated redirect is a deliberate decision: a reseed must
+        // neither reactivate it nor retarget it.
+        if ($existing !== null && ! (bool) $existing) {
+            return;
+        }
+
         DB::table('redirects')->updateOrInsert(
             ['source_path' => $source],
             [

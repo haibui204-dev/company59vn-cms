@@ -160,6 +160,58 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         $this->assertSame(301, (int) $redirect->status_code);
     }
 
+    public function test_slug_change_leaves_a_preexisting_inactive_redirect_alone(): void
+    {
+        $this->replaceProjectRow(1, [
+            'migration_source_key' => self::PROJECT_KEY,
+            'slug' => 'inactive-redirect-old',
+            'image' => 'storage/production_sync/inactive-redirect-old.jpg',
+            'image_og' => 'storage/production_sync/inactive-redirect-old.jpg',
+        ]);
+
+        DB::table('redirects')->updateOrInsert(
+            ['source_path' => '/cong-trinh/inactive-redirect-old'],
+            [
+                'target_path' => '/cong-trinh/owner-managed-target',
+                'status_code' => 301,
+                'is_active' => false,
+                'hit_count' => 0,
+            ]
+        );
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Inactive redirect new title',
+                'cover' => 'https://company59.vn/media/inactive-redirect-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([]),
+        ]);
+
+        [$exit] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+
+        $newSlug = (string) DB::table('congtrinhxaydung')
+            ->where('congtrinhxaydung_id', 1)
+            ->value('slug');
+        $this->assertNotSame('inactive-redirect-old', $newSlug);
+
+        // The owner disabled this redirect on purpose: the ingest must neither
+        // reactivate it nor retarget it at the new canonical URL.
+        $redirect = DB::table('redirects')
+            ->where('source_path', '/cong-trinh/inactive-redirect-old')
+            ->first();
+
+        $this->assertNotNull($redirect);
+        $this->assertSame(0, (int) $redirect->is_active);
+        $this->assertSame('/cong-trinh/owner-managed-target', $redirect->target_path);
+    }
+
     public function test_repeated_slug_changes_collapse_every_redirect_to_one_hop(): void
     {
         $this->replaceProjectRow(1, [
