@@ -39,10 +39,10 @@ class IngestUpstreamCompany59Command extends Command
     private const BASE = 'https://company59.vn';
 
     private const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-        . '(KHTML, like Gecko) Chrome/120 Safari/537.36 C59-CMS-Ingest/1.0';
+        .'(KHTML, like Gecko) Chrome/120 Safari/537.36 C59-CMS-Ingest/1.0';
 
     private const PROJECT_BLOCKS = '//div[contains(concat(" ", normalize-space(@class), " "), " content-project ")]'
-        . '//div[contains(concat(" ", normalize-space(@class), " "), " block-project ")]';
+        .'//div[contains(concat(" ", normalize-space(@class), " "), " block-project ")]';
 
     private const PROJECT_SOURCES = [
         ['path' => '/cong-trinh-xay-dung/cong-trinh-dan-dung.html', 'category_id' => 1, 'label' => 'civil'],
@@ -60,18 +60,27 @@ class IngestUpstreamCompany59Command extends Command
 
     private const NEWS_CATEGORY_ID = 5;
 
+    /** Upstream hosts the command is allowed to talk to. */
+    private const ALLOWED_HOSTS = ['company59.vn', 'www.company59.vn'];
+
     protected $signature = 'c59:ingest-upstream
         {--limit=12 : Maximum records per group (construction projects, investments, news)}
         {--dry-run : Fetch and report without writing media or database rows (default)}
         {--write : Copy/download media and upsert database rows}
         {--fresh-media : Re-copy or re-download media even when the hash manifest already has it}
-        {--only= : Comma-separated groups to ingest: projects,investments,news}';
+        {--only= : Comma-separated groups to ingest: projects,investments,news}
+        {--allow-destructive : Prune superseded demo rows (requires the demo-content manifest to match)}';
 
     protected $description = 'Ingest the latest Company 59 projects and news from company59.vn with local media (dry-run by default)';
 
     private bool $write = false;
 
     private bool $freshMedia = false;
+
+    private bool $allowDestructive = false;
+
+    /** @var list<string> */
+    private array $only = [];
 
     private float $lastRequestAt = 0.0;
 
@@ -94,12 +103,31 @@ class IngestUpstreamCompany59Command extends Command
     /** @var array<string, mixed> */
     private array $redirects = [];
 
+    /** @var array<string, bool> */
+    private array $partialGroups = [];
+
+    /** @var array<string, int> */
+    private array $groupExpected = ['projects' => 0, 'investments' => 0, 'news' => 0];
+
+    /** @var array<string, int> */
+    private array $groupDuplicates = ['projects' => 0, 'investments' => 0, 'news' => 0];
+
+    /** @var array<string, bool> */
+    private array $groupIncomplete = ['projects' => false, 'investments' => false, 'news' => false];
+
+    /** @var array<string, mixed>|null */
+    private ?array $demoManifest = null;
+
     public function handle(): int
     {
+        $this->resetRunState();
+
         $limit = max(1, min((int) $this->option('limit'), 50));
         $this->write = (bool) $this->option('write') && ! (bool) $this->option('dry-run');
         $this->freshMedia = (bool) $this->option('fresh-media');
+        $this->allowDestructive = (bool) $this->option('allow-destructive');
         $only = $this->parseOnly();
+        $this->only = $only;
 
         $this->loadMediaManifest();
 
@@ -129,13 +157,17 @@ class IngestUpstreamCompany59Command extends Command
             $records['news'] = $this->crawlNews($limit);
         }
 
+        $this->flagPartialGroups($records, $limit);
+
         if ($records['projects'] === [] && $records['investments'] === [] && $records['news'] === []) {
+            $this->renderWarnings();
             $this->error('No records were fetched. The site may be unavailable or the markup changed.');
 
             return self::FAILURE;
         }
 
         $this->prepareMedia($records);
+        $this->renumberRecords($records);
         $this->renderPreview($records);
 
         $persisted = ['projects' => [], 'investments' => [], 'news' => []];
@@ -154,9 +186,7 @@ class IngestUpstreamCompany59Command extends Command
             $this->writeReport($records, $persisted, $pruned);
         }
 
-        foreach ($this->warnings as $warning) {
-            $this->warn('  ! '.$warning);
-        }
+        $this->renderWarnings();
 
         $this->newLine();
         $this->table(['Group', 'Fetched', 'Persisted', 'Pruned demo', 'Media'], [
@@ -171,6 +201,30 @@ class IngestUpstreamCompany59Command extends Command
             : 'Dry run: no files or database rows were written. Re-run with --write to apply.');
 
         return self::SUCCESS;
+    }
+
+    private function resetRunState(): void
+    {
+        $this->lastRequestAt = 0.0;
+        $this->httpRequests = 0;
+        $this->mediaPlanned = 0;
+        $this->mediaByUrl = [];
+        $this->mediaBySha = [];
+        $this->mediaLog = [];
+        $this->warnings = [];
+        $this->redirects = [];
+        $this->partialGroups = [];
+        $this->groupExpected = ['projects' => 0, 'investments' => 0, 'news' => 0];
+        $this->groupDuplicates = ['projects' => 0, 'investments' => 0, 'news' => 0];
+        $this->groupIncomplete = ['projects' => false, 'investments' => false, 'news' => false];
+        $this->demoManifest = null;
+    }
+
+    private function renderWarnings(): void
+    {
+        foreach ($this->warnings as $warning) {
+            $this->warn('  ! '.$warning);
+        }
     }
 
     /** @return list<string> */
@@ -188,6 +242,56 @@ class IngestUpstreamCompany59Command extends Command
         return $only === [] ? $allowed : $only;
     }
 
+    private function flagPartialGroups(array &$records, int $limit): void
+    {
+        foreach (['projects', 'investments', 'news'] as $group) {
+            if (! in_array($group, $this->only, true)) {
+                continue;
+            }
+
+            $fetched = count($records[$group]);
+            $expected = min($this->groupExpected[$group], $limit);
+            $partial = $this->groupIncomplete[$group]
+                || $fetched === 0
+                || ($expected > 0 && $fetched + $this->groupDuplicates[$group] < $expected);
+
+            if (! $partial) {
+                continue;
+            }
+
+            $this->partialGroups[$group] = true;
+            $this->warnings[] = sprintf(
+                'Partial %s fetch (%d fetched, %d expected); skipping writes, normalized JSON and demo prune for this group.',
+                $group,
+                $fetched,
+                max($expected, $fetched + 1)
+            );
+            $records[$group] = [];
+        }
+    }
+
+    private function renumberRecords(array &$records): void
+    {
+        foreach (['projects', 'investments', 'news'] as $group) {
+            $kept = [];
+
+            foreach ($records[$group] as $record) {
+                if (! empty($record['skip'])) {
+                    continue;
+                }
+
+                $record['sort_order'] = count($kept) + 1;
+                $record['is_hot'] = $group === 'news' && $record['sort_order'] <= 5;
+                $record['is_featured'] = $group !== 'news'
+                    && ($record['type'] ?? null) === 'construction'
+                    && $record['sort_order'] <= 9;
+                $kept[] = $record;
+            }
+
+            $records[$group] = $kept;
+        }
+    }
+
     private function crawlConstruction(int $limit): array
     {
         $records = [];
@@ -202,26 +306,43 @@ class IngestUpstreamCompany59Command extends Command
 
             if ($html === null) {
                 $this->warnings[] = 'Category unavailable: '.$source['path'];
+                $this->groupIncomplete['projects'] = true;
 
                 continue;
             }
 
             $xpath = $this->xpath($html);
+            $pageBlocks = 0;
 
             foreach ($xpath->query(self::PROJECT_BLOCKS) as $block) {
                 if (count($records) >= $limit) {
                     break 2;
                 }
 
+                $pageBlocks++;
                 $record = $this->parseProjectBlock($xpath, $block, $source['category_id'], 'construction', count($records) + 1);
 
-                if ($record === null || isset($seen[$record['source_key']])) {
+                if ($record === null) {
+                    $this->groupIncomplete['projects'] = true;
+
+                    continue;
+                }
+
+                if (isset($seen[$record['source_key']])) {
+                    $this->groupDuplicates['projects']++;
+
                     continue;
                 }
 
                 $seen[$record['source_key']] = true;
                 $record['gallery_urls'] = $this->fetchGallery($record['gallery_url']);
                 $records[] = $record;
+            }
+
+            $this->groupExpected['projects'] += $pageBlocks;
+
+            if ($pageBlocks === 0) {
+                $this->groupIncomplete['projects'] = true;
             }
         }
 
@@ -234,6 +355,7 @@ class IngestUpstreamCompany59Command extends Command
 
         if ($html === null) {
             $this->warnings[] = 'Investment category unavailable: '.self::INVESTMENT_SOURCE;
+            $this->groupIncomplete['investments'] = true;
 
             return [];
         }
@@ -241,21 +363,37 @@ class IngestUpstreamCompany59Command extends Command
         $xpath = $this->xpath($html);
         $records = [];
         $seen = [];
+        $pageBlocks = 0;
 
         foreach ($xpath->query(self::PROJECT_BLOCKS) as $block) {
             if (count($records) >= $limit) {
                 break;
             }
 
+            $pageBlocks++;
             $record = $this->parseProjectBlock($xpath, $block, 0, 'investment', count($records) + 1);
 
-            if ($record === null || isset($seen[$record['source_key']])) {
+            if ($record === null) {
+                $this->groupIncomplete['investments'] = true;
+
+                continue;
+            }
+
+            if (isset($seen[$record['source_key']])) {
+                $this->groupDuplicates['investments']++;
+
                 continue;
             }
 
             $seen[$record['source_key']] = true;
             $record['gallery_urls'] = $this->fetchGallery($record['gallery_url']);
             $records[] = $record;
+        }
+
+        $this->groupExpected['investments'] += $pageBlocks;
+
+        if ($pageBlocks === 0) {
+            $this->groupIncomplete['investments'] = true;
         }
 
         return $records;
@@ -334,16 +472,23 @@ class IngestUpstreamCompany59Command extends Command
         ];
     }
 
-    private function fetchGallery(?string $url): array
+    /**
+     * @return list<string>|null Null when the gallery page could not be fetched
+     *                           (the caller must preserve the existing gallery);
+     *                           an empty list is a confirmed empty gallery.
+     */
+    private function fetchGallery(?string $url): ?array
     {
         if ($url === null) {
-            return [];
+            return null;
         }
 
         $html = $this->httpGet($url);
 
         if ($html === null) {
-            return [];
+            $this->warnings[] = 'Gallery unavailable, keeping existing images: '.$url;
+
+            return null;
         }
 
         $xpath = $this->xpath($html);
@@ -378,11 +523,13 @@ class IngestUpstreamCompany59Command extends Command
 
             if ($html === null) {
                 $this->warnings[] = 'News category unavailable: '.$source['path'];
+                $this->groupIncomplete['news'] = true;
 
                 continue;
             }
 
             $xpath = $this->xpath($html);
+            $pageLinks = 0;
 
             foreach ($xpath->query('//div[contains(@class,"news-list")]//a[@data-details]') as $anchor) {
                 if (! $anchor instanceof \DOMElement) {
@@ -405,12 +552,19 @@ class IngestUpstreamCompany59Command extends Command
                     continue;
                 }
 
+                $pageLinks++;
                 $seen[$url] = true;
                 $links[] = [
                     'url' => $url,
                     'title' => $title,
                     'category' => $source['label'],
                 ];
+            }
+
+            $this->groupExpected['news'] += $pageLinks;
+
+            if ($pageLinks === 0) {
+                $this->groupIncomplete['news'] = true;
             }
         }
 
@@ -421,7 +575,13 @@ class IngestUpstreamCompany59Command extends Command
 
             if ($record !== null) {
                 $records[] = $record;
+            } else {
+                $this->groupIncomplete['news'] = true;
             }
+        }
+
+        if (count($records) < count($links)) {
+            $this->groupIncomplete['news'] = true;
         }
 
         return $records;
@@ -529,68 +689,12 @@ class IngestUpstreamCompany59Command extends Command
     private function prepareMedia(array &$records): void
     {
         foreach ($records['projects'] as &$record) {
-            if (! $this->write) {
-                $this->mediaPlanned += 1 + count($record['gallery_urls']);
-                $record['cover'] = $record['cover_url'];
-                $record['gallery'] = $record['gallery_urls'];
-
-                continue;
-            }
-
-            $cover = $this->localise($record['cover_url'], $record['slug_base']);
-
-            if ($cover === null) {
-                $this->warnings[] = 'Cover unavailable, record skipped: '.$record['title_vi'];
-                $record['skip'] = true;
-
-                continue;
-            }
-
-            $gallery = [];
-
-            foreach ($record['gallery_urls'] as $url) {
-                $path = $this->localise($url, $record['slug_base']);
-
-                if ($path !== null && $path !== $cover) {
-                    $gallery[] = $path;
-                }
-            }
-
-            $record['cover'] = $cover;
-            $record['gallery'] = array_values(array_unique($gallery));
+            $this->prepareProjectRecordMedia($record);
         }
         unset($record);
 
         foreach ($records['investments'] as &$record) {
-            if (! $this->write) {
-                $this->mediaPlanned += 1 + count($record['gallery_urls']);
-                $record['cover'] = $record['cover_url'];
-                $record['gallery'] = $record['gallery_urls'];
-
-                continue;
-            }
-
-            $cover = $this->localise($record['cover_url'], $record['slug_base']);
-
-            if ($cover === null) {
-                $this->warnings[] = 'Cover unavailable, record skipped: '.$record['title_vi'];
-                $record['skip'] = true;
-
-                continue;
-            }
-
-            $gallery = [];
-
-            foreach ($record['gallery_urls'] as $url) {
-                $path = $this->localise($url, $record['slug_base']);
-
-                if ($path !== null && $path !== $cover) {
-                    $gallery[] = $path;
-                }
-            }
-
-            $record['cover'] = $cover;
-            $record['gallery'] = array_values(array_unique($gallery));
+            $this->prepareProjectRecordMedia($record);
         }
         unset($record);
 
@@ -621,6 +725,55 @@ class IngestUpstreamCompany59Command extends Command
             }
         }
         unset($record);
+    }
+
+    private function prepareProjectRecordMedia(array &$record): void
+    {
+        $galleryUrls = $record['gallery_urls'] ?? null;
+        $galleryKnown = is_array($galleryUrls);
+
+        if (! $this->write) {
+            $this->mediaPlanned += 1 + ($galleryKnown ? count($galleryUrls) : 0);
+            $record['cover'] = $record['cover_url'];
+            $record['gallery'] = $galleryKnown ? $galleryUrls : null;
+
+            if (! $galleryKnown) {
+                $record['gallery_unknown'] = true;
+            }
+
+            return;
+        }
+
+        $cover = $this->localise($record['cover_url'], $record['slug_base']);
+
+        if ($cover === null) {
+            $this->warnings[] = 'Cover unavailable, record skipped: '.$record['title_vi'];
+            $record['skip'] = true;
+
+            return;
+        }
+
+        $record['cover'] = $cover;
+
+        if (! $galleryKnown) {
+            // The gallery page could not be read: never delete the existing rows.
+            $record['gallery'] = null;
+            $record['gallery_unknown'] = true;
+
+            return;
+        }
+
+        $gallery = [];
+
+        foreach ($galleryUrls as $url) {
+            $path = $this->localise($url, $record['slug_base']);
+
+            if ($path !== null && $path !== $cover) {
+                $gallery[] = $path;
+            }
+        }
+
+        $record['gallery'] = array_values(array_unique($gallery));
     }
 
     private function localise(?string $url, string $slugBase): ?string
@@ -821,6 +974,7 @@ class IngestUpstreamCompany59Command extends Command
                 $targetId,
                 (string) $record['source_key']
             );
+            $oldSlug = trim((string) ($model->slug ?? ''));
 
             $model->fill([
                 'category_id' => $record['category_id'],
@@ -847,6 +1001,7 @@ class IngestUpstreamCompany59Command extends Command
                 $model->congtrinhxaydung_id
             );
             $model->save();
+            $this->recordSlugChange(SlugService::PROJECT, $oldSlug, (string) $model->slug);
 
             $id = (int) $model->congtrinhxaydung_id;
 
@@ -870,7 +1025,7 @@ class IngestUpstreamCompany59Command extends Command
                 'sort_order' => $record['sort_order'],
                 'featured' => (bool) $record['is_featured'],
                 'image' => $record['cover'],
-                'gallery' => count($record['gallery']),
+                'gallery' => is_array($record['gallery']) ? count($record['gallery']) : null,
             ];
         }
 
@@ -893,6 +1048,7 @@ class IngestUpstreamCompany59Command extends Command
                 $targetId,
                 (string) $record['source_key']
             );
+            $oldSlug = trim((string) ($model->slug ?? ''));
 
             $model->fill([
                 'category_id' => 0,
@@ -917,6 +1073,7 @@ class IngestUpstreamCompany59Command extends Command
                 $model->duandautu_id
             );
             $model->save();
+            $this->recordSlugChange(SlugService::INVESTMENT, $oldSlug, (string) $model->slug);
 
             $id = (int) $model->duandautu_id;
 
@@ -939,7 +1096,7 @@ class IngestUpstreamCompany59Command extends Command
                 'slug' => $model->slug,
                 'sort_order' => $record['sort_order'],
                 'image' => $record['cover'],
-                'gallery' => count($record['gallery']),
+                'gallery' => is_array($record['gallery']) ? count($record['gallery']) : null,
             ];
         }
 
@@ -958,6 +1115,7 @@ class IngestUpstreamCompany59Command extends Command
                 $targetId,
                 (string) $record['source_key']
             );
+            $oldSlug = trim((string) ($model->slug ?? ''));
 
             $model->fill([
                 'category_id' => $record['category_id'],
@@ -975,6 +1133,7 @@ class IngestUpstreamCompany59Command extends Command
 
             $model->created_at = $record['published_at'];
             $model->save();
+            $this->recordSlugChange(SlugService::NEWS, $oldSlug, (string) $model->slug);
 
             $id = (int) $model->news_id;
 
@@ -1010,7 +1169,9 @@ class IngestUpstreamCompany59Command extends Command
         /** @var object|null $candidate */
         $candidate = $class::query()->where($keyColumn, $targetId)->first();
 
-        if ($candidate !== null && trim((string) $candidate->migration_source_key) === '') {
+        if ($candidate !== null
+            && trim((string) $candidate->migration_source_key) === ''
+            && $this->isDemoContent($candidate->getTable(), $keyColumn, $candidate)) {
             $candidate->migration_source_key = $sourceKey;
             $candidate->save();
 
@@ -1018,7 +1179,7 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         /** @var object $model */
-        $model = new $class();
+        $model = new $class;
         $model->migration_source_key = $sourceKey;
 
         if ($candidate === null) {
@@ -1026,6 +1187,59 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         return $model;
+    }
+
+    /**
+     * Demo rows are the only rows this command may overwrite or delete by ID.
+     * The demo-content manifest supplies both the seeded ID range and the
+     * signature content (e.g. mock hero paths) that must still match.
+     */
+    private function isDemoContent(string $table, string $keyColumn, object $row): bool
+    {
+        foreach ($this->demoManifest()['demo_records'] ?? [] as $demoRecord) {
+            if (! is_array($demoRecord) || ($demoRecord['table'] ?? null) !== $table) {
+                continue;
+            }
+
+            $ids = array_map('intval', (array) ($demoRecord['ids'] ?? []));
+
+            if (! in_array((int) ($row->{$keyColumn} ?? 0), $ids, true)) {
+                continue;
+            }
+
+            $signature = $demoRecord['signature'] ?? null;
+
+            if (! is_array($signature) || ! is_string($signature['column'] ?? null)) {
+                return false;
+            }
+
+            $value = trim((string) ($row->{$signature['column']} ?? ''));
+
+            if ($value === '') {
+                return false;
+            }
+
+            foreach ((array) ($signature['values'] ?? []) as $demoValue) {
+                if (strcasecmp($value, (string) $demoValue) === 0) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return false;
+    }
+
+    /** @return array<string, mixed> */
+    private function demoManifest(): array
+    {
+        if ($this->demoManifest === null) {
+            $path = database_path('seeders/demo-content-manifest.php');
+            $this->demoManifest = File::exists($path) ? (array) require $path : ['demo_records' => []];
+        }
+
+        return $this->demoManifest;
     }
 
     private function upsertDescription(string $table, string $key, int $id, array $record): void
@@ -1048,8 +1262,13 @@ class IngestUpstreamCompany59Command extends Command
         }
     }
 
-    private function replaceGallery(string $class, string $keyColumn, int $id, array $images, string $caption): void
+    private function replaceGallery(string $class, string $keyColumn, int $id, ?array $images, string $caption): void
     {
+        if ($images === null) {
+            // The upstream gallery could not be read; keep the rows we already have.
+            return;
+        }
+
         $class::query()->where($keyColumn, $id)->delete();
         $now = now();
 
@@ -1111,6 +1330,20 @@ class IngestUpstreamCompany59Command extends Command
         }
     }
 
+    private function recordSlugChange(string $type, string $oldSlug, string $newSlug): void
+    {
+        $oldSlug = trim($oldSlug);
+        $newSlug = trim($newSlug);
+
+        if ($oldSlug === '' || $newSlug === '' || $oldSlug === $newSlug) {
+            return;
+        }
+
+        $prefix = '/'.SlugService::config($type)['prefix'].'/';
+
+        $this->recordRedirect($prefix.rawurlencode($oldSlug), $prefix.rawurlencode($newSlug));
+    }
+
     private function recordRedirect(string $source, string $target): void
     {
         $source = '/'.ltrim($source, '/');
@@ -1141,6 +1374,10 @@ class IngestUpstreamCompany59Command extends Command
     {
         $pruned = ['projects' => [], 'investments' => [], 'news' => []];
 
+        if (! $this->allowDestructive) {
+            return $pruned;
+        }
+
         $ranges = [
             'projects' => ['table' => 'congtrinhxaydung', 'key' => 'congtrinhxaydung_id', 'max' => 19, 'description' => 'congtrinhxaydung_description', 'image' => 'congtrinhxaydung_image', 'type' => SlugService::PROJECT],
             'investments' => ['table' => 'duandautu', 'key' => 'duandautu_id', 'max' => 8, 'description' => 'duandautu_description', 'image' => 'duandautu_image', 'type' => SlugService::INVESTMENT],
@@ -1148,7 +1385,7 @@ class IngestUpstreamCompany59Command extends Command
         ];
 
         foreach ($ranges as $group => $range) {
-            if (! in_array($group, $only, true)) {
+            if (! in_array($group, $only, true) || ! empty($this->partialGroups[$group])) {
                 continue;
             }
 
@@ -1157,15 +1394,21 @@ class IngestUpstreamCompany59Command extends Command
                 $persisted[$group] ?? []
             );
 
-            $ids = DB::table($range['table'])
+            $candidates = DB::table($range['table'])
                 ->whereBetween($range['key'], [1, $range['max']])
                 ->when($keptIds !== [], static fn ($query) => $query->whereNotIn($range['key'], $keptIds))
                 ->where(function ($query): void {
                     $query->whereNull('migration_source_key')->orWhere('migration_source_key', '');
                 })
-                ->pluck($range['key'])
-                ->map(static fn ($id): int => (int) $id)
-                ->all();
+                ->get();
+
+            $ids = [];
+
+            foreach ($candidates as $candidate) {
+                if ($this->isDemoContent($range['table'], $range['key'], $candidate)) {
+                    $ids[] = (int) $candidate->{$range['key']};
+                }
+            }
 
             foreach ($ids as $id) {
                 DB::table($range['description'])->where($range['key'], $id)->delete();
@@ -1193,7 +1436,7 @@ class IngestUpstreamCompany59Command extends Command
                     (string) ($record['source_id'] ?? '-'),
                     Str::limit($record['title_vi'], 58),
                     $record['cover'] ?? '',
-                    (string) count($record['gallery'] ?? []),
+                    (string) (is_array($record['gallery'] ?? null) ? count($record['gallery']) : 0),
                 ];
             }
         }
@@ -1206,7 +1449,7 @@ class IngestUpstreamCompany59Command extends Command
         $count = 0;
 
         foreach ($records as $record) {
-            $count += 1 + count($record['gallery'] ?? []);
+            $count += 1 + (is_array($record['gallery'] ?? null) ? count($record['gallery']) : 0);
         }
 
         return $count;
@@ -1217,47 +1460,128 @@ class IngestUpstreamCompany59Command extends Command
         $directory = storage_path('migration/company59/normalized/production_sync');
         File::ensureDirectoryExists($directory);
 
-        $projects = [];
-        $news = [];
+        $projectsPath = $directory.'/projects.json';
+        $newsPath = $directory.'/news.json';
+        $existingProjects = $this->readJsonList($projectsPath);
+        $existingNews = $this->readJsonList($newsPath);
 
-        foreach ($records['projects'] as $record) {
-            $projects[] = $this->normalizedProject($record, 'construction');
+        $existingByKey = [];
+
+        foreach (array_merge($existingProjects, $existingNews) as $entry) {
+            if (is_array($entry) && is_string($entry['migration_source_key'] ?? null)) {
+                $existingByKey[$entry['migration_source_key']] = $entry;
+            }
         }
 
-        foreach ($records['investments'] as $record) {
-            $projects[] = $this->normalizedProject($record, 'investment');
+        $writeProjects = $this->canWriteJsonGroup('projects', $records['projects']);
+        $writeInvestments = $this->canWriteJsonGroup('investments', $records['investments']);
+        $writeNews = $this->canWriteJsonGroup('news', $records['news']);
+
+        if ($writeProjects || $writeInvestments) {
+            $projectRows = $writeProjects
+                ? $this->normalizedProjects($records['projects'], 'construction', $existingByKey)
+                : array_values(array_filter(
+                    $existingProjects,
+                    static fn ($entry): bool => is_array($entry) && ($entry['project_type'] ?? 'construction') !== 'investment'
+                ));
+
+            $investmentRows = $writeInvestments
+                ? $this->normalizedProjects($records['investments'], 'investment', $existingByKey)
+                : array_values(array_filter(
+                    $existingProjects,
+                    static fn ($entry): bool => is_array($entry) && ($entry['project_type'] ?? '') === 'investment'
+                ));
+
+            File::put(
+                $projectsPath,
+                json_encode(array_merge($projectRows, $investmentRows), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+            );
         }
 
-        foreach ($records['news'] as $record) {
-            $news[] = [
-                'migration_source_key' => $record['source_key'],
-                'category_id' => $record['category_id'],
-                'title_vi' => $record['title_vi'],
-                'title_en' => $record['title_en'],
-                'slug' => Str::slug($record['title_vi']),
-                'summary' => $record['summary'],
-                'content_html' => $record['content_html'],
-                'featured_image' => $record['cover'],
-                'gallery_images' => [],
-                'published_at' => $record['published_at']->toDateTimeString(),
-                'is_hot' => (bool) $record['is_hot'],
-                'is_active' => true,
-                'sort_order' => $record['sort_order'],
-            ];
-        }
+        if ($writeNews) {
+            $news = [];
 
-        File::put(
-            $directory.'/projects.json',
-            json_encode($projects, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-        );
-        File::put(
-            $directory.'/news.json',
-            json_encode($news, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-        );
+            foreach ($records['news'] as $record) {
+                if (! empty($record['skip'])) {
+                    continue;
+                }
+
+                $news[] = $this->normalizedNews($record, $existingByKey);
+            }
+
+            File::put(
+                $newsPath,
+                json_encode($news, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+            );
+        }
     }
 
-    private function normalizedProject(array $record, string $type): array
+    /**
+     * A group is written only when this run fetched it completely. A failed or
+     * empty fetch must never replace the previous migration JSON.
+     */
+    private function canWriteJsonGroup(string $group, array $records): bool
     {
+        return in_array($group, $this->only, true)
+            && empty($this->partialGroups[$group])
+            && $records !== [];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function normalizedProjects(array $records, string $type, array $existingByKey): array
+    {
+        $rows = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $rows[] = $this->normalizedProject($record, $type, $existingByKey);
+        }
+
+        return $rows;
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function readJsonList(string $path): array
+    {
+        if (! File::exists($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) File::get($path), true);
+
+        return is_array($decoded) ? array_values(array_filter($decoded, 'is_array')) : [];
+    }
+
+    private function normalizedNews(array $record, array $existingByKey): array
+    {
+        return [
+            'migration_source_key' => $record['source_key'],
+            'category_id' => $record['category_id'],
+            'title_vi' => $record['title_vi'],
+            'title_en' => $record['title_en'],
+            'slug' => Str::slug($record['title_vi']),
+            'summary' => $record['summary'],
+            'content_html' => $record['content_html'],
+            'featured_image' => $record['cover'],
+            'gallery_images' => $existingByKey[$record['source_key']]['gallery_images'] ?? [],
+            'published_at' => $record['published_at']->toDateTimeString(),
+            'is_hot' => (bool) $record['is_hot'],
+            'is_active' => true,
+            'sort_order' => $record['sort_order'],
+        ];
+    }
+
+    private function normalizedProject(array $record, string $type, array $existingByKey = []): array
+    {
+        $gallery = $record['gallery'] ?? null;
+
+        if ($gallery === null) {
+            $gallery = $existingByKey[$record['source_key']]['gallery_images'] ?? [];
+        }
+
         return [
             'migration_source_key' => $record['source_key'],
             'project_type' => $type,
@@ -1272,7 +1596,7 @@ class IngestUpstreamCompany59Command extends Command
             'total_capital' => $record['total_capital'],
             'land_area' => $record['land_area'],
             'featured_image' => $record['cover'],
-            'gallery_images' => $record['gallery'],
+            'gallery_images' => $gallery,
             'summary' => $record['summary'],
             'content_html' => $record['content_html'],
             'is_featured' => (bool) $record['is_featured'],
@@ -1299,6 +1623,7 @@ class IngestUpstreamCompany59Command extends Command
             'media' => array_values($this->mediaLog),
             'persisted' => $persisted,
             'pruned_demo_rows' => $pruned,
+            'partial_groups' => array_keys($this->partialGroups),
             'redirects' => $this->redirects,
             'warnings' => $this->warnings,
         ];
@@ -1376,6 +1701,12 @@ class IngestUpstreamCompany59Command extends Command
     {
         $url = str_replace(' ', '%20', trim(html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 
+        if (! $this->isFetchableUrl($url)) {
+            $this->warnings[] = 'Blocked unsafe fetch outside allowlist: '.$url;
+
+            return null;
+        }
+
         for ($attempt = 1; $attempt <= 3; $attempt++) {
             $this->throttle();
             $this->httpRequests++;
@@ -1385,7 +1716,7 @@ class IngestUpstreamCompany59Command extends Command
                     'User-Agent' => self::USER_AGENT,
                     'Accept' => 'text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8',
                     'Accept-Language' => 'vi,en;q=0.8',
-                ])->timeout(15);
+                ])->timeout(15)->withoutRedirecting();
 
                 if ($ajax) {
                     $request = $request->withHeaders(['X-Requested-With' => 'XMLHttpRequest']);
@@ -1554,18 +1885,60 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         if (str_starts_with($url, '//')) {
-            return 'https:'.$url;
+            return $this->allowlistedUrl('https:'.$url);
         }
 
         if (str_starts_with($url, '/')) {
-            return self::BASE.$url;
+            return $this->allowlistedUrl(self::BASE.$url);
         }
 
         if (preg_match('#^https?://#i', $url)) {
+            return $this->allowlistedUrl($url);
+        }
+
+        return $this->allowlistedUrl(self::BASE.'/'.ltrim($url, '/'));
+    }
+
+    private function allowlistedUrl(string $url): ?string
+    {
+        if ($this->isFetchableUrl($url)) {
             return $url;
         }
 
-        return self::BASE.'/'.ltrim($url, '/');
+        $this->warnings[] = 'Blocked URL outside allowlist: '.$url;
+
+        return null;
+    }
+
+    /**
+     * Only the Company 59 hosts are fetchable. Redirects are disabled in
+     * httpGet(), and literal IPs (loopback, private ranges, 169.254.169.254
+     * metadata) can never pass the host allowlist.
+     */
+    private function isFetchableUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+
+        if (! is_array($parts)) {
+            return false;
+        }
+
+        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+        $host = rtrim(strtolower((string) ($parts['host'] ?? '')), '.');
+
+        if (! in_array($scheme, ['http', 'https'], true) || $host === '') {
+            return false;
+        }
+
+        if (isset($parts['port']) && ! in_array((int) $parts['port'], [80, 443], true)) {
+            return false;
+        }
+
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
+            return false;
+        }
+
+        return in_array($host, self::ALLOWED_HOSTS, true);
     }
 
     private function normaliseText(string $text): string
