@@ -27,6 +27,13 @@ class IngestUpstreamCompany59CommandTest extends TestCase
 
     private const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
+    private const GIF = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+    private const JPEG = '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q==';
+
+    /** @var array<string, string> Pages returned by the current upstream fake. */
+    private array $upstreamPages = [];
+
     private string $jsonDirectory;
 
     private string $reportDirectory;
@@ -151,6 +158,133 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         $this->assertNotNull($redirect);
         $this->assertSame('/cong-trinh/'.$newSlug, $redirect->target_path);
         $this->assertSame(301, (int) $redirect->status_code);
+    }
+
+    public function test_repeated_slug_changes_collapse_every_redirect_to_one_hop(): void
+    {
+        $this->replaceProjectRow(1, [
+            'migration_source_key' => self::PROJECT_KEY,
+            'slug' => 'chain-alpha-seed',
+            'image' => 'storage/production_sync/chain-alpha.jpg',
+            'image_og' => 'storage/production_sync/chain-alpha.jpg',
+        ]);
+
+        DB::table('redirects')->updateOrInsert(
+            ['source_path' => '/cong-trinh-xay-dung/du-an-cu.html'],
+            [
+                'target_path' => '/cong-trinh/chain-alpha-seed',
+                'status_code' => 301,
+                'is_active' => true,
+                'hit_count' => 0,
+            ]
+        );
+
+        // An unrelated legacy 301 (the shape of the "lorem ipsum" rows) must
+        // survive every collapse untouched.
+        DB::table('redirects')->updateOrInsert(
+            ['source_path' => '/tin-tuc/tin-cong-ty/lorem-ipsum-unchanged.html'],
+            [
+                'target_path' => '/tin-tuc/unchanged-article',
+                'status_code' => 301,
+                'is_active' => true,
+                'hit_count' => 0,
+            ]
+        );
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Chain beta seed',
+                'cover' => 'https://company59.vn/media/chain-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([]),
+        ]);
+
+        [$exit] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertSame(
+            '/cong-trinh/chain-beta-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-alpha-seed')->value('target_path')
+        );
+        $this->assertSame(
+            '/cong-trinh/chain-beta-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh-xay-dung/du-an-cu.html')->value('target_path')
+        );
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Chain gamma seed',
+                'cover' => 'https://company59.vn/media/chain-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([]),
+        ]);
+
+        [$exit] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertSame(
+            '/cong-trinh/chain-gamma-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-alpha-seed')->value('target_path')
+        );
+        $this->assertSame(
+            '/cong-trinh/chain-gamma-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-beta-seed')->value('target_path')
+        );
+        $this->assertSame(
+            '/cong-trinh/chain-gamma-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh-xay-dung/du-an-cu.html')->value('target_path')
+        );
+        $this->assertSame(
+            '/tin-tuc/unchanged-article',
+            DB::table('redirects')->where('source_path', '/tin-tuc/tin-cong-ty/lorem-ipsum-unchanged.html')->value('target_path')
+        );
+
+        // No row may still point at the superseded intermediate slug.
+        $this->assertSame(
+            0,
+            DB::table('redirects')->where('target_path', '/cong-trinh/chain-beta-seed')->count()
+        );
+
+        // A third run with the same title is idempotent: the canonical URL does
+        // not gain a redirect to itself.
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Chain gamma seed',
+                'cover' => 'https://company59.vn/media/chain-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([]),
+        ]);
+
+        [$exit] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertSame(
+            0,
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-gamma-seed')->count()
+        );
+        $this->assertSame(
+            '/cong-trinh/chain-gamma-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-alpha-seed')->value('target_path')
+        );
+        $this->assertSame(
+            '/cong-trinh/chain-gamma-seed',
+            DB::table('redirects')->where('source_path', '/cong-trinh/chain-beta-seed')->value('target_path')
+        );
     }
 
     public function test_only_projects_preserves_news_and_investment_json(): void
@@ -406,38 +540,42 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         $this->assertNotNull(DB::table('congtrinhxaydung')->where('congtrinhxaydung_id', 18)->first());
     }
 
-    public function test_failed_gallery_image_preserves_existing_gallery_and_json(): void
+    public function test_partial_gallery_merges_localized_images_with_existing_rows(): void
     {
         $this->replaceProjectRow(1, [
             'migration_source_key' => self::PROJECT_KEY,
-            'slug' => 'gallery-subset-preserve',
-            'image' => 'storage/production_sync/gallery-subset-old-cover.jpg',
-            'image_og' => 'storage/production_sync/gallery-subset-old-cover.jpg',
+            'slug' => 'gallery-merge-partial',
+            'image' => 'storage/production_sync/gallery-merge-old-cover.jpg',
+            'image_og' => 'storage/production_sync/gallery-merge-old-cover.jpg',
         ]);
 
         DB::table('congtrinhxaydung_image')->where('congtrinhxaydung_id', 1)->delete();
         DB::table('congtrinhxaydung_image')->insert([
-            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/subset-keep-1.jpg', 'caption' => 'keep', 'image_sort_order' => 1],
-            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/subset-keep-2.jpg', 'caption' => 'keep', 'image_sort_order' => 2],
+            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/merge-keep-1.jpg', 'caption' => 'keep', 'image_sort_order' => 1],
+            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/merge-keep-2.jpg', 'caption' => 'keep', 'image_sort_order' => 2],
         ]);
 
         $this->writeProjectsJson([[
             'migration_source_key' => self::PROJECT_KEY,
             'project_type' => 'construction',
-            'gallery_images' => ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
+            'gallery_images' => ['storage/production_sync/merge-keep-1.jpg', 'storage/production_sync/merge-keep-2.jpg'],
         ]]);
 
         $this->fakeUpstream([
             self::CATEGORY_URL => $this->projectPage([[
-                'title' => 'Gallery subset preserve',
-                'cover' => 'https://company59.vn/media/gallery-subset-cover.jpg',
+                'title' => 'Gallery merge partial',
+                'cover' => 'https://company59.vn/media/gallery-merge-cover.jpg',
                 'gallery' => self::PROJECT_KEY,
             ]]),
             self::PROJECT_KEY => $this->galleryPage([
-                'https://company59.vn/media/gallery-subset-ok.jpg',
-                'https://company59.vn/media/gallery-subset-broken.jpg',
+                'https://company59.vn/media/gallery-merge-ok.png',
+                'https://company59.vn/media/gallery-merge-broken.jpg',
+                'https://company59.vn/media/gallery-merge-ok.gif',
             ]),
-            'https://company59.vn/media/gallery-subset-broken.jpg' => 'not an image',
+            'https://company59.vn/media/gallery-merge-ok.png' => base64_decode(self::PNG),
+            'https://company59.vn/media/gallery-merge-ok.gif' => base64_decode(self::GIF),
+            'https://company59.vn/media/gallery-merge-cover.jpg' => base64_decode(self::JPEG),
+            'https://company59.vn/media/gallery-merge-broken.jpg' => 'not an image',
         ]);
 
         [$exit, $output] = $this->ingest([
@@ -447,7 +585,7 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         ]);
 
         $this->assertSame(Command::SUCCESS, $exit);
-        $this->assertStringContainsString('Gallery image unavailable', $output);
+        $this->assertStringContainsString('Gallery image unavailable, merging localized images', $output);
 
         $images = DB::table('congtrinhxaydung_image')
             ->where('congtrinhxaydung_id', 1)
@@ -455,19 +593,78 @@ class IngestUpstreamCompany59CommandTest extends TestCase
             ->pluck('image')
             ->all();
 
+        // Two upstream images localised, one failed: the existing rows are
+        // kept and the successful pair is appended.
+        $this->assertCount(4, $images);
         $this->assertSame(
-            ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
-            $images
+            ['storage/production_sync/merge-keep-1.jpg', 'storage/production_sync/merge-keep-2.jpg'],
+            array_slice($images, 0, 2)
         );
+        $this->assertStringContainsString('gallery-merge-ok', $images[2]);
+        $this->assertStringEndsWith('.png', $images[2]);
+        $this->assertStringContainsString('gallery-merge-ok', $images[3]);
+        $this->assertStringEndsWith('.gif', $images[3]);
 
         $written = json_decode((string) File::get($this->jsonDirectory.'/projects.json'), true);
         $entry = collect($written)->firstWhere('migration_source_key', self::PROJECT_KEY);
 
         $this->assertNotNull($entry);
-        $this->assertSame(
-            ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
-            $entry['gallery_images']
-        );
+        $this->assertSame($images, $entry['gallery_images']);
+    }
+
+    public function test_partial_gallery_with_no_existing_rows_writes_the_localized_subset(): void
+    {
+        $this->replaceProjectRow(1, [
+            'migration_source_key' => self::PROJECT_KEY,
+            'slug' => 'gallery-merge-empty',
+            'image' => 'storage/production_sync/gallery-merge-empty-cover.jpg',
+            'image_og' => 'storage/production_sync/gallery-merge-empty-cover.jpg',
+        ]);
+
+        DB::table('congtrinhxaydung_image')->where('congtrinhxaydung_id', 1)->delete();
+        $this->writeProjectsJson([]);
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Gallery merge empty',
+                'cover' => 'https://company59.vn/media/gallery-empty-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([
+                'https://company59.vn/media/gallery-empty-ok.png',
+                'https://company59.vn/media/gallery-empty-broken.jpg',
+                'https://company59.vn/media/gallery-empty-ok.gif',
+            ]),
+            'https://company59.vn/media/gallery-empty-ok.png' => base64_decode(self::PNG),
+            'https://company59.vn/media/gallery-empty-ok.gif' => base64_decode(self::GIF),
+            'https://company59.vn/media/gallery-empty-cover.jpg' => base64_decode(self::JPEG),
+            'https://company59.vn/media/gallery-empty-broken.jpg' => 'not an image',
+        ]);
+
+        [$exit, $output] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertStringContainsString('Gallery image unavailable, merging localized images', $output);
+
+        $images = DB::table('congtrinhxaydung_image')
+            ->where('congtrinhxaydung_id', 1)
+            ->orderBy('image_sort_order')
+            ->pluck('image')
+            ->all();
+
+        $this->assertCount(2, $images);
+        $this->assertStringEndsWith('.png', $images[0]);
+        $this->assertStringEndsWith('.gif', $images[1]);
+
+        $written = json_decode((string) File::get($this->jsonDirectory.'/projects.json'), true);
+        $entry = collect($written)->firstWhere('migration_source_key', self::PROJECT_KEY);
+
+        $this->assertNotNull($entry);
+        $this->assertSame($images, $entry['gallery_images']);
     }
 
     public function test_malformed_news_candidate_marks_group_incomplete_and_preserves_json(): void
@@ -585,14 +782,17 @@ class IngestUpstreamCompany59CommandTest extends TestCase
      */
     private function fakeUpstream(array $pages): void
     {
+        // Http::fake() merges stubs, so the first registered callback must read
+        // the latest pages when a test ingests twice with a changed upstream.
+        $this->upstreamPages = $pages;
         $png = base64_decode(self::PNG);
 
         Http::preventStrayRequests();
-        Http::fake(static function (Request $request) use ($pages, $png) {
+        Http::fake(function (Request $request) use ($png) {
             $url = $request->url();
 
-            if (array_key_exists($url, $pages)) {
-                return Http::response($pages[$url], 200);
+            if (array_key_exists($url, $this->upstreamPages)) {
+                return Http::response($this->upstreamPages[$url], 200);
             }
 
             if (str_contains($url, '/media/')) {

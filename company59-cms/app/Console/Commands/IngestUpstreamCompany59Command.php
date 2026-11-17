@@ -818,11 +818,12 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         if ($failed) {
-            // A partial gallery is not the upstream gallery: keep the rows we
-            // already have instead of replacing them with a subset.
-            $this->warnings[] = 'Gallery image unavailable, keeping existing images: '.$record['title_vi'];
-            $record['gallery'] = null;
-            $record['gallery_unknown'] = true;
+            // A partial gallery is not the upstream gallery, but the images
+            // that did localise are still valid. Keep the rows we already have
+            // and merge the successful subset in instead of dropping them.
+            $this->warnings[] = 'Gallery image unavailable, merging localized images: '.$record['title_vi'];
+            $record['gallery'] = array_values(array_unique($gallery));
+            $record['gallery_merge'] = true;
 
             return;
         }
@@ -1065,7 +1066,8 @@ class IngestUpstreamCompany59Command extends Command
                 'congtrinhxaydung_id',
                 $id,
                 $record['gallery'],
-                $record['title_vi']
+                $record['title_vi'],
+                ! empty($record['gallery_merge'])
             );
             $this->upsertAlias('congtrinhxaydung_id='.$id, (string) $model->slug);
             $this->recordContentRedirects(SlugService::PROJECT, (string) $model->slug, (string) $record['source_key']);
@@ -1137,7 +1139,8 @@ class IngestUpstreamCompany59Command extends Command
                 'duandautu_id',
                 $id,
                 $record['gallery'],
-                $record['title_vi']
+                $record['title_vi'],
+                ! empty($record['gallery_merge'])
             );
             $this->upsertAlias('duandautu_id='.$id, (string) $model->slug);
             $this->recordContentRedirects(SlugService::INVESTMENT, (string) $model->slug, (string) $record['source_key']);
@@ -1316,10 +1319,16 @@ class IngestUpstreamCompany59Command extends Command
         }
     }
 
-    private function replaceGallery(string $class, string $keyColumn, int $id, ?array $images, string $caption): void
+    private function replaceGallery(string $class, string $keyColumn, int $id, ?array $images, string $caption, bool $merge = false): void
     {
         if ($images === null) {
             // The upstream gallery could not be read; keep the rows we already have.
+            return;
+        }
+
+        if ($merge) {
+            $this->mergeGallery($class, $keyColumn, $id, $images, $caption);
+
             return;
         }
 
@@ -1340,6 +1349,44 @@ class IngestUpstreamCompany59Command extends Command
             }
 
             $class::query()->create($payload);
+        }
+    }
+
+    /**
+     * Partial upstream gallery: keep every existing row and append only the
+     * images that localised successfully. An empty existing gallery therefore
+     * receives the successful subset.
+     */
+    private function mergeGallery(string $class, string $keyColumn, int $id, array $images, string $caption): void
+    {
+        $existing = $class::query()
+            ->where($keyColumn, $id)
+            ->orderBy('image_sort_order')
+            ->get(['image', 'image_sort_order']);
+
+        $known = $existing->pluck('image')->all();
+        $sortOrder = (int) $existing->max('image_sort_order');
+        $now = now();
+
+        foreach (array_values($images) as $image) {
+            if (in_array($image, $known, true)) {
+                continue;
+            }
+
+            $payload = [
+                $keyColumn => $id,
+                'image' => $image,
+                'image_sort_order' => ++$sortOrder,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+
+            if ($class !== DuandautuImage::class) {
+                $payload['caption'] = Str::limit($caption, 255, '');
+            }
+
+            $class::query()->create($payload);
+            $known[] = $image;
         }
     }
 
@@ -1394,8 +1441,42 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         $prefix = '/'.SlugService::config($type)['prefix'].'/';
+        $oldPath = $prefix.rawurlencode($oldSlug);
+        $newPath = $prefix.rawurlencode($newSlug);
 
-        $this->recordRedirect($prefix.rawurlencode($oldSlug), $prefix.rawurlencode($newSlug));
+        // A->B then B->C: rows that already point at B must point at C, so no
+        // visitor (or crawler) ever walks a chain of 301s.
+        $this->collapseRedirects($oldPath, $newPath);
+        $this->recordRedirect($oldPath, $newPath);
+    }
+
+    /**
+     * Re-point every redirect that targeted the old canonical URL at the final
+     * slug, and drop redirects whose source just became canonical.
+     *
+     * Idempotent, and scoped to the exact content path: the legacy "lorem
+     * ipsum" 301 rows for other articles are never touched.
+     */
+    private function collapseRedirects(string $oldTarget, string $newTarget): void
+    {
+        if ($oldTarget === $newTarget) {
+            return;
+        }
+
+        // The URL that just became canonical must not redirect at all. This
+        // also prevents a rename back to a previous slug from creating a loop.
+        DB::table('redirects')
+            ->where('source_path', $newTarget)
+            ->where('is_active', true)
+            ->delete();
+
+        DB::table('redirects')
+            ->where('target_path', $oldTarget)
+            ->where('is_active', true)
+            ->update([
+                'target_path' => $newTarget,
+                'updated_at' => now(),
+            ]);
     }
 
     private function recordRedirect(string $source, string $target): void
@@ -1630,10 +1711,16 @@ class IngestUpstreamCompany59Command extends Command
 
     private function normalizedProject(array $record, string $type, array $existingByKey = []): array
     {
+        $existingGallery = $existingByKey[$record['source_key']]['gallery_images'] ?? [];
+        $existingGallery = is_array($existingGallery) ? $existingGallery : [];
         $gallery = $record['gallery'] ?? null;
 
         if ($gallery === null) {
-            $gallery = $existingByKey[$record['source_key']]['gallery_images'] ?? [];
+            $gallery = $existingGallery;
+        } elseif (! empty($record['gallery_merge'])) {
+            // Partial upstream gallery: the JSON must describe the same merged
+            // state the database rows now have (keep old, append new).
+            $gallery = array_values(array_unique(array_merge($existingGallery, $gallery)));
         }
 
         return [
