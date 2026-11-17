@@ -50,22 +50,32 @@ FILESYSTEM_DISK=public
 QUEUE_CONNECTION=database
 
 CSP_REPORT_ONLY=true
-MFA_ENABLED=false
+MFA_ENABLED=true
 OPS_ALERTS_ENABLED=false
 OPS_LOG_SHIPPING_ENABLED=false
 ```
 
-Do not turn on `CSP_REPORT_ONLY=false`, MFA, CAPTCHA, retention, AV or any
-`OPS_*` control until the corresponding owner decision and browser/provider test
-are recorded. See [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
+Production runs with `MFA_ENABLED=true` (the template value). OD-12 still owns
+the MFA policy (mandatory-for-admins, IP/VPN allowlist), so record OD-12
+approval and test enrolment, challenge and recovery-code login before the
+release. Turning MFA off is not a rollback step; it needs explicit owner
+approval and a re-enable date.
+
+Do not turn on `CSP_REPORT_ONLY=false`, CAPTCHA, retention, AV or any `OPS_*`
+control until the corresponding owner decision and browser/provider test are
+recorded. See [`../CURRENT-STATUS.md`](../CURRENT-STATUS.md).
 
 ## 2. Deployment steps
 
-1. **Freeze and back up.** Confirm a verified database backup and record the
-   current release SHA/lock hash.
+1. **Freeze and back up.** Stop the queue worker and scheduler, put the site in
+   maintenance mode, confirm a verified database backup, record the current
+   release SHA/lock hash, and snapshot the **active** `.env` (not the
+   secret-manager copy) to `/etc/company59/secrets/production.env.previous`
+   with mode `600`, owner `root:root`. The snapshot is the only source for the
+   paired config + DB credential rollback.
 2. **Install from the lock.**
    ```bash
-   cd /var/www/company59-cms
+   cd /var/www/company59/current/company59-cms
    composer install --no-dev --optimize-autoloader --no-interaction
    ```
 3. **Permissions.** `storage` and `bootstrap/cache` writable by the web user;
@@ -107,7 +117,7 @@ server {
 server {
     listen 443 ssl http2;
     server_name company59.vn;
-    root /var/www/company59-cms/public;
+    root /var/www/company59/current/company59-cms/public;
 
     ssl_certificate /etc/letsencrypt/live/company59.vn/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/company59.vn/privkey.pem;
@@ -156,7 +166,7 @@ Use the application scheduler, not a hand-written `mysqldump` cron, so the B-06
 encryption/manifest/retention path is used:
 
 ```cron
-* * * * * cd /var/www/company59-cms && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /var/www/company59/current/company59-cms && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 The schedule expects database backup 01:30 and full backup Sunday 02:30 (Asia/Ho_Chi_Minh).
@@ -185,12 +195,27 @@ runs. Offsite provider/key custody/RPO/RTO are **OD-11**; see
 
 ## 6. Rollback
 
-1. Restore the previous release files and `composer.lock`; `composer install`.
-2. `php artisan optimize:clear`; rebuild config/route/view caches.
-3. Roll back migrations only after a verified backup; the B-14/B-10 schema is
+1. **Freeze first.** `php artisan down`; stop the queue worker; disable the
+   scheduler cron. Do not restore traffic before the previous release answers.
+2. Restore the previous release files and `composer.lock`; `composer install`.
+   Use an atomic symlink swap (`ln -sfn … current.new && mv -Tf … current`), and
+   confirm the release directory exists and has `vendor/` before switching.
+3. **Restore config and the DB credential together** while maintenance is still
+   on. Install `production.env.previous` to the shared `.env` and re-`ALTER USER`
+   to the `DB_PASSWORD` in that same snapshot. Restoring only the env, or only
+   the database password, leaves the app unable to connect. Never print either
+   value; read it root-side and pass the SQL on stdin.
+4. `php artisan optimize:clear`; rebuild config/route/view caches.
+5. Verify `/health` `200` through the maintenance bypass cookie, then `up` and
+   restart the queue/cron. Re-run `/health`, `ops:check`, login and a public
+   detail page; record the result.
+6. Roll back migrations only after a verified backup; the B-14/B-10 schema is
    additive but `down()` drops columns.
-4. Keep feature flags at their safe defaults (`CSP_REPORT_ONLY=true`,
+7. Keep feature flags at their safe defaults (`CSP_REPORT_ONLY=true`,
    `OPS_*` disabled) while investigating. Production runs with
    `MFA_ENABLED=true`; turning MFA off is not a rollback step and requires
    explicit owner approval (OD-12) with a recorded reason and re-enable date.
-5. Re-run `/health`, `ops:check`, login and a public detail page; record the result.
+8. **Rehearse both halves on staging** before production: code rollback, then a
+   paired env + DB credential restore with a `/health` check through the bypass
+   before `up`. A credential rollback that was never rehearsed is not a
+   rollback path.

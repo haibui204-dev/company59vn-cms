@@ -3,9 +3,21 @@ title = "Company 59 CMS"
 [extend]
 useDefault = true
 
-[allowlist]
-description = "Test fixtures and historical audit evidence are not production secrets."
-paths = [
-  '''company59-cms/tests/''',
-  '''docs/audit/''',
+# The former directory-wide excludes for company59-cms/tests/ and docs/audit/
+# are removed. Only the exact synthetic/placeholder values those trees used are
+# allowlisted, and only for the generic-api-key rule. A real credential
+# anywhere in those trees is still reported; every other rule still applies.
+#
+# Keep this list exact. A prefix rule such as ^synthetic-.* would let a future
+# real key pass merely because it starts with the word "synthetic".
+
+[[rules]]
+id = "generic-api-key"
+
+[rules.allowlist]
+description = "Exact synthetic PHPUnit fixture values and explicit placeholder prose only."
+regexTarget = "secret"
+regexes = [
+  '''^(synthetic-b14-secret|synthetic-b14-site-key|synthetic-b14-token|synthetic-token|synthetic-test-password)$''',
+  '''^(?i)(redacted|changeme|change-me|placeholder|dummy)$''',
 ]

@@ -28,7 +28,7 @@
 | **B-07** | Applied; status **`needs_work`** (report records the isolated verification; the upgrade is present in the current tree) | [`evidence/B07-REPORT.md`](evidence/B07-REPORT.md) | PHP 8.3/8.4, MySQL, load/DAST and staging smoke **NOT RUN**; **OD-08**, **OD-19** open |
 | **B-08** | Applied (indexed slugs, one-hop 301, collision handling) | [`evidence/B08-REPORT.md`](evidence/B08-REPORT.md) | MySQL/production migration **NOT RUN**; **OD-13** pending |
 | **B-09** | Applied (bounded queries, cached fragments) | [`evidence/B09-REPORT.md`](evidence/B09-REPORT.md) | MySQL and 320 px not run; non-project homepage sections still query per request |
-| **B-10** | Applied (MFA/session/admin lifecycle) | [`evidence/B10-B17-MERGE-REPORT.md`](evidence/B10-B17-MERGE-REPORT.md) | MFA disabled by default; **OD-12** open; 320 px/MySQL not run |
+| **B-10** | Applied (MFA/session/admin lifecycle) | [`evidence/B10-B17-MERGE-REPORT.md`](evidence/B10-B17-MERGE-REPORT.md) | MFA config default is off; the production template sets `MFA_ENABLED=true`; **OD-12** policy approval open; 320 px/MySQL not run |
 | **B-11** | Applied (MySQL search, alias, CSV, integrity) | [`evidence/B11-REPORT.md`](evidence/B11-REPORT.md) | MySQL runtime **NOT RUN**; **OD-13** pending |
 | **B-12** | Applied (upload/PDF/asset/error-page hardening) | [`evidence/B12-MERGE-REPORT.md`](evidence/B12-MERGE-REPORT.md) | Live ClamAV, MySQL and production vhost **NOT RUN** |
 | **B-13** | Applied (SEO/locale) | [`evidence/B13-B14-MERGE-REPORT.md`](evidence/B13-B14-MERGE-REPORT.md), [`seo/locale-and-canonical-policy.md`](seo/locale-and-canonical-policy.md) | Rich Results/Search Console/Bing and staging crawl **NOT RUN** |
@@ -162,3 +162,37 @@ in §1. Planning-level reports live outside this repository under
 |---|---|
 | 2026-10-27 | B-18 created this index; corrected stale launch-readiness and percentage claims in handover, SEO and performance docs; added incident, dependency-review, SIEM/log-retention and locale/canonical policies; added `security.txt`; aligned architecture/test metrics with Laravel 12.70.1 and the 542/4,107 suite. No application behavior changed. |
 | 2026-11-13 | Tagged `release-candidate-2026-11-13` at `aa861e4` (code commit `b5afb31`); widened CI and secret-scan triggers to `release/**` and `fix/**`; README records 592 tests; this page now reflects `main`, docs-only after `b5afb31`. No application behavior changed. |
+
+---
+
+## 8. TODO(2026-11-18) — refresh queue after the cutover rehearsal
+
+**Status: pending tester confirmation. Do not edit the counts on this page until
+the tester returns the exact-commit result.** The page still records the frozen
+2026-11-13 baseline (`b5afb31`, 592 tests). There is no approved expected count:
+paste only numbers captured in `docs/evidence/cutover-2026-11-18/` from the same
+commit, and keep local SQLite (PHP 8.2), CI SQLite (PHP 8.3) and CI MySQL 8 as
+three separate results with their run ids. Never copy a total from one
+environment into another. Production remains **NO-GO** regardless of test counts
+until OD-13/OD-14/OD-15, OD-12, CSP enforcement, `SHOW INDEX` evidence and
+`deploy:verify --full --strict` pass.
+
+Update these exact locations after confirmation:
+
+1. **Line 3** — `**As of:** 2026-11-13` → `**As of:** 2026-11-18`.
+2. **Line 4** — replace the `b5afb31` baseline sentence with the exact tested
+   commit (`RELEASE_SHA`, not `41a5f9a` if the CSP/manifest commit landed later)
+   and keep the tag-history sentence unchanged.
+3. **Line 7** — `**592 tests / 4,500 assertions**` → the local SQLite
+   `tests/assertions` pair, with the PHP version and commit recorded.
+4. **Line 8** — `(**592/4,495** SQLite; **591 passed + 1 skip / 4,488** MySQL 8)`
+   → the CI SQLite and MySQL 8 pairs and their workflow run ids (keep the
+   passed/skipped split).
+5. **Line 48** — the `Full PHPUnit suite (SQLite)` row's `PASS — 592 tests /
+   4,500 assertions locally; 592 / 4,495 on CI` → the confirmed pairs and the
+   exact GitHub Actions run id.
+6. **Line 50** — the `MySQL 8 suite` row's `591 passed, 1 skipped, 0 failed /
+   4,488 assertions` → the confirmed MySQL 8 result and run id.
+
+Leave every other baseline claim untouched: this is a test-count refresh, not a
+new release authorization.
