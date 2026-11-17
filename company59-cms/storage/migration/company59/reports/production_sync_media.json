@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-11-17T06:30:14+07:00",
+    "generated_at": "2026-11-17T08:04:27+07:00",
     "items": [
         {
             "url": "https://company59.vn/pictures/projects/civil/project-03/1.jpg",
@@ -678,6 +678,206 @@
             "sha256": "45bed2294082a5894e3eadf5e123ff165bd2b4480075e25cc1e03ec167a2bf8b",
             "path": "storage/production_sync/pictures-p1220344jpg-45bed2294082a589.jpg",
             "bytes": 69805,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/Anh the (1).png",
+            "sha256": "764eab04c3c27e3c49e9b393eacfefb9c63c329f0bbbbf1facf762d6af1c2acf",
+            "path": "storage/production_sync/pictures-about-leader-anh-the-1png-764eab04c3c27e3c.png",
+            "bytes": 249016,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/220f8ff11954d70a8e45.jpg",
+            "sha256": "da96203cbb9b6aac93dfe6f7b2384bada15ffb3aa7c783cea8fb68961b4e6f88",
+            "path": "storage/production_sync/pictures-about-leader-220f8ff11954d70a8e45jpg-da96203cbb9b6aac.jpg",
+            "bytes": 16873,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/a Ban.png",
+            "sha256": "e074bff2645970a4c9c8582034bdce9de90bff07ff8feaa99fa63e281304c10a",
+            "path": "storage/production_sync/pictures-about-leader-a-banpng-e074bff2645970a4.png",
+            "bytes": 248953,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/Chi Van-Photoroom.png",
+            "sha256": "c746e5f7ba13b240a39d0e452be1f970eba1e3c30629d0968c32f7ca95fde5cb",
+            "path": "storage/production_sync/pictures-about-leader-chi-van-photoroompng-c746e5f7ba13b240.png",
+            "bytes": 442138,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/c Nga.png",
+            "sha256": "894858267e9fe0faf2b64dc3f5ad41fc03c371255d92038bbcdc4b00f6b3a62f",
+            "path": "storage/production_sync/pictures-about-leader-c-ngapng-894858267e9fe0fa.png",
+            "bytes": 440237,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/sam anh dao.jpg",
+            "sha256": "61c4628f039c18a65295909725760ef792c66bf6dceabe1ce02f32861f7c3027",
+            "path": "storage/production_sync/pictures-about-leader-sam-anh-daojpg-61c4628f039c18a6.jpg",
+            "bytes": 148422,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/chi Hoa.jpg",
+            "sha256": "3270e1c6e02f9086eb54787ac647b81be76bf5301ca6e08cf58bad20534bcff4",
+            "path": "storage/production_sync/pictures-about-leader-chi-hoajpg-3270e1c6e02f9086.jpg",
+            "bytes": 13631,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/Khiem.jpg",
+            "sha256": "cb0d81b376ae9954af1ee9e5c9e6f482b24a2cef6db4de8ad4f9c36635935867",
+            "path": "storage/production_sync/pictures-about-leader-khiemjpg-cb0d81b376ae9954.jpg",
+            "bytes": 190023,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/a Dung-Photoroom.png",
+            "sha256": "71201afd6e3d9ee77cccd4a6c1af41c7a00a7c0dea92f1e862a609e3e1014316",
+            "path": "storage/production_sync/pictures-about-leader-a-dung-photoroompng-71201afd6e3d9ee7.png",
+            "bytes": 335728,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/tuan 678-Photoroom.png",
+            "sha256": "bba6f53d8dc2d962bb8ee2434539d63dd92ea0ea6fddb99699b9bde1893b9231",
+            "path": "storage/production_sync/pictures-about-leader-tuan-678-photoroompng-bba6f53d8dc2d962.png",
+            "bytes": 198160,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/Nguyen123.jpg",
+            "sha256": "d9fd62a97cf3072e373350dd281bbf3b4cce840f20283d1a3d66fd95dbc54727",
+            "path": "storage/production_sync/pictures-nguyen123jpg-d9fd62a97cf3072e.jpg",
+            "bytes": 80339,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/a Phong.png",
+            "sha256": "bd10020522ebb3206bef23ca35c00d319288a685899f97fd2a58edb01d949832",
+            "path": "storage/production_sync/pictures-about-leader-a-phongpng-bd10020522ebb320.png",
+            "bytes": 281941,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/leader/a Ly.jpg",
+            "sha256": "7db34acd6282de390d30f8b39e7c6293b32db844cd9dac9d3b5ea7f379786991",
+            "path": "storage/production_sync/pictures-about-leader-a-lyjpg-7db34acd6282de39.jpg",
+            "bytes": 15597,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/members/1.jpg",
+            "sha256": "a5c8db8ffbcbe76fabda4e91bdf9d0217c14549099555919d11eded471bbdcfd",
+            "path": "storage/production_sync/pictures-members-1jpg-a5c8db8ffbcbe76f.jpg",
+            "bytes": 236895,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/members/2.jpg",
+            "sha256": "39058ce220b978ba3c47efa23e7ba22be1c1894de34d67290485ed115a7b89ab",
+            "path": "storage/production_sync/pictures-members-2jpg-39058ce220b978ba.jpg",
+            "bytes": 174596,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/members/3.jpg",
+            "sha256": "dd8fc89da382be5ab0c681dce0daf4a8e8ee4cf09e1706a86006bbe5ac807b79",
+            "path": "storage/production_sync/pictures-members-3jpg-dd8fc89da382be5a.jpg",
+            "bytes": 284152,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/members/4.jpg",
+            "sha256": "3675f06ee85e74c2b9fb6e6b9ea5c7fc1d27253d89fe24d4a47211e50e09766d",
+            "path": "storage/production_sync/pictures-members-4jpg-3675f06ee85e74c2.jpg",
+            "bytes": 264038,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/members/5.jpg",
+            "sha256": "4466a08e2bf2735cf9c7b38f0d070507a4e4434f4996e2a44ef46fe14141db36",
+            "path": "storage/production_sync/pictures-members-5jpg-4466a08e2bf2735c.jpg",
+            "bytes": 159336,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/background/bg1.jpg",
+            "sha256": "6508f96e50a0a0adab0ec8ffe25ee42f46526b3bdb7f7a4f93f684a56c6d065f",
+            "path": "storage/production_sync/pictures-background-bg1jpg-6508f96e50a0a0ad.jpg",
+            "bytes": 703925,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/background/bg2.jpg",
+            "sha256": "c2a031cd00d14c265c555a7a2b5016f46e888a406e6c7d03e61919d8e5146f94",
+            "path": "storage/production_sync/pictures-background-bg2jpg-c2a031cd00d14c26.jpg",
+            "bytes": 681395,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/background/bg3.jpg",
+            "sha256": "a6c17c3ba36a922df1fcf44585178db838aa37fb32f1d5022893f4bacdd6f40b",
+            "path": "storage/production_sync/pictures-background-bg3jpg-a6c17c3ba36a922d.jpg",
+            "bytes": 440550,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/video/video.jpg",
+            "sha256": "1e61ecf606cd928bb7146279b3adf949a4bfe96f252bfd85dc1c3999898e1ca6",
+            "path": "storage/production_sync/pictures-video-videojpg-1e61ecf606cd928b.jpg",
+            "bytes": 217785,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/logo/logo-vi-m.png",
+            "sha256": "a013a671b0b23570c27060f02d9242f30e71c2858af6a1617a88c8a6401c2064",
+            "path": "storage/production_sync/pictures-logo-logo-vi-mpng-a013a671b0b23570.png",
+            "bytes": 2370,
+            "mime": "image/png",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/about/history.jpg",
+            "sha256": "ae5865854c5b39b7120a8af630a120bb8200373a5d12292ae237eb89a940f232",
+            "path": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg",
+            "bytes": 210408,
+            "mime": "image/jpeg",
+            "origin": "repository"
+        },
+        {
+            "url": "https://company59.vn/pictures/recruitment/2.jpg",
+            "sha256": "7f721bcefb450f6cca02d6bc320d6869dc48f8f566a2b5a6fc1fcd1196588606",
+            "path": "storage/production_sync/pictures-recruitment-2jpg-7f721bcefb450f6c.jpg",
+            "bytes": 169231,
             "mime": "image/jpeg",
             "origin": "repository"
         }

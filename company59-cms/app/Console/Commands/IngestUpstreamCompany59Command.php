@@ -4,12 +4,19 @@ namespace App\Console\Commands;
 
 use App\Models\Congtrinhxaydung;
 use App\Models\CongtrinhxaydungImage;
+use App\Models\Congtythanhvien;
 use App\Models\Duandautu;
 use App\Models\DuandautuImage;
+use App\Models\HeroSlide;
+use App\Models\HistoryTimeline;
+use App\Models\Leadership;
 use App\Models\News;
 use App\Models\NewsImage;
+use App\Models\Recruitment;
+use App\Models\Video;
 use App\Services\HtmlSanitizerService;
 use App\Services\SlugService;
+use App\Support\PublicCache;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -60,18 +67,51 @@ class IngestUpstreamCompany59Command extends Command
 
     private const NEWS_CATEGORY_ID = 5;
 
+    /*
+     * Corporate sections that have a verified live source on company59.vn.
+     * The two probe-only groups (equipment, capacity) are checked for a live
+     * page and deliberately left empty when no source exists.
+     */
+    private const GROUPS = [
+        'projects' => 'Projects',
+        'investments' => 'Investments',
+        'news' => 'News',
+        'leadership' => 'Leadership',
+        'subsidiaries' => 'Subsidiaries',
+        'hero_slides' => 'Hero slides',
+        'videos' => 'Videos',
+        'equipment' => 'Equipment',
+        'history' => 'History',
+        'capacity' => 'Capacity reports',
+        'recruitment' => 'Recruitment',
+    ];
+
+    private const LEADERSHIP_SOURCE = '/gioi-thieu/ban-lanh-dao.html';
+
+    private const SUBSIDIARY_SOURCE = '/cong-ty-thanh-vien.html';
+
+    private const VIDEO_SOURCE = '/gioi-thieu/phim-tu-lieu.html';
+
+    private const HISTORY_SOURCE = '/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html';
+
+    private const RECRUITMENT_SOURCE = '/tuyen-dung/vi-tri-tuyen-dung.html';
+
+    private const EQUIPMENT_SOURCE = '/nang-luc.html';
+
+    private const CAPACITY_SOURCE = '/bao-cao.html';
+
     /** Upstream hosts the command is allowed to talk to. */
     private const ALLOWED_HOSTS = ['company59.vn', 'www.company59.vn'];
 
     protected $signature = 'c59:ingest-upstream
-        {--limit=12 : Maximum records per group (construction projects, investments, news)}
+        {--limit=12 : Maximum records per group (construction projects, investments, news, corporate sections)}
         {--dry-run : Fetch and report without writing media or database rows (default)}
         {--write : Copy/download media and upsert database rows}
         {--fresh-media : Re-copy or re-download media even when the hash manifest already has it}
-        {--only= : Comma-separated groups to ingest: projects,investments,news}
+        {--only= : Comma-separated groups to ingest: projects,investments,news,leadership,subsidiaries,hero_slides,videos,equipment,history,capacity,recruitment}
         {--allow-destructive : Prune superseded demo rows (requires the demo-content manifest to match)}';
 
-    protected $description = 'Ingest the latest Company 59 projects and news from company59.vn with local media (dry-run by default)';
+    protected $description = 'Ingest Company 59 projects, news and corporate sections from company59.vn with local media (dry-run by default)';
 
     private bool $write = false;
 
@@ -106,14 +146,17 @@ class IngestUpstreamCompany59Command extends Command
     /** @var array<string, bool> */
     private array $partialGroups = [];
 
-    /** @var array<string, int> */
-    private array $groupExpected = ['projects' => 0, 'investments' => 0, 'news' => 0];
+    /** @var array<string, bool> Groups with no live upstream source (left unchanged). */
+    private array $skippedGroups = [];
 
     /** @var array<string, int> */
-    private array $groupDuplicates = ['projects' => 0, 'investments' => 0, 'news' => 0];
+    private array $groupExpected = [];
+
+    /** @var array<string, int> */
+    private array $groupDuplicates = [];
 
     /** @var array<string, bool> */
-    private array $groupIncomplete = ['projects' => false, 'investments' => false, 'news' => false];
+    private array $groupIncomplete = [];
 
     /** @var array<string, mixed>|null */
     private ?array $demoManifest = null;
@@ -139,11 +182,7 @@ class IngestUpstreamCompany59Command extends Command
         $this->info('Target:   storage/app/public/production_sync + migration_source_key upsert');
         $this->info('==============================================================================');
 
-        $records = [
-            'projects' => [],
-            'investments' => [],
-            'news' => [],
-        ];
+        $records = array_fill_keys(array_keys(self::GROUPS), []);
 
         if (in_array('projects', $only, true)) {
             $records['projects'] = $this->crawlConstruction($limit);
@@ -157,10 +196,58 @@ class IngestUpstreamCompany59Command extends Command
             $records['news'] = $this->crawlNews($limit);
         }
 
+        if (in_array('leadership', $only, true)) {
+            $records['leadership'] = $this->crawlLeadership($limit);
+        }
+
+        if (in_array('subsidiaries', $only, true)) {
+            $records['subsidiaries'] = $this->crawlSubsidiaries($limit);
+        }
+
+        if (in_array('hero_slides', $only, true)) {
+            $records['hero_slides'] = $this->crawlHeroSlides($limit);
+        }
+
+        if (in_array('videos', $only, true)) {
+            $records['videos'] = $this->crawlVideos($limit);
+        }
+
+        if (in_array('history', $only, true)) {
+            $records['history'] = $this->crawlHistory($limit);
+        }
+
+        if (in_array('recruitment', $only, true)) {
+            $records['recruitment'] = $this->crawlRecruitment($limit);
+        }
+
+        if (in_array('equipment', $only, true)) {
+            $records['equipment'] = $this->probeGroupWithoutSource('equipment', self::EQUIPMENT_SOURCE);
+        }
+
+        if (in_array('capacity', $only, true)) {
+            $records['capacity'] = $this->probeGroupWithoutSource('capacity', self::CAPACITY_SOURCE);
+        }
+
         $this->flagPartialGroups($records, $limit);
 
-        if ($records['projects'] === [] && $records['investments'] === [] && $records['news'] === []) {
+        $allEmpty = true;
+
+        foreach ($only as $group) {
+            if ($records[$group] !== []) {
+                $allEmpty = false;
+                break;
+            }
+        }
+
+        if ($allEmpty) {
             $this->renderWarnings();
+
+            if ($this->skippedGroups !== [] && count($this->skippedGroups) === count($only)) {
+                $this->line('No live upstream source for the requested group(s); nothing was written.');
+
+                return self::SUCCESS;
+            }
+
             $this->error('No records were fetched. The site may be unavailable or the markup changed.');
 
             return self::FAILURE;
@@ -171,16 +258,26 @@ class IngestUpstreamCompany59Command extends Command
         $this->renumberRecords($records);
         $this->renderPreview($records);
 
-        $persisted = ['projects' => [], 'investments' => [], 'news' => []];
-        $pruned = ['projects' => [], 'investments' => [], 'news' => []];
+        $persisted = array_fill_keys(array_keys(self::GROUPS), []);
+        $pruned = array_fill_keys(array_keys(self::GROUPS), []);
 
         if ($this->write) {
             DB::transaction(function () use (&$records, &$persisted, &$pruned, $only): void {
                 $persisted['projects'] = $this->persistProjects($records['projects']);
                 $persisted['investments'] = $this->persistInvestments($records['investments']);
                 $persisted['news'] = $this->persistNews($records['news']);
+                $persisted['leadership'] = $this->persistLeadership($records['leadership']);
+                $persisted['subsidiaries'] = $this->persistSubsidiaries($records['subsidiaries']);
+                $persisted['hero_slides'] = $this->persistHeroSlides($records['hero_slides']);
+                $persisted['videos'] = $this->persistVideos($records['videos']);
+                $persisted['history'] = $this->persistHistory($records['history']);
+                $persisted['recruitment'] = $this->persistRecruitment($records['recruitment']);
 
                 $pruned = $this->pruneSupersededDemoRows($persisted, $only);
+
+                if ($this->persistedCorporateGroups($persisted)) {
+                    PublicCache::flushContent();
+                }
             });
 
             $this->writeNormalizedJson($records);
@@ -190,13 +287,30 @@ class IngestUpstreamCompany59Command extends Command
         $this->renderWarnings();
 
         $this->newLine();
-        $this->table(['Group', 'Fetched', 'Persisted', 'Pruned demo', 'Media'], [
-            ['Projects', count($records['projects']), count($persisted['projects']), count($pruned['projects']), $this->mediaCount($records['projects'])],
-            ['Investments', count($records['investments']), count($persisted['investments']), count($pruned['investments']), $this->mediaCount($records['investments'])],
-            ['News', count($records['news']), count($persisted['news']), count($pruned['news']), $this->mediaCount($records['news'])],
-        ]);
+        $rows = [];
+
+        foreach (self::GROUPS as $group => $label) {
+            if (! in_array($group, $only, true)) {
+                continue;
+            }
+
+            $rows[] = [
+                $label,
+                count($records[$group]),
+                count($persisted[$group]),
+                count($pruned[$group]),
+                $this->mediaCount($records[$group]),
+            ];
+        }
+
+        $this->table(['Group', 'Fetched', 'Persisted', 'Pruned demo', 'Media'], $rows);
 
         $this->line('HTTP requests: '.$this->httpRequests.' | media files: '.count($this->mediaLog));
+
+        if ($this->skippedGroups !== []) {
+            $this->line('No live source (left unchanged): '.implode(', ', array_keys($this->skippedGroups)));
+        }
+
         $this->line($this->write
             ? 'Report: storage/migration/company59/reports/production_sync_report.json'
             : 'Dry run: no files or database rows were written. Re-run with --write to apply.');
@@ -215,9 +329,10 @@ class IngestUpstreamCompany59Command extends Command
         $this->warnings = [];
         $this->redirects = [];
         $this->partialGroups = [];
-        $this->groupExpected = ['projects' => 0, 'investments' => 0, 'news' => 0];
-        $this->groupDuplicates = ['projects' => 0, 'investments' => 0, 'news' => 0];
-        $this->groupIncomplete = ['projects' => false, 'investments' => false, 'news' => false];
+        $this->skippedGroups = [];
+        $this->groupExpected = array_fill_keys(array_keys(self::GROUPS), 0);
+        $this->groupDuplicates = array_fill_keys(array_keys(self::GROUPS), 0);
+        $this->groupIncomplete = array_fill_keys(array_keys(self::GROUPS), false);
         $this->demoManifest = null;
     }
 
@@ -231,13 +346,13 @@ class IngestUpstreamCompany59Command extends Command
     /** @return list<string> */
     private function parseOnly(): array
     {
+        $allowed = array_keys(self::GROUPS);
         $raw = trim((string) $this->option('only'));
 
         if ($raw === '') {
-            return ['projects', 'investments', 'news'];
+            return $allowed;
         }
 
-        $allowed = ['projects', 'investments', 'news'];
         $only = array_values(array_intersect($allowed, array_map('trim', explode(',', $raw))));
 
         return $only === [] ? $allowed : $only;
@@ -245,8 +360,8 @@ class IngestUpstreamCompany59Command extends Command
 
     private function flagPartialGroups(array &$records, int $limit): void
     {
-        foreach (['projects', 'investments', 'news'] as $group) {
-            if (! in_array($group, $this->only, true)) {
+        foreach (array_keys(self::GROUPS) as $group) {
+            if (! in_array($group, $this->only, true) || ! empty($this->skippedGroups[$group])) {
                 continue;
             }
 
@@ -278,7 +393,7 @@ class IngestUpstreamCompany59Command extends Command
      */
     private function flagMediaIncompleteGroups(array &$records): void
     {
-        foreach (['projects', 'investments', 'news'] as $group) {
+        foreach (array_keys(self::GROUPS) as $group) {
             $failed = 0;
 
             foreach ($records[$group] as $record) {
@@ -303,7 +418,7 @@ class IngestUpstreamCompany59Command extends Command
 
     private function renumberRecords(array &$records): void
     {
-        foreach (['projects', 'investments', 'news'] as $group) {
+        foreach (array_keys(self::GROUPS) as $group) {
             $kept = [];
 
             foreach ($records[$group] as $record) {
@@ -723,6 +838,643 @@ class IngestUpstreamCompany59Command extends Command
         ];
     }
 
+    private function crawlLeadership(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::LEADERSHIP_SOURCE);
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'Leadership page unavailable: '.self::LEADERSHIP_SOURCE;
+            $this->groupIncomplete['leadership'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $blocks = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " leader ")]');
+        $this->groupExpected['leadership'] = $blocks->length;
+        $records = [];
+        $seen = [];
+
+        foreach ($blocks as $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $nameNode = $xpath->query('.//div[contains(@class,"leader-text")]//h3', $block)->item(0);
+            $imageNode = $xpath->query('.//div[contains(@class,"leader-pic")]//img', $block)->item(0);
+            $textNode = $xpath->query('.//div[contains(@class,"leader-text")]//p', $block)->item(0);
+
+            if (! $nameNode instanceof \DOMNode || ! $imageNode instanceof \DOMElement || ! $textNode instanceof \DOMNode) {
+                $this->groupIncomplete['leadership'] = true;
+
+                continue;
+            }
+
+            $name = trim((string) preg_replace('/^Đồng chí\s+/u', '', $this->normaliseText($nameNode->textContent)));
+            $text = $this->normaliseText($textNode->textContent);
+            $imageUrl = $this->absoluteUrl($imageNode->getAttribute('src'));
+
+            if ($name === '' || $imageUrl === null) {
+                $this->groupIncomplete['leadership'] = true;
+
+                continue;
+            }
+
+            $role = null;
+
+            if (preg_match('/Chức vụ:\s*(.+)$/u', $text, $matches)) {
+                $role = $this->normaliseText($matches[1]);
+            }
+
+            if ($role === null || $role === '') {
+                $this->groupIncomplete['leadership'] = true;
+
+                continue;
+            }
+
+            $rank = null;
+
+            if (preg_match('/Cấp bậc:\s*(.+?)\s*Chức vụ:/u', $text, $matches)) {
+                $rank = $this->nullIfBlank($this->normaliseText($matches[1]));
+            }
+
+            $birthYear = null;
+
+            if (preg_match('/Năm sinh:\s*(\d{4})/u', $text, $matches)) {
+                $birthYear = (int) $matches[1];
+            }
+
+            $slugBase = Str::slug($name);
+
+            if (isset($seen[$slugBase])) {
+                $this->groupDuplicates['leadership']++;
+
+                continue;
+            }
+
+            $seen[$slugBase] = true;
+
+            $records[] = [
+                'type' => 'leadership',
+                'source_key' => self::BASE.self::LEADERSHIP_SOURCE.'#'.$slugBase,
+                'source_id' => null,
+                'title_vi' => $name,
+                'slug_base' => $slugBase,
+                'role' => $role,
+                'military_rank' => $rank,
+                'leadership_group' => preg_match('/Chủ tịch|Giám đốc Công ty|Phó Giám đốc|Kiểm soát viên/u', $role)
+                    ? 'board'
+                    : 'department_heads',
+                'bio' => $birthYear !== null ? 'Năm sinh: '.$birthYear : null,
+                'image_url' => $imageUrl,
+                'image_required' => true,
+                'sort_order' => count($records) + 1,
+            ];
+        }
+
+        return $records;
+    }
+
+    private function crawlSubsidiaries(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::SUBSIDIARY_SOURCE);
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'Subsidiary page unavailable: '.self::SUBSIDIARY_SOURCE;
+            $this->groupIncomplete['subsidiaries'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $blocks = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " member-box ")]');
+        $this->groupExpected['subsidiaries'] = $blocks->length;
+        $records = [];
+        $seen = [];
+
+        foreach ($blocks as $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            if (! $block instanceof \DOMElement) {
+                $this->groupIncomplete['subsidiaries'] = true;
+
+                continue;
+            }
+
+            $sourceId = trim($block->getAttribute('id'));
+            $nameNode = $xpath->query('.//h3', $block)->item(0);
+            $imageNode = $xpath->query('.//div[contains(@class,"member-pic")]//img', $block)->item(0);
+            $bodyNode = $xpath->query('.//p', $block)->item(0);
+
+            if (! $nameNode instanceof \DOMNode || ! $imageNode instanceof \DOMElement || ! $bodyNode instanceof \DOMNode) {
+                $this->groupIncomplete['subsidiaries'] = true;
+
+                continue;
+            }
+
+            $name = $this->normaliseText($nameNode->textContent);
+            $imageUrl = $this->absoluteUrl($imageNode->getAttribute('src'));
+            $slugBase = Str::slug($name);
+
+            if ($name === '' || $imageUrl === null || $slugBase === '' || isset($seen[$slugBase])) {
+                $this->groupIncomplete['subsidiaries'] = true;
+
+                continue;
+            }
+
+            $seen[$slugBase] = true;
+            $bodyHtml = HtmlSanitizerService::clean($this->innerHtml($bodyNode));
+            $plain = HtmlSanitizerService::plainText($bodyHtml);
+            $address = null;
+
+            if (preg_match('/Trụ sở của xí nghiệp:\s*(.+)$/iu', $plain, $matches)) {
+                $address = Str::limit($this->normaliseText($matches[1]), 255, '');
+            }
+
+            $mission = null;
+
+            if (preg_match('/Nhiệm vụ:\s*(.+?)\s*Trụ sở của xí nghiệp:/isu', $plain, $matches)) {
+                $mission = Str::limit($this->normaliseText($matches[1]), 255, '…');
+            }
+
+            $detailUrl = null;
+
+            if ($sourceId !== '') {
+                $anchor = $xpath->query('//div[contains(@class,"sub-member")]//a[@data-open="'.$sourceId.'"]')->item(0);
+
+                if ($anchor instanceof \DOMElement) {
+                    $detailUrl = $this->absoluteUrl($anchor->getAttribute('href'));
+                }
+            }
+
+            $records[] = [
+                'type' => 'subsidiary',
+                'source_key' => $detailUrl ?? self::BASE.self::SUBSIDIARY_SOURCE.'#'.$slugBase,
+                'source_id' => $sourceId !== '' ? $sourceId : null,
+                'title_vi' => $name,
+                'slug_base' => $slugBase,
+                'short_intro' => $mission,
+                'content_html' => $bodyHtml,
+                'address' => $address,
+                'region' => $address !== null && str_contains($address, 'Hà Nội') ? 'mien-bac' : 'mien-nam',
+                'image_url' => $imageUrl,
+                'image_required' => true,
+                'sort_order' => count($records) + 1,
+            ];
+        }
+
+        return $records;
+    }
+
+    private function crawlHeroSlides(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.'/');
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'Homepage unavailable for hero slides: /';
+            $this->groupIncomplete['hero_slides'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $blocks = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " bg-page ")]'
+            .'//div[contains(concat(" ", normalize-space(@class), " "), " slide-full ")]'
+            .'//div[contains(concat(" ", normalize-space(@class), " "), " bg ")]');
+        $this->groupExpected['hero_slides'] = $blocks->length;
+        $records = [];
+
+        foreach ($blocks as $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $titleNode = $xpath->query('.//div[starts-with(@class,"title-")]', $block)->item(0);
+            $imageNode = $xpath->query('.//img', $block)->item(0);
+
+            if (! $titleNode instanceof \DOMNode || ! $imageNode instanceof \DOMElement) {
+                $this->groupIncomplete['hero_slides'] = true;
+
+                continue;
+            }
+
+            $title = HtmlSanitizerService::clean($this->innerHtml($titleNode));
+            $imageUrl = $this->absoluteUrl($imageNode->getAttribute('src'));
+
+            if ($title === '' || $imageUrl === null) {
+                $this->groupIncomplete['hero_slides'] = true;
+
+                continue;
+            }
+
+            $index = count($records) + 1;
+
+            $records[] = [
+                'type' => 'hero_slide',
+                'source_key' => self::BASE.'/#hero-slide-'.$index,
+                'source_id' => null,
+                'title_vi' => $title,
+                'slug_base' => 'hero-slide-'.$index,
+                'description' => null,
+                'image_url' => $imageUrl,
+                'image_required' => true,
+                'sort_order' => $index,
+            ];
+        }
+
+        return $records;
+    }
+
+    private function crawlVideos(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::VIDEO_SOURCE);
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'Video page unavailable: '.self::VIDEO_SOURCE;
+            $this->groupIncomplete['videos'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $blocks = $xpath->query('//div[@id="14"]//div[contains(concat(" ", normalize-space(@class), " "), " video-box ")]');
+        $this->groupExpected['videos'] = $blocks->length;
+        $records = [];
+        $seen = [];
+
+        foreach ($blocks as $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $titleNode = $xpath->query('.//h3', $block)->item(0);
+            $posterNode = $xpath->query('.//div[contains(@class,"pic")]//img', $block)->item(0);
+            $linkNode = $xpath->query('.//a[contains(@class,"player")]', $block)->item(0);
+
+            if (! $titleNode instanceof \DOMNode || ! $posterNode instanceof \DOMElement || ! $linkNode instanceof \DOMElement) {
+                $this->groupIncomplete['videos'] = true;
+
+                continue;
+            }
+
+            $title = $this->normaliseText($titleNode->textContent);
+            $posterUrl = $this->absoluteUrl($posterNode->getAttribute('src'));
+            $detailUrl = $this->absoluteUrl($linkNode->getAttribute('href'));
+            $videoId = $detailUrl !== null ? $this->fetchYoutubeId($detailUrl) : null;
+
+            if ($title === '' || $posterUrl === null || $detailUrl === null || $videoId === null || isset($seen[$videoId])) {
+                if ($videoId !== null) {
+                    $this->groupDuplicates['videos']++;
+                }
+
+                $this->groupIncomplete['videos'] = true;
+
+                continue;
+            }
+
+            if (! $this->verifyYoutubeVideo($videoId)) {
+                $this->warnings[] = 'YouTube video is not live, skipped: '.$detailUrl;
+                $this->groupIncomplete['videos'] = true;
+
+                continue;
+            }
+
+            $seen[$videoId] = true;
+
+            $records[] = [
+                'type' => 'video',
+                'source_key' => $detailUrl,
+                'source_id' => $videoId,
+                'title_vi' => $title,
+                'slug_base' => Str::slug($title),
+                'youtube_id' => $videoId,
+                'youtube_script' => 'https://www.youtube-nocookie.com/embed/'.$videoId,
+                'description' => null,
+                'image_url' => $posterUrl,
+                'image_required' => true,
+                'sort_order' => count($records) + 1,
+            ];
+        }
+
+        return $records;
+    }
+
+    private function crawlHistory(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::HISTORY_SOURCE);
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'History page unavailable: '.self::HISTORY_SOURCE;
+            $this->groupIncomplete['history'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $blocks = $xpath->query('//div[@id="2"]//div[contains(concat(" ", normalize-space(@class), " "), " stage ")]//li');
+        $this->groupExpected['history'] = $blocks->length;
+        $records = [];
+        $fallbackYears = [1975, 1971, 1999, 2010];
+
+        foreach ($blocks as $index => $block) {
+            if (count($records) >= $limit) {
+                break;
+            }
+
+            $titleNode = $xpath->query('.//div[contains(@class,"title-stage")]//h3', $block)->item(0);
+            $bodyNode = $xpath->query('.//div[contains(@class,"content-stage")]', $block)->item(0);
+
+            if (! $titleNode instanceof \DOMNode || ! $bodyNode instanceof \DOMNode) {
+                $this->groupIncomplete['history'] = true;
+
+                continue;
+            }
+
+            $title = $this->normaliseText($titleNode->textContent);
+            $detailsHtml = HtmlSanitizerService::clean($this->innerHtml($bodyNode));
+            $plain = HtmlSanitizerService::plainText($detailsHtml);
+
+            if ($title === '' || $plain === '') {
+                $this->groupIncomplete['history'] = true;
+
+                continue;
+            }
+
+            $year = $fallbackYears[$index] ?? null;
+
+            if (preg_match('/\b(\d{1,2})\/(\d{1,2})\/((?:19|20)\d{2})\b/u', $plain, $matches)) {
+                $year = (int) $matches[3];
+            }
+
+            if ($year === null) {
+                $this->groupIncomplete['history'] = true;
+
+                continue;
+            }
+
+            $summary = Str::limit($plain, 300, '…');
+
+            $records[] = [
+                'type' => 'history',
+                'source_key' => self::BASE.self::HISTORY_SOURCE.'#stage-'.(count($records) + 1),
+                'source_id' => null,
+                'title_vi' => $title,
+                'slug_base' => Str::slug($title),
+                'year' => $year,
+                'summary' => $summary,
+                'content_html' => $detailsHtml,
+                'image_url' => self::BASE.'/pictures/about/history.jpg',
+                'image_required' => false,
+                'sort_order' => count($records) + 1,
+            ];
+        }
+
+        return $records;
+    }
+
+    private function crawlRecruitment(int $limit): array
+    {
+        $html = $this->httpGet(self::BASE.self::RECRUITMENT_SOURCE);
+
+        if ($html === null || $this->isNotFoundPage($html)) {
+            $this->warnings[] = 'Recruitment page unavailable: '.self::RECRUITMENT_SOURCE;
+            $this->groupIncomplete['recruitment'] = true;
+
+            return [];
+        }
+
+        $xpath = $this->xpath($html);
+        $contentNode = $xpath->query('//div[@id="2"]//div[contains(concat(" ", normalize-space(@class), " "), " content ")]')->item(0);
+
+        if (! $contentNode instanceof \DOMNode) {
+            $this->warnings[] = 'Recruitment positions block not rendered: '.self::RECRUITMENT_SOURCE;
+            $this->groupIncomplete['recruitment'] = true;
+
+            return [];
+        }
+
+        $paragraphs = [];
+
+        foreach ($xpath->query('.//p', $contentNode) as $paragraph) {
+            $text = $this->normaliseText($paragraph->textContent);
+
+            if ($text !== '') {
+                $paragraphs[] = $text;
+            }
+        }
+
+        $plain = implode("\n", $paragraphs);
+        $title = null;
+
+        if (preg_match('/cần tuyển:\s*(.+?)\s*Yêu cầu:/isu', $plain, $matches)) {
+            $title = $this->normaliseText($matches[1]);
+        }
+
+        if ($title === null || $title === '') {
+            $this->warnings[] = 'Recruitment position title not found: '.self::RECRUITMENT_SOURCE;
+            $this->groupIncomplete['recruitment'] = true;
+
+            return [];
+        }
+
+        $this->groupExpected['recruitment'] = 1;
+        $quantity = 1;
+
+        if (preg_match('/^(\d+)\s+/u', $title, $matches)) {
+            $quantity = max(1, (int) $matches[1]);
+        }
+
+        $requirements = null;
+        $collecting = false;
+        $requirementLines = [];
+
+        foreach ($paragraphs as $text) {
+            if (preg_match('/^Yêu cầu:/iu', $text)) {
+                $collecting = true;
+
+                continue;
+            }
+
+            if (str_starts_with($text, 'Hồ sơ ứng viên')) {
+                $collecting = false;
+
+                continue;
+            }
+
+            if ($collecting) {
+                $requirementLines[] = $text;
+            }
+        }
+
+        if ($requirementLines !== []) {
+            $requirements = implode("\n", $requirementLines);
+        }
+
+        $workLocation = null;
+
+        foreach ($paragraphs as $text) {
+            if (str_starts_with($text, 'Hồ sơ ứng viên') && preg_match('/\(([^()]*Đinh Tiên Hoàng[^()]*)\)/u', $text, $matches)) {
+                $workLocation = Str::limit($this->normaliseText($matches[1]), 255, '');
+            }
+        }
+
+        $description = '';
+
+        foreach ($paragraphs as $text) {
+            $description .= '<p>'.htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</p>';
+        }
+
+        $imageNode = $xpath->query('.//img', $contentNode)->item(0);
+        $imageUrl = $imageNode instanceof \DOMElement
+            ? $this->absoluteUrl($imageNode->getAttribute('src'))
+            : null;
+
+        $records = [[
+            'type' => 'recruitment',
+            'source_key' => self::BASE.self::RECRUITMENT_SOURCE.'#vi-tri-1',
+            'source_id' => null,
+            'title_vi' => $title,
+            'slug_base' => Str::slug($title),
+            'quantity' => $quantity,
+            'requirements' => $requirements,
+            'description_html' => HtmlSanitizerService::clean($description),
+            'work_location' => $workLocation,
+            'image_url' => $imageUrl,
+            'image_required' => false,
+            'sort_order' => 1,
+        ]];
+
+        return array_slice($records, 0, $limit);
+    }
+
+    /**
+     * Equipment and capacity reports have no live page on company59.vn today.
+     * Probing keeps the "no source" decision auditable without inventing rows.
+     */
+    private function probeGroupWithoutSource(string $group, string $path): array
+    {
+        $html = $this->httpGet(self::BASE.$path);
+
+        if ($html !== null && ! $this->isNotFoundPage($html)) {
+            $this->warnings[] = sprintf(
+                'Live %s page exists at %s but no verified parser is configured; group left unchanged.',
+                $group,
+                $path
+            );
+        } else {
+            $this->warnings[] = sprintf(
+                'No live %s source at %s; group left unchanged (no placeholder content invented).',
+                $group,
+                $path
+            );
+        }
+
+        $this->skippedGroups[$group] = true;
+        $this->groupExpected[$group] = 0;
+
+        return [];
+    }
+
+    private function isNotFoundPage(string $html): bool
+    {
+        return stripos($html, 'page-not-found') !== false
+            || stripos($html, 'The page you requested cannot be found') !== false;
+    }
+
+    private function fetchYoutubeId(string $detailUrl): ?string
+    {
+        $html = $this->httpGet($detailUrl);
+
+        if ($html === null) {
+            $this->warnings[] = 'Video detail unavailable: '.$detailUrl;
+
+            return null;
+        }
+
+        $xpath = $this->xpath($html);
+        $iframe = $xpath->query('//iframe')->item(0);
+
+        if (! $iframe instanceof \DOMElement) {
+            $this->warnings[] = 'Video iframe missing: '.$detailUrl;
+
+            return null;
+        }
+
+        $src = $iframe->getAttribute('src');
+
+        if (! preg_match('#youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{6,20})#', $src, $matches)) {
+            $this->warnings[] = 'Unsupported video embed: '.$detailUrl;
+
+            return null;
+        }
+
+        return $matches[1];
+    }
+
+    /**
+     * Verifies the embed against YouTube's public oEmbed endpoint. The host is
+     * hard-coded and the id is regex-validated by fetchYoutubeId(), so this
+     * narrow call does not widen the general SSRF allowlist.
+     */
+    private function verifyYoutubeVideo(string $videoId): bool
+    {
+        if (preg_match('/^[A-Za-z0-9_-]{6,20}$/', $videoId) !== 1) {
+            return false;
+        }
+
+        $this->throttle();
+        $this->httpRequests++;
+
+        try {
+            $response = Http::withHeaders(['User-Agent' => self::USER_AGENT])
+                ->timeout(10)
+                ->withoutRedirecting()
+                ->get('https://www.youtube.com/oembed', [
+                    'url' => 'https://www.youtube.com/watch?v='.$videoId,
+                    'format' => 'json',
+                ]);
+
+            if (! $response->successful()) {
+                $this->warnings[] = 'YouTube oEmbed HTTP '.$response->status().' for '.$videoId;
+
+                return false;
+            }
+
+            $payload = $response->json();
+
+            return is_array($payload)
+                && ($payload['type'] ?? null) === 'video'
+                && trim((string) ($payload['title'] ?? '')) !== '';
+        } catch (Throwable $exception) {
+            $this->warnings[] = 'YouTube oEmbed error for '.$videoId.' — '.$exception->getMessage();
+
+            return false;
+        }
+    }
+
+    private function prepareSimpleRecordMedia(array &$record): void
+    {
+        if (! $this->write) {
+            $this->mediaPlanned += 1;
+            $record['cover'] = $record['image_url'] ?? null;
+
+            return;
+        }
+
+        $cover = $this->localise($record['image_url'] ?? null, $record['slug_base'] ?? '');
+
+        if ($cover === null && ! empty($record['image_required'])) {
+            $this->warnings[] = 'Image unavailable, record skipped: '.$record['title_vi'];
+            $record['skip'] = true;
+
+            return;
+        }
+
+        $record['cover'] = $cover;
+    }
+
     private function prepareMedia(array &$records): void
     {
         foreach ($records['projects'] as &$record) {
@@ -734,6 +1486,13 @@ class IngestUpstreamCompany59Command extends Command
             $this->prepareProjectRecordMedia($record);
         }
         unset($record);
+
+        foreach (['leadership', 'subsidiaries', 'hero_slides', 'videos', 'history', 'recruitment'] as $group) {
+            foreach ($records[$group] as &$record) {
+                $this->prepareSimpleRecordMedia($record);
+            }
+            unset($record);
+        }
 
         foreach ($records['news'] as &$record) {
             if (! $this->write) {
@@ -1214,6 +1973,322 @@ class IngestUpstreamCompany59Command extends Command
         return $persisted;
     }
 
+    private function persistLeadership(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(Leadership::class, 'leadership_id', $targetId, (string) $record['source_key']);
+
+            $model->fill([
+                'avatar' => $record['cover'],
+                'military_rank' => $this->nullIfBlank($record['military_rank']),
+                'leadership_group' => $record['leadership_group'],
+                'projects_count' => 0,
+                'experience_years' => 0,
+                'awards_count' => 0,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->save();
+
+            $id = (int) $model->leadership_id;
+
+            $this->upsertLocalizedRow('leadership_description', 'leadership_id', $id, [
+                'name' => $record['title_vi'],
+                'role' => $record['role'],
+                'bio' => $record['bio'],
+                'credentials' => null,
+            ]);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'role' => $record['role'],
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistSubsidiaries(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(Congtythanhvien::class, 'congtythanhvien_id', $targetId, (string) $record['source_key']);
+            $oldSlug = trim((string) ($model->slug ?? ''));
+
+            $model->fill([
+                'logo' => null,
+                'image' => $record['cover'],
+                'image_og' => $record['cover'],
+                'region' => $record['region'],
+                'phone' => null,
+                'email' => null,
+                'website' => null,
+                'address' => $this->nullIfBlank($record['address']),
+                'established_year' => null,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->slug = SlugService::uniqueSlug(SlugService::SUBSIDIARY, (string) $record['slug_base'], $model->congtythanhvien_id);
+            $model->save();
+            $this->recordSlugChange(SlugService::SUBSIDIARY, $oldSlug, (string) $model->slug);
+
+            $id = (int) $model->congtythanhvien_id;
+
+            $this->upsertLocalizedRow('congtythanhvien_description', 'congtythanhvien_id', $id, [
+                'name' => $record['title_vi'],
+                'short_intro' => $record['short_intro'],
+                'description' => $record['content_html'],
+                'key_projects' => null,
+                'meta_title' => Str::limit($record['title_vi'], 255, ''),
+                'meta_description' => Str::limit((string) $record['short_intro'], 160, ''),
+            ]);
+
+            $this->upsertAlias('congtythanhvien_id='.$id, (string) $model->slug);
+            $this->recordContentRedirects(SlugService::SUBSIDIARY, (string) $model->slug, (string) $record['source_key']);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_id' => $record['source_id'],
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'slug' => $model->slug,
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistHeroSlides(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(HeroSlide::class, 'hero_slide_id', $targetId, (string) $record['source_key']);
+            $model->fill([
+                'background_image' => $record['cover'],
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->save();
+
+            $id = (int) $model->hero_slide_id;
+
+            $this->upsertLocalizedRow('hero_slide_description', 'hero_slide_id', $id, [
+                'title' => $record['title_vi'],
+                'description' => $record['description'],
+                'badge_text_1' => null,
+                'badge_icon_1' => null,
+                'badge_text_2' => null,
+                'badge_icon_2' => null,
+                'cta_primary_text' => null,
+                'cta_primary_link' => null,
+                'cta_primary_icon' => null,
+                'cta_secondary_text' => null,
+                'cta_secondary_link' => null,
+            ]);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistVideos(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(Video::class, 'video_id', $targetId, (string) $record['source_key']);
+            $model->fill([
+                'image_poster' => $record['cover'],
+                'video_type' => 'youtube',
+                'youtube_script' => $record['youtube_script'],
+                'filename_mp4' => null,
+                'filename_webm' => null,
+                'isftp' => 0,
+                'ishome' => 1,
+                'related_module' => null,
+                'related_id' => null,
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->save();
+
+            $id = (int) $model->video_id;
+
+            $this->upsertLocalizedRow('video_description', 'video_id', $id, [
+                'name' => $record['title_vi'],
+                'description' => $record['description'],
+            ]);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'source_id' => $record['source_id'],
+                'title' => $record['title_vi'],
+                'youtube_id' => $record['youtube_id'],
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistHistory(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(HistoryTimeline::class, 'timeline_id', $targetId, (string) $record['source_key']);
+            $model->fill([
+                'year' => $record['year'],
+                'image' => $record['cover'],
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->save();
+
+            $id = (int) $model->timeline_id;
+
+            $this->upsertLocalizedRow('history_timeline_description', 'timeline_id', $id, [
+                'title' => $record['title_vi'],
+                'summary' => $record['summary'],
+                'details' => $record['content_html'],
+            ]);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'year' => $record['year'],
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    private function persistRecruitment(array $records): array
+    {
+        $persisted = [];
+
+        foreach ($records as $record) {
+            if (! empty($record['skip'])) {
+                continue;
+            }
+
+            $targetId = (int) $record['sort_order'];
+            $model = $this->resolveModel(Recruitment::class, 'recruitment_id', $targetId, (string) $record['source_key']);
+            $model->fill([
+                'cate' => 0,
+                'image_og' => $record['cover'],
+                'deadline' => null,
+                'quantity' => $record['quantity'],
+                'salary_range' => null,
+                'work_location' => $this->nullIfBlank($record['work_location']),
+                'sort_order' => $record['sort_order'],
+                'status' => 1,
+            ]);
+            $model->save();
+
+            $id = (int) $model->recruitment_id;
+
+            $this->upsertLocalizedRow('recruitment_description', 'recruitment_id', $id, [
+                'title' => $record['title_vi'],
+                'department' => null,
+                'requirements' => $record['requirements'],
+                'benefits' => null,
+                'description' => $record['description_html'],
+                'pdf' => null,
+                'meta_title' => Str::limit($record['title_vi'], 255, ''),
+                'meta_description' => Str::limit((string) $record['requirements'], 160, ''),
+                'meta_keyword' => null,
+                'meta_title_og' => null,
+                'meta_description_og' => null,
+            ]);
+
+            $persisted[] = [
+                'id' => $id,
+                'source_key' => $record['source_key'],
+                'title' => $record['title_vi'],
+                'quantity' => $record['quantity'],
+                'sort_order' => $record['sort_order'],
+                'image' => $record['cover'],
+            ];
+        }
+
+        return $persisted;
+    }
+
+    /**
+     * VI is canonical. The same payload is written to language 2 as a
+     * documented fallback until an owner-approved EN translation exists.
+     */
+    private function upsertLocalizedRow(string $table, string $key, int $id, array $payload): void
+    {
+        $now = now();
+
+        foreach ([1, 2] as $languageId) {
+            DB::table($table)->updateOrInsert(
+                [$key => $id, 'language_id' => $languageId],
+                $payload + ['created_at' => $now, 'updated_at' => $now]
+            );
+        }
+    }
+
+    private function persistedCorporateGroups(array $persisted): bool
+    {
+        foreach (['leadership', 'subsidiaries', 'hero_slides', 'videos', 'history', 'recruitment'] as $group) {
+            if (! empty($persisted[$group])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private function resolveModel(string $class, string $keyColumn, int $targetId, string $sourceKey): object
     {
         /** @var object|null $existing */
@@ -1408,6 +2483,7 @@ class IngestUpstreamCompany59Command extends Command
             SlugService::PROJECT => '/cong-trinh/',
             SlugService::NEWS => '/tin-tuc/',
             SlugService::INVESTMENT => '/du-an-dau-tu/',
+            SlugService::SUBSIDIARY => '/cong-ty-thanh-vien/',
             default => null,
         };
 
@@ -1507,20 +2583,32 @@ class IngestUpstreamCompany59Command extends Command
 
     private function pruneSupersededDemoRows(array $persisted, array $only): array
     {
-        $pruned = ['projects' => [], 'investments' => [], 'news' => []];
+        $pruned = array_fill_keys(array_keys(self::GROUPS), []);
 
         if (! $this->allowDestructive) {
             return $pruned;
         }
 
         $ranges = [
-            'projects' => ['table' => 'congtrinhxaydung', 'key' => 'congtrinhxaydung_id', 'max' => 19, 'description' => 'congtrinhxaydung_description', 'image' => 'congtrinhxaydung_image', 'type' => SlugService::PROJECT],
-            'investments' => ['table' => 'duandautu', 'key' => 'duandautu_id', 'max' => 8, 'description' => 'duandautu_description', 'image' => 'duandautu_image', 'type' => SlugService::INVESTMENT],
-            'news' => ['table' => 'news', 'key' => 'news_id', 'max' => 15, 'description' => 'news_description', 'image' => 'news_image', 'type' => SlugService::NEWS],
+            'projects' => ['group' => 'projects', 'table' => 'congtrinhxaydung', 'key' => 'congtrinhxaydung_id', 'max' => 19, 'description' => 'congtrinhxaydung_description', 'image' => 'congtrinhxaydung_image', 'type' => SlugService::PROJECT],
+            'investments' => ['group' => 'investments', 'table' => 'duandautu', 'key' => 'duandautu_id', 'max' => 8, 'description' => 'duandautu_description', 'image' => 'duandautu_image', 'type' => SlugService::INVESTMENT],
+            'news' => ['group' => 'news', 'table' => 'news', 'key' => 'news_id', 'max' => 15, 'description' => 'news_description', 'image' => 'news_image', 'type' => SlugService::NEWS],
+            'congtythanhvien' => ['group' => 'subsidiaries', 'table' => 'congtythanhvien', 'key' => 'congtythanhvien_id', 'max' => 6, 'description' => 'congtythanhvien_description', 'image' => null, 'type' => SlugService::SUBSIDIARY],
+            'leadership' => ['group' => 'leadership', 'table' => 'leadership', 'key' => 'leadership_id', 'max' => 4, 'description' => 'leadership_description', 'image' => null, 'type' => null],
+            'hero_slide' => ['group' => 'hero_slides', 'table' => 'hero_slide', 'key' => 'hero_slide_id', 'max' => 4, 'description' => 'hero_slide_description', 'image' => null, 'type' => null],
+            'video' => ['group' => 'videos', 'table' => 'video', 'key' => 'video_id', 'max' => 2, 'description' => 'video_description', 'image' => null, 'type' => null],
+            'equipment' => ['group' => 'equipment', 'table' => 'equipment', 'key' => 'equipment_id', 'max' => 8, 'description' => 'equipment_description', 'image' => null, 'type' => null],
+            'history_timeline' => ['group' => 'history', 'table' => 'history_timeline', 'key' => 'timeline_id', 'max' => 4, 'description' => 'history_timeline_description', 'image' => null, 'type' => null],
+            'capacity_report' => ['group' => 'capacity', 'table' => 'capacity_report', 'key' => 'report_id', 'max' => 4, 'description' => 'capacity_report_description', 'image' => null, 'type' => null],
+            'recruitment' => ['group' => 'recruitment', 'table' => 'recruitment', 'key' => 'recruitment_id', 'max' => 3, 'description' => 'recruitment_description', 'image' => null, 'type' => null],
         ];
 
-        foreach ($ranges as $group => $range) {
-            if (! in_array($group, $only, true) || ! empty($this->partialGroups[$group])) {
+        foreach ($ranges as $range) {
+            $group = $range['group'] ?? $range['table'];
+
+            if (! in_array($group, $only, true)
+                || ! empty($this->partialGroups[$group])
+                || ! empty($this->skippedGroups[$group])) {
                 continue;
             }
 
@@ -1547,8 +2635,15 @@ class IngestUpstreamCompany59Command extends Command
 
             foreach ($ids as $id) {
                 DB::table($range['description'])->where($range['key'], $id)->delete();
-                DB::table($range['image'])->where($range['key'], $id)->delete();
-                SlugService::deleteAliasesForEntity($range['type'], $id);
+
+                if (is_string($range['image']) && $range['image'] !== '') {
+                    DB::table($range['image'])->where($range['key'], $id)->delete();
+                }
+
+                if (is_string($range['type'])) {
+                    SlugService::deleteAliasesForEntity($range['type'], $id);
+                }
+
                 DB::table($range['table'])->where($range['key'], $id)->delete();
                 $pruned[$group][] = $id;
             }
@@ -1561,12 +2656,14 @@ class IngestUpstreamCompany59Command extends Command
     {
         $rows = [];
 
-        $labels = ['projects' => 'Project', 'investments' => 'Investment', 'news' => 'News'];
+        foreach (self::GROUPS as $group => $label) {
+            if (! in_array($group, $this->only, true)) {
+                continue;
+            }
 
-        foreach (['projects', 'investments', 'news'] as $group) {
             foreach ($records[$group] as $record) {
                 $rows[] = [
-                    $labels[$group],
+                    $label,
                     (string) $record['sort_order'],
                     (string) ($record['source_id'] ?? '-'),
                     Str::limit($record['title_vi'], 58),
@@ -1756,15 +2853,12 @@ class IngestUpstreamCompany59Command extends Command
             'source' => self::BASE,
             'mode' => $this->write ? 'write' : 'dry-run',
             'http_requests' => $this->httpRequests,
-            'counts' => [
-                'projects' => count($records['projects']),
-                'investments' => count($records['investments']),
-                'news' => count($records['news']),
-            ],
+            'counts' => array_map('count', $records),
             'media' => array_values($this->mediaLog),
             'persisted' => $persisted,
             'pruned_demo_rows' => $pruned,
             'partial_groups' => array_keys($this->partialGroups),
+            'skipped_groups' => array_keys($this->skippedGroups),
             'redirects' => $this->redirects,
             'warnings' => $this->warnings,
         ];
@@ -1775,9 +2869,25 @@ class IngestUpstreamCompany59Command extends Command
         );
 
         $mediaItems = [];
+        $mediaByUrl = [];
+
+        // The media manifest is shared by every group. A group-scoped run must
+        // merge its entries instead of dropping the cached mapping for the
+        // groups it did not touch.
+        $mediaPath = $directory.'/production_sync_media.json';
+
+        if (File::exists($mediaPath)) {
+            $existing = json_decode((string) File::get($mediaPath), true);
+
+            foreach ((array) ($existing['items'] ?? []) as $item) {
+                if (is_array($item) && is_string($item['url'] ?? null)) {
+                    $mediaByUrl[$item['url']] = $item;
+                }
+            }
+        }
 
         foreach ($this->mediaLog as $item) {
-            $mediaItems[] = [
+            $mediaByUrl[$item['url']] = [
                 'url' => $item['url'],
                 'sha256' => $item['sha256'],
                 'path' => $item['path'],
@@ -1787,8 +2897,12 @@ class IngestUpstreamCompany59Command extends Command
             ];
         }
 
+        foreach ($mediaByUrl as $item) {
+            $mediaItems[] = $item;
+        }
+
         File::put(
-            $directory.'/production_sync_media.json',
+            $mediaPath,
             json_encode([
                 'generated_at' => now()->toIso8601String(),
                 'items' => $mediaItems,

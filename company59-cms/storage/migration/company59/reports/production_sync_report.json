@@ -1,1010 +1,498 @@
 {
-    "generated_at": "2026-11-17T06:30:14+07:00",
+    "generated_at": "2026-11-17T08:04:27+07:00",
     "source": "https://company59.vn",
     "mode": "write",
-    "http_requests": 47,
+    "http_requests": 12,
     "counts": {
-        "projects": 12,
-        "investments": 5,
-        "news": 12
+        "projects": 0,
+        "investments": 0,
+        "news": 0,
+        "leadership": 13,
+        "subsidiaries": 5,
+        "hero_slides": 3,
+        "videos": 2,
+        "equipment": 0,
+        "history": 4,
+        "capacity": 0,
+        "recruitment": 1
     },
     "media": [
         {
-            "url": "https://company59.vn/pictures/projects/civil/project-03/1.jpg",
-            "sha256": "bfb3d3e21fe633c3eab4efa915b0cf67fff4cb5efaddec4178bf1c455d619132",
-            "path": "storage/production_sync/projects-civil-project-03-1jpg-bfb3d3e21fe633c3.jpg",
+            "url": "https://company59.vn/pictures/about/leader/Anh the (1).png",
+            "sha256": "764eab04c3c27e3c49e9b393eacfefb9c63c329f0bbbbf1facf762d6af1c2acf",
+            "path": "storage/production_sync/pictures-about-leader-anh-the-1png-764eab04c3c27e3c.png",
+            "bytes": 249016,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/projects/civil/project-03/2.jpg",
-            "sha256": "5fe98909e154f09061a6ece8362535ca570c4fc5772e06d787c29fad6cda05a3",
-            "path": "storage/production_sync/projects-civil-project-03-2jpg-5fe98909e154f090.jpg",
-            "bytes": 858957,
+            "url": "https://company59.vn/pictures/about/leader/220f8ff11954d70a8e45.jpg",
+            "sha256": "da96203cbb9b6aac93dfe6f7b2384bada15ffb3aa7c783cea8fb68961b4e6f88",
+            "path": "storage/production_sync/pictures-about-leader-220f8ff11954d70a8e45jpg-da96203cbb9b6aac.jpg",
+            "bytes": 16873,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/1.jpg",
-            "sha256": "b1ab551d6247daee26ddef9282c3a69cd1c7c9076f1a71385faec0242839ef24",
-            "path": "storage/production_sync/projects-civil-project-06-1jpg-b1ab551d6247daee.jpg",
+            "url": "https://company59.vn/pictures/about/leader/a Ban.png",
+            "sha256": "e074bff2645970a4c9c8582034bdce9de90bff07ff8feaa99fa63e281304c10a",
+            "path": "storage/production_sync/pictures-about-leader-a-banpng-e074bff2645970a4.png",
+            "bytes": 248953,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/8.jpg",
-            "sha256": "8e0b35fdb4ab166c57a700701e6d874d74c95f2fb57c40420d4685cc55a43314",
-            "path": "storage/production_sync/projects-civil-project-06-8jpg-8e0b35fdb4ab166c.jpg",
-            "bytes": 231923,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/7.jpg",
-            "sha256": "b8aa098d57ec6f9ebc41e9c2c7427850f7055f3816fad713f33ca1dcb8e79a68",
-            "path": "storage/production_sync/projects-civil-project-06-7jpg-b8aa098d57ec6f9e.jpg",
-            "bytes": 145288,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/6.jpg",
-            "sha256": "9d5163a8b8ee91ee29b65b3602b49f5876c80234a14fa270fb25b10079d67939",
-            "path": "storage/production_sync/projects-civil-project-06-6jpg-9d5163a8b8ee91ee.jpg",
-            "bytes": 172028,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/5.jpg",
-            "sha256": "96757021c8624630cd740e0ed354aa4d13de51119c6f2dd51860bc065b260d66",
-            "path": "storage/production_sync/projects-civil-project-06-5jpg-96757021c8624630.jpg",
-            "bytes": 194902,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/4.jpg",
-            "sha256": "c6ec4151841ab8ea78b4a6bfd88e8ca3d70d8113322d44c868a5a4e8a0bc0b27",
-            "path": "storage/production_sync/projects-civil-project-06-4jpg-c6ec4151841ab8ea.jpg",
-            "bytes": 347899,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/3.jpg",
-            "sha256": "aaafbfbd81c1a9157593ccc385f5307d1ade7a2896ea109be03fc81631d5f9b6",
-            "path": "storage/production_sync/projects-civil-project-06-3jpg-aaafbfbd81c1a915.jpg",
-            "bytes": 240059,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-06/2.jpg",
-            "sha256": "f567cdf5b545e9d4c17c0ec9d9884a7fafd96ea393a02644ed6becd77ead5934",
-            "path": "storage/production_sync/projects-civil-project-06-2jpg-f567cdf5b545e9d4.jpg",
-            "bytes": 217022,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-01/1.jpg",
-            "sha256": "249414f1c8ee3af1d6123a0db516924e004545bbccf15d4b5c9b8c4f2230ea2e",
-            "path": "storage/production_sync/projects-civil-project-01-1jpg-249414f1c8ee3af1.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-01/2.jpg",
-            "sha256": "fa1842e511c04f544726fc8ca5e808a44f28d32cf90bbcb0bbe1f7e8d87a635d",
-            "path": "storage/production_sync/projects-civil-project-01-2jpg-fa1842e511c04f54.jpg",
-            "bytes": 452655,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-02/1.jpg",
-            "sha256": "d352941a19aedc4d4622fca0c21f9fb4a0c3ea12d9ed3574637d59760c4043ff",
-            "path": "storage/production_sync/projects-civil-project-02-1jpg-d352941a19aedc4d.jpg",
-            "bytes": 242821,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-02/3.jpg",
-            "sha256": "0071e6562f42cff6440a422649a1b60a266223649dede1a3b56d8fae4b5312c1",
-            "path": "storage/production_sync/projects-civil-project-02-3jpg-0071e6562f42cff6.jpg",
-            "bytes": 303209,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-02/2.jpg",
-            "sha256": "41cd35bd02a7d05f97612a021e6dcb80e70b95b648c6d685f96abd97b65cec65",
-            "path": "storage/production_sync/projects-civil-project-02-2jpg-41cd35bd02a7d05f.jpg",
-            "bytes": 197135,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-04/1.jpg",
-            "sha256": "b6d74a97c89492de6c83308c01e942241bf3d5b41cf86718534baed29dd02ef5",
-            "path": "storage/production_sync/projects-civil-project-04-1jpg-b6d74a97c89492de.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-04/2.jpg",
-            "sha256": "b77c69dc0e0a3b619f4a67c2b6b8d8118278494ffe7417c7f0520e17e678c2ba",
-            "path": "storage/production_sync/projects-civil-project-04-2jpg-b77c69dc0e0a3b61.jpg",
-            "bytes": 298242,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-04/3.jpg",
-            "sha256": "f596bb528b31dbdce73027a1b06609a9d8b49355cdf8d69f4f1c7ae6b893e1b7",
-            "path": "storage/production_sync/projects-civil-project-04-3jpg-f596bb528b31dbdc.jpg",
-            "bytes": 121902,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-04/4.jpg",
-            "sha256": "13ffea6086a56403a6033472f07244d38933ccdcc23632ef072b59c64fdd2bee",
-            "path": "storage/production_sync/projects-civil-project-04-4jpg-13ffea6086a56403.jpg",
-            "bytes": 226058,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-05/1.jpg",
-            "sha256": "f461f3062cdc80d8f19c5b5b6be68038b9e91e8357184f2020d703c60847924a",
-            "path": "storage/production_sync/projects-civil-project-05-1jpg-f461f3062cdc80d8.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-05/2.jpg",
-            "sha256": "08e06fc2fe9cd6c68fd8c30c9d7bff6af2d0368f64bd69d3cc9ce5b2e60f9e3b",
-            "path": "storage/production_sync/projects-civil-project-05-2jpg-08e06fc2fe9cd6c6.jpg",
-            "bytes": 189909,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-05/3.jpg",
-            "sha256": "88f14e5fda9e2f4a083ec7e69bb4539f25777badd1cc81bc45e80f671e627b31",
-            "path": "storage/production_sync/projects-civil-project-05-3jpg-88f14e5fda9e2f4a.jpg",
-            "bytes": 330037,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-07/1.jpg",
-            "sha256": "aec88abc139581fc7052d00efb31cc944c40b87a9632d88f58773bc77f83643a",
-            "path": "storage/production_sync/projects-civil-project-07-1jpg-aec88abc139581fc.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-07/2.jpg",
-            "sha256": "9a2164de6f8dda1ec7e95395b3e2d90a08dff2140be2fd239829e49023c9763c",
-            "path": "storage/production_sync/projects-civil-project-07-2jpg-9a2164de6f8dda1e.jpg",
-            "bytes": 268169,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-07/3.jpg",
-            "sha256": "a5f97d96f793a7f00d50425367936af28fbe2ede14c9a15f277de80866570ec5",
-            "path": "storage/production_sync/projects-civil-project-07-3jpg-a5f97d96f793a7f0.jpg",
-            "bytes": 248349,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-07/4.jpg",
-            "sha256": "fefa14b5f389e36c5c24518c91a7619ec89a383bba35dbf6195f3eabb40b44e3",
-            "path": "storage/production_sync/projects-civil-project-07-4jpg-fefa14b5f389e36c.jpg",
-            "bytes": 235989,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-08/1.jpg",
-            "sha256": "c7c054c4894ae920c8a47788d79c6e0cd9719d3efa215069ce7cb4029d299a2d",
-            "path": "storage/production_sync/projects-civil-project-08-1jpg-c7c054c4894ae920.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/civil/project-08/2.jpg",
-            "sha256": "30ddf5c7bb05ec2cee17ceed7fb81eb79136b04221fbaeba8cedd8088beca993",
-            "path": "storage/production_sync/projects-civil-project-08-2jpg-30ddf5c7bb05ec2c.jpg",
-            "bytes": 421440,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-01/1.jpg",
-            "sha256": "d2e9d6ecd2d8393b5aee5b3a57b21bd6027ee2ef156cea8cd46e27022cb688e8",
-            "path": "storage/production_sync/projects-industrial-project-01-1jpg-d2e9d6ecd2d8393b.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-01/2.jpg",
-            "sha256": "ec7d69144a69e61d79f5df0adfafbfdf73160f60f7f1c5c59d3fa47610429456",
-            "path": "storage/production_sync/projects-industrial-project-01-2jpg-ec7d69144a69e61d.jpg",
-            "bytes": 437236,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-02/1.jpg",
-            "sha256": "26b7ad8e810851b9b8337ce1592ef33614771a290770fe6645ec4d3ca203c60a",
-            "path": "storage/production_sync/projects-industrial-project-02-1jpg-26b7ad8e810851b9.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-02/2.jpg",
-            "sha256": "48c10ecba52c3986d30c7cd1e5dac7f679e6890a6a763003d0f1314cb1f8c660",
-            "path": "storage/production_sync/projects-industrial-project-02-2jpg-48c10ecba52c3986.jpg",
-            "bytes": 661820,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-02/3.jpg",
-            "sha256": "918fe10d015ee1fef64c2592f490acf88e832bd3335949e13c8ac0f8181dbc65",
-            "path": "storage/production_sync/projects-industrial-project-02-3jpg-918fe10d015ee1fe.jpg",
-            "bytes": 573232,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-02/4.jpg",
-            "sha256": "ee674abc10d64a0eda7467f2cd25a30c76b7bad9d690390c23f8e65ca7691dce",
-            "path": "storage/production_sync/projects-industrial-project-02-4jpg-ee674abc10d64a0e.jpg",
-            "bytes": 606689,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-03/1.jpg",
-            "sha256": "7fa9724d5fafbe92d53b00a32754d8a8dee76b69a593dcc02f7de21df0ec16f4",
-            "path": "storage/production_sync/projects-industrial-project-03-1jpg-7fa9724d5fafbe92.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-03/2.jpg",
-            "sha256": "6cee3c87e7ff68d6f88700d71f9c4bc7366173d5593b7f89e567396f28dba539",
-            "path": "storage/production_sync/projects-industrial-project-03-2jpg-6cee3c87e7ff68d6.jpg",
-            "bytes": 310404,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-03/3.jpg",
-            "sha256": "f2c557ee190e1a839ac6a9d4a0de083adc7e131bcdc1716e0a366ddda9deff56",
-            "path": "storage/production_sync/projects-industrial-project-03-3jpg-f2c557ee190e1a83.jpg",
-            "bytes": 311854,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/industrial/project-03/4.jpg",
-            "sha256": "1505fb738a56c50afd3d31c51d8e693a717962b5df014e8811973860e4589512",
-            "path": "storage/production_sync/projects-industrial-project-03-4jpg-1505fb738a56c50a.jpg",
-            "bytes": 743619,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/infrastructure/project-01/1.jpg",
-            "sha256": "44b809d8aa46445706bbd867b9d695b9791732163bdc12a4a2b6bbc23dfe062e",
-            "path": "storage/production_sync/projects-infrastructure-project-01-1jpg-44b809d8aa464457.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/projects/infrastructure/project-01/2.jpg",
-            "sha256": "f26c5ff5a0f7adbee5343e840f07c0a44fe045437f318145c73583b02e058889",
-            "path": "storage/production_sync/projects-infrastructure-project-01-2jpg-f26c5ff5a0f7adbe.jpg",
-            "bytes": 245932,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-01/1.jpg",
-            "sha256": "f37b2cc7b1299e6ed5e23811ee9e09a55a50e009d1c1120908a1c12f65549b11",
-            "path": "storage/production_sync/pictures-investment-project-01-1jpg-f37b2cc7b1299e6e.jpg",
-            "bytes": 302355,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/large/p1-2.jpg",
-            "sha256": "ba94771b09085c37d84640252c75d3f655158a5125171479ca3ff117c57c9917",
-            "path": "storage/production_sync/pictures-investment-large-p1-2jpg-ba94771b09085c37.jpg",
-            "bytes": 861237,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/large/p1-1.jpg",
-            "sha256": "8a55dd177faf218e695d175da718f7d65bd3984ee0cddd1b07ae146b7fba37c4",
-            "path": "storage/production_sync/pictures-investment-large-p1-1jpg-8a55dd177faf218e.jpg",
-            "bytes": 837359,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/1.jpg",
-            "sha256": "a9ed3796b29767bdc0459fcbcfcce68c4c62f4c6674cd6818732f282e0406b7b",
-            "path": "storage/production_sync/pictures-investment-project-02-1jpg-a9ed3796b29767bd.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/2.jpg",
-            "sha256": "b3267630ae1745950101c453be94272cfd647592adc7fccfc171528ba1666f90",
-            "path": "storage/production_sync/pictures-investment-project-02-2jpg-b3267630ae174595.jpg",
-            "bytes": 329908,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/6.jpg",
-            "sha256": "feb11cb71e1b1e6f43813c728e4a6d46cf32733fb0b58178cd9789598272128a",
-            "path": "storage/production_sync/pictures-investment-project-02-6jpg-feb11cb71e1b1e6f.jpg",
-            "bytes": 337430,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/5.jpg",
-            "sha256": "607fdcdeccc3462a540a746899c83c34c6e626fe9864dfe227a47a8a0e9426e4",
-            "path": "storage/production_sync/pictures-investment-project-02-5jpg-607fdcdeccc3462a.jpg",
-            "bytes": 241539,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/4.jpg",
-            "sha256": "292bd8d764818c4a3e2b617c4ac38bda18aa6e3752700cf9e872f9d115f2321d",
-            "path": "storage/production_sync/pictures-investment-project-02-4jpg-292bd8d764818c4a.jpg",
-            "bytes": 323640,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-02/3.jpg",
-            "sha256": "0ce0ac2f3625ff169eedf3371ccb2b4f6b3e8cd717d738033c6915e70cb7dcf9",
-            "path": "storage/production_sync/pictures-investment-project-02-3jpg-0ce0ac2f3625ff16.jpg",
-            "bytes": 414384,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-03/1.jpg",
-            "sha256": "ddbaae8f6422bc0b4981cb668ca1a8b039e51de424dd642c6e045b9ad7c08666",
-            "path": "storage/production_sync/pictures-investment-project-03-1jpg-ddbaae8f6422bc0b.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-03/2.jpg",
-            "sha256": "bd2f08e88f3cd4637bfebe6fe209572c7b5781fb4329df4fa2b78a15520bfc34",
-            "path": "storage/production_sync/pictures-investment-project-03-2jpg-bd2f08e88f3cd463.jpg",
-            "bytes": 179870,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-04/1.jpg",
-            "sha256": "48316932405373cb4939610168de507bbae16e7df7f223365ab994fdf33918ad",
-            "path": "storage/production_sync/pictures-investment-project-04-1jpg-48316932405373cb.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-04/2.jpg",
-            "sha256": "262152727713240a9da55a2569c3607bd1ab48e6b4198ad0ed4dc5611b4e0002",
-            "path": "storage/production_sync/pictures-investment-project-04-2jpg-262152727713240a.jpg",
-            "bytes": 202386,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-05/1.jpg",
-            "sha256": "6348fa1f758e40ba40975b1fafce622bb57c774cddc0545c010e1057c2a07c54",
-            "path": "storage/production_sync/pictures-investment-project-05-1jpg-6348fa1f758e40ba.jpg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-05/2.jpg",
-            "sha256": "09890b5a2aaf36efdd9eebf85af962879e971be9348287a96f180d950a0dceb8",
-            "path": "storage/production_sync/pictures-investment-project-05-2jpg-09890b5a2aaf36ef.jpg",
-            "bytes": 216560,
-            "mime": "image/jpeg",
-            "origin": "repository"
-        },
-        {
-            "url": "https://company59.vn/pictures/investment/project-05/3.jpg",
-            "sha256": "d35b0073cd70304e8d6031510333c69b92a3128c023cbd8fdff56a6ccb6fdbde",
-            "path": "storage/production_sync/pictures-investment-project-05-3jpg-d35b0073cd70304e.jpg",
-            "bytes": 263118,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/about/leader/Chi Van-Photoroom.png",
+            "sha256": "c746e5f7ba13b240a39d0e452be1f970eba1e3c30629d0968c32f7ca95fde5cb",
+            "path": "storage/production_sync/pictures-about-leader-chi-van-photoroompng-c746e5f7ba13b240.png",
+            "bytes": 442138,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/2026/ktra cbi 1.jpg",
-            "sha256": "a5fb2810f40b983104fd78909ba355c294a56201a11a36ac32c04cfcfe1e9b9d",
-            "path": "storage/production_sync/news-company-2026-ktra-cbi-1jpg-a5fb2810f40b9831.jpg",
-            "bytes": 586657,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/ktra cbi 2.jpg",
-            "sha256": "d81df30d6390505f77f2e1ec4e88024e7d98ba9bda5f9cc641fc78f78223abe8",
-            "path": "storage/production_sync/news-company-2026-ktra-cbi-2jpg-d81df30d6390505f.jpg",
-            "bytes": 272346,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/pick201.jpg",
-            "sha256": "3f8107fec438b0d6ff8485cd33bb9532cc2e52befa4dd3c424490eab81a0a2a0",
-            "path": "storage/production_sync/news-company-2026-pick201jpg-3f8107fec438b0d6.jpg",
-            "bytes": 544951,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/pick202.jpg",
-            "sha256": "90df40c08feb7154c5e4148f3deb80dfc434d9548197c6ac42d09216aa9f85cd",
-            "path": "storage/production_sync/news-company-2026-pick202jpg-90df40c08feb7154.jpg",
-            "bytes": 453651,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/PQ 2.jpg",
-            "sha256": "591d85a64b9cf83de59ead9db4bc091ee88dc7997a0fffc8c5f29c8375788e2b",
-            "path": "storage/production_sync/news-company-2026-pq-2jpg-591d85a64b9cf83d.jpg",
-            "bytes": 256861,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/PQ 1.jpg",
-            "sha256": "183d7b69e8edd671c6b2d31b0c84cabec96d4f00f63989a162e16b7c17640ceb",
-            "path": "storage/production_sync/news-company-2026-pq-1jpg-183d7b69e8edd671.jpg",
-            "bytes": 143454,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/Khai giang 5926.jpg",
-            "sha256": "ec66c1ebb3f090c2cc13af0da969f1daaf71b0b6e6ad2f76e793a69d5a35e737",
-            "path": "storage/production_sync/news-company-2026-khai-giang-5926jpg-ec66c1ebb3f090c2.jpg",
-            "bytes": 439118,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/Khai giang 5926 2.jpg",
-            "sha256": "dbc659aaa73fedf39e1c29c5ffe044c9ce7e5f59f5a904fcc0880cd2969a883d",
-            "path": "storage/production_sync/news-company-2026-khai-giang-5926-2jpg-dbc659aaa73fedf3.jpg",
-            "bytes": 312656,
-            "mime": "image/jpeg",
-            "origin": "download"
-        },
-        {
-            "url": "https://company59.vn/pictures/news/company/2026/KTDL1.jpg",
-            "sha256": "383df9cd4ec6d26582a4a96985d0cf261f2f0f17b92194b2679629313c07202c",
-            "path": "storage/production_sync/news-company-2026-ktdl1jpg-383df9cd4ec6d265.jpg",
-            "bytes": 279972,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/about/leader/c Nga.png",
+            "sha256": "894858267e9fe0faf2b64dc3f5ad41fc03c371255d92038bbcdc4b00f6b3a62f",
+            "path": "storage/production_sync/pictures-about-leader-c-ngapng-894858267e9fe0fa.png",
+            "bytes": 440237,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/2026/KTDL2.jpg",
-            "sha256": "651ab165fd8c03b84de993e174dcbe61de256da1ce4f1ad88b9f1bf2ca61d542",
-            "path": "storage/production_sync/news-company-2026-ktdl2jpg-651ab165fd8c03b8.jpg",
-            "bytes": 469708,
+            "url": "https://company59.vn/pictures/about/leader/sam anh dao.jpg",
+            "sha256": "61c4628f039c18a65295909725760ef792c66bf6dceabe1ce02f32861f7c3027",
+            "path": "storage/production_sync/pictures-about-leader-sam-anh-daojpg-61c4628f039c18a6.jpg",
+            "bytes": 148422,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/2026/teambuild2.jpg",
-            "sha256": "488caa6006f2b6b9043215d7057818a7afb036f6afea69d50f41f818616904ee",
-            "path": "storage/production_sync/news-company-2026-teambuild2jpg-488caa6006f2b6b9.jpg",
-            "bytes": 435220,
+            "url": "https://company59.vn/pictures/about/leader/chi Hoa.jpg",
+            "sha256": "3270e1c6e02f9086eb54787ac647b81be76bf5301ca6e08cf58bad20534bcff4",
+            "path": "storage/production_sync/pictures-about-leader-chi-hoajpg-3270e1c6e02f9086.jpg",
+            "bytes": 13631,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/2026/teambuild1.jpg",
-            "sha256": "a9da96efd35db58847e7bd1401750224a3ea36c1f7b822608cfb7609bdfd102d",
-            "path": "storage/production_sync/news-company-2026-teambuild1jpg-a9da96efd35db588.jpg",
-            "bytes": 402283,
+            "url": "https://company59.vn/pictures/about/leader/Khiem.jpg",
+            "sha256": "cb0d81b376ae9954af1ee9e5c9e6f482b24a2cef6db4de8ad4f9c36635935867",
+            "path": "storage/production_sync/pictures-about-leader-khiemjpg-cb0d81b376ae9954.jpg",
+            "bytes": 190023,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hcmcons1.jpg",
-            "sha256": "8e190ff3dd178cb3eced4fe33623531dddbc478d1b9de087f68ada64ae50c1de",
-            "path": "storage/production_sync/pictures-news-company-hcmcons1jpg-8e190ff3dd178cb3.jpg",
-            "bytes": 96970,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/about/leader/a Dung-Photoroom.png",
+            "sha256": "71201afd6e3d9ee77cccd4a6c1af41c7a00a7c0dea92f1e862a609e3e1014316",
+            "path": "storage/production_sync/pictures-about-leader-a-dung-photoroompng-71201afd6e3d9ee7.png",
+            "bytes": 335728,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hcmcons2.jpg",
-            "sha256": "dd777d778571e9b54cb5c6e7857fe72476e82257defe6605053c7ddb0bc43c81",
-            "path": "storage/production_sync/pictures-news-company-hcmcons2jpg-dd777d778571e9b5.jpg",
-            "bytes": 106141,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/about/leader/tuan 678-Photoroom.png",
+            "sha256": "bba6f53d8dc2d962bb8ee2434539d63dd92ea0ea6fddb99699b9bde1893b9231",
+            "path": "storage/production_sync/pictures-about-leader-tuan-678-photoroompng-bba6f53d8dc2d962.png",
+            "bytes": 198160,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/pick2026.jpg",
-            "sha256": "0cbda71d44beb55f57b613e1838c28dd3e27a8e570d96d37d8adf4589f5ce047",
-            "path": "storage/production_sync/pictures-news-company-pick2026jpg-0cbda71d44beb55f.jpg",
-            "bytes": 137458,
+            "url": "https://company59.vn/pictures/Nguyen123.jpg",
+            "sha256": "d9fd62a97cf3072e373350dd281bbf3b4cce840f20283d1a3d66fd95dbc54727",
+            "path": "storage/production_sync/pictures-nguyen123jpg-d9fd62a97cf3072e.jpg",
+            "bytes": 80339,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/2pn25.jpg",
-            "sha256": "8c5f33e04b8941184da772101233ba755950a05804f98cfee5009d1b94f1c16d",
-            "path": "storage/production_sync/pictures-news-company-2pn25jpg-8c5f33e04b894118.jpg",
-            "bytes": 209700,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/about/leader/a Phong.png",
+            "sha256": "bd10020522ebb3206bef23ca35c00d319288a685899f97fd2a58edb01d949832",
+            "path": "storage/production_sync/pictures-about-leader-a-phongpng-bd10020522ebb320.png",
+            "bytes": 281941,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/1pn25.jpg",
-            "sha256": "e8eb18d53a7b9b2cc59357f5fc41cad6caa38ffdfd518b82c4185ae5cb9a0f4d",
-            "path": "storage/production_sync/pictures-news-company-1pn25jpg-e8eb18d53a7b9b2c.jpg",
-            "bytes": 240484,
+            "url": "https://company59.vn/pictures/about/leader/a Ly.jpg",
+            "sha256": "7db34acd6282de390d30f8b39e7c6293b32db844cd9dac9d3b5ea7f379786991",
+            "path": "storage/production_sync/pictures-about-leader-a-lyjpg-7db34acd6282de39.jpg",
+            "bytes": 15597,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/4pn25.jpg",
-            "sha256": "2c85c90a99ed2d2eaeed69e481ab85294114857d5bb485a47cce59d2fe3717f8",
-            "path": "storage/production_sync/pictures-news-company-4pn25jpg-2c85c90a99ed2d2e.jpg",
-            "bytes": 249639,
+            "url": "https://company59.vn/pictures/members/1.jpg",
+            "sha256": "a5c8db8ffbcbe76fabda4e91bdf9d0217c14549099555919d11eded471bbdcfd",
+            "path": "storage/production_sync/pictures-members-1jpg-a5c8db8ffbcbe76f.jpg",
+            "bytes": 236895,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/3pn25.jpg",
-            "sha256": "84c7a4d9ef464820d094c2478109f15e8eb7306d0325f42802938dee100f5cc8",
-            "path": "storage/production_sync/pictures-news-company-3pn25jpg-84c7a4d9ef464820.jpg",
-            "bytes": 250707,
+            "url": "https://company59.vn/pictures/members/2.jpg",
+            "sha256": "39058ce220b978ba3c47efa23e7ba22be1c1894de34d67290485ed115a7b89ab",
+            "path": "storage/production_sync/pictures-members-2jpg-39058ce220b978ba.jpg",
+            "bytes": 174596,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/5pn25.jpg",
-            "sha256": "a8532577a81f1cc810590282327092f589fe17651ba0cc5ee78911d95de65613",
-            "path": "storage/production_sync/pictures-news-company-5pn25jpg-a8532577a81f1cc8.jpg",
-            "bytes": 323875,
+            "url": "https://company59.vn/pictures/members/3.jpg",
+            "sha256": "dd8fc89da382be5ab0c681dce0daf4a8e8ee4cf09e1706a86006bbe5ac807b79",
+            "path": "storage/production_sync/pictures-members-3jpg-dd8fc89da382be5a.jpg",
+            "bytes": 284152,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hdat1.jpg",
-            "sha256": "7e43b0f7fb900eccc362635ffb98b6f31a9dbac6510e4d9c9bb270888d0102e6",
-            "path": "storage/production_sync/pictures-news-company-hdat1jpg-7e43b0f7fb900ecc.jpg",
-            "bytes": 470689,
+            "url": "https://company59.vn/pictures/members/4.jpg",
+            "sha256": "3675f06ee85e74c2b9fb6e6b9ea5c7fc1d27253d89fe24d4a47211e50e09766d",
+            "path": "storage/production_sync/pictures-members-4jpg-3675f06ee85e74c2.jpg",
+            "bytes": 264038,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hdat2.jpg",
-            "sha256": "72dc39f526ac9618e41c44d7f9fa9248a9a27bad77c0696ab7643a3666c69870",
-            "path": "storage/production_sync/pictures-news-company-hdat2jpg-72dc39f526ac9618.jpg",
-            "bytes": 465488,
+            "url": "https://company59.vn/pictures/members/5.jpg",
+            "sha256": "4466a08e2bf2735cf9c7b38f0d070507a4e4434f4996e2a44ef46fe14141db36",
+            "path": "storage/production_sync/pictures-members-5jpg-4466a08e2bf2735c.jpg",
+            "bytes": 159336,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hdat4.jpg",
-            "sha256": "2bce5627a4165024d22c927d59dbd1cfe097bfdc914cfd65badb90f88c4ab7d3",
-            "path": "storage/production_sync/pictures-news-company-hdat4jpg-2bce5627a4165024.jpg",
-            "bytes": 248282,
+            "url": "https://company59.vn/pictures/background/bg1.jpg",
+            "sha256": "6508f96e50a0a0adab0ec8ffe25ee42f46526b3bdb7f7a4f93f684a56c6d065f",
+            "path": "storage/production_sync/pictures-background-bg1jpg-6508f96e50a0a0ad.jpg",
+            "bytes": 703925,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/news/company/hdat3.jpg",
-            "sha256": "b9ac9f6044af739aa15185aaf38d22e21f4b1b557d73b93de0744831b74f6c9e",
-            "path": "storage/production_sync/pictures-news-company-hdat3jpg-b9ac9f6044af739a.jpg",
-            "bytes": 299934,
+            "url": "https://company59.vn/pictures/background/bg2.jpg",
+            "sha256": "c2a031cd00d14c265c555a7a2b5016f46e888a406e6c7d03e61919d8e5146f94",
+            "path": "storage/production_sync/pictures-background-bg2jpg-c2a031cd00d14c26.jpg",
+            "bytes": 681395,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/P1220366.JPG",
-            "sha256": "93c22eded947eacfee8ec01a99ee2852eb61b9e6e06e0ac77ccc4122037cf87d",
-            "path": "storage/production_sync/pictures-p1220366jpg-93c22eded947eacf.jpg",
-            "bytes": 84505,
+            "url": "https://company59.vn/pictures/background/bg3.jpg",
+            "sha256": "a6c17c3ba36a922df1fcf44585178db838aa37fb32f1d5022893f4bacdd6f40b",
+            "path": "storage/production_sync/pictures-background-bg3jpg-a6c17c3ba36a922d.jpg",
+            "bytes": 440550,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/P1220377.JPG",
-            "sha256": "4ad769ff2142b9c5e6c398e6db857213b85731768e007db4d5d13222b3abad3a",
-            "path": "storage/production_sync/pictures-p1220377jpg-4ad769ff2142b9c5.jpg",
-            "bytes": 80009,
+            "url": "https://company59.vn/pictures/video/video.jpg",
+            "sha256": "1e61ecf606cd928bb7146279b3adf949a4bfe96f252bfd85dc1c3999898e1ca6",
+            "path": "storage/production_sync/pictures-video-videojpg-1e61ecf606cd928b.jpg",
+            "bytes": 217785,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/P1220382.JPG",
-            "sha256": "0c01d86d83e3047c1d3ccf86754e2ed183d314c96d1af57fa3bed71104b370d3",
-            "path": "storage/production_sync/pictures-p1220382jpg-0c01d86d83e3047c.jpg",
-            "bytes": 73611,
-            "mime": "image/jpeg",
+            "url": "https://company59.vn/pictures/logo/logo-vi-m.png",
+            "sha256": "a013a671b0b23570c27060f02d9242f30e71c2858af6a1617a88c8a6401c2064",
+            "path": "storage/production_sync/pictures-logo-logo-vi-mpng-a013a671b0b23570.png",
+            "bytes": 2370,
+            "mime": "image/png",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/P1220380.JPG",
-            "sha256": "69f27c6d7dddcba35304a740b7e5880324462302e4efc3bf8c8e1a8a30c560a7",
-            "path": "storage/production_sync/pictures-p1220380jpg-69f27c6d7dddcba3.jpg",
-            "bytes": 78712,
+            "url": "https://company59.vn/pictures/about/history.jpg",
+            "sha256": "ae5865854c5b39b7120a8af630a120bb8200373a5d12292ae237eb89a940f232",
+            "path": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg",
+            "bytes": 210408,
             "mime": "image/jpeg",
             "origin": "repository"
         },
         {
-            "url": "https://company59.vn/pictures/P1220344.JPG",
-            "sha256": "45bed2294082a5894e3eadf5e123ff165bd2b4480075e25cc1e03ec167a2bf8b",
-            "path": "storage/production_sync/pictures-p1220344jpg-45bed2294082a589.jpg",
-            "bytes": 69805,
+            "url": "https://company59.vn/pictures/recruitment/2.jpg",
+            "sha256": "7f721bcefb450f6cca02d6bc320d6869dc48f8f566a2b5a6fc1fcd1196588606",
+            "path": "storage/production_sync/pictures-recruitment-2jpg-7f721bcefb450f6c.jpg",
+            "bytes": 169231,
             "mime": "image/jpeg",
             "origin": "repository"
         }
     ],
     "persisted": {
-        "projects": [
+        "projects": [],
+        "investments": [],
+        "news": [],
+        "leadership": [
             {
                 "id": 1,
-                "source_id": "18",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=18",
-                "title": "Nhà B2 - Tổng cục chính trị",
-                "slug": "nha-b2-tong-cuc-chinh-tri",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#nguyen-dinh-chuc",
+                "title": "NGUYỄN ĐÌNH CHỨC",
+                "role": "Chủ tịch Công ty",
                 "sort_order": 1,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-03-1jpg-bfb3d3e21fe633c3.jpg",
-                "gallery": 1
+                "image": "storage/production_sync/pictures-about-leader-anh-the-1png-764eab04c3c27e3c.png"
             },
             {
                 "id": 2,
-                "source_id": "19",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=19",
-                "title": "Sở chỉ huy Cơ quan BQP - Ba Đình - Hà Nội",
-                "slug": "so-chi-huy-co-quan-bqp-ba-dinh-ha-noi",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#tu-thi-hong-ngoc",
+                "title": "TỪ THỊ HỒNG NGỌC",
+                "role": "Giám đốc Công ty",
                 "sort_order": 2,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-06-1jpg-b1ab551d6247daee.jpg",
-                "gallery": 7
+                "image": "storage/production_sync/pictures-about-leader-220f8ff11954d70a8e45jpg-da96203cbb9b6aac.jpg"
             },
             {
                 "id": 3,
-                "source_id": "17",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=17",
-                "title": "Nhà ở CBCNV Liên hiệp vận tải đường sắt",
-                "slug": "nha-o-cbcnv-lien-hiep-van-tai-duong-sat",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#nguyen-van-ban",
+                "title": "NGUYỄN VĂN BẢN",
+                "role": "Phó Giám đốc Công ty",
                 "sort_order": 3,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-01-1jpg-249414f1c8ee3af1.jpg",
-                "gallery": 1
+                "image": "storage/production_sync/pictures-about-leader-a-banpng-e074bff2645970a4.png"
             },
             {
                 "id": 4,
-                "source_id": "29",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=29",
-                "title": "Trạm Hoa tiêu Vũng Tàu",
-                "slug": "tram-hoa-tieu-vung-tau",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#phan-thi-van",
+                "title": "PHAN THỊ VÂN",
+                "role": "Phó Giám đốc Công ty",
                 "sort_order": 4,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-02-1jpg-d352941a19aedc4d.jpg",
-                "gallery": 2
+                "image": "storage/production_sync/pictures-about-leader-chi-van-photoroompng-c746e5f7ba13b240.png"
             },
             {
                 "id": 5,
-                "source_id": "16",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=16",
-                "title": "Trung tâm TDTT Quốc phòng II/QK7",
-                "slug": "trung-tam-tdtt-quoc-phong-iiqk7",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#mai-thuy-nga",
+                "title": "MAI THÚY NGA",
+                "role": "Kiểm soát viên",
                 "sort_order": 5,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-04-1jpg-b6d74a97c89492de.jpg",
-                "gallery": 3
+                "image": "storage/production_sync/pictures-about-leader-c-ngapng-894858267e9fe0fa.png"
             },
             {
                 "id": 6,
-                "source_id": "15",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=15",
-                "title": "Nhà văn phòng Hải Âu",
-                "slug": "nha-van-phong-hai-au",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#sam-anh-dao",
+                "title": "SẦM ANH ĐÀO",
+                "role": "Trưởng phòng Tổ chức - Hành chính",
                 "sort_order": 6,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-05-1jpg-f461f3062cdc80d8.jpg",
-                "gallery": 2
+                "image": "storage/production_sync/pictures-about-leader-sam-anh-daojpg-61c4628f039c18a6.jpg"
             },
             {
                 "id": 7,
-                "source_id": "30",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=30",
-                "title": "Khách sạn 4 sao Bestwestern Sapaly hotel",
-                "slug": "khach-san-4-sao-bestwestern-sapaly-hotel",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#tran-thi-mai-hoa",
+                "title": "TRẦN THỊ MAI HOA",
+                "role": "Kế toán trưởng - Trưởng phòng Tài chính Kế toán",
                 "sort_order": 7,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-07-1jpg-aec88abc139581fc.jpg",
-                "gallery": 3
+                "image": "storage/production_sync/pictures-about-leader-chi-hoajpg-3270e1c6e02f9086.jpg"
             },
             {
                 "id": 8,
-                "source_id": "31",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=31",
-                "title": "VP Công ty TNHH MTV xe khách Sài Gòn",
-                "slug": "vp-cong-ty-tnhh-mtv-xe-khach-sai-gon",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#huynh-hoang-khiem",
+                "title": "HUỲNH HOÀNG KHIÊM",
+                "role": "Trưởng phòng Kế hoạch - Kỹ thuật",
                 "sort_order": 8,
-                "featured": true,
-                "image": "storage/production_sync/projects-civil-project-08-1jpg-c7c054c4894ae920.jpg",
-                "gallery": 1
+                "image": "storage/production_sync/pictures-about-leader-khiemjpg-cb0d81b376ae9954.jpg"
             },
             {
                 "id": 9,
-                "source_id": "7",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=7",
-                "title": "Nhà xưởng Công ty TNHH Komega-X",
-                "slug": "nha-xuong-cong-ty-tnhh-komega-x",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#nguyen-tuan-dung",
+                "title": "NGUYỄN TUẤN DŨNG",
+                "role": "Trưởng phòng Chính trị",
                 "sort_order": 9,
-                "featured": true,
-                "image": "storage/production_sync/projects-industrial-project-01-1jpg-d2e9d6ecd2d8393b.jpg",
-                "gallery": 1
+                "image": "storage/production_sync/pictures-about-leader-a-dung-photoroompng-71201afd6e3d9ee7.png"
             },
             {
                 "id": 10,
-                "source_id": "8",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=8",
-                "title": "Nhà máy chế biến thực phẩm Tropical Việt Nam",
-                "slug": "nha-may-che-bien-thuc-pham-tropical-viet-nam",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#tran-ngoc-tuan",
+                "title": "TRẦN NGỌC TUẤN",
+                "role": "Trưởng phòng Tổ chức LĐTL",
                 "sort_order": 10,
-                "featured": false,
-                "image": "storage/production_sync/projects-industrial-project-02-1jpg-26b7ad8e810851b9.jpg",
-                "gallery": 3
+                "image": "storage/production_sync/pictures-about-leader-tuan-678-photoroompng-bba6f53d8dc2d962.png"
             },
             {
                 "id": 11,
-                "source_id": "9",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=9",
-                "title": "Công ty cổ phần nhựa Youl Chon Vina",
-                "slug": "cong-ty-co-phan-nhua-youl-chon-vina",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#nguyen-huu-nguyen",
+                "title": "NGUYỄN HỮU NGUYÊN",
+                "role": "Giám đốc Xí nghiệp 159",
                 "sort_order": 11,
-                "featured": false,
-                "image": "storage/production_sync/projects-industrial-project-03-1jpg-7fa9724d5fafbe92.jpg",
-                "gallery": 3
+                "image": "storage/production_sync/pictures-nguyen123jpg-d9fd62a97cf3072e.jpg"
             },
             {
                 "id": 12,
-                "source_id": "28",
-                "source_key": "https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=28",
-                "title": "Cơ sở hạ tầng KCN Việt Nam - Singapo",
-                "slug": "co-so-ha-tang-kcn-viet-nam-singapo",
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#le-van-phong",
+                "title": "LÊ VĂN PHONG",
+                "role": "Giám đốc Xí nghiệp 259",
                 "sort_order": 12,
-                "featured": false,
-                "image": "storage/production_sync/projects-infrastructure-project-01-1jpg-44b809d8aa464457.jpg",
-                "gallery": 1
+                "image": "storage/production_sync/pictures-about-leader-a-phongpng-bd10020522ebb320.png"
+            },
+            {
+                "id": 13,
+                "source_key": "https://company59.vn/gioi-thieu/ban-lanh-dao.html#nguyen-cao-ly",
+                "title": "NGUYỄN CAO LY",
+                "role": "Giám đốc Xí nghiệp 359",
+                "sort_order": 13,
+                "image": "storage/production_sync/pictures-about-leader-a-lyjpg-7db34acd6282de39.jpg"
             }
         ],
-        "investments": [
+        "subsidiaries": [
             {
                 "id": 1,
+                "source_id": "7",
+                "source_key": "https://company59.vn/cong-ty-thanh-vien/xi-nghiep-159.html",
+                "title": "Xí nghiệp 159",
+                "slug": "xi-nghiep-159",
+                "sort_order": 1,
+                "image": "storage/production_sync/pictures-members-1jpg-a5c8db8ffbcbe76f.jpg"
+            },
+            {
+                "id": 2,
+                "source_id": "2",
+                "source_key": "https://company59.vn/cong-ty-thanh-vien/xi-nghiep-259.html",
+                "title": "Xí nghiệp 259",
+                "slug": "xi-nghiep-259",
+                "sort_order": 2,
+                "image": "storage/production_sync/pictures-members-2jpg-39058ce220b978ba.jpg"
+            },
+            {
+                "id": 3,
+                "source_id": "9",
+                "source_key": "https://company59.vn/cong-ty-thanh-vien/xi-nghiep-359.html",
+                "title": "Xí nghiệp 359",
+                "slug": "xi-nghiep-359",
+                "sort_order": 3,
+                "image": "storage/production_sync/pictures-members-3jpg-dd8fc89da382be5a.jpg"
+            },
+            {
+                "id": 4,
+                "source_id": "4",
+                "source_key": "https://company59.vn/cong-ty-thanh-vien/kd-bds.html",
+                "title": "Xí Nghiệp 459",
+                "slug": "xi-nghiep-459",
+                "sort_order": 4,
+                "image": "storage/production_sync/pictures-members-4jpg-3675f06ee85e74c2.jpg"
+            },
+            {
+                "id": 5,
                 "source_id": "5",
-                "source_key": "https://company59.vn/duandautu_pic.html?duandautu_id=5",
-                "title": "Cao ốc Văn phòng Công ty 59",
-                "slug": "cao-oc-van-phong-cong-ty-59",
-                "sort_order": 1,
-                "image": "storage/production_sync/pictures-investment-project-01-1jpg-f37b2cc7b1299e6e.jpg",
-                "gallery": 2
-            },
-            {
-                "id": 2,
-                "source_id": "6",
-                "source_key": "https://company59.vn/duandautu_pic.html?duandautu_id=6",
-                "title": "Dự án Văn phòng kết hợp kinh doanh",
-                "slug": "du-an-van-phong-ket-hop-kinh-doanh",
-                "sort_order": 2,
-                "image": "storage/production_sync/pictures-investment-project-02-1jpg-a9ed3796b29767bd.jpg",
-                "gallery": 5
-            },
-            {
-                "id": 3,
-                "source_id": "7",
-                "source_key": "https://company59.vn/duandautu_pic.html?duandautu_id=7",
-                "title": "TT Thương mại - Văn hoá - Thể thao Quốc phòng",
-                "slug": "tt-thuong-mai-van-hoa-the-thao-quoc-phong",
-                "sort_order": 3,
-                "image": "storage/production_sync/pictures-investment-project-03-1jpg-ddbaae8f6422bc0b.jpg",
-                "gallery": 1
-            },
-            {
-                "id": 4,
-                "source_id": "8",
-                "source_key": "https://company59.vn/duandautu_pic.html?duandautu_id=8",
-                "title": "Trung tâm thương mại Nguyễn Kiệm",
-                "slug": "trung-tam-thuong-mai-nguyen-kiem",
-                "sort_order": 4,
-                "image": "storage/production_sync/pictures-investment-project-04-1jpg-48316932405373cb.jpg",
-                "gallery": 1
-            },
-            {
-                "id": 5,
-                "source_id": "9",
-                "source_key": "https://company59.vn/duandautu_pic.html?duandautu_id=9",
-                "title": "Khu hậu cần - kỹ thuật của Công ty",
-                "slug": "khu-hau-can-ky-thuat-cua-cong-ty",
+                "source_key": "https://company59.vn/cong-ty-thanh-vien/xi-nghiep-559.html",
+                "title": "Xí nghiệp 559",
+                "slug": "xi-nghiep-559",
                 "sort_order": 5,
-                "image": "storage/production_sync/pictures-investment-project-05-1jpg-6348fa1f758e40ba.jpg",
-                "gallery": 2
+                "image": "storage/production_sync/pictures-members-5jpg-4466a08e2bf2735c.jpg"
             }
         ],
-        "news": [
+        "hero_slides": [
             {
                 "id": 1,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-40cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-.html",
-                "title": "CÔNG TY TNHH MTV 59 KIỂM TRA CÔNG TRÌNH, PHÁT ĐỘNG ĐỢT THI ĐUA CAO ĐIỂM TẠI CÔNG TRÌNH CẢI TẠO HÀNG RÀO AN NINH CỤM KHO CÙ BỊ - GIAI ĐOẠN 2",
-                "slug": "cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-an-ninh-cum-kho-cu-bi-giai-doan-2",
+                "source_key": "https://company59.vn/#hero-slide-1",
+                "title": "TỰ HÀO LÀ NGƯỜI LÍNH<br>XÂY DỰNG VÀ BẢO VỆ TỔ QUỐC",
                 "sort_order": 1,
-                "hot": true,
-                "image": "storage/production_sync/news-company-2026-ktra-cbi-1jpg-a5fb2810f40b9831.jpg",
-                "published_at": "2026-10-13 00:00:00"
+                "image": "storage/production_sync/pictures-background-bg1jpg-6508f96e50a0a0ad.jpg"
             },
             {
                 "id": 2,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500scong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-v.html",
-                "title": "CÔNG TY TNHH MTV 59 TỔ CHỨC GIẢI PICKLEBALL MỞ RỘNG CHÀO MỪNG 96 NĂM NGÀY THÀNH LẬP HỘI LIÊN HIỆP PHỤ NỮ VIỆT NAM 20/10",
-                "slug": "cong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-viet-nam-2010",
+                "source_key": "https://company59.vn/#hero-slide-2",
+                "title": "VINH DỰ LÀ ĐƠN VỊ THI CÔNG<br>TRUNG TÂM SỞ CHỈ HUY BỘ QUỐC PHÒNG",
                 "sort_order": 2,
-                "hot": true,
-                "image": "storage/production_sync/news-company-2026-pick201jpg-3f8107fec438b0d6.jpg",
-                "published_at": "2026-10-16 00:00:00"
+                "image": "storage/production_sync/pictures-background-bg2jpg-c2a031cd00d14c26.jpg"
             },
             {
                 "id": 3,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoclorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-1.html",
-                "title": "CÔNG TY TNHH MTV 59 TỔ CHỨC LỄ ĐỘNG THỔ THI CÔNG CÔNG TRÌNH KHU DU LỊCH SINH THÁI ĐẢO PHÚ QUỐC",
-                "slug": "cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoc",
+                "source_key": "https://company59.vn/#hero-slide-3",
+                "title": "AN TOÀN<br>HIỆU QUẢ<br>TỪNG BƯỚC PHÁT TRIỂN VỮNG CHẮC",
                 "sort_order": 3,
-                "hot": true,
-                "image": "storage/production_sync/news-company-2026-pq-2jpg-591d85a64b9cf83d.jpg",
-                "published_at": "2026-09-12 00:00:00"
+                "image": "storage/production_sync/pictures-background-bg3jpg-a6c17c3ba36a922d.jpg"
+            }
+        ],
+        "videos": [
+            {
+                "id": 1,
+                "source_key": "https://company59.vn/view-video.html?gioithieu_id=33",
+                "source_id": "Q1nauzqN6bI",
+                "title": "Công ty 59 - 40 năm xây dựng và phát triển",
+                "youtube_id": "Q1nauzqN6bI",
+                "sort_order": 1,
+                "image": "storage/production_sync/pictures-video-videojpg-1e61ecf606cd928b.jpg"
+            },
+            {
+                "id": 2,
+                "source_key": "https://company59.vn/view-video.html?gioithieu_id=46",
+                "source_id": "fsTy-VxiyMc",
+                "title": "Công ty 59 - Khúc hát tự hào",
+                "youtube_id": "fsTy-VxiyMc",
+                "sort_order": 2,
+                "image": "storage/production_sync/pictures-logo-logo-vi-mpng-a013a671b0b23570.png"
+            }
+        ],
+        "equipment": [],
+        "history": [
+            {
+                "id": 1,
+                "source_key": "https://company59.vn/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html#stage-1",
+                "title": "Công ty 59",
+                "year": 1975,
+                "sort_order": 1,
+                "image": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg"
+            },
+            {
+                "id": 2,
+                "source_key": "https://company59.vn/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html#stage-2",
+                "title": "Công ty 56",
+                "year": 1971,
+                "sort_order": 2,
+                "image": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg"
+            },
+            {
+                "id": 3,
+                "source_key": "https://company59.vn/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html#stage-3",
+                "title": "Quá trình sáp nhập",
+                "year": 1999,
+                "sort_order": 3,
+                "image": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg"
             },
             {
                 "id": 4,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-2doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tie.html",
-                "title": "Đoàn công tác Công ty 59/BTTM tham dự Lễ khai giảng và khánh thành công trình lớp học tại Trường THCS Tiên Lữ",
-                "slug": "doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tien-lu",
+                "source_key": "https://company59.vn/gioi-thieu/lich-su-hinh-thanh-va-phat-trien.html#stage-4",
+                "title": "Công ty TNHH MTV 59",
+                "year": 2010,
                 "sort_order": 4,
-                "hot": true,
-                "image": "storage/production_sync/news-company-2026-khai-giang-5926jpg-ec66c1ebb3f090c2.jpg",
-                "published_at": "2026-09-05 00:00:00"
-            },
+                "image": "storage/production_sync/pictures-about-historyjpg-ae5865854c5b39b7.jpg"
+            }
+        ],
+        "capacity": [],
+        "recruitment": [
             {
-                "id": 5,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-3cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026.html",
-                "title": "CÔNG TY 59 TỔ CHỨC KIỂM TRA ĐIỀU LỆNH ĐỘI NGŨ VÀ ĐIỀU LỆNH QUẢN LÝ BỘ ĐỘI NĂM 2026",
-                "slug": "cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026",
-                "sort_order": 5,
-                "hot": true,
-                "image": "storage/production_sync/news-company-2026-ktdl1jpg-383df9cd4ec6d265.jpg",
-                "published_at": "2026-07-24 00:00:00"
-            },
-            {
-                "id": 6,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung--ky-niem-49-nam-ngay-truyen-thong-cong-ty.html",
-                "title": "CÔNG TY 59 TỔ CHỨC CHƯƠNG TRÌNH GIAO LƯU, TEAMBUILDING NĂM 2026 TRONG CHUỖI HOẠT ĐỘNG CHÀO MỪNG KỶ NIỆM 49 NĂM NGÀY TRUYỀN THỐNG CÔNG TY",
-                "slug": "cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung-ky-niem-49-nam-ngay-truyen-thong-cong-ty",
-                "sort_order": 6,
-                "hot": false,
-                "image": "storage/production_sync/news-company-2026-teambuild2jpg-488caa6006f2b6b9.jpg",
-                "published_at": "2026-07-20 00:00:00"
-            },
-            {
-                "id": 7,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-16.html",
-                "title": "HỘI KHOA HỌC KỸ THUẬT XÂY DỰNG TP. HỒ CHÍ MINH THĂM VÀ LÀM VIỆC TẠI CÔNG TY TNHH MTV 59",
-                "slug": "hoi-khoa-hoc-ky-thuat-xay-dung-tp-ho-chi-minh-tham-va-lam-viec-tai-cong-ty-tnhh-mtv-59",
-                "sort_order": 7,
-                "hot": false,
-                "image": "storage/production_sync/pictures-news-company-hcmcons1jpg-8e190ff3dd178cb3.jpg",
-                "published_at": "2026-07-13 00:00:00"
-            },
-            {
-                "id": 8,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-–-0772026.html",
-                "title": "GIẢI PICKLEBALL MỞ RỘNG CHÀO MỪNG 49 NĂM NGÀY TRUYỀN THỐNG CÔNG TY (07/7/1977 – 07/7/2026)",
-                "slug": "giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-0772026",
-                "sort_order": 8,
-                "hot": false,
-                "image": "storage/production_sync/pictures-news-company-pick2026jpg-0cbda71d44beb55f.jpg",
-                "published_at": "2026-07-03 00:00:00"
-            },
-            {
-                "id": 9,
-                "source_key": "https://company59.vn/tin-tuc/tin-cong-ty/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083.html",
-                "title": "Hội Phụ nữ cơ sở Công ty 59 tổ chức gặp mặt hội viên phụ nữ trong đơn vị nhân kỷ niệm 115 năm Ngày Quốc tế phụ nữ 08/3",
-                "slug": "hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083",
-                "sort_order": 9,
-                "hot": false,
-                "image": "storage/production_sync/pictures-news-company-2pn25jpg-8c5f33e04b894118.jpg",
-                "published_at": "2025-03-07 00:00:00"
-            },
-            {
-                "id": 10,
-                "source_key": "https://company59.vn/tin-tuc/tin-tuc-cong-trinh/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa-1.html",
-                "title": "Phát động thi đua và tặng quà đoàn viên tại công trình xa",
-                "slug": "phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa",
-                "sort_order": 10,
-                "hot": false,
-                "image": "storage/production_sync/pictures-news-company-hdat1jpg-7e43b0f7fb900ecc.jpg",
-                "published_at": "2024-01-23 00:00:00"
-            },
-            {
-                "id": 11,
-                "source_key": "https://company59.vn/tin-tuc/tin-tuc-cong-trinh/le-phat-dong-thi-dua-bien-dao-que-huong.html",
-                "title": "Lễ phát động thi đua \"Biển đảo quê hương\"",
-                "slug": "le-phat-dong-thi-dua-bien-dao-que-huong",
-                "sort_order": 11,
-                "hot": false,
-                "image": "storage/production_sync/pictures-p1220366jpg-93c22eded947eacf.jpg",
-                "published_at": "2026-11-17 06:29:28"
-            },
-            {
-                "id": 12,
-                "source_key": "https://company59.vn/tin-tuc/tin-thi-truong/thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac.html",
-                "title": "Thị trường căn hộ dưới một tỷ đồng khởi sắc",
-                "slug": "thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac",
-                "sort_order": 12,
-                "hot": false,
-                "image": "images/hero/hero_banner_civil_landmark.jpg",
-                "published_at": "2026-11-17 06:29:29"
+                "id": 1,
+                "source_key": "https://company59.vn/tuyen-dung/vi-tri-tuyen-dung.html#vi-tri-1",
+                "title": "02 Nam kỹ sư Xây dựng",
+                "quantity": 2,
+                "sort_order": 1,
+                "image": "storage/production_sync/pictures-recruitment-2jpg-7f721bcefb450f6c.jpg"
             }
         ]
     },
     "pruned_demo_rows": {
         "projects": [],
         "investments": [],
-        "news": []
+        "news": [],
+        "leadership": [],
+        "subsidiaries": [],
+        "hero_slides": [],
+        "videos": [],
+        "equipment": [],
+        "history": [],
+        "capacity": [],
+        "recruitment": []
     },
+    "partial_groups": [],
+    "skipped_groups": [
+        "equipment",
+        "capacity"
+    ],
     "redirects": {
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-40cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-.html": "/tin-tuc/cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-an-ninh-cum-kho-cu-bi-giai-doan-2",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-40cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-": "/tin-tuc/cong-ty-tnhh-mtv-59-kiem-tra-cong-trinh-phat-dong-dot-thi-dua-cao-diem-tai-cong-trinh-cai-tao-hang-rao-an-ninh-cum-kho-cu-bi-giai-doan-2",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500scong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-v.html": "/tin-tuc/cong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-viet-nam-2010",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500scong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-v": "/tin-tuc/cong-ty-tnhh-mtv-59-to-chuc-giai-pickleball-mo-rong-chao-mung-96-nam-ngay-thanh-lap-hoi-lien-hiep-phu-nu-viet-nam-2010",
-        "/tin-tuc/tin-cong-ty/cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoclorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-1.html": "/tin-tuc/cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoc",
-        "/tin-tuc/tin-cong-ty/cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoclorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-1": "/tin-tuc/cong-ty-tnhh-mtv-59-to-chuc-le-dong-tho-thi-cong-cong-trinh-khu-du-lich-sinh-thai-dao-phu-quoc",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-2doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tie.html": "/tin-tuc/doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tien-lu",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-2doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tie": "/tin-tuc/doan-cong-tac-cong-ty-59bttm-tham-du-le-khai-giang-va-khanh-thanh-cong-trinh-lop-hoc-tai-truong-thcs-tien-lu",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-3cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026.html": "/tin-tuc/cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-3cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026": "/tin-tuc/cong-ty-59-to-chuc-kiem-tra-dieu-lenh-doi-ngu-va-dieu-lenh-quan-ly-bo-doi-nam-2026",
-        "/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung--ky-niem-49-nam-ngay-truyen-thong-cong-ty.html": "/tin-tuc/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung-ky-niem-49-nam-ngay-truyen-thong-cong-ty",
-        "/tin-tuc/tin-cong-ty/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung--ky-niem-49-nam-ngay-truyen-thong-cong-ty": "/tin-tuc/cong-ty-59-to-chuc-chuong-trinh-giao-luu-teambuilding-nam-2026-trong-chuoi-hoat-dong-chao-mung-ky-niem-49-nam-ngay-truyen-thong-cong-ty",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-16.html": "/tin-tuc/hoi-khoa-hoc-ky-thuat-xay-dung-tp-ho-chi-minh-tham-va-lam-viec-tai-cong-ty-tnhh-mtv-59",
-        "/tin-tuc/tin-cong-ty/lorem-ipsum-is-simply-dummy-text-of-the-printing-and-typesetting-industry-lorem-ipsum-has-been-the-industrys-standard-dummy-text-ever-since-the-1500s-16": "/tin-tuc/hoi-khoa-hoc-ky-thuat-xay-dung-tp-ho-chi-minh-tham-va-lam-viec-tai-cong-ty-tnhh-mtv-59",
-        "/tin-tuc/tin-cong-ty/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-–-0772026.html": "/tin-tuc/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-0772026",
-        "/tin-tuc/tin-cong-ty/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-–-0772026": "/tin-tuc/giai-pickleball-mo-rong-chao-mung-49-nam-ngay-truyen-thong-cong-ty-0771977-0772026",
-        "/tin-tuc/tin-cong-ty/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083.html": "/tin-tuc/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083",
-        "/tin-tuc/tin-cong-ty/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083": "/tin-tuc/hoi-phu-nu-co-so-cong-ty-59-to-chuc-gap-mat-hoi-vien-phu-nu-trong-don-vi-nhan-ky-niem-115-nam-ngay-quoc-te-phu-nu-083",
-        "/tin-tuc/tin-tuc-cong-trinh/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa-1.html": "/tin-tuc/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa",
-        "/tin-tuc/tin-tuc-cong-trinh/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa-1": "/tin-tuc/phat-dong-thi-dua-va-tang-qua-doan-vien-tai-cong-trinh-xa",
-        "/tin-tuc/tin-tuc-cong-trinh/le-phat-dong-thi-dua-bien-dao-que-huong.html": "/tin-tuc/le-phat-dong-thi-dua-bien-dao-que-huong",
-        "/tin-tuc/tin-tuc-cong-trinh/le-phat-dong-thi-dua-bien-dao-que-huong": "/tin-tuc/le-phat-dong-thi-dua-bien-dao-que-huong",
-        "/tin-tuc/tin-thi-truong/thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac.html": "/tin-tuc/thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac",
-        "/tin-tuc/tin-thi-truong/thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac": "/tin-tuc/thi-truong-can-ho-duoi-mot-ty-dong-khoi-sac"
+        "/cong-ty-thanh-vien/xi-nghiep-159.html": "/cong-ty-thanh-vien/xi-nghiep-159",
+        "/cong-ty-thanh-vien/xi-nghiep-259.html": "/cong-ty-thanh-vien/xi-nghiep-259",
+        "/cong-ty-thanh-vien/xi-nghiep-359.html": "/cong-ty-thanh-vien/xi-nghiep-359",
+        "/cong-ty-thanh-vien/kd-bds.html": "/cong-ty-thanh-vien/xi-nghiep-459",
+        "/cong-ty-thanh-vien/kd-bds": "/cong-ty-thanh-vien/xi-nghiep-459",
+        "/cong-ty-thanh-vien/xi-nghiep-559.html": "/cong-ty-thanh-vien/xi-nghiep-559"
     },
     "warnings": [
-        "Fetch error (attempt 1): http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg — cURL error 28: Resolving timed out after 10000 milliseconds (see https://curl.se/libcurl/c/libcurl-errors.html) for http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg",
-        "Fetch error (attempt 2): http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg — cURL error 28: Resolving timed out after 10017 milliseconds (see https://curl.se/libcurl/c/libcurl-errors.html) for http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg",
-        "Fetch error (attempt 3): http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg — cURL error 28: Resolving timed out after 10020 milliseconds (see https://curl.se/libcurl/c/libcurl-errors.html) for http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg",
-        "Image download failed: http://m.f25.img.vnecdn.net/2014/10/08/Phoi-canh-hang-rao-Green-Park4-6207-8800-1412728965.jpg"
+        "No live equipment source at /nang-luc.html; group left unchanged (no placeholder content invented).",
+        "No live capacity source at /bao-cao.html; group left unchanged (no placeholder content invented)."
     ]
 }
