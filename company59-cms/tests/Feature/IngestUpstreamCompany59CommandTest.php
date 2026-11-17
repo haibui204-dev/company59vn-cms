@@ -331,6 +331,177 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         $this->assertSame(['storage/production_sync/keep-1.jpg', 'storage/production_sync/keep-2.jpg'], $entry['gallery_images']);
     }
 
+    public function test_failed_cover_marks_group_partial_and_preserves_json(): void
+    {
+        $projectsBefore = (string) File::get($this->jsonDirectory.'/projects.json');
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([
+                [
+                    'title' => 'Broken cover row',
+                    'cover' => 'https://company59.vn/media/partial-cover-broken.jpg',
+                    'gallery' => 'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=81',
+                ],
+                [
+                    'title' => 'Good cover row',
+                    'cover' => 'https://company59.vn/media/partial-cover-good.jpg',
+                    'gallery' => 'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=82',
+                ],
+            ]),
+            'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=81' => $this->galleryPage([]),
+            'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=82' => $this->galleryPage([]),
+            'https://company59.vn/media/partial-cover-broken.jpg' => 'not an image',
+        ]);
+
+        [$exit, $output] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 2,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertStringContainsString('Partial projects media', $output);
+        $this->assertSame($projectsBefore, (string) File::get($this->jsonDirectory.'/projects.json'));
+
+        // The group is incomplete, so even the record whose cover resolved must
+        // not be persisted onto a renumbered (wrong) demo row.
+        $this->assertNull(
+            DB::table('congtrinhxaydung')
+                ->where('migration_source_key', 'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=82')
+                ->first()
+        );
+    }
+
+    public function test_all_covers_failed_skips_destructive_prune(): void
+    {
+        $this->replaceProjectRow(18, [
+            'migration_source_key' => null,
+            'image' => 'images/hero/hero-civil-landmark.jpg',
+            'image_og' => 'images/hero/hero-civil-landmark.jpg',
+            'slug' => 'demo-row-18-media',
+        ]);
+
+        $projectsBefore = (string) File::get($this->jsonDirectory.'/projects.json');
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Cover always broken',
+                'cover' => 'https://company59.vn/media/all-covers-broken.jpg',
+                'gallery' => 'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=83',
+            ]]),
+            'https://company59.vn/congtrinhxaydung_pic.html?congtrinhxaydung_id=83' => $this->galleryPage([]),
+            'https://company59.vn/media/all-covers-broken.jpg' => 'not an image',
+        ]);
+
+        [$exit, $output] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+            '--allow-destructive' => true,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertStringContainsString('Partial projects media', $output);
+        $this->assertSame($projectsBefore, (string) File::get($this->jsonDirectory.'/projects.json'));
+        $this->assertNotNull(DB::table('congtrinhxaydung')->where('congtrinhxaydung_id', 18)->first());
+    }
+
+    public function test_failed_gallery_image_preserves_existing_gallery_and_json(): void
+    {
+        $this->replaceProjectRow(1, [
+            'migration_source_key' => self::PROJECT_KEY,
+            'slug' => 'gallery-subset-preserve',
+            'image' => 'storage/production_sync/gallery-subset-old-cover.jpg',
+            'image_og' => 'storage/production_sync/gallery-subset-old-cover.jpg',
+        ]);
+
+        DB::table('congtrinhxaydung_image')->where('congtrinhxaydung_id', 1)->delete();
+        DB::table('congtrinhxaydung_image')->insert([
+            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/subset-keep-1.jpg', 'caption' => 'keep', 'image_sort_order' => 1],
+            ['congtrinhxaydung_id' => 1, 'image' => 'storage/production_sync/subset-keep-2.jpg', 'caption' => 'keep', 'image_sort_order' => 2],
+        ]);
+
+        $this->writeProjectsJson([[
+            'migration_source_key' => self::PROJECT_KEY,
+            'project_type' => 'construction',
+            'gallery_images' => ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
+        ]]);
+
+        $this->fakeUpstream([
+            self::CATEGORY_URL => $this->projectPage([[
+                'title' => 'Gallery subset preserve',
+                'cover' => 'https://company59.vn/media/gallery-subset-cover.jpg',
+                'gallery' => self::PROJECT_KEY,
+            ]]),
+            self::PROJECT_KEY => $this->galleryPage([
+                'https://company59.vn/media/gallery-subset-ok.jpg',
+                'https://company59.vn/media/gallery-subset-broken.jpg',
+            ]),
+            'https://company59.vn/media/gallery-subset-broken.jpg' => 'not an image',
+        ]);
+
+        [$exit, $output] = $this->ingest([
+            '--write' => true,
+            '--only' => 'projects',
+            '--limit' => 1,
+        ]);
+
+        $this->assertSame(Command::SUCCESS, $exit);
+        $this->assertStringContainsString('Gallery image unavailable', $output);
+
+        $images = DB::table('congtrinhxaydung_image')
+            ->where('congtrinhxaydung_id', 1)
+            ->orderBy('image_sort_order')
+            ->pluck('image')
+            ->all();
+
+        $this->assertSame(
+            ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
+            $images
+        );
+
+        $written = json_decode((string) File::get($this->jsonDirectory.'/projects.json'), true);
+        $entry = collect($written)->firstWhere('migration_source_key', self::PROJECT_KEY);
+
+        $this->assertNotNull($entry);
+        $this->assertSame(
+            ['storage/production_sync/subset-keep-1.jpg', 'storage/production_sync/subset-keep-2.jpg'],
+            $entry['gallery_images']
+        );
+    }
+
+    public function test_malformed_news_candidate_marks_group_incomplete_and_preserves_json(): void
+    {
+        $newsBefore = (string) File::get($this->jsonDirectory.'/news.json');
+        $newsCountBefore = DB::table('news')->count();
+
+        $this->assertNotNull(DB::table('news')->where('news_id', 2)->first());
+
+        $this->fakeUpstream([
+            'https://company59.vn/tin-tuc/tin-cong-ty.html' => $this->newsListPage([
+                ['url' => 'https://company59.vn/tin-tuc/tin-cong-ty/malformed-candidate.html', 'title' => ''],
+                ['url' => 'https://company59.vn/tin-tuc/tin-cong-ty/valid-candidate.html', 'title' => 'Valid news candidate'],
+            ]),
+            'https://company59.vn/tin-tuc/tin-cong-ty/valid-candidate.html' => $this->newsDetailPage('Valid news candidate'),
+        ]);
+
+        [$exit, $output] = $this->ingest([
+            '--write' => true,
+            '--only' => 'news',
+            '--limit' => 1,
+            '--allow-destructive' => true,
+        ]);
+
+        // A partial fetch clears every group, which is the command's existing
+        // "nothing complete was fetched" failure path.
+        $this->assertSame(Command::FAILURE, $exit);
+        $this->assertStringContainsString('Partial news fetch', $output);
+        $this->assertSame($newsBefore, (string) File::get($this->jsonDirectory.'/news.json'));
+        $this->assertSame($newsCountBefore, DB::table('news')->count());
+        $this->assertNotNull(DB::table('news')->where('news_id', 2)->first());
+        $this->assertNull(DB::table('news')->where('news_id', 1)->value('migration_source_key'));
+    }
+
     public function test_demo_prune_requires_allow_destructive_and_demo_signature(): void
     {
         DB::table('congtrinhxaydung_description')->where('congtrinhxaydung_id', 18)->delete();
@@ -463,6 +634,31 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         }
 
         return $html.'</div></body></html>';
+    }
+
+    /**
+     * @param  list<array{url: string, title: string}>  $links
+     */
+    private function newsListPage(array $links): string
+    {
+        $html = '<html><body><div class="news-list">';
+
+        foreach ($links as $link) {
+            $url = htmlspecialchars($link['url'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $title = htmlspecialchars($link['title'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $titleAttribute = $link['title'] === '' ? '' : ' title="'.$title.'"';
+            $html .= '<a data-details="'.$url.'"'.$titleAttribute.'>'.$title.'</a>';
+        }
+
+        return $html.'</div></body></html>';
+    }
+
+    private function newsDetailPage(string $title): string
+    {
+        return '<html><body><div class="detail-news"><div class="news-text">'
+            .'<h3>'.htmlspecialchars($title, ENT_QUOTES | ENT_HTML5, 'UTF-8').'</h3>'
+            .'<p>Noi dung chi tiet cua bai viet du phong cho phan intro cua trang tin tuc.</p>'
+            .'</div></div></body></html>';
     }
 
     /** @return list<array<string, mixed>> */

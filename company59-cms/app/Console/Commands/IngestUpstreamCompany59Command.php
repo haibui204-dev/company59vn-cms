@@ -167,6 +167,7 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         $this->prepareMedia($records);
+        $this->flagMediaIncompleteGroups($records);
         $this->renumberRecords($records);
         $this->renderPreview($records);
 
@@ -265,6 +266,36 @@ class IngestUpstreamCompany59Command extends Command
                 $group,
                 $fetched,
                 max($expected, $fetched + 1)
+            );
+            $records[$group] = [];
+        }
+    }
+
+    /**
+     * A cover that could not be localised makes the record unpersistable. Dropping
+     * just that record would shift every following sort_order onto the wrong demo
+     * row, so the whole group is treated as incomplete media.
+     */
+    private function flagMediaIncompleteGroups(array &$records): void
+    {
+        foreach (['projects', 'investments', 'news'] as $group) {
+            $failed = 0;
+
+            foreach ($records[$group] as $record) {
+                if (! empty($record['skip'])) {
+                    $failed++;
+                }
+            }
+
+            if ($failed === 0) {
+                continue;
+            }
+
+            $this->partialGroups[$group] = true;
+            $this->warnings[] = sprintf(
+                'Partial %s media (%d record(s) missing required media); skipping writes, normalized JSON and demo prune for this group.',
+                $group,
+                $failed
             );
             $records[$group] = [];
         }
@@ -542,17 +573,23 @@ class IngestUpstreamCompany59Command extends Command
 
                 $url = $this->absoluteUrl($anchor->getAttribute('data-details'));
 
-                if ($url === null || isset($seen[$url])) {
+                if ($url !== null && isset($seen[$url])) {
+                    $this->groupDuplicates['news']++;
+
                     continue;
                 }
 
+                // Count the candidate before validating it: an anchor we cannot
+                // parse is missing content, not an absent upstream link.
+                $pageLinks++;
                 $title = $this->normaliseText($anchor->getAttribute('title') ?: $anchor->textContent);
 
-                if ($title === '') {
+                if ($url === null || $title === '') {
+                    $this->groupIncomplete['news'] = true;
+
                     continue;
                 }
 
-                $pageLinks++;
                 $seen[$url] = true;
                 $links[] = [
                     'url' => $url,
@@ -764,13 +801,30 @@ class IngestUpstreamCompany59Command extends Command
         }
 
         $gallery = [];
+        $failed = false;
 
         foreach ($galleryUrls as $url) {
             $path = $this->localise($url, $record['slug_base']);
 
-            if ($path !== null && $path !== $cover) {
+            if ($path === null) {
+                $failed = true;
+
+                continue;
+            }
+
+            if ($path !== $cover) {
                 $gallery[] = $path;
             }
+        }
+
+        if ($failed) {
+            // A partial gallery is not the upstream gallery: keep the rows we
+            // already have instead of replacing them with a subset.
+            $this->warnings[] = 'Gallery image unavailable, keeping existing images: '.$record['title_vi'];
+            $record['gallery'] = null;
+            $record['gallery_unknown'] = true;
+
+            return;
         }
 
         $record['gallery'] = array_values(array_unique($gallery));
