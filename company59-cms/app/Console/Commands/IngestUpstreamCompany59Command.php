@@ -2567,26 +2567,44 @@ class IngestUpstreamCompany59Command extends Command
             return;
         }
 
-        $existing = DB::table('redirects')->where('source_path', $source)->value('is_active');
+        // The is_active guard lives in the write itself: an owner deactivation
+        // that lands after any earlier read still wins, because this statement
+        // then matches no row instead of retargeting or reactivating it.
+        $updated = DB::table('redirects')
+            ->where('source_path', $source)
+            ->where('is_active', true)
+            ->update([
+                'target_path' => $target,
+                'updated_at' => now(),
+            ]);
 
-        // An owner-deactivated redirect is a deliberate decision: a reseed must
-        // neither reactivate it nor retarget it.
-        if ($existing !== null && ! (bool) $existing) {
+        if ($updated > 0) {
+            $this->redirects[$source] = $target;
+
             return;
         }
 
-        DB::table('redirects')->updateOrInsert(
-            ['source_path' => $source],
-            [
-                'target_path' => $target,
-                'status_code' => 301,
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]
-        );
+        // Nothing active was retargeted. Either the owner disabled this
+        // redirect (a deliberate decision a reseed must not undo) or the
+        // source has no row yet and needs an initial 301.
+        if (DB::table('redirects')->where('source_path', $source)->exists()) {
+            return;
+        }
 
-        $this->redirects[$source] = $target;
+        // insertOrIgnore keeps the create atomic: the unique source_path index
+        // absorbs a row another writer added after the existence check.
+        $inserted = DB::table('redirects')->insertOrIgnore([
+            'source_path' => $source,
+            'target_path' => $target,
+            'status_code' => 301,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        if ($inserted > 0) {
+            $this->redirects[$source] = $target;
+        }
     }
 
     private function pruneSupersededDemoRows(array $persisted, array $only): array

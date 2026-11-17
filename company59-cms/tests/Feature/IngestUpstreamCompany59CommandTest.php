@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Console\Commands\IngestUpstreamCompany59Command;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use ReflectionMethod;
 use Tests\TestCase;
 
 /**
@@ -210,6 +212,59 @@ class IngestUpstreamCompany59CommandTest extends TestCase
         $this->assertNotNull($redirect);
         $this->assertSame(0, (int) $redirect->is_active);
         $this->assertSame('/cong-trinh/owner-managed-target', $redirect->target_path);
+    }
+
+    public function test_redirect_write_is_atomic_and_does_not_reactivate_an_owner_disabled_row(): void
+    {
+        DB::table('redirects')->insert([
+            'source_path' => '/cong-trinh/atomic-race-source',
+            'target_path' => '/cong-trinh/owner-managed-target',
+            'status_code' => 301,
+            'is_active' => false,
+            'hit_count' => 0,
+        ]);
+
+        $connection = DB::connection();
+        $connection->flushQueryLog();
+        $connection->enableQueryLog();
+
+        try {
+            // Drive the redirect write directly so the assertion covers the
+            // guarded statement, not an upstream fetch.
+            $command = new IngestUpstreamCompany59Command;
+            (new ReflectionMethod($command, 'recordRedirect'))
+                ->invoke($command, '/cong-trinh/atomic-race-source', '/cong-trinh/atomic-race-target');
+        } finally {
+            $connection->disableQueryLog();
+        }
+
+        $statements = array_values(array_filter(
+            $connection->getQueryLog(),
+            static fn (array $entry): bool => str_contains((string) $entry['query'], 'redirects')
+        ));
+
+        $this->assertNotEmpty($statements);
+
+        // An owner-disabled row must make the guarded UPDATE affect zero rows.
+        // It must also be the first statement touching redirects: there is no
+        // separate is_active read left for a deactivation to race against.
+        $this->assertStringStartsWith('update', strtolower((string) $statements[0]['query']));
+        $this->assertStringContainsString('is_active', (string) $statements[0]['query']);
+        $this->assertContains(true, $statements[0]['bindings'], 'The UPDATE must guard on is_active = true.');
+
+        // Affected rows == 0 for an owner-disabled row: it must neither be
+        // retargeted nor reactivated, and no duplicate row may be inserted.
+        $redirect = DB::table('redirects')
+            ->where('source_path', '/cong-trinh/atomic-race-source')
+            ->first();
+
+        $this->assertNotNull($redirect);
+        $this->assertSame(0, (int) $redirect->is_active);
+        $this->assertSame('/cong-trinh/owner-managed-target', $redirect->target_path);
+        $this->assertSame(
+            1,
+            DB::table('redirects')->where('source_path', '/cong-trinh/atomic-race-source')->count()
+        );
     }
 
     public function test_repeated_slug_changes_collapse_every_redirect_to_one_hop(): void
