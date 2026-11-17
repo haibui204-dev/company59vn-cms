@@ -7,10 +7,15 @@ use Illuminate\Database\Seeder;
 /**
  * Environment-aware entry point.
  *
- * In local/testing every classified seeder runs, in the historical order, so
- * `migrate:fresh --seed` still provides demo data. In production the demo and
- * unverified seeders are never called; production goes through ProductionSeeder,
- * which refuses to write content until OD-14 is approved.
+ * - production: ProductionSeeder, which refuses to write content until OD-14 is
+ *   approved.
+ * - testing: the historical demo/fixture set, because CI builds the shared
+ *   database/testing.sqlite once with `migrate:fresh --seed` and the suite
+ *   depends on that fixture.
+ * - local: the real baseline only (structural rows plus the production_sync
+ *   content snapshot). Demo and unverified content is written only when the
+ *   owner opts in with DEMO_SEED=true, or when OD-14 is approved.
+ * - staging: the structural baseline; demo content is never seeded there.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -22,6 +27,12 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
-        $this->call(SeederInventory::forEnvironment(app()->environment()));
+        if (SeederInventory::demoSeedingEnabled()) {
+            $this->call(SeederInventory::demoSeeders());
+
+            return;
+        }
+
+        $this->call(SeederInventory::baselineSeeders());
     }
 }

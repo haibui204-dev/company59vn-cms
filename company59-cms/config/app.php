@@ -23,6 +23,22 @@ return [
     'bootstrap_admin_password'  => env('BOOTSTRAP_ADMIN_PASSWORD'),
     'bootstrap_editor_password' => env('BOOTSTRAP_EDITOR_PASSWORD'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Demo seeding opt-in
+    |--------------------------------------------------------------------------
+    | `migrate:fresh --seed` seeds the real baseline outside testing. Demo and
+    | unverified content is written only when this flag is true in local, or
+    | when the OD-14 owner decision is approved. Testing always seeds the demo
+    | fixture because the shared database/testing.sqlite is built that way.
+    */
+    'demo_seed' => (bool) env('DEMO_SEED', false),
+
+    // Directory holding the production_sync JSON snapshot. Empty falls back to
+    // storage/migration/company59/normalized/production_sync (set by the seed
+    // tests to a deterministic fixture).
+    'production_sync_path' => env('PRODUCTION_SYNC_PATH'),
+
     // Comma-separated proxy IPs or '*' behind a TLS-terminating proxy.
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 

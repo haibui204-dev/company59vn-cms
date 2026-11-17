@@ -1,0 +1,72 @@
+[
+    {
+        "migration_source_key": "https://fixture.test/congtrinhxaydung_pic.html?congtrinhxaydung_id=1",
+        "project_type": "construction",
+        "category_id": 1,
+        "title_vi": "Công trình thật số một",
+        "title_en": "Real project one",
+        "slug": "cong-trinh-that-so-mot",
+        "investor": "Ban QLDA 678",
+        "location": "Hà Nội",
+        "scale": "Diện tích sàn 5.100 m2",
+        "execution_time": "2020 - 2021",
+        "total_capital": "",
+        "land_area": "5.100 m2",
+        "featured_image": "storage/production_sync/fixture-project-1.jpg",
+        "gallery_images": [
+            "storage/production_sync/fixture-project-1-a.jpg"
+        ],
+        "summary": "Tóm tắt công trình thật số một.",
+        "content_html": "<p>Nội dung công trình thật số một.</p>",
+        "is_featured": true,
+        "is_active": true,
+        "sort_order": 1
+    },
+    {
+        "migration_source_key": "https://fixture.test/congtrinhxaydung_pic.html?congtrinhxaydung_id=2",
+        "project_type": "construction",
+        "category_id": 2,
+        "title_vi": "Công trình thật số hai",
+        "title_en": "Real project two",
+        "slug": "cong-trinh-that-so-hai",
+        "investor": "Ban QLDA 59",
+        "location": "Hải Phòng",
+        "scale": "",
+        "execution_time": "",
+        "total_capital": "",
+        "land_area": "",
+        "featured_image": "storage/production_sync/fixture-project-2.jpg",
+        "gallery_images": [
+            "storage/production_sync/fixture-project-2-a.jpg",
+            "storage/production_sync/fixture-project-2-b.jpg"
+        ],
+        "summary": "Tóm tắt công trình thật số hai.",
+        "content_html": "<p>Nội dung công trình thật số hai.</p>",
+        "is_featured": false,
+        "is_active": true,
+        "sort_order": 2
+    },
+    {
+        "migration_source_key": "https://fixture.test/duandautu_pic.html?duandautu_id=1",
+        "project_type": "investment",
+        "category_id": 0,
+        "title_vi": "Dự án đầu tư thật số một",
+        "title_en": "Real investment one",
+        "slug": "du-an-dau-tu-that-so-mot",
+        "investor": "Công ty 59",
+        "location": "Thành phố Hồ Chí Minh",
+        "scale": "Cao ốc văn phòng 12 tầng",
+        "execution_time": "2022 - 2023",
+        "total_capital": "74.624.000.000 đồng",
+        "land_area": "1.400 m2",
+        "featured_image": "storage/production_sync/fixture-investment-1.jpg",
+        "gallery_images": [
+            "storage/production_sync/fixture-investment-1-a.jpg"
+        ],
+        "summary": "Tóm tắt dự án đầu tư thật số một.",
+        "content_html": "<p>Nội dung dự án đầu tư thật số một.</p>",
+        "is_featured": false,
+        "is_active": true,
+        "sort_order": 1
+    }
+]

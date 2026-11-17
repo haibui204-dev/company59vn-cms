@@ -8,15 +8,19 @@
  *   - demo          : fabricated demo records or definitively fake values
  *   - unverified    : content that has not been signed off by the owner (OD-14)
  *
- * Demo and unverified seeders may only run in local/testing. Production content
- * is supplied by the owner (OD-14) and seeded through ProductionSeeder. This file
- * is deliberately data-only so that the inventory, the environment gate and the
- * production data check all read the same source of truth.
+ * Demo and unverified seeders may only run in local/testing, and DatabaseSeeder
+ * only runs them when SeederInventory::demoSeedingEnabled() allows it: always in
+ * testing (the shared CI fixture), and in local only with DEMO_SEED=true or an
+ * approved OD-14 owner decision. Production content is supplied by the owner
+ * (OD-14) and seeded through ProductionSeeder. This file is deliberately
+ * data-only so that the inventory, the environment gate and the production data
+ * check all read the same source of truth.
  *
  * Do not invent production content. OD-14 remains the owner gate.
  */
 
 use Database\Seeders\AwardSeeder;
+use Database\Seeders\BaselineSettingSeeder;
 use Database\Seeders\CapacityReportSeeder;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\CongtrinhxaydungSeeder;
@@ -34,24 +38,34 @@ use Database\Seeders\LanguageSeeder;
 use Database\Seeders\LeadershipSeeder;
 use Database\Seeders\MenuSeeder;
 use Database\Seeders\NewsSeeder;
+use Database\Seeders\ProductionSyncContentSeeder;
 use Database\Seeders\RecruitmentSeeder;
 use Database\Seeders\SettingSeeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\VideoSeeder;
 
 return [
-    'version' => 1,
-    'updated_at' => '2026-10-27',
+    'version' => 2,
+    'updated_at' => '2026-11-17',
 
     'owner_decision' => [
         'id' => 'OD-14',
         'status' => 'pending',
         'summary' => 'Owner has not supplied an approved production content baseline. '
-            . 'ProductionSeeder seeds structural data only and refuses to seed content until this is approved.',
+            . 'ProductionSeeder seeds structural data only and refuses to seed content until this is approved. '
+            . 'Demo content is never seeded by default: testing keeps it for the shared CI fixture, and local '
+            . 'requires DEMO_SEED=true (see .env.example) or this decision to be approved.',
         'approved_by' => null,
         'approved_at' => null,
     ],
 
+    /*
+     * Demo/fixture seeders run only when SeederInventory::demoSeedingEnabled()
+     * allows it. `testing` always seeds them because CI builds the shared
+     * database/testing.sqlite once with `migrate:fresh --seed`. `local` needs
+     * the explicit DEMO_SEED=true opt-in (or an approved OD-14) and otherwise
+     * seeds the real baseline below.
+     */
     'environments' => [
         'demo_allowed' => ['local', 'testing'],
         'production' => ['production'],
@@ -95,6 +109,14 @@ return [
             'owner_signoff' => 'not_approved',
             'reason' => 'Installs the fake G-COMPANY59 Google Analytics property and legacy company59.vn/pictures logo URLs. Contact/brand values need OD-14 approval.',
             'markers' => ['G-COMPANY59', 'company59.vn/pictures'],
+        ],
+        BaselineSettingSeeder::class => [
+            'classification' => 'real baseline',
+            'order' => 45,
+            'allowed_environments' => ['local', 'testing', 'staging', 'production'],
+            'owner_signoff' => 'structural',
+            'reason' => 'Owner-supplied company name, contact details and localised production_sync logos. Insert-only, so it never overwrites demo or operator values, and it writes no fake analytics id or legacy picture URL.',
+            'markers' => [],
         ],
         LangSeeder::class => [
             'classification' => 'real baseline',
@@ -240,6 +262,14 @@ return [
             'reason' => 'Adds fabricated defence-contract/award news, projects, investments, subsidiaries and capacity reports.',
             'markers' => [],
         ],
+        ProductionSyncContentSeeder::class => [
+            'classification' => 'unverified',
+            'order' => 240,
+            'allowed_environments' => ['local', 'testing'],
+            'owner_signoff' => 'not_approved',
+            'reason' => 'Imports the real owner-synced production_sync JSON snapshot (news, projects, investments). Real content, but not an OD-14 approved production baseline, so it is gated like unverified content.',
+            'markers' => [],
+        ],
     ],
 
     /*
@@ -252,6 +282,31 @@ return [
         CategorySeeder::class,
         MenuSeeder::class,
         LangSeeder::class,
+    ],
+
+    /*
+     * Non-demo baseline for `migrate:fresh --seed` outside production. The list
+     * is explicit rather than "every real-baseline seeder" so a new structural
+     * seeder must be reviewed into the baseline path. Demo and unverified
+     * seeders are never part of this list.
+     */
+    'baseline_seeders' => [
+        LanguageSeeder::class,
+        UserSeeder::class,
+        BaselineSettingSeeder::class,
+        LangSeeder::class,
+        MenuSeeder::class,
+        CategorySeeder::class,
+    ],
+
+    /*
+     * Owner-synced real content imported from the production_sync JSON snapshot
+     * (storage/migration/company59/normalized/production_sync). Baseline-only:
+     * it is not mixed into a demo seed, it is skipped when the snapshot is
+     * absent, and production still requires OD-14.
+     */
+    'baseline_content_seeders' => [
+        ProductionSyncContentSeeder::class,
     ],
 
     /*

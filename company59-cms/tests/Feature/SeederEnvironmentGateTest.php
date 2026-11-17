@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Services\ProductionDataCheck;
 use Database\Seeders\AwardSeeder;
+use Database\Seeders\BaselineSettingSeeder;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DemoDataEnrichmentSeeder;
 use Database\Seeders\LeadershipSeeder;
 use Database\Seeders\NewsSeeder;
 use Database\Seeders\ProductionSeeder;
+use Database\Seeders\ProductionSyncContentSeeder;
 use Database\Seeders\SeederInventory;
 use Database\Seeders\SettingSeeder;
 use Illuminate\Support\Facades\DB;
@@ -145,6 +148,95 @@ class SeederEnvironmentGateTest extends TestCase
 
         $this->assertTrue(DB::table('setting')->where('key', 'config_google_analytics')->exists());
         $this->assertTrue(DB::table('setting')->where('key', 'config_logo')->exists());
+    }
+
+    public function test_demo_seeding_decision_matrix(): void
+    {
+        config(['app.demo_seed' => false]);
+
+        $this->assertTrue(
+            SeederInventory::demoSeedingEnabled('testing'),
+            'The shared CI fixture always needs demo data.'
+        );
+        $this->assertFalse(SeederInventory::demoSeedingEnabled('local'));
+        $this->assertFalse(SeederInventory::demoSeedingEnabled('staging'));
+        $this->assertFalse(SeederInventory::demoSeedingEnabled('production'));
+
+        config(['app.demo_seed' => true]);
+
+        $this->assertTrue(SeederInventory::demoSeedingEnabled('local'));
+        $this->assertFalse(SeederInventory::demoSeedingEnabled('staging'));
+        $this->assertFalse(SeederInventory::demoSeedingEnabled('production'));
+    }
+
+    public function test_baseline_and_demo_sets_never_mix_demo_and_real_content(): void
+    {
+        $baseline = SeederInventory::baselineSeeders('local');
+        $demo = SeederInventory::demoSeeders('testing');
+
+        $this->assertContains(BaselineSettingSeeder::class, $baseline);
+        $this->assertContains(ProductionSyncContentSeeder::class, $baseline);
+        $this->assertContains('Database\\Seeders\\LanguageSeeder', $baseline);
+        $this->assertContains('Database\\Seeders\\CategorySeeder', $baseline);
+        $this->assertNotContains(DemoDataEnrichmentSeeder::class, $baseline);
+        $this->assertNotContains(SettingSeeder::class, $baseline);
+
+        $this->assertContains(DemoDataEnrichmentSeeder::class, $demo);
+        $this->assertContains(SettingSeeder::class, $demo);
+        $this->assertNotContains(ProductionSyncContentSeeder::class, $demo);
+
+        $staging = SeederInventory::baselineSeeders('staging');
+        $this->assertContains('Database\\Seeders\\LanguageSeeder', $staging);
+        $this->assertNotContains(ProductionSyncContentSeeder::class, $staging);
+        $this->assertNotContains(SettingSeeder::class, $staging);
+    }
+
+    public function test_local_fresh_seed_writes_the_real_baseline_without_demo_content(): void
+    {
+        $this->useCleanDatabase();
+        $this->app['env'] = 'local';
+        config([
+            'app.env' => 'local',
+            'app.demo_seed' => false,
+            'app.production_sync_path' => base_path('tests/Fixtures/production_sync'),
+        ]);
+
+        (new DatabaseSeeder())->run();
+
+        $this->assertSame(0, DB::table('user')->where('username', 'editor')->count(), 'Demo editor must not be seeded.');
+        $this->assertSame(0, DB::table('news')->where('image', 'like', '%company59.vn/pictures%')->count());
+        $this->assertSame(2, DB::table('news')->count(), 'The production_sync news snapshot should be imported.');
+        $this->assertSame(2, DB::table('congtrinhxaydung')->count());
+        $this->assertSame(1, DB::table('duandautu')->count());
+        $this->assertSame(4, DB::table('news_description')->count());
+        $this->assertSame(4, DB::table('congtrinhxaydung_description')->count());
+        $this->assertSame(2, DB::table('duandautu_description')->count());
+        $this->assertSame(3, DB::table('congtrinhxaydung_image')->count());
+        $this->assertSame(2, DB::table('congtrinhxaydung_image')->where('congtrinhxaydung_id', 2)->count());
+        $this->assertSame(1, DB::table('duandautu_image')->count());
+        $this->assertSame(1, DB::table('news')->where('slug', 'tin-that-so-mot')->where('tinhot', 1)->count());
+        $this->assertTrue(DB::table('setting')->where('key', 'config_name')->exists());
+        $this->assertFalse(
+            DB::table('setting')->where('key', 'config_google_analytics')->where('value', 'like', '%G-COMPANY59%')->exists(),
+            'The fake analytics property must never be part of the baseline.'
+        );
+
+        $report = app(ProductionDataCheck::class)->check();
+
+        $this->assertTrue($report['ok'], json_encode($report['findings'], JSON_UNESCAPED_UNICODE));
+    }
+
+    public function test_local_demo_seeding_requires_the_explicit_opt_in(): void
+    {
+        $this->useCleanDatabase();
+        $this->app['env'] = 'local';
+        config(['app.env' => 'local', 'app.demo_seed' => true]);
+
+        // Run through the console command so child seeders receive $this->command.
+        $this->artisan('db:seed', ['--force' => true])->assertExitCode(0);
+
+        $this->assertTrue(DB::table('user')->where('username', 'editor')->exists());
+        $this->assertTrue(DB::table('news')->where('image', 'like', '%company59.vn/pictures%')->exists());
     }
 
     public function test_production_seeder_seeds_structural_rows_then_fails_until_od14(): void

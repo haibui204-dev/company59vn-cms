@@ -96,6 +96,99 @@ final class SeederInventory
     }
 
     /**
+     * Whether demo and unverified seeders may run in the given environment.
+     *
+     * Testing always seeds the demo fixture because CI builds the shared
+     * database/testing.sqlite once with `migrate:fresh --seed` and the suite
+     * asserts against those rows. Local development seeds the real baseline by
+     * default and needs an explicit opt-in (DEMO_SEED=true) or an approved
+     * OD-14 owner decision before demo content is written.
+     */
+    public static function demoSeedingEnabled(?string $environment = null): bool
+    {
+        $environment ??= app()->environment();
+
+        if (! in_array($environment, self::demoEnvironments(), true)) {
+            return false;
+        }
+
+        if ($environment === 'testing') {
+            return true;
+        }
+
+        if ((bool) config('app.demo_seed', false)) {
+            return true;
+        }
+
+        return $environment === 'local'
+            && (string) (self::ownerDecision()['status'] ?? 'pending') === 'approved';
+    }
+
+    /**
+     * Ordered seeders for a non-demo environment: the structural/reference
+     * baseline plus the owner-synced production content snapshot. Entries are
+     * filtered by the manifest's allowed_environments, so staging never
+     * imports the local content snapshot.
+     *
+     * @return list<class-string>
+     */
+    public static function baselineSeeders(?string $environment = null): array
+    {
+        $environment ??= app()->environment();
+        $configured = array_merge(
+            (array) (self::manifest()['baseline_seeders'] ?? []),
+            (array) (self::manifest()['baseline_content_seeders'] ?? [])
+        );
+
+        $seeders = [];
+
+        foreach ($configured as $class) {
+            if (is_string($class) && self::allowedIn($class, $environment)) {
+                $seeders[] = $class;
+            }
+        }
+
+        return array_values(array_unique($seeders));
+    }
+
+    /**
+     * Demo/fixture seeders for the environment. The owner-synced content
+     * snapshot is baseline-only and never mixed into a demo run.
+     *
+     * @return list<class-string>
+     */
+    public static function demoSeeders(?string $environment = null): array
+    {
+        $environment ??= app()->environment();
+        $baselineContent = self::baselineContentSeeders();
+        $seeders = [];
+
+        foreach (self::forEnvironment($environment) as $class) {
+            if (! in_array($class, $baselineContent, true)) {
+                $seeders[] = $class;
+            }
+        }
+
+        return $seeders;
+    }
+
+    /**
+     * Owner-synced content imported from the production_sync JSON snapshot.
+     *
+     * @return list<class-string>
+     */
+    public static function baselineContentSeeders(): array
+    {
+        $configured = self::manifest()['baseline_content_seeders'] ?? [];
+
+        if (! is_array($configured)) {
+            return [];
+        }
+
+        return array_values(array_filter($configured, 'is_string'));
+    }
+
+    /**
      * Structural seeders that ProductionSeeder may run before OD-14 content.
      *
      * @return list<class-string>
@@ -165,5 +258,16 @@ final class SeederInventory
         $decision = self::manifest()['owner_decision'] ?? [];
 
         return is_array($decision) ? $decision : [];
+    }
+
+    private static function allowedIn(string $class, string $environment): bool
+    {
+        $entry = self::entry($class);
+        $allowed = array_map(
+            'strval',
+            (array) ($entry['allowed_environments'] ?? self::demoEnvironments())
+        );
+
+        return in_array($environment, $allowed, true);
     }
 }

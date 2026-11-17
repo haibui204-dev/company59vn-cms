@@ -1,0 +1,32 @@
+[
+    {
+        "migration_source_key": "https://fixture.test/tin-tuc/tin-that-so-mot.html",
+        "category_id": 5,
+        "title_vi": "Tin thật số một",
+        "title_en": "Real news one",
+        "slug": "tin-that-so-mot",
+        "summary": "Tóm tắt tin thật số một.",
+        "content_html": "<p>Nội dung tin thật số một.</p>",
+        "featured_image": "storage/production_sync/fixture-news-1.jpg",
+        "gallery_images": [],
+        "published_at": "2026-10-13 00:00:00",
+        "is_hot": true,
+        "is_active": true,
+        "sort_order": 1
+    },
+    {
+        "migration_source_key": "https://fixture.test/tin-tuc/tin-that-so-hai.html",
+        "category_id": 5,
+        "title_vi": "Tin thật số hai",
+        "title_en": "Real news two",
+        "slug": "tin-that-so-hai",
+        "summary": "Tóm tắt tin thật số hai.",
+        "content_html": "<p>Nội dung tin thật số hai.</p>",
+        "featured_image": "storage/production_sync/fixture-news-2.jpg",
+        "gallery_images": [],
+        "published_at": "2026-09-05 00:00:00",
+        "is_hot": false,
+        "is_active": true,
+        "sort_order": 2
+    }
+]
