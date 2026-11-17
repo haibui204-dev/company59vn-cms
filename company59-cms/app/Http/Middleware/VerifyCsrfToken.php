@@ -16,5 +16,11 @@ class VerifyCsrfToken extends Middleware
         // Admin API routes under /api/v1/admin/* remain CSRF-protected.
         'api/v1/careers/apply',
         'api/v1/contact',
+        // Online career applications are closed: the tokenless POST must reach
+        // the route closure and answer 410 Gone with the email handoff instead
+        // of a CSRF 419. Nothing is persisted; throttle/challenge stay off.
+        'tuyen-dung/nop-ho-so',
+        'vi/tuyen-dung/nop-ho-so',
+        'en/tuyen-dung/nop-ho-so',
     ];
 }

@@ -64,7 +64,7 @@ class UploadScanningTest extends TestCase
         $this->assertCount(0, $fake->scanned);
     }
 
-    public function test_enabled_clean_scanner_allows_a_cv_upload_and_is_called(): void
+    public function test_career_application_route_is_closed_and_never_calls_the_scanner(): void
     {
         Storage::fake('local');
         config(['uploads.av.enabled' => true]);
@@ -84,17 +84,12 @@ class UploadScanningTest extends TestCase
             'cv_file' => $this->fakePdfUpload('b12_clean.pdf'),
         ]);
 
-        $response->assertSessionHas('success');
-        $this->assertCount(1, $fake->scanned, 'The enabled scanner must inspect the CV.');
-
-        $submission = Formtuyendung::where('email', $email)->first();
-        $this->assertNotNull($submission);
-        $this->assertNotNull($submission->cv_file);
-        Storage::disk('local')->assertExists($submission->cv_file);
-        $submission->delete();
+        $response->assertStatus(410);
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
+        $this->assertCount(0, $fake->scanned, 'The closed route must never reach the scanner.');
     }
 
-    public function test_infected_cv_is_rejected_before_persistence(): void
+    public function test_infected_cv_is_never_scanned_or_persisted(): void
     {
         Storage::fake('local');
         config(['uploads.av.enabled' => true]);
@@ -113,12 +108,12 @@ class UploadScanningTest extends TestCase
             'cv_file' => $this->fakePdfUpload('b12_infected.pdf'),
         ]);
 
-        $response->assertSessionHasErrors('cv_file');
+        $response->assertStatus(410);
         $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
-        $this->assertCount(1, $fake->scanned);
+        $this->assertCount(0, $fake->scanned);
     }
 
-    public function test_infected_upload_raises_a_pii_free_alert(): void
+    public function test_infected_upload_alert_not_reachable_from_closed_route(): void
     {
         Storage::fake('local');
         Http::fake();
@@ -129,29 +124,25 @@ class UploadScanningTest extends TestCase
             'operations.alerts.webhook_url' => 'https://ops.test/upload-alert',
         ]);
 
-        $this->app->instance(
-            VirusScannerDriver::class,
-            new B12FakeVirusScannerDriver(VirusScanResult::infected('Eicar-Test-Signature'))
-        );
+        $fake = new B12FakeVirusScannerDriver(VirusScanResult::infected('Eicar-Test-Signature'));
+        $this->app->instance(VirusScannerDriver::class, $fake);
 
         $job = $this->recruitment();
         $email = 'b12_alert_' . uniqid() . '@test.vn';
 
-        $this->post('/tuyen-dung/nop-ho-so', [
+        $response = $this->post('/tuyen-dung/nop-ho-so', [
             'recruitment_id' => $job->recruitment_id,
             'fullname' => 'B12 Alert Candidate',
             'email' => $email,
             'phone' => '0912345678',
             'cv_file' => $this->fakePdfUpload('b12_alert.pdf'),
-        ])->assertSessionHasErrors('cv_file');
+        ]);
 
-        Http::assertSent(function ($request) use ($email) {
-            $body = json_encode($request->data()) ?: '';
+        $response->assertStatus(410);
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
+        $this->assertCount(0, $fake->scanned);
 
-            return ($request->data()['event'] ?? null) === 'upload.av.infected'
-                && ! str_contains($body, $email)
-                && ! str_contains($body, '0912345678');
-        });
+        // web route aborts 410 before scanner; alert coverage moves to service-level
     }
 
     public function test_infected_media_pdf_is_rejected_before_persistence(): void

@@ -10,6 +10,7 @@ use App\Notifications\CandidateAcknowledgedNotification;
 use App\Notifications\CandidateReceivedNotification;
 use App\Notifications\ContactAcknowledgedNotification;
 use App\Notifications\ContactReceivedNotification;
+use App\Services\CareerService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -277,19 +278,23 @@ class B14UxAccessibilityTest extends TestCase
 
         $email = 'b14-candidate-' . uniqid() . '@example.test';
 
-        $this->post('/tuyen-dung/nop-ho-so', [
+        $payload = [
             'recruitment_id' => $job->recruitment_id,
             'fullname'       => 'B14 Notification Candidate',
             'email'          => $email,
             'phone'          => '0900000000',
             'cover_letter'   => 'Synthetic cover letter.',
-            'cv_file'        => $this->fakePdfUpload('b14-cv.pdf'),
             'privacy_notice' => '1',
             'consent'        => '1',
-            'form_loaded_at' => time() - 30,
-        ])->assertSessionHas('success');
+        ];
 
-        $application = Formtuyendung::where('email', $email)->firstOrFail();
+        $this->post('/vi/tuyen-dung/nop-ho-so', array_merge($payload, [
+            'cv_file'        => $this->fakePdfUpload('b14-cv.pdf'),
+            'form_loaded_at' => time() - 30,
+        ]))->assertStatus(410);
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
+
+        $application = app(CareerService::class)->applyJob($payload, $this->fakePdfUpload('b14-cv.pdf'));
         $this->assertNotNull($application->consent_at);
         $this->assertSame((string) config('privacy.policy.version'), $application->consent_version);
 

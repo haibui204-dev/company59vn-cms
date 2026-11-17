@@ -220,8 +220,9 @@ class B14WorkflowAndPrivacyTest extends TestCase
         $contact->assertSee('required', false);
 
         $careersView = (string) file_get_contents(resource_path('views/frontend/careers.blade.php'));
-        $this->assertStringContainsString("frontend.partials.privacy-consent", $careersView);
-        $this->assertStringContainsString("frontend.partials.challenge", $careersView);
+        $this->assertStringContainsString("mailto:tuyendung@company59.vn", $careersView);
+        $this->assertStringNotContainsString("apply-modal", $careersView);
+        $this->assertStringNotContainsString("careers.apply", $careersView);
     }
 
     public function test_retention_purge_is_disabled_by_default_then_dry_runs_and_deletes_when_forced(): void

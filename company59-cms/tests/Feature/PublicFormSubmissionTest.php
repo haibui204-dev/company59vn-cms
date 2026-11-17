@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Contact;
 use App\Models\Formtuyendung;
 use App\Models\Recruitment;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicFormSubmissionTest extends TestCase
@@ -30,10 +29,8 @@ class PublicFormSubmissionTest extends TestCase
         ]);
     }
 
-    public function test_career_application_saves_cv_file_securely_in_private_storage(): void
+    public function test_career_application_route_is_closed_with_gone(): void
     {
-        Storage::fake('local');
-
         $job = Recruitment::first();
         if (!$job) {
             $job = Recruitment::create([
@@ -47,7 +44,7 @@ class PublicFormSubmissionTest extends TestCase
         $uniqueEmail = 'ungvientest_' . uniqid() . '@gmail.com';
         $pdfFile = $this->fakePdfUpload('candidate_cv.pdf');
 
-        $response = $this->post('/tuyen-dung/nop-ho-so', [
+        $response = $this->post('/vi/tuyen-dung/nop-ho-so', [
             'recruitment_id' => $job->recruitment_id,
             'fullname'       => 'Ung Vien Test A',
             'email'          => $uniqueEmail,
@@ -56,14 +53,7 @@ class PublicFormSubmissionTest extends TestCase
             'cv_file'        => $pdfFile,
         ]);
 
-        $response->assertSessionHas('success');
-
-        $submission = Formtuyendung::where('email', $uniqueEmail)->first();
-        $this->assertNotNull($submission);
-        $this->assertNotNull($submission->cv_file);
-        $this->assertEquals('Toi xin ung tuyen vi tri chi huy truong.', $submission->note);
-
-        // Verify file is saved in private disk
-        Storage::disk('local')->assertExists($submission->cv_file);
+        $response->assertStatus(410);
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $uniqueEmail]);
     }
 }

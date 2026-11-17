@@ -122,13 +122,13 @@ class PublicFormGuardTest extends TestCase
         try {
             config(['cms.public_forms.cv_quota_bytes' => 1]);
 
-            $this->post('/tuyen-dung/nop-ho-so', [
+            $this->post('/vi/tuyen-dung/nop-ho-so', [
                 'recruitment_id' => $job->recruitment_id,
                 'fullname'       => 'Quota Candidate',
                 'email'          => $email,
                 'phone'          => '0901234567',
                 'cv_file'        => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'),
-            ])->assertSessionHas('error');
+            ])->assertStatus(410);
 
             $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
         } finally {

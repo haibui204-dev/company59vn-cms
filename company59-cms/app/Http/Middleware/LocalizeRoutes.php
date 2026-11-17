@@ -10,8 +10,10 @@ use Illuminate\Http\Request;
  *
  * Vietnamese URLs stay at the root (`/tin-tuc`) and are rewritten internally
  * to `/vi/tin-tuc` before route matching. English URLs use `/en/tin-tuc`
- * directly. The visible URL, canonical, hreflang and OG URL never contain
- * `/vi`, and no session cookie is needed to serve the English tree.
+ * directly; an explicit `/vi` prefix is treated as already localized and is
+ * never rewritten (keeps the rewrite idempotent). The visible URL, canonical,
+ * hreflang and OG URL never contain `/vi`, and no session cookie is needed to
+ * serve the English tree.
  *
  * Assets, the sitemap, the API, the CMS and the legacy front controller are
  * excluded; they are not locale-sensitive.
@@ -52,6 +54,14 @@ class LocalizeRoutes
         // A route registered outside the localized public tree (tests, error
         // probes, future admin endpoints) must keep working unchanged.
         if ($this->isAlreadyRoutable($request)) {
+            return $next($request);
+        }
+
+        // An explicit /vi prefix is already the internal form. Rewriting it
+        // again would build /vi/vi/... and break matching (404/405).
+        if ($path === '/vi' || str_starts_with($path, '/vi/')) {
+            $request->attributes->set('seo_locale', 'vi');
+            $request->attributes->set('seo_original_path', $path === '/vi' ? '/' : substr($path, 3));
             return $next($request);
         }
 

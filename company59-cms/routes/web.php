@@ -64,9 +64,9 @@ Route::get('/{locale}/tin-tuc/{slug}', [NewsFrontendController::class, 'show'])
 
 // Canonical Careers
 Route::get('/{locale}/tuyen-dung', [CareerController::class, 'index'])->name('careers.index');
-Route::post('/{locale}/tuyen-dung/nop-ho-so', [CareerController::class, 'apply'])
-    ->middleware(['throttle:10,1', 'public.challenge'])
-    ->name('careers.apply');
+Route::post('/{locale}/tuyen-dung/nop-ho-so', function () {
+    abort(410, 'Vui lòng gửi CV qua tuyendung@company59.vn / Please send CV to tuyendung@company59.vn.');
+})->name('careers.apply');
 
 // Canonical Contact
 Route::get('/{locale}/lien-he', [ContactFrontendController::class, 'index'])->name('contact.index');

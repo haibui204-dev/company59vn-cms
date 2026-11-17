@@ -163,8 +163,11 @@ class ApiV1EndpointsTest extends TestCase
             'cv_file'        => $pdfFile,
         ], ['Accept' => 'application/json']);
 
-        $response->assertStatus(201);
-        $this->assertTrue($response->json('success'));
-        $this->assertEquals('RECEIVED', $response->json('data.status'));
+        $response->assertStatus(410);
+        $response->assertJsonPath(
+            'message',
+            fn ($message) => is_string($message) && str_contains($message, 'tuyendung@company59.vn')
+        );
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $uniqueEmail]);
     }
 }

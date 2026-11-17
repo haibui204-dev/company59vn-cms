@@ -32,7 +32,7 @@ class ContactCareerContractTest extends TestCase
         Contact::where('email', $email)->delete();
     }
 
-    public function test_web_career_redirect_uses_canonical_path_without_referer(): void
+    public function test_web_career_submission_is_gone_and_points_to_email(): void
     {
         Storage::fake('local');
 
@@ -48,14 +48,20 @@ class ContactCareerContractTest extends TestCase
 
         $email = 'redirect-career-' . uniqid() . '@example.com';
 
-        $this->post('/tuyen-dung/nop-ho-so', [
+        $response = $this->post('/vi/tuyen-dung/nop-ho-so', [
             'recruitment_id' => $job->recruitment_id,
             'fullname'       => 'Redirect Candidate',
             'email'          => $email,
             'phone'          => '0901234567',
             'cover_letter'   => 'Redirect contract test',
             'cv_file'        => $this->fakePdfUpload('cv.pdf'),
-        ])->assertRedirect('/tuyen-dung');
+        ]);
+
+        $response->assertStatus(410);
+
+        $response->assertSee('tuyendung@company59.vn', false);
+
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
 
         Formtuyendung::where('email', $email)->delete();
     }
@@ -102,7 +108,7 @@ class ContactCareerContractTest extends TestCase
         $contact->delete();
     }
 
-    public function test_career_api_returns_the_real_primary_key_as_application_id(): void
+    public function test_career_api_returns_gone_with_email_hint(): void
     {
         Storage::fake('local');
 
@@ -126,14 +132,15 @@ class ContactCareerContractTest extends TestCase
             'cv_file'        => $this->fakePdfUpload('cv.pdf'),
         ], ['Accept' => 'application/json']);
 
-        $response->assertStatus(201);
-        $response->assertJsonPath('data.status', 'RECEIVED');
+        $response->assertStatus(410);
+        $response->assertJsonPath(
+            'message',
+            fn ($message) => is_string($message) && str_contains($message, 'tuyendung@company59.vn')
+        );
 
-        $application = Formtuyendung::where('email', $email)->firstOrFail();
-        $this->assertSame((int) $application->formtuyendung_id, (int) $response->json('data.application_id'));
-        $this->assertNotNull($application->cv_file);
+        $this->assertDatabaseMissing('formtuyendung', ['email' => $email]);
 
-        $application->delete();
+        Formtuyendung::where('email', $email)->delete();
     }
 
     public function test_contact_integrity_command_detects_historical_null_rows(): void

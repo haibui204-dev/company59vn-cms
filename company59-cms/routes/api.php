@@ -40,7 +40,12 @@ Route::prefix('v1')->group(function () {
 
     // Public Careers & Online Applications
     Route::get('/careers', [CareerApiController::class, 'index']);
-    Route::post('/careers/apply', [CareerApiController::class, 'apply'])->middleware(['throttle:10,1', 'public.challenge']);
+    // Retired: group-level throttle:api intentionally remains; 429 under abuse is safe/closed, first hits return 410.
+    Route::post('/careers/apply', function () {
+        return response()->json([
+            'message' => 'Vui lòng gửi CV qua tuyendung@company59.vn / Please send CV to tuyendung@company59.vn.',
+        ], 410);
+    });
 
     // Public Contact Form
     Route::post('/contact', [ContactApiController::class, 'submit'])->middleware(['throttle:10,1', 'public.challenge']);

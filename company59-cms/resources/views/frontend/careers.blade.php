@@ -75,62 +75,13 @@
                     </div>
 
                     <div class="flex gap-1 flex-wrap">
-                        <button type="button" class="btn btn-primary" data-csp-action="modal-open" data-csp-target="apply-modal-{{ $j->recruitment_id }}">
-                            <i class="fa-solid fa-file-arrow-up"></i> {{ $isEn ? 'Apply Online' : 'Nộp Hồ Sơ Online' }}
-                        </button>
                         <a href="mailto:tuyendung@company59.vn?subject=Ung tuyen {{ urlencode($jDesc->title) }}" class="btn btn-secondary inline-flex items-center gap-05">
                             <i class="fa-solid fa-envelope"></i> {{ $isEn ? 'Send via Email' : 'Gửi Qua Email' }}
                         </a>
                     </div>
-
-                    <!-- Application Modal -->
-                    <div id="apply-modal-{{ $j->recruitment_id }}" data-modal role="dialog" aria-modal="true" aria-labelledby="apply-title-{{ $j->recruitment_id }}" aria-hidden="true" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 1rem;">
-                        <div style="background: #fff; border-radius: 12px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative;">
-                            <button type="button" data-csp-action="modal-close" data-csp-target="apply-modal-{{ $j->recruitment_id }}" aria-label="Đóng biểu mẫu ứng tuyển" style="position: absolute; top: 1rem; right: 1rem; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
-                            <h3 class="text-navy fs-125 fw-800 mb-05" id="apply-title-{{ $j->recruitment_id }}">{{ $isEn ? 'SUBMIT APPLICATION' : 'NỘP HỒ SƠ ỨNG TUYỂN' }}</h3>
-                            <p class="text-slate-500 fs-09 mb-15">{{ $isEn ? 'Position:' : 'Vị trí:' }} <strong>{{ $jDesc->title }}</strong></p>
-
-                            <form action="{{ route('careers.apply') }}" method="POST" enctype="multipart/form-data">
-                                @csrf
-                                <input type="hidden" name="recruitment_id" value="{{ $j->recruitment_id }}">
-                                <input type="text" name="website_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
-                                <input type="hidden" name="form_loaded_at" value="{{ time() }}">
-
-                                <div class="form-group mb-1">
-                                    <label class="block fs-085 fw-600 text-slate-700 mb-035" for="apply-name-{{ $j->recruitment_id }}">{{ $isEn ? 'Full Name *' : 'Họ và tên của bạn *' }}</label>
-                                    <input type="text" id="apply-name-{{ $j->recruitment_id }}" name="fullname" class="form-control" autocomplete="name" required placeholder="Nguyễn Văn A" value="{{ old('fullname') }}">
-                                </div>
-
-                                <div class="form-group mb-1">
-                                    <label class="block fs-085 fw-600 text-slate-700 mb-035" for="apply-email-{{ $j->recruitment_id }}">{{ $isEn ? 'Email Address *' : 'Địa chỉ Email *' }}</label>
-                                    <input type="email" id="apply-email-{{ $j->recruitment_id }}" name="email" class="form-control" autocomplete="email" inputmode="email" required placeholder="email@example.com" value="{{ old('email') }}">
-                                </div>
-
-                                <div class="form-group mb-1">
-                                    <label class="block fs-085 fw-600 text-slate-700 mb-035" for="apply-phone-{{ $j->recruitment_id }}">{{ $isEn ? 'Phone Number *' : 'Số điện thoại liên hệ *' }}</label>
-                                    <input type="tel" id="apply-phone-{{ $j->recruitment_id }}" name="phone" class="form-control" autocomplete="tel" inputmode="tel" required placeholder="0988 123 456" value="{{ old('phone') }}">
-                                </div>
-
-                                <div class="form-group mb-1">
-                                    <label class="block fs-085 fw-600 text-slate-700 mb-035" for="apply-cv-{{ $j->recruitment_id }}">{{ $isEn ? 'CV Attachment (PDF, Max 10MB) *' : 'Tệp CV đính kèm (PDF, Tối đa 10MB) *' }}</label>
-                                    <input type="file" id="apply-cv-{{ $j->recruitment_id }}" name="cv_file" class="form-control" required accept=".pdf,application/pdf">
-                                    <p class="fs-078 text-slate-500 mt-035">{{ $isEn ? 'Only PDF files are accepted.' : 'Hệ thống chỉ chấp nhận tệp PDF.' }}</p>
-                                </div>
-
-                                <div class="form-group mb-1">
-                                    <label class="block fs-085 fw-600 text-slate-700 mb-035" for="apply-note-{{ $j->recruitment_id }}">{{ $isEn ? 'Cover Letter / Notes' : 'Thư giới thiệu / Ghi chú' }}</label>
-                                    <textarea id="apply-note-{{ $j->recruitment_id }}" name="cover_letter" class="form-control" autocomplete="off" rows="3" placeholder="Tóm tắt kinh nghiệm và mong muốn ứng tuyển...">{{ old('cover_letter') }}</textarea>
-                                </div>
-
-                                @include('frontend.partials.privacy-consent', ['consentId' => 'apply-consent-' . $j->recruitment_id])
-                                @include('frontend.partials.challenge')
-
-                                <button type="submit" class="btn btn-primary w-100">
-                                    <i class="fa-solid fa-paper-plane"></i> {{ $isEn ? 'Submit Application' : 'Gửi Hồ Sơ Ứng Tuyển' }}
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                    <p class="fs-085 text-slate-500 mt-05 mb-0">
+                        {{ $isEn ? 'Candidates please send CV to' : 'Ứng viên vui lòng gửi CV về' }} tuyendung@company59.vn
+                    </p>
                 </div>
             @endif
         @empty
