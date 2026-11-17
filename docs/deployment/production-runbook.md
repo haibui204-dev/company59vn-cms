@@ -130,6 +130,9 @@ php artisan view:cache
 # Always safe to rerun; existing current files are skipped.
 php artisan images:variants --group=hero
 php artisan images:variants --group=pictures --limit=200
+# Upstream production-sync media on the public disk (required after an ingest,
+# and after `storage:link`; derives are written next to the source files).
+php artisan images:variants --group=production_sync
 ```
 This writes AVIF/WebP/JPEG siblings next to hero/picture images. It does not
 change database URLs and a missing derivative falls back to the original

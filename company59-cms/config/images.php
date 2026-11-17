@@ -43,15 +43,23 @@ return [
 
     /*
     | Named scan groups for `php artisan images:variants --group=...`.
-    | Paths are relative to public/ and must stay inside a media directory.
+    | Paths are public-relative and must stay inside a media directory.
     */
     'groups' => [
         'hero' => ['images/hero'],
         'pictures' => ['pictures'],
         'uploads' => ['uploads'],
+        'production_sync' => ['storage/production_sync'],
     ],
 
-    'allowed_prefixes' => ['images', 'pictures', 'uploads'],
+    /*
+    | Public URL prefixes an image path may start with.
+    |
+    | `storage/...` entries are served through the public/storage link to the
+    | public disk; they are resolved with realpath containment against that
+    | disk (see PathContainment::publicStoragePath) instead of public/.
+    */
+    'allowed_prefixes' => ['images', 'pictures', 'uploads', 'storage/production_sync'],
 
     /*
     | Guard rails for a CLI process that may run against a large legacy tree.

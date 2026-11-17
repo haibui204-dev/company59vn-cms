@@ -62,13 +62,6 @@ if (! function_exists('image_display_url')) {
     {
         $path = trim((string) ($path ?? ''));
 
-        // The production sync writes to the public storage disk (served through
-        // the public/storage symlink). The variant resolver is intentionally
-        // limited to public/ prefixes, so resolve this contract directly.
-        if (str_starts_with($path, 'storage/')) {
-            return safe_image_url($path, $fallback === '' ? '' : asset($fallback));
-        }
-
         try {
             $url = app(\App\Services\Images\ImageVariantService::class)->displayUrl($path);
         } catch (\Throwable $e) {
@@ -81,7 +74,14 @@ if (! function_exists('image_display_url')) {
 
         $fallback = trim($fallback);
 
-        return $fallback === '' ? (string) ($path ?? '') : asset($fallback);
+        if ($fallback !== '') {
+            return asset($fallback);
+        }
+
+        // A missing file behind the public/storage link must not become a
+        // page-relative URL (the browser would request it under the current
+        // route), so it degrades to an empty src instead of a guaranteed 404.
+        return str_starts_with($path, 'storage/') ? '' : (string) ($path ?? '');
     }
 }
 

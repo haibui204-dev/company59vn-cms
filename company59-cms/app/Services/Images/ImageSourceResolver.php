@@ -7,6 +7,10 @@ use App\Services\PathContainment;
 /**
  * B-15: resolve a database/asset path to a real image under public/.
  *
+ * Paths starting with `storage/` are served through the public/storage link to
+ * the public disk; PathContainment resolves them against that disk and refuses
+ * when the link does not resolve to the disk root.
+ *
  * The per-request cache from ImageVariantService moved with the resolver so
  * repeated templates pay one stat call per unique source.
  */
@@ -139,6 +143,6 @@ class ImageSourceResolver
      */
     private function allowedPrefixes(): array
     {
-        return array_values(array_filter(array_map('strval', (array) config('images.allowed_prefixes', ['images', 'pictures', 'uploads']))));
+        return array_values(array_filter(array_map('strval', (array) config('images.allowed_prefixes', ['images', 'pictures', 'uploads', 'storage/production_sync']))));
     }
 }

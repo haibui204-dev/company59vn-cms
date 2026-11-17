@@ -3,23 +3,28 @@
 namespace Tests\Feature;
 
 use App\Services\Images\ImageVariantService;
+use App\Services\PathContainment;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
  * B-15: on-demand image variants, <picture>/srcset and self-hosted fonts.
  *
  * Variants are generated from small synthetic fixtures under
- * public/images/__b15_test and removed in tearDown; no committed image is
- * rewritten by the suite.
+ * public/images/__b15_test and storage/app/public/production_sync/__b15_test;
+ * both are removed in tearDown. No committed image is rewritten by the suite.
  */
 class ImageDeliveryTest extends TestCase
 {
     private string $fixtureDirectory = 'images/__b15_test';
 
+    private string $storageFixtureDirectory = 'production_sync/__b15_test';
+
     protected function tearDown(): void
     {
         $this->removeDirectory(public_path($this->fixtureDirectory));
+        $this->removeDirectory(Storage::disk('public')->path($this->storageFixtureDirectory));
 
         parent::tearDown();
     }
@@ -159,6 +164,78 @@ class ImageDeliveryTest extends TestCase
         $this->assertStringContainsString('plain.jpg?v=', $html);
         $this->assertStringContainsString('width="400"', $html);
         $this->assertStringContainsString('height="300"', $html);
+    }
+
+    public function test_public_disk_images_resolve_and_get_variants_through_the_storage_link(): void
+    {
+        $relative = 'storage/'.$this->storageFixtureDirectory.'/photo.jpg';
+        $this->makeStorageFixture('photo.jpg', 900, 600);
+
+        $images = new ImageVariantService();
+        $resolved = $images->resolve($relative);
+        $this->assertNotNull($resolved);
+        $this->assertSame(900, $resolved['width']);
+        $this->assertSame(600, $resolved['height']);
+
+        $this->artisan('images:variants', [
+            '--path' => 'storage/'.$this->storageFixtureDirectory,
+            '--width' => '480,600',
+            '--format' => 'webp,jpeg',
+            '--force' => true,
+        ])->assertExitCode(0);
+
+        $this->assertFileExists(Storage::disk('public')->path($this->storageFixtureDirectory.'/photo-480.webp'));
+
+        $picture = image_picture($relative);
+        $this->assertSame(900, $picture['width']);
+        $this->assertSame(600, $picture['height']);
+        $this->assertStringContainsString('/'.$relative.'?v=', $picture['fallback']);
+
+        $srcsets = array_column(array_filter($picture['sources'], static fn (array $s): bool => $s['type'] === 'image/webp'), 'srcset');
+        $this->assertCount(1, $srcsets, 'No WebP srcset for a public disk image');
+        $this->assertStringContainsString('/storage/'.$this->storageFixtureDirectory.'/photo-480.webp?v=', $srcsets[0]);
+        $this->assertStringContainsString(' 480w', $srcsets[0]);
+
+        // Views hand the absolute display URL to the component; the variant
+        // lookup must still find the same-origin file.
+        $absolute = image_picture(asset($relative));
+        $this->assertSame(900, $absolute['width']);
+        $this->assertNotEmpty($absolute['sources']);
+
+        $html = Blade::render('<x-responsive-image src="'.$relative.'" alt="Storage" />');
+        $this->assertStringContainsString('<picture class="media-picture">', $html);
+        $this->assertStringContainsString('/storage/'.$this->storageFixtureDirectory.'/photo-480.webp', $html);
+        $this->assertStringContainsString('width="900"', $html);
+        $this->assertStringContainsString('height="600"', $html);
+    }
+
+    public function test_image_display_url_versions_public_disk_images_and_keeps_fallbacks(): void
+    {
+        $this->makeStorageFixture('photo.jpg', 900, 600);
+        $relative = 'storage/'.$this->storageFixtureDirectory.'/photo.jpg';
+        $fallback = 'images/hero/hero-civil-landmark.jpg';
+
+        $this->assertStringContainsString('/'.$relative.'?v=', image_display_url($relative, $fallback));
+
+        $missing = 'storage/'.$this->storageFixtureDirectory.'/missing.jpg';
+        $this->assertSame(asset($fallback), image_display_url($missing, $fallback));
+        $this->assertSame('', image_display_url($missing));
+    }
+
+    public function test_public_disk_paths_outside_the_allowlist_or_with_traversal_are_rejected(): void
+    {
+        $images = new ImageVariantService();
+        $prefixes = ['images', 'pictures', 'uploads', 'storage/production_sync'];
+
+        $this->assertNull($images->resolve('storage/../.env'));
+        $this->assertNull($images->resolve('storage/production_sync/../../.env'));
+        $this->assertNull($images->resolve('storage/private/cv/secret.jpg'));
+        $this->assertNull($images->resolve('storage/production_sync_extra/photo.jpg'));
+        $this->assertNull($images->resolve('storage/production_sync/%2e%2e/.env'));
+
+        $this->assertNull(PathContainment::publicPath('storage/production_sync/../../.env', $prefixes));
+        $this->assertNull(PathContainment::publicPath('storage/private/cv/secret.jpg', $prefixes));
+        $this->assertNull(PathContainment::publicPath('storage', $prefixes));
     }
 
     public function test_absolute_foreign_host_legacy_urls_keep_the_fallback_without_variant_sources(): void
@@ -336,6 +413,22 @@ class ImageDeliveryTest extends TestCase
     private function makeFixture(string $name, int $width, int $height): string
     {
         $directory = public_path($this->fixtureDirectory);
+        if (! is_dir($directory)) {
+            mkdir($directory, 0777, true);
+        }
+
+        $path = $directory.'/'.$name;
+        $image = imagecreatetruecolor($width, $height);
+        imagefill($image, 0, 0, imagecolorallocate($image, 30, 80, 140));
+        imagejpeg($image, $path, 85);
+        imagedestroy($image);
+
+        return $path;
+    }
+
+    private function makeStorageFixture(string $name, int $width, int $height): string
+    {
+        $directory = Storage::disk('public')->path($this->storageFixtureDirectory);
         if (! is_dir($directory)) {
             mkdir($directory, 0777, true);
         }

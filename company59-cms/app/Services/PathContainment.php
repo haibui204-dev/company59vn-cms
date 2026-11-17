@@ -49,6 +49,12 @@ class PathContainment
     /**
      * Resolve a relative path under public/ and require realpath containment.
      *
+     * `storage/...` URLs are not files under public/: they are served by the
+     * `public/storage` link to the public disk. Those resolve against the disk
+     * root instead, and only while the link still points at that same root, so
+     * a missing or retargeted link can never expose a file outside the public
+     * disk.
+     *
      * @param string[] $allowedPrefixes Optional first-segment allowlist (e.g. ['uploads']).
      */
     public static function publicPath(string $relative, array $allowedPrefixes = []): ?string
@@ -57,10 +63,41 @@ class PathContainment
             return null;
         }
 
+        if (self::isPublicStorageReference($relative)) {
+            return self::publicStoragePath($relative);
+        }
+
         $root = realpath(public_path());
         $candidate = realpath(public_path($relative));
 
         return self::contained($candidate, $root);
+    }
+
+    /**
+     * Resolve a `storage/...` URL path against the public disk, but only when
+     * the public/storage link resolves to that disk root (no retargeting).
+     */
+    public static function publicStoragePath(string $relative): ?string
+    {
+        $relative = str_replace('\\', '/', trim($relative));
+
+        if (! self::isPublicStorageReference($relative)) {
+            return null;
+        }
+
+        $link = realpath(public_path('storage'));
+
+        try {
+            $root = realpath(Storage::disk('public')->path(''));
+        } catch (\Throwable $e) {
+            return null;
+        }
+
+        if (! self::sameDirectory($link, $root)) {
+            return null;
+        }
+
+        return self::storagePath('public', substr($relative, strlen('storage/')));
     }
 
     /**
@@ -116,6 +153,26 @@ class PathContainment
         }
 
         return false;
+    }
+
+    private static function isPublicStorageReference(string $path): bool
+    {
+        return str_starts_with(str_replace('\\', '/', $path), 'storage/');
+    }
+
+    private static function sameDirectory(?string $a, ?string $b): bool
+    {
+        if ($a === null || $b === null) {
+            return false;
+        }
+
+        $normalize = static function (string $path): string {
+            $path = rtrim(str_replace('\\', '/', $path), '/');
+
+            return DIRECTORY_SEPARATOR === '\\' ? strtolower($path) : $path;
+        };
+
+        return $normalize($a) === $normalize($b);
     }
 
     private static function contained(?string $candidate, ?string $root): ?string

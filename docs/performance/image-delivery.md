@@ -66,6 +66,9 @@ php artisan images:variants --path=pictures/news/company/2026/KTDL1.jpg
 # All legacy pictures (bounded run; repeat with --limit if needed)
 php artisan images:variants --group=pictures --limit=100
 
+# Production-sync media on the public disk (storage/app/public/production_sync)
+php artisan images:variants --group=production_sync
+
 # Preview and force
 php artisan images:variants --group=hero --dry-run
 php artisan images:variants --group=hero --force
@@ -76,7 +79,7 @@ Options:
 | Option | Meaning |
 |---|---|
 | `--path=*` | public-relative file or directory; repeatable or comma-separated |
-| `--group=*` | `hero`, `pictures`, `uploads` (from `config/images.php`) |
+| `--group=*` | `hero`, `pictures`, `uploads`, `production_sync` (from `config/images.php`) |
 | `--width=*` | CSS pixel widths; default 480/768/1280 |
 | `--format=*` | `avif`, `webp`, `jpeg`; unsupported formats are reported and skipped |
 | `--force` | re-encode even when the derivative is newer than its source |
@@ -88,8 +91,11 @@ Properties:
 - **Idempotent** — a second run reports `skipped` and does not touch mtimes.
 - **Atomic** — encodes to a temporary file in the same directory, then renames.
 - **Safe paths** — `PathContainment` requires a real image under
-  `public/images`, `public/pictures` or `public/uploads`; traversal, stream
-  wrappers and foreign hosts are rejected.
+  `public/images`, `public/pictures`, `public/uploads`, or behind the
+  `public/storage` link for `storage/production_sync`; traversal, stream
+  wrappers and foreign hosts are rejected. Public-disk paths resolve against
+  the real public disk root and are refused when the link no longer points at
+  that root, so a retargeted symlink cannot expose files outside the disk.
 - **Source-aware** — a derivative older than its source is regenerated.
 - **Bounded** — 25 MB and 40 MP source guards; directory scans skip already
   generated `-<width>.<ext>` files so a rerun cannot create variants of
@@ -252,6 +258,10 @@ Existing `AssetVersionTest` (B-12) still passes; `asset_srcset()` is unchanged.
   have committed derivatives. Run `images:variants --group=pictures` (bounded
   with `--limit`) on staging/production after a content import, or wire it into
   the deploy runbook. 1,163 `public/pictures` JPEGs are not bulk-processed here.
+- **production_sync derivatives** — `storage/app/public` is git-ignored, so the
+  `-480/-768/-1280` siblings for ingested upstream media are generated on each
+  host with `images:variants --group=production_sync` (runbook Step 5b); they
+  are never committed.
 - **AVIF/WebP encoder availability** — this host's GD has both. A host without
   AVIF reports it unsupported and writes WebP/JPEG; a host without GD writes
   nothing (command reports the missing local media image).
