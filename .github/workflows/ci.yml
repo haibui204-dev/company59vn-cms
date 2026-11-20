@@ -19,6 +19,7 @@ on:
     branches: [main, master, 'release/**', 'fix/**']
   pull_request:
     branches: [main, master, 'release/**', 'fix/**']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -76,20 +77,20 @@ jobs:
 
       - name: php -l changed PHP files
         shell: bash
+        env:
+          LINT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -euo pipefail
 
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            base="${{ github.event.pull_request.base.sha }}"
+          file_list="$(mktemp)"
+          trap 'rm -f "$file_list"' EXIT
+          if [ -n "$LINT_BASE_SHA" ] && git cat-file -e "${LINT_BASE_SHA}^{commit}" 2>/dev/null; then
+            git diff --name-only -z --diff-filter=ACMR "$LINT_BASE_SHA" HEAD -- '*.php' > "$file_list"
           else
-            base="$(git rev-parse --verify HEAD^ 2>/dev/null || true)"
+            # A manual run or a new ref without an available base lints the whole revision.
+            git ls-files -z -- '*.php' > "$file_list"
           fi
-
-          if [ -z "${base}" ]; then
-            mapfile -t files < <(git ls-files '*.php')
-          else
-            mapfile -t files < <(git diff --name-only --diff-filter=ACMR "${base}...HEAD" -- '*.php')
-          fi
+          mapfile -d '' -t files < "$file_list"
 
           if [ "${#files[@]}" -eq 0 ]; then
             echo "No PHP files changed; nothing to lint."
